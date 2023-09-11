@@ -24,8 +24,7 @@ public class Task {
 
     private List<Waypoint> waypoints;
 
-    public Task(long id, Date lastComplete) {
-
+    public Task() {
     }
 
     public long getId() {
