@@ -2,6 +2,8 @@ package com.example.android_navinside;
 
 import android.os.Bundle;
 
+import com.example.android_navinside.network.auth.TokenManagerSingleton;
+import com.example.android_navinside.ui.login.data.model.TokenManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,6 +34,8 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.navView, navController);
+
+        TokenManagerSingleton.getInstance().setTokenManager(new TokenManager(this));
     }
 
 }
