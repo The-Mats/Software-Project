@@ -14,7 +14,7 @@ import java.util.List;
 
 import com.example.android_navinside.R;
 import com.example.android_navinside.model.Job;
-import com.example.android_navinside.model.User;
+
 
 
 public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
