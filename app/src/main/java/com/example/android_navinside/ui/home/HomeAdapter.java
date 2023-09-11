@@ -37,13 +37,15 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
         holder.textHome.setText(
                 String.format("Willkommen %s, hier sind deine aktuellen Jobs:", User.getUser().getName())
         );
-        //holder.text_home.setText(currentJob.getTitle());
     }
+
+
     @Override
     public int getItemCount() {
         return this.jobs.size();
     }
-    public Job getJobById(int position){
+
+    public Job getJobById(int position) {
         return this.jobs.get(position);
     }
     public interface ListItemClickListener {
@@ -65,5 +67,3 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
         }
     }
 }
-
-
