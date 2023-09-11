@@ -40,6 +40,9 @@ android {
 }
 
 dependencies {
+    implementation 'androidx.annotation:annotation:1.6.0'
+    implementation 'androidx.preference:preference:1.2.0'
+
     // To avoid the use of duplicate classes:
     constraints {
         implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
