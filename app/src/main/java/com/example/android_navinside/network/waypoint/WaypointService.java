@@ -1,7 +1,5 @@
-package com.example.android_navinside.network.job;
+package com.example.android_navinside.network.waypoint;
 
-
-import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 
 import retrofit2.Call;
 import retrofit2.http.DELETE;
@@ -17,7 +15,7 @@ public interface WaypointService {
     Call<Waypoint> createWaypoint(Waypoint waypoint);
 
     @PUT("/api/waypoint/{id}")
-    Call<Waypoint>  updateWaypoint(@Path("id") long id, @Query("image") byte[] image);
+    Call<Waypoint>  updateWaypoint(@Path("id") long id, @Query("image") byte[] image, @Query("name") String name);
 
     @DELETE("/api/waypoint/{id}")
     Call<Waypoint> deleteWaypoint(@Path("id") long id);

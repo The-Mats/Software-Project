@@ -1,13 +1,8 @@
-package com.example.android_navinside.network.job;
-
-import com.example.android_navinside.network.auth.AuthService;
-import com.example.android_navinside.ui.login.data.model.LoggedInUser;
+package com.example.android_navinside.network.waypoint;
 
 import javax.inject.Inject;
 
 import retrofit2.Call;
-import retrofit2.http.Path;
-import retrofit2.http.Query;
 
 public class WaypointRepository {
     private final WaypointService waypointService;
@@ -18,9 +13,9 @@ public class WaypointRepository {
         this.waypointService = waypointService;
 
     }
-
+    //network
     Call<Waypoint> createWaypoint(Waypoint waypoint) { return waypointService.createWaypoint(waypoint); }
-    Call<Waypoint> updateWaypoint(long id, byte[] image) { return waypointService.updateWaypoint(id, image); }
+    Call<Waypoint> updateWaypoint(long id, byte[] image, String name) { return waypointService.updateWaypoint(id, image, name); }
 
     Call<Waypoint> deleteWaypoint(long id) { return waypointService.deleteWaypoint(id); }
 }
