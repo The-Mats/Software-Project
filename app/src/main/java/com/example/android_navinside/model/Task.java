@@ -27,8 +27,7 @@ public class Task {
     private long createdById;
     private long locationId;
 
-    public Task(long id, Date lastComplete) {
-
+    public Task() {
     }
 
     public Date getLastComplete() {
