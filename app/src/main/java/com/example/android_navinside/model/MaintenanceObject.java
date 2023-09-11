@@ -8,18 +8,33 @@ import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 
-@Entity(tableName = "maintenanceobject")
-public class MaintenanceObject {
 
-    @PrimaryKey
-    private long id;
+@Entity(tableName = "maintenanceobject", foreignKeys = {@ForeignKey(entity = Location.class,
+        parentColumns = "id",
+        childColumns = "LocationId",
+        onDelete = ForeignKey.CASCADE)})
+public class MaintenanceObject extends Waypoint{
 
-    public long getId() {
-        return id;
+    private String qrURL;
+    private long locationId;
+
+    public MaintenanceObject(){
+        super();
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public String getQrURL() {
+        return qrURL;
     }
 
+    public void setQrURL(String qrURL) {
+        this.qrURL = qrURL;
+    }
+
+    public long getLocationId() {
+        return locationId;
+    }
+
+    public void setLocationId(long locationId) {
+        this.locationId = locationId;
+    }
 }

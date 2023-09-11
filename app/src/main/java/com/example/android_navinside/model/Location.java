@@ -13,9 +13,36 @@ public class Location {
 
     @PrimaryKey
     private long id;
+    private String address;
+    private String name;
+    private long createdById;
 
     public long getId() {
         return id;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public long getCreatedById() {
+        return createdById;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCreatedById(long createdById) {
+        this.createdById = createdById;
     }
 
     public void setId(long id) {
