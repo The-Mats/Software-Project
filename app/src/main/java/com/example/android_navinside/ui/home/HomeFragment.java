@@ -5,14 +5,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
+import com.example.android_navinside.model.*;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
-import com.example.android_navinside.persistence.DatabaseModule;
+import com.example.android_navinside.persistence.MobileDatabase;
 
 public class HomeFragment extends Fragment {
     //https://developer.android.com/topic/libraries/view-binding
@@ -34,7 +34,7 @@ public class HomeFragment extends Fragment {
         View root = binding.getRoot();
 
         binding.textHome.setText(
-                String.format("Willkommen %s, hier sind deine aktuellen Jobs:", user.getUser().getName())
+                String.format("Willkommen %s, hier sind deine aktuellen Jobs:", User.getUser().getName())
         );
         return root;
     }

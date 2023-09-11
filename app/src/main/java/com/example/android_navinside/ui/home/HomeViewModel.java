@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import java.util.List;
+import com.example.android_navinside.model.*;
 //import Job when rdy
 
 public class HomeViewModel extends ViewModel {
