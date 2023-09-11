@@ -21,7 +21,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import de.cau.inf.se.sopro.databinding.FragmentLoginBinding;
+import com.example.android_navinside.databinding.FragmentLoginBinding;
 
 import com.example.android_navinside.ui.login.R;
 
