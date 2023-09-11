@@ -6,6 +6,7 @@ import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
+import androidx.room.ForeignKey;
 
 import java.io.Serializable;
 import java.util.List;
@@ -13,7 +14,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Date;
 
-@Entity(tableName = "job")
+@Entity(tableName = "job", foreignKeys = {@ForeignKey(entity = Task.class,
+        parentColumns = "id",
+        childColumns = "taskId",
+        onDelete = ForeignKey.CASCADE)})
 public class Job implements Serializable{
 
     @PrimaryKey
@@ -23,21 +27,24 @@ public class Job implements Serializable{
     private long assignedToUserId;
     //The Id of the Manager account that assigned the Job to the User.
     private long assignedByManagerId;
-    //Task wich has the informations about the job.
-    @NonNull
+    //Task which has the information's about the job.
 
-    private long taskid;
+    private long taskId;
+
+
+    @Ignore
+    private Task task; // Add this field to hold the associated Task entity
 
     public Job(){
     }
 
     @Ignore
-    public Job(long id, Date completed, long assignedToUserId, long assignedByManagerId, Task task) {
+    public Job(long id, Date completed, long assignedToUserId, long assignedByManagerId, long taskId) {
         this.id = id;
         this.completed = completed;
         this.assignedToUserId = assignedToUserId;
         this.assignedByManagerId = assignedByManagerId;
-        this.task = task;
+        this.taskId = taskId;
     }
 
     @NonNull
@@ -99,5 +106,13 @@ public class Job implements Serializable{
 
     public long getAssignedByManagerId() {
         return assignedByManagerId;
+    }
+
+    public long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(long taskId) {
+        this.taskId = taskId;
     }
 }
