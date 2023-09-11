@@ -32,4 +32,3 @@ public class HomeAdapter extends List{
     }
     }
 
-}
