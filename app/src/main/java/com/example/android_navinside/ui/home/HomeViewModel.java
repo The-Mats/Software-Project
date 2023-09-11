@@ -3,17 +3,17 @@ package com.example.android_navinside.ui.home;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
+import java.util.List;
+//import Job when rdy
 
 public class HomeViewModel extends ViewModel {
+    private MutableLiveData<List<Job>> jobs = new MutableLiveData();
 
-    private final MutableLiveData<String> mText;
-
-    public HomeViewModel() {
-        mText = new MutableLiveData<>();
-        mText.setValue("This is home fragment");
+    public MutableLiveData<List<Job>> getJobs() {
+        return jobs;
     }
 
-    public LiveData<String> getText() {
-        return mText;
+    public void synchronizeAllJobs() {
+        //TODO: synchronize jobs here
     }
-}
+    }

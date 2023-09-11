@@ -11,10 +11,19 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.android_navinside.databinding.FragmentHomeBinding;
+import com.example.android_navinside.model.JobDao;
+import com.example.android_navinside.persistence.DatabaseModule;
 
 public class HomeFragment extends Fragment {
+    //https://developer.android.com/topic/libraries/view-binding
 
+    /*
+    @ Inject
+      MobileDatabase;
+     */
     private FragmentHomeBinding binding;
+
+
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -24,8 +33,9 @@ public class HomeFragment extends Fragment {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        final TextView textView = binding.textHome;
-        homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        binding.textHome.setText(
+                String.format("Willkommen %s, hier sind deine aktuellen Jobs:", user.getUser().getName())
+        );
         return root;
     }
 
@@ -33,5 +43,11 @@ public class HomeFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    @Override
+    public void onListItemClick(int position){
+        //Bundle payload = new Bundle();
+
     }
 }
