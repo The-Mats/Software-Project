@@ -12,6 +12,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AndroidNavInside"
         tools:targetApi="31">
+        <service
+            android:name="com.example.android_navinside.network.SynchronitationService"
+            android:exported="false"></service>
+        <service
+            android:name=".network.SynchronizationService"
+            android:enabled="true"
+            android:exported="true" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
