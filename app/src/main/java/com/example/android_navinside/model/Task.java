@@ -12,21 +12,28 @@ import java.util.List;
 
 import java.util.Date;
 
-
+@Entity(tableName = "task")
 public class Task {
 
     @PrimaryKey
-    private Long id;
+    private long id;
     private Date lastComplete;
     private String name;
     
     private List<Edge> edges;
-    private  Location
+
     private List<Waypoint> waypoints;
 
-    public Task(Long id, Date lastComplete, )
+    public Task(long id, Date lastComplete) {
 
+    }
 
+    public long getId() {
+        return id;
+    }
 
+    public void setId(long id) {
+        this.id = id;
+    }
 
 }

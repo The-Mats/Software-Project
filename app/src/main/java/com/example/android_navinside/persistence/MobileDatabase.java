@@ -13,10 +13,9 @@ import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Task;
-import com.example.android_navinside.model.User;
 import com.example.android_navinside.model.Waypoint;
 
-@Database(version = 1, entities = {Edge.class, Job.class, JobLog.class, Location.class, MaintenanceObject.class, Task.class, User.class, Waypoint.class})
+@Database(version = 1, entities = {Edge.class, Job.class, JobLog.class, Location.class, MaintenanceObject.class, Task.class, Waypoint.class})
 @TypeConverters({Converter.class})
 public abstract class MobileDatabase extends RoomDatabase{
     public abstract JobDao getJobDao();
