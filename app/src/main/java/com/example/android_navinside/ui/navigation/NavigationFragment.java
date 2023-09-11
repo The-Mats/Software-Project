@@ -17,7 +17,7 @@ import de.cau.inf.se.sopro.R;
 public class NavigationFragment extends Fragment {
 
     private NavigationViewModel mViewModel;
-
+    private FragmentDatabaseBinding binding;
     public static NavigationFragment newInstance() {
         return new NavigationFragment();
     }
@@ -25,6 +25,9 @@ public class NavigationFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
+
+        binding = FragmentDatabaseBinding.inflate(inflater, container, false);
+        View root = binding.getRoot();
         return inflater.inflate(R.layout.fragment_navigation, container, false);
     }
 
@@ -34,5 +37,9 @@ public class NavigationFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(NavigationViewModel.class);
         // TODO: Use the ViewModel
     }
-
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }
