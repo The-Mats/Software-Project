@@ -45,9 +45,4 @@ public class HomeFragment extends Fragment {
         binding = null;
     }
 
-    @Override
-    public void onListItemClick(int position){
-        //Bundle payload = new Bundle();
-
-    }
 }
