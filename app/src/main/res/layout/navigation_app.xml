@@ -2,14 +2,17 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#8693FA">
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
+        android:background="#8693FA"
         android:elevation="4dp"
         android:theme="?attr/actionBarTheme">
 
@@ -38,14 +41,14 @@
     <!-- LinearLayout für das rechteckige Layout unterhalb der Toolbar -->
     <androidx.cardview.widget.CardView
         xmlns:card_view="http://schemas.android.com/apk/res-auto"
-        android:id="@+id/cardView"
+        android:id="@+id/cardView2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         card_view:cardElevation="8dp"
         card_view:cardCornerRadius="4dp">
         <LinearLayout
-            android:id="@+id/cardContentLayout"
+            android:id="@+id/cardContentLayout2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -63,12 +66,34 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
+    <!-- Hier kannst du weitere UI-Komponenten hinzufügen oder den Inhalt anpassen -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView"
+        android:layout_width="match_parent"
+        android:layout_height="350dp"
+        android:layout_margin="20dp"
+        app:cardElevation="8dp"
+        app:cardCornerRadius="4dp">
+        <LinearLayout
+            android:id="@+id/cardContentLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"/>
+
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="350dp"
+            android:layout_height="440dp"
+            android:layout_gravity="center"
+            tools:srcCompat="@tools:sample/backgrounds/scenic" />
+    </androidx.cardview.widget.CardView>
+
     <Button
         android:id="@+id/button"
-        android:layout_width="match_parent"
+        android:layout_width="350dp"
+        android:layout_gravity="center"
         android:layout_height="wrap_content"
+        android:background="@drawable/rounded_corner"
         android:text="Ich bin hier" />
-
-    <!-- Hier kannst du weitere UI-Komponenten hinzufügen oder den Inhalt anpassen -->
-
 </LinearLayout>
