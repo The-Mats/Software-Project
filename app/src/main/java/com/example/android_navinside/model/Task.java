@@ -7,11 +7,10 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-//import java.io.Serializable;
+import java.io.Serializable;
 import java.util.List;
 
 import java.util.Date;
-import java.util.Map;
 
 
 public class Task {
@@ -22,11 +21,10 @@ public class Task {
     private String name;
     
     private List<Edge> edges;
-    private  Location location;
+    private  Location
     private List<Waypoint> waypoints;
 
-    public Task(Long id, Date lastComplete){
-    }
+    public Task(Long id, Date lastComplete, )
 
 
 
