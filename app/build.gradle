@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace 'de.cau.inf.se.sopro'
+    namespace 'com.example.android_navinside'
     compileSdk 33
 
     defaultConfig {
-        applicationId "de.cau.inf.se.sopro"
+        applicationId "com.example.android_navinside"
         minSdk 30
         targetSdk 33
         versionCode 1
