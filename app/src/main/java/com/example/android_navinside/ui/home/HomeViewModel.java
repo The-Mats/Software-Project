@@ -25,10 +25,6 @@ public class HomeViewModel extends ViewModel {
     public LiveData<List<Job>> getJobs() {
         return jobs;
     }
-    public MutableLiveData<List<Job>> getJobs() {
-
-        return jobs;
-    }
 
     public void synchronizeAllJobs() {
         jobRepository.fetchJobs(new JobRepository.Callback() {
@@ -44,8 +40,7 @@ public class HomeViewModel extends ViewModel {
             @Override
             public void onFailure(@NonNull Call<Job> call, @NonNull Throwable t) {
                 Log.e("NavIns", "Could not update Job.", t);
-
                 }
-            }
         });
     }
+}
