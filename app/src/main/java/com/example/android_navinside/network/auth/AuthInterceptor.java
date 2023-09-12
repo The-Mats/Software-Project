@@ -21,17 +21,20 @@ public class AuthInterceptor implements Interceptor{
 
         Request request = chain.request();
 
+        TokenManagerSingleton.getInstance().getTokenManager().saveToken("unser token");
+
         //TODO: Token aus dem Cache getten
-        // String token = TokenManagerSingleton.getInstance().getTokenManager().getToken();
+        String token = TokenManagerSingleton.getInstance().getTokenManager().getToken();
+
+        //TokenManager tokenManager = TokenManagerSingleton.getInstance().getTokenManager();
 
         //TODO: überprüfen, ob die die Methoden in der Condition so benutzt werden können
-        //      Url sollte auch nicht hardcoded sein (Datastore?)
 
-        if (!request.url().equals(HttpUrl.get("http://10.0.2.2:8080/api/login"))) {
-            //Request newRequest = request.
-            //        newBuilder().
-            //        header("Authorization", "Bearer " + token).
-            //        build();
+        if (token != null) {
+            Request newRequest = request.
+                   newBuilder().
+                    header("Authorization", "Bearer " + token).
+                    build();
             Log.d("Interceptor Error","Hat versucht Token einzufügen");
             return chain.proceed(request);//chain.proceed(newRequest);
         } else {

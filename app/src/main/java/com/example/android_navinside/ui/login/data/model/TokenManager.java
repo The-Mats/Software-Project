@@ -1,6 +1,5 @@
 package com.example.android_navinside.ui.login.data.model;
 
-import android.app.Application;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
@@ -13,6 +12,7 @@ import androidx.datastore.preferences.core.PreferencesKeys;
 
 import java.util.Map;
 
+import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.core.Single;
 
 
@@ -52,8 +52,9 @@ public class TokenManager {
 
     public String getToken() {
         Preferences.Key<String> PREF_KEY = PreferencesKeys.stringKey(KEY);
-        Single<String> value = dataStore.data().firstOrError().map(prefs -> prefs.get(PREF_KEY)).onErrorReturnItem("null");
-        return value.blockingGet();
+        Flowable<String> value = dataStore.data().map(prefs -> prefs.get(PREF_KEY));
+        //Single<String> value = dataStore.data().firstOrError().map(prefs -> prefs.get(PREF_KEY)).onErrorReturnItem("null");
+        return value.toString();
     }
 
     public boolean saveToken(String newtoken) {
