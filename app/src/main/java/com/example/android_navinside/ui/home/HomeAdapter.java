@@ -35,7 +35,7 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
      public void onBindViewHolder(@NonNull JobHolder holder, int position) {
         Job currentJob = jobs.get(position);
         holder.textHome.setText(
-                String.format("Willkommen %s, hier sind deine aktuellen Jobs:", User.getUser().getName())
+                String.format("Willkommen %s, hier sind deine aktuellen Jobs:","User.getUser().getName()")
         );
     }
 

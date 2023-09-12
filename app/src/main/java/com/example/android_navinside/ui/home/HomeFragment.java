@@ -32,9 +32,9 @@ public class HomeFragment extends Fragment {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
-
-        binding.textHome.setText(
-                String.format("Willkommen %s, hier sind deine aktuellen Jobs:", User.getUser().getName())
+        TextView textHome = binding.textHome;
+        textHome.setText(
+                String.format("Willkommen %s, hier sind deine aktuellen Jobs:", "User.getUser().getName()")
         );
         return root;
     }

@@ -1,10 +1,12 @@
 package com.example.android_navinside.ui.navigation;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
-
+import com.example.android_navinside.model.Waypoint;
+import java.util.ArrayList;
+import java.util.List;
 //import Waypoint
 public class NavigationViewModel extends ViewModel {
-    private MutableLiveData<Waypoint> currentWaypoint = new MutableLiveData<Waypoint>();
+    private MutableLiveData<Waypoint> currentWaypoint = new MutableLiveData<>();
 
     public MutableLiveData<Waypoint> getCurrentWaypoint() {
         if (currentWaypoint == null) {
