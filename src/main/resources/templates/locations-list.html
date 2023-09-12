@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:include="layout :: page">
+<head>
+    <meta charset="UTF-8">
+    <title>Locations</title>
+</head>
+<body>
+    <th:block th:fragment="content">
+    <h1>Locations:</h1>
+    <th:block th:each="location : ${locations}">
+        <h2 th:text="${location.name}"></h2>
+        <ul>
+            <li th:each="maintenanceObject : ${location.maintenanceObjects}" th:text="${maintenanceObject.name}"></li>
+        </ul>
+    </th:block>
+    </th:block>
+</body>
+</html>

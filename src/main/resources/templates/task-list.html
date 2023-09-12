@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:include="layout :: page">
+
+<head>
+    <title>Aufträge</title>
+</head>
+
+<body>
+    <th:block th:fragment="content">
+        <div class="container">
+            <h1>Aufträge</h1>
+            <table class="table table-striped table-hover">
+            <thead>
+                <th>Auftrag</th>
+                <th>Standort</th>
+                <th>Zuletzt</th>
+                <th>Historie</th>
+            </thead>
+            <tbody>
+            <tr th:each="task : ${tasks}">
+                <td th:text="${task.name}"></td>
+                <td th:text="${task.location.name}"></td>
+                <td th:text="${#dates.format(task.lastComplete, 'dd.MM.yyyy')}"></td>
+                <td><a href="/tasks">
+                    <img src="webjars/bootstrap-icons/1.10.5/icons/clock-history.svg" alt="History"/>
+                </a></td>
+            </tr>
+            </tbody>
+            </table>
+        </div>
+    </th:block>
+</body>
+
+</html>
