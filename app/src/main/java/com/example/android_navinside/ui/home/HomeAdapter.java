@@ -29,10 +29,10 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     @Override
     public JobHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.job_item, parent,false);
-         return new JobHolder(itemView);
-     }
-     @Override
-     public void onBindViewHolder(@NonNull JobHolder holder, int position) {
+        return new JobHolder(itemView);
+    }
+    @Override
+    public void onBindViewHolder(@NonNull JobHolder holder, int position) {
         Job currentJob = jobs.get(position);
         holder.textHome.setText(
                 String.format("Willkommen %s, hier sind deine aktuellen Jobs:","User.getUser().getName()")

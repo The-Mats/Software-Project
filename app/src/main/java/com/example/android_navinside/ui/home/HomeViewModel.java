@@ -17,9 +17,7 @@ import retrofit2.Response;
 //import Job when rdy
 
 public class HomeViewModel extends ViewModel {
-    private final MutableLiveData<List<Job>> jobs = new MutableLiveData<>();
-    private final JobRepository jobRepository;
-    private final String TAG = "NavIns";
+    private MutableLiveData<List<Job>> jobs = new MutableLiveData();
 
     public HomeViewModel(JobRepository jobRepository) {
         this.jobRepository = jobRepository;
