@@ -11,7 +11,7 @@ import androidx.room.ForeignKey;
 
 @Entity(tableName = "maintenanceobject", foreignKeys = {@ForeignKey(entity = Location.class,
         parentColumns = "id",
-        childColumns = "LocationId",
+        childColumns = "locationId",
         onDelete = ForeignKey.CASCADE)})
 public class MaintenanceObject extends Waypoint{
 

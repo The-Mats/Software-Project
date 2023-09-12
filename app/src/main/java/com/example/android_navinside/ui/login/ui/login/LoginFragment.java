@@ -23,7 +23,7 @@ import android.widget.Toast;
 
 import com.example.android_navinside.databinding.FragmentLoginBinding;
 
-import com.example.android_navinside.ui.login.R;
+import com.example.android_navinside.R;
 
 public class LoginFragment extends Fragment {
 
