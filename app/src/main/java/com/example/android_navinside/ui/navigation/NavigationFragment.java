@@ -12,7 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import de.cau.inf.se.sopro.R;
+import com.example.android_navinside.R;
 
 public class NavigationFragment extends Fragment {
 

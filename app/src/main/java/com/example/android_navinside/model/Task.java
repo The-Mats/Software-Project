@@ -1,0 +1,73 @@
+package com.example.android_navinside.model;
+
+
+import androidx.annotation.Nullable;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.ForeignKey;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+import java.io.Serializable;
+import java.util.List;
+
+import java.util.Date;
+
+
+@Entity(tableName = "task", foreignKeys = {@ForeignKey(entity = Location.class,
+        parentColumns = "id",
+        childColumns = "locationId",
+        onDelete = ForeignKey.CASCADE)})
+public class Task {
+
+    @PrimaryKey
+    private long id;
+    private Date lastComplete;
+    private String name;
+    private long createdById;
+    private long locationId;
+
+    public Task() {
+    }
+
+    public Date getLastComplete() {
+        return lastComplete;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public long getCreatedById() {
+        return createdById;
+    }
+
+    public long getLocationId() {
+        return locationId;
+    }
+
+    public void setLastComplete(Date lastComplete) {
+        this.lastComplete = lastComplete;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCreatedById(long createdById) {
+        this.createdById = createdById;
+    }
+
+    public void setLocationId(long locationId) {
+        this.locationId = locationId;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+}

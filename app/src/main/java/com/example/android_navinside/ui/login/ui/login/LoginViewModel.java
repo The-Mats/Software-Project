@@ -10,7 +10,7 @@ import android.widget.Toast;
 import com.example.android_navinside.network.auth.AuthRepository;
 import com.example.android_navinside.network.auth.TokenManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
-import com.example.android_navinside.ui.login.R;
+import com.example.android_navinside.R;
 
 import retrofit2.Call;
 import retrofit2.Callback;
