@@ -9,7 +9,7 @@ import android.util.Patterns;
 import com.example.android_navinside.ui.login.data.LoginRepository;
 import com.example.android_navinside.ui.login.data.Result;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
-import com.example.android_navinside.ui.login.R;
+import com.example.android_navinside.R;
 
 public class LoginViewModel extends ViewModel {
 

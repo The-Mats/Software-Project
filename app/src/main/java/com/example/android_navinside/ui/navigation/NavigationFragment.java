@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import android.os.Bundle;
 
+import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -11,12 +12,15 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import com.example.android_navinside.R;
-
+import com.example.android_navinside.persistence.MobileDatabase;
+import com.example.android_navinside.databinding.FragmentNavigationBinding;
 public class NavigationFragment extends Fragment {
-
+    @Inject
+    MobileDatabase mobileDatabase;
     private NavigationViewModel mViewModel;
-    private FragmentDatabaseBinding binding;
+    private FragmentNavigationBinding binding;
     public static NavigationFragment newInstance() {
         return new NavigationFragment();
     }
@@ -25,7 +29,7 @@ public class NavigationFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
-        binding = FragmentDatabaseBinding.inflate(inflater, container, false);
+        binding = FragmentNavigationBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
         return inflater.inflate(R.layout.fragment_navigation, container, false);
     }
