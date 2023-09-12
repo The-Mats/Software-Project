@@ -22,7 +22,8 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     private List<Job> jobs = new ArrayList<>();
     private final ListItemClickListener onClickListener;
 
-    public HomeAdapter(ListItemClickListener onClickListener) {
+    public HomeAdapter(List<Job>jobs, ListItemClickListener onClickListener) {
+        this.jobs = jobs;
         this.onClickListener = onClickListener;
     }
     @NonNull
