@@ -23,7 +23,7 @@ public class AuthInterceptor implements Interceptor{
 
         TokenManagerSingleton.getInstance().getTokenManager().saveToken("unser token");
 
-        //TODO: Token aus dem Cache getten
+        //TODO: Siehe TODO im LoginViewModel login()
         String token = TokenManagerSingleton.getInstance().getTokenManager().getToken();
 
         //TokenManager tokenManager = TokenManagerSingleton.getInstance().getTokenManager();

@@ -62,6 +62,9 @@ public class LoginViewModel extends ViewModel {
             @Override
             public void onResponse(Call<LoggedInUser> call, Response<LoggedInUser> response) {
                 if (response.isSuccessful()) {
+                    //TODO: Tokenmanager zu Loggedinuser ändern und entweder DataStore hinkriegen
+                    //      oder Room anbindung implementieren
+
                     tokenManager.getTokenManager().saveToken(response.body().getToken());
                     loginResult.setValue(0);
 
