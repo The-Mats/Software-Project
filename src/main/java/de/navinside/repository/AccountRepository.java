@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface AccountRepository extends JpaRepository<Account, Long> {
     List<Account> findByUsernameContains(String name);
+
+    Account findByUsernameIgnoreCase(String username);
     List<Account> findByNameContains(String name);
 
 }

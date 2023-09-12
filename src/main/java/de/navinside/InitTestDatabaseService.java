@@ -2,12 +2,13 @@ package de.navinside;
 
 import de.navinside.model.*;
 import de.navinside.repository.*;
-import org.jboss.jandex.Main;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.*;
 
 @Service
@@ -38,6 +39,14 @@ public class InitTestDatabaseService {
     String[] taskNames = {"Reinigen", "Putzen", "Warten"};
 
     String[] waypointNames = {"Treppe", "Flur", "Kreuzung", "Tür"};
+
+    @Autowired
+    PasswordEncoder passwordEncoder;
+
+    @Bean
+    protected static PasswordEncoder getPasswordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
     private List<MaintenanceObject> genObjects(Location loc1, Location loc2, int amount) {
         List<MaintenanceObject> objects = new ArrayList<>();
@@ -73,7 +82,7 @@ public class InitTestDatabaseService {
         return new Task(loc.getName() + " " + taskNames[rand.nextInt(taskNames.length)], loc, taskObjects);
     }
 
-    private List<Waypoint> genWaypoints(Task task, int amount) {
+    private List<Waypoint> genWaypoints(int amount) {
         List<Waypoint> waypoints = new ArrayList<>();
         Random rand = new Random();
 
@@ -106,8 +115,8 @@ public class InitTestDatabaseService {
             return;
         }
 
-        Account account = new Account("test", "123");
-        Manager manager = new Manager("admin", "passwort");
+        Account account = new Account("test", passwordEncoder.encode("123"));
+        Manager manager = new Manager("admin", passwordEncoder.encode("password"));
 
         Location loc1 = new Location("LMS8", "Ludewig-Meyn-Str. 8, 24118 Kiel");
         Location loc2 = new Location("CAP4", "Christian-Albrechts-Platz 4, 24118 Kiel");
@@ -120,8 +129,8 @@ public class InitTestDatabaseService {
 
         task1.setLastComplete(Date.from(Instant.now()));
 
-        List<Waypoint> waypoints1 = genWaypoints(task1, 20);
-        List<Waypoint> waypoints2 = genWaypoints(task2, 10);
+        List<Waypoint> waypoints1 = genWaypoints(20);
+        List<Waypoint> waypoints2 = genWaypoints(10);
 
         List<Edge> edges1 = genEdges(task1, waypoints1, 30);
         List<Edge> edges2 = genEdges(task2, waypoints2, 50);

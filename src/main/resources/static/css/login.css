@@ -1,0 +1,24 @@
+.alert {
+    width: max(300px, 30%);
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+}
+
+div.form-group {
+    width: auto;
+}
+
+form input {
+    margin: 5px 0 5px 0;
+}
+
+form {
+    text-align: center;
+}
+
+

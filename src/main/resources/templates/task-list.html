@@ -21,8 +21,8 @@
                 <td th:text="${task.name}"></td>
                 <td th:text="${task.location.name}"></td>
                 <td th:text="${#dates.format(task.lastComplete, 'dd.MM.yyyy')}"></td>
-                <td><a href="/tasks">
-                    <img src="webjars/bootstrap-icons/1.10.5/icons/clock-history.svg" alt="History"/>
+                <td><a th:href="@{/tasks}">
+                    <img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/clock-history.svg}" alt="History"/>
                 </a></td>
             </tr>
             </tbody>
