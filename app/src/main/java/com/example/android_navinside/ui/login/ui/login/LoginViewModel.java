@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
 
+import android.util.Log;
 import android.util.Patterns;
 import android.widget.Toast;
 
@@ -69,11 +70,15 @@ public class LoginViewModel extends ViewModel {
                     loginResult.setValue(0);
 
                 }else {
+
                     loginResult.setValue(1);
                 }
             }
             @Override
             public void onFailure(Call<LoggedInUser> call, Throwable t) {
+                tokenManager.getTokenManager().saveToken("DASDAWDADAD");
+                Log.d("Error", "bis hier kommt er noch");
+
                 loginResult.setValue(2);
             }
         });

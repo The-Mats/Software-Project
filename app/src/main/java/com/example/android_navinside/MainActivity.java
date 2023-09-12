@@ -14,6 +14,9 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.example.android_navinside.databinding.ActivityMainBinding;
 
+import java.io.IOException;
+import java.security.GeneralSecurityException;
+
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
@@ -38,7 +41,13 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.navView, navController);
 
-        TokenManagerSingleton.getInstance().setTokenManager(new TokenManager(this));
+        try {
+            TokenManagerSingleton.getInstance().setTokenManager(new TokenManager(this));
+        } catch (GeneralSecurityException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
