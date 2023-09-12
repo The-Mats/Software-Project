@@ -1,6 +1,8 @@
 package com.example.android_navinside.network.waypoint;
 
 
+import com.example.android_navinside.model.Waypoint;
+
 import retrofit2.Call;
 import retrofit2.http.DELETE;
 import retrofit2.http.POST;

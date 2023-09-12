@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.waypoint;
 
+import com.example.android_navinside.model.Waypoint;
+
 import javax.inject.Inject;
 
 import retrofit2.Call;
