@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "5b99711621676faee87b5b0e14d5a0bb",
+    "identityHash": "a65a953e0517abe6a06022fd3d022def",
     "entities": [
       {
         "tableName": "task",
@@ -142,7 +142,7 @@
       },
       {
         "tableName": "task",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `lastComplete` INTEGER, `name` TEXT, `edges` TEXT, `waypoints` TEXT, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `lastComplete` INTEGER, `name` TEXT, `waypoints` TEXT, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -159,12 +159,6 @@
           {
             "fieldPath": "name",
             "columnName": "name",
-            "affinity": "TEXT",
-            "notNull": false
-          },
-          {
-            "fieldPath": "edges",
-            "columnName": "edges",
             "affinity": "TEXT",
             "notNull": false
           },
@@ -208,7 +202,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5b99711621676faee87b5b0e14d5a0bb')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a65a953e0517abe6a06022fd3d022def')"
     ]
   }
 }
