@@ -17,14 +17,15 @@
         android:theme="?attr/actionBarTheme">
 
     <!-- Text "Reinigung Lms8" -->
-    <TextView
-        android:id="@+id/textView1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Reinigung Lms8"
-        android:textSize="18sp"
-        android:textColor="#FFFFFF"
-        android:layout_marginStart="50dp" />
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reinigung Lms8"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="50dp" />
 
     <!-- Text "Verbleibende Objekte:" -->
         <TextView
@@ -35,6 +36,7 @@
             android:text="Verbleibende Objekte:"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
+            android:textStyle="bold"
             android:layout_marginStart="40dp" />
     </androidx.appcompat.widget.Toolbar>
 
