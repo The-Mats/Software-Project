@@ -3,6 +3,9 @@ package de.navinside.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -24,10 +27,13 @@ public class Location {
     private String name;
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL, fetch = FetchType.EAGER) // fetch = FetchType.LAZY
+    //@JsonIgnoreProperties("location")
     @JsonIgnore
     private List<MaintenanceObject> maintenanceObjects;
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
+    //@JsonIgnoreProperties("location")
+    @JsonIgnore
     private List<Task> tasks;
     protected Location() {}
 

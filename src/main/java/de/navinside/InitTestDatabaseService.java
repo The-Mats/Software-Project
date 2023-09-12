@@ -101,7 +101,7 @@ public class InitTestDatabaseService {
 
     public void init() {
 
-        // Dont insert Testdata, if Database is already filled.
+        // Don't insert Testdata, if Database is already filled.
         if (!(accountRepository.count() == 0 && edgeRepository.count() == 0 && jobRepository.count() == 0 && locationRepository.count() == 0 && taskRepository.count() == 0 && waypointRepository.count() == 0)) {
             return;
         }
@@ -128,6 +128,10 @@ public class InitTestDatabaseService {
 
         List<MaintenanceObject> maintenanceObjects2 = genObjects(loc1, loc2, 25);
 
+        Job job1 = new Job(task1, account);
+        Job job2 = new Job(task2, account);
+
+
         locationRepository.save(loc1);
         locationRepository.save(loc2);
         locationRepository.save(loc3);
@@ -146,6 +150,11 @@ public class InitTestDatabaseService {
 
         accountRepository.save(account);
         accountRepository.save(manager);
+
+        jobRepository.save(job1);
+        jobRepository.save(job2);
+
+
     }
 
 }

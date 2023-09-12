@@ -1,6 +1,9 @@
 package de.navinside.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.sun.tools.javac.Main;
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
@@ -28,11 +31,15 @@ public class Task {
     private Location location;
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
-    @JsonIgnore
+    @JsonIgnoreProperties("task")
     private List<Edge> edges;
 
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
+    @JsonIgnore // Die anderen Jobs interessieren uns auch nicht
+    private List<Job> jobs;
+
+    // Maintenance Objects und Wegpunkte sind relevant
     @NotNull
-    @JsonIgnore
     @ManyToMany @JoinTable(
             name = "maintenance_task",
             joinColumns = @JoinColumn(name = "task_id"),
@@ -41,7 +48,6 @@ public class Task {
     private List<MaintenanceObject> maintenanceObjects;
 
 
-    @JsonIgnore
     @ManyToMany @JoinTable(
             name = "waypoint_task",
             joinColumns = @JoinColumn(name = "task_id"),

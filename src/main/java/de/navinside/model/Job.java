@@ -2,6 +2,8 @@ package de.navinside.model;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+
+import com.fasterxml.jackson.annotation.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,12 +25,15 @@ public class Job {
     @ManyToOne @JoinColumn(name = "task_id")
     private Task task;
 
+
     @ManyToOne @JoinColumn(name = "assigned_id")
+    @JsonIgnore // Account ist nicht im Android-Model
     private Account assigned;
 
-    @OneToMany(mappedBy = "job", cascade = CascadeType.ALL)
-    private List<JobLog> jobLogs;
 
+    @OneToMany(mappedBy = "job", cascade = CascadeType.ALL)
+    @JsonIgnoreProperties("job")
+    private List<JobLog> jobLogs;
 
     // Default Constructor to create Empty Job.
     protected Job() {}
@@ -37,8 +42,11 @@ public class Job {
      * Konstruktor mit allen notwendigen Informationen
      * @param task Der Template Auftrag
      */
-    public Job(Task task) {
+    public Job(Task task, Account assigned) {
         this.task = task;
+        this.assigned = assigned;
     }
+
+
 
 }

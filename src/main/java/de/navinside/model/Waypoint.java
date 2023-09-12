@@ -2,6 +2,11 @@ package de.navinside.model;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -22,12 +27,17 @@ public class Waypoint {
     private byte[] image;
 
     @ManyToMany(mappedBy = "waypoints")
+    @JsonIgnore // Andere Tasks interessieren uns nicht
     private List<Task> tasks;
 
     @OneToMany(mappedBy = "start", cascade = CascadeType.ALL)
+    //@JsonIgnoreProperties("start")
+    @JsonIgnore
     private List<Edge> startEdges;
 
     @OneToMany(mappedBy = "end", cascade = CascadeType.ALL)
+    //@JsonIgnoreProperties("end")
+    @JsonIgnore
     private List<Edge> endEdges;
 
     protected Waypoint() {}
