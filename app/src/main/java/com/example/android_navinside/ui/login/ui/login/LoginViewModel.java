@@ -5,24 +5,27 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import android.util.Patterns;
+import android.widget.Toast;
 
-import com.example.android_navinside.ui.login.data.LoginRepository;
-import com.example.android_navinside.ui.login.data.Result;
+import com.example.android_navinside.network.auth.AuthRepository;
+import com.example.android_navinside.network.auth.TokenManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 import com.example.android_navinside.R;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class LoginViewModel extends ViewModel {
-
-    private MutableLiveData<LoginFormState> loginFormState = new MutableLiveData<>();
+    
     private MutableLiveData<LoginResult> loginResult = new MutableLiveData<>();
-    private LoginRepository loginRepository;
+    private AuthRepository loginRepository;
 
-    LoginViewModel(LoginRepository loginRepository) {
+    private TokenManagerSingleton tokenManager;
+
+    LoginViewModel(AuthRepository loginRepository) {
         this.loginRepository = loginRepository;
-    }
-
-    LiveData<LoginFormState> getLoginFormState() {
-        return loginFormState;
+        tokenManager = TokenManagerSingleton.getInstance();
     }
 
     LiveData<LoginResult> getLoginResult() {
@@ -31,27 +34,33 @@ public class LoginViewModel extends ViewModel {
 
     public void login(String username, String password) {
         // can be launched in a separate asynchronous job
-        Result<LoggedInUser> result = loginRepository.login(username, password);
+        Call<LoggedInUser> result = loginRepository.login(username, password);
 
-        if (result instanceof Result.Success) {
-            LoggedInUser data = ((Result.Success<LoggedInUser>) result).getData();
-            loginResult.setValue(new LoginResult(new LoggedInUserView(data.getDisplayName())));
-        } else {
-            loginResult.setValue(new LoginResult(R.string.login_failed));
-        }
+        result.enqueue(new Callback<LoggedInUser>() {
+            @Override
+            public void onResponse(Call<LoggedInUser> call, Response<LoggedInUser> response) {
+                if (response.isSuccessful()) {
+                    tokenManager.getTokenManager().saveToken(response.body().getToken());
+                }
+            }
+            @Override
+            public void onFailure(Call<LoggedInUser> call, Throwable t) {
+                //TODO: Fragment soll ein Toast ausgegeben
+            }
+        });
     }
 
     public void loginDataChanged(String username, String password) {
         if (!isUserNameValid(username)) {
-            loginFormState.setValue(new LoginFormState(R.string.invalid_username, null));
+            //TODO: Fragment soll ein Toast ausgegeben
         } else if (!isPasswordValid(password)) {
-            loginFormState.setValue(new LoginFormState(null, R.string.invalid_password));
+            //TODO: Fragment soll ein Toast ausgegeben
         } else {
-            loginFormState.setValue(new LoginFormState(true));
+            //TODO: Fragment soll ein Toast ausgegeben
         }
     }
 
-    // A placeholder username validation check
+    // TODO: sinnvolle validation
     private boolean isUserNameValid(String username) {
         if (username == null) {
             return false;
@@ -63,7 +72,7 @@ public class LoginViewModel extends ViewModel {
         }
     }
 
-    // A placeholder password validation check
+    // TODO: sinnvolle validation
     private boolean isPasswordValid(String password) {
         return password != null && password.trim().length() > 5;
     }

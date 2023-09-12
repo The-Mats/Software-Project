@@ -42,6 +42,8 @@ android {
 dependencies {
     implementation 'androidx.annotation:annotation:1.6.0'
     implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.datastore:datastore-preferences-core:1.0.0'
+    implementation 'androidx.datastore:datastore-preferences-rxjava3:1.0.0'
 
     // To avoid the use of duplicate classes:
     constraints {
@@ -54,6 +56,16 @@ dependencies {
     }
 
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+
+    //datastore
+    implementation "androidx.datastore:datastore:1.0.0"
+
+    // optional - RxJava2 support
+    implementation "androidx.datastore:datastore-rxjava2:1.0.0"
+
+    // optional - RxJava3 support
+    implementation "androidx.datastore:datastore-rxjava3:1.0.0"
+
 
     implementation 'androidx.appcompat:appcompat:1.6.1'
 
