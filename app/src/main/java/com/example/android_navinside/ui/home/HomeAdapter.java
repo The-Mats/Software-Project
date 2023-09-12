@@ -22,7 +22,7 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     private List<Job> jobs = new ArrayList<>();
     private final ListItemClickListener onClickListener;
 
-    public HomeAdapter(List<Job>jobs, ListItemClickListener onClickListener) {
+    public HomeAdapter(ListItemClickListener onClickListener) {
         this.onClickListener = onClickListener;
     }
     @NonNull
@@ -31,8 +31,8 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
         View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.job_item, parent,false);
         return new JobHolder(itemView);
     }
-     @Override
-     public void onBindViewHolder(@NonNull JobHolder holder, int position) {
+    @Override
+    public void onBindViewHolder(@NonNull JobHolder holder, int position) {
         Job currentJob = jobs.get(position);
         holder.textHome.setText(
                 String.format("Willkommen %s, hier sind deine aktuellen Jobs:","User.getUser().getName()")
