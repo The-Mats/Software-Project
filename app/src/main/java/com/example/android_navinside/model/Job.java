@@ -32,14 +32,11 @@ public class Job implements Serializable{
     private long taskId;
 
 
-    @Ignore
-    private Task task; // Add this field to hold the associated Task entity
-
     public Job(){
     }
 
     @Ignore
-    public Job(long id, Date completed, long assignedToUserId, long assignedByManagerId, long taskId) {
+    public Job(long id,Date completed, long assignedToUserId, long assignedByManagerId, long taskId) {
         this.id = id;
         this.completed = completed;
         this.assignedToUserId = assignedToUserId;
@@ -54,26 +51,27 @@ public class Job implements Serializable{
         //ToDo
         return "";
     }
-
+    
     @Override
     public boolean equals(@Nullable Object obj){
         if (this == obj){
             return true;
         }
         if (obj == null || getClass() != obj.getClass()){
-        return false;
+            return false;
         }
         Job job = (Job) obj;
-        return completed.equals(job.completed) && assignedToUserId == job.assignedToUserId && assignedByManagerId == job.assignedByManagerId && task.equals(job.task);
+        return completed.equals(job.completed) && assignedToUserId == job.assignedToUserId && assignedByManagerId == job.assignedByManagerId && taskId == job.taskId;
     }
 
     public void setId(long id) {
         this.id = id;
     }
-
+    
     public void setCompleted(Date completed) {
             this.completed = completed;
     }
+    
 
     public void setAssignedToUserId(long assignedToUserId) {
         this.assignedToUserId = assignedToUserId;
@@ -83,27 +81,20 @@ public class Job implements Serializable{
         this.assignedByManagerId = assignedByManagerId;
     }
 
-    public void setTask(@NonNull Task task) {
-        this.task = task;
-    }
-
-
     public long getId() {
         return id;
     }
-
+    
     public Date getCompleted() {
         return completed;
     }
+    
 
     public long getAssignedToUserId() {
         return assignedToUserId;
     }
 
-    @NonNull
-    public Task getTask() {
-        return task;
-    }
+
 
     public long getAssignedByManagerId() {
         return assignedByManagerId;

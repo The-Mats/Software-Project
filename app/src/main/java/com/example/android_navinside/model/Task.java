@@ -18,7 +18,7 @@ import java.util.Date;
         parentColumns = "id",
         childColumns = "locationId",
         onDelete = ForeignKey.CASCADE)})
-public class Task {
+public class Task implements Serializable{
 
     @PrimaryKey
     private long id;
@@ -29,7 +29,15 @@ public class Task {
 
     public Task() {
     }
-
+    @Ignore
+    public Task(long id, Date lastComplete, String name, long createdById, long locationId){
+        this.id = id;
+        this.lastComplete = lastComplete;
+        this.name = name;
+        this.createdById = createdById;
+        this.locationId = locationId;
+    }
+    
     public Date getLastComplete() {
         return lastComplete;
     }
@@ -45,7 +53,7 @@ public class Task {
     public long getLocationId() {
         return locationId;
     }
-
+    
     public void setLastComplete(Date lastComplete) {
         this.lastComplete = lastComplete;
     }
