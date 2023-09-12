@@ -1,5 +1,6 @@
 package com.example.android_navinside.network.maintenanceObject;
 
+import com.example.android_navinside.model.MaintenanceObject;
 import com.example.android_navinside.network.waypoint.WaypointService;
 
 import java.util.Date;

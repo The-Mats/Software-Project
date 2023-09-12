@@ -2,6 +2,7 @@ package com.example.android_navinside.ui.login.ui.login;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
 
 import android.util.Patterns;
@@ -12,28 +13,49 @@ import com.example.android_navinside.network.auth.TokenManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 import com.example.android_navinside.R;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.lifecycle.HiltViewModel;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class LoginViewModel extends ViewModel {
-    
-    private MutableLiveData<LoginResult> loginResult = new MutableLiveData<>();
-    private AuthRepository loginRepository;
 
+@HiltViewModel
+public class LoginViewModel extends ViewModel {
+
+    /*  Used for reacting to login attempts in the view
+        0 -> succesful login
+        1 -> credentials invalid
+        2 -> connection failed
+     */
+    private MutableLiveData<Integer> loginResult = new MutableLiveData<>();
+    /*  Used for generating errors if credential strings are not reasonable before sending the request
+    to the server
+        0 -> username invalid
+        1 -> password invalid
+        2 -> input valid
+     */
+    private MutableLiveData<Integer> loginFormState = new MutableLiveData<>();
+    private AuthRepository loginRepository;
     private TokenManagerSingleton tokenManager;
 
-    LoginViewModel(AuthRepository loginRepository) {
+    @Inject
+    public LoginViewModel(AuthRepository loginRepository) {
         this.loginRepository = loginRepository;
         tokenManager = TokenManagerSingleton.getInstance();
     }
 
-    LiveData<LoginResult> getLoginResult() {
+    LiveData<Integer> getLoginFormState() {
+        return loginFormState;
+    }
+
+    LiveData<Integer> getLoginResult() {
         return loginResult;
     }
 
     public void login(String username, String password) {
-        // can be launched in a separate asynchronous job
+        // The request to the server with retrofit
         Call<LoggedInUser> result = loginRepository.login(username, password);
 
         result.enqueue(new Callback<LoggedInUser>() {
@@ -41,22 +63,26 @@ public class LoginViewModel extends ViewModel {
             public void onResponse(Call<LoggedInUser> call, Response<LoggedInUser> response) {
                 if (response.isSuccessful()) {
                     tokenManager.getTokenManager().saveToken(response.body().getToken());
+                    loginResult.setValue(0);
+
+                }else {
+                    loginResult.setValue(1);
                 }
             }
             @Override
             public void onFailure(Call<LoggedInUser> call, Throwable t) {
-                //TODO: Fragment soll ein Toast ausgegeben
+                loginResult.setValue(2);
             }
         });
     }
 
     public void loginDataChanged(String username, String password) {
         if (!isUserNameValid(username)) {
-            //TODO: Fragment soll ein Toast ausgegeben
+            loginFormState.setValue(0);
         } else if (!isPasswordValid(password)) {
-            //TODO: Fragment soll ein Toast ausgegeben
+            loginFormState.setValue(1);
         } else {
-            //TODO: Fragment soll ein Toast ausgegeben
+            loginFormState.setValue(2);
         }
     }
 

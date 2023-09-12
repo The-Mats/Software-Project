@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.job;
 
+import com.example.android_navinside.model.Job;
+
 import java.util.List;
 
 import retrofit2.Call;

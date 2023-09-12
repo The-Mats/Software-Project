@@ -1,6 +1,7 @@
 package com.example.android_navinside.network.job;
 
-import com.example.android_navinside.network.waypoint.WaypointService;
+import com.example.android_navinside.model.Job;
+
 
 import java.util.Date;
 import java.util.List;

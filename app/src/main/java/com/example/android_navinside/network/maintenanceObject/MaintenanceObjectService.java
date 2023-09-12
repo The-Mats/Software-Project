@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.maintenanceObject;
 
+import com.example.android_navinside.model.MaintenanceObject;
+
 import java.util.Date;
 
 import retrofit2.Call;

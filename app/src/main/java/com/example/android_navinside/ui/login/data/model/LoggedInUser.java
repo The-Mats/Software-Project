@@ -5,18 +5,18 @@ package com.example.android_navinside.ui.login.data.model;
  */
 public class LoggedInUser {
 
-    private String userId;
+    private long userId;
     private String displayName;
     private String token;
 
 
-    public LoggedInUser(String userId, String displayName, String token){
+    public LoggedInUser(long userId, String displayName, String token){
         this.userId = userId;
         this.displayName = displayName;
         this.token = token;
     }
 
-    public String getUserId() {
+    public long getUserId() {
         return userId;
     }
 
