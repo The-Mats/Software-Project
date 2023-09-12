@@ -23,15 +23,14 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     private final ListItemClickListener onClickListener;
 
     public HomeAdapter(List<Job>jobs, ListItemClickListener onClickListener) {
-        this.jobs = jobs;
         this.onClickListener = onClickListener;
     }
     @NonNull
     @Override
     public JobHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.job_item, parent,false);
-         return new JobHolder(itemView);
-     }
+        return new JobHolder(itemView);
+    }
      @Override
      public void onBindViewHolder(@NonNull JobHolder holder, int position) {
         Job currentJob = jobs.get(position);
