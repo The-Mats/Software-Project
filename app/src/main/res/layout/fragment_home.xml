@@ -11,23 +11,26 @@
     tools:context=".ui.home.HomeFragment"
     android:background="#8693FA">
 
-    <androidx.cardview.widget.CardView
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp"
-        android:layout_margin="16dp">
+        android:layout_height="150dp">
 
-        <!-- Text inside the CardView -->
-        <TextView
-            android:id="@+id/text_home"
+        <View
             android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:background="@drawable/bg_view"
+            />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hello!!"
-            android:textSize="18sp"
-            android:textColor="#000000"
-            android:padding="16dp" />
-    </androidx.cardview.widget.CardView>
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="50dp"
+            android:text="Hallo User!"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+    </FrameLayout>
 
     <androidx.cardview.widget.CardView
         android:layout_width="350dp"
