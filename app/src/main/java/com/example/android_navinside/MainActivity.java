@@ -2,6 +2,9 @@ package com.example.android_navinside;
 
 import android.os.Bundle;
 
+import com.example.android_navinside.model.JobDao;
+import com.example.android_navinside.model.Location;
+import com.example.android_navinside.persistence.MobileDatabase;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,13 +12,24 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+import androidx.room.Insert;
 
 import com.example.android_navinside.databinding.ActivityMainBinding;
 
+//Database test imports
+import com.example.android_navinside.persistence.MobileDatabase;
+import com.example.android_navinside.model.Location;
+import javax.inject.Inject;
+
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
 
+    @Inject
+    MobileDatabase database;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,6 +46,16 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.navView, navController);
+
+        try {
+            if (database.getJobDao().getLocationCount() == 0) {
+                Location loc1 = new Location(2, "hallo", "world", 22);
+                database.getJobDao().insertLocation(loc1);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            // Handle the exception appropriately, e.g., log the error or display a message.
+        }
     }
 
 }

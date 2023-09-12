@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "071830a645f0ec2f7d7914116da9c848",
+    "identityHash": "96d5dfad0a09a30e437805e4ee1668ed",
     "entities": [
       {
         "tableName": "edge",
@@ -245,12 +245,18 @@
       },
       {
         "tableName": "maintenanceobject",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`qrURL` TEXT, `locationId` INTEGER NOT NULL, `id` INTEGER NOT NULL, `name` TEXT, `image` BLOB, `taskId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER NOT NULL, `id` INTEGER NOT NULL, `name` TEXT, `image` BLOB, `taskId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "qrURL",
             "columnName": "qrURL",
             "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lastCompleted",
+            "columnName": "lastCompleted",
+            "affinity": "INTEGER",
             "notNull": false
           },
           {
@@ -410,12 +416,62 @@
             ]
           }
         ]
+      },
+      {
+        "tableName": "taskmaintenanceobjectcrossref",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`taskId` INTEGER NOT NULL, `maintenanceObjectId` INTEGER NOT NULL, PRIMARY KEY(`taskId`, `maintenanceObjectId`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`maintenanceObjectId`) REFERENCES `maintenanceobject`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "taskId",
+            "columnName": "taskId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maintenanceObjectId",
+            "columnName": "maintenanceObjectId",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "taskId",
+            "maintenanceObjectId"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "task",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "taskId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "maintenanceobject",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "maintenanceObjectId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
       }
     ],
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '071830a645f0ec2f7d7914116da9c848')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '96d5dfad0a09a30e437805e4ee1668ed')"
     ]
   }
 }

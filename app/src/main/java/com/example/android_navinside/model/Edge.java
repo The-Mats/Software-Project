@@ -8,6 +8,8 @@ import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 
+import java.io.Serializable;
+
 @Entity(tableName = "edge", foreignKeys = {@ForeignKey(entity = Task.class,
         parentColumns = "id",
         childColumns = "taskId",
@@ -21,7 +23,7 @@ import androidx.room.ForeignKey;
                 childColumns =  "toWaypointId",
                 onDelete = ForeignKey.CASCADE)
         })
-public class Edge {
+public class Edge implements Serializable {
 
     @PrimaryKey
     private long id;
@@ -30,6 +32,20 @@ public class Edge {
     private long taskId;
     private long fromWaypointId;
     private long toWaypointId;
+
+    public Edge(){
+
+    }
+
+    @Ignore
+    public Edge(long id, String description, byte[] image, long taskId, long fromWaypointId, long toWaypointId){
+        this.id = id;
+        this.description = description;
+        this.image = image;
+        this.taskId = taskId;
+        this.fromWaypointId = fromWaypointId;
+        this.toWaypointId = toWaypointId;
+    }
 
     public long getId() {
         return id;
