@@ -28,6 +28,25 @@ public class HomeViewModel extends ViewModel {
     }
 
     public void synchronizeAllJobs() {
+
+        jobRepository.fetchJobs(new JobRepository.Callback() {
+            @Override
+            public void onResponse(@NonNull Call<List<Job>> call, @NonNull Response<List<Job>> response) {
+                if (response.isSuccessful()) {
+                    List<Job> fetchedJobs = response.body();
+                    jobs.postValue(fetchedJobs); // Update the LiveData with fetched data
+                } else {
+                    Log.e(TAG, "Failed to fetch jobs: " + response.message());
+                }
+            }
+            @Override
+            public void onFailure(@NonNull Call<Job> call, @NonNull Throwable t) {
+                Log.e("NavIns", "Could not update Job.", t);
+            }
+        });
+
+        //TODO: synchronize jobs here
+
         jobRepository.getAllJobsFromDatabase().enqueue(new JobRepository.Callback() {
             //@Override
             public void onResponse(@NonNull Call<List<Job>> call, @NonNull Response<List<Job>> response) {
@@ -39,6 +58,7 @@ public class HomeViewModel extends ViewModel {
                 Log.e("NavIns", "Could not reach Backend.", t);
                 }
         });
+
     }
     /*
     public void loadAllBooksFromDb() {
