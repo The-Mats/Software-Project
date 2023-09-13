@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import java.util.List;
 
@@ -14,16 +15,26 @@ import io.reactivex.rxjava3.core.Single;
 @Dao
 public interface JobDao {
 
-    // Database operations for Location
-    @Query("SELECT * FROM location WHERE id=:id LIMIT 1")
-    Single<Location> findOneLocationById(long id);
+    // Database operations for Jobs
+    @Query("SELECT * FROM job WHERE id=:id LIMIT 1")
+    Single<Job> findOneJobById(Long id);
 
-    @Query("SELECT COUNT(*) FROM location")
-    int getLocationCount();
+    @Query("SELECT * FROM job")
+    Single<List<Job>> findAllJobs();
+
+    @Query("SELECT COUNT(*) FROM job")
+    int getJobCount();
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    Completable insertLocation(Location location);
+    Completable insertJob(Job job);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    Completable insertJobs(List<Job> jobs);
 
     @Delete
-    Completable deleteOneLocation(Location location);
+    Completable deleteOneJob(Job job);
+
+    @Delete
+    Completable deleteAllJobs(List<Job> jobs);
+
 }

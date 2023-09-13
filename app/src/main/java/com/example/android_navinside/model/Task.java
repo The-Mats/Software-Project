@@ -21,21 +21,24 @@ import java.util.Date;
 public class Task implements Serializable{
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private Date lastComplete;
     private String name;
-    private long createdById;
-    private long locationId;
+    //private Long createdById;
+    private Long locationId;
+    @Nullable
+    private Long firstWaypointId;
 
     public Task() {
     }
     @Ignore
-    public Task(long id, Date lastComplete, String name, long createdById, long locationId){
+    public Task(Long id, Date lastComplete, String name, Long locationId, Long firstWaypointId){
         this.id = id;
         this.lastComplete = lastComplete;
         this.name = name;
-        this.createdById = createdById;
+        //this.createdById = createdById;
         this.locationId = locationId;
+        this.firstWaypointId = firstWaypointId;
     }
     
     public Date getLastComplete() {
@@ -45,12 +48,16 @@ public class Task implements Serializable{
     public String getName() {
         return name;
     }
-
-    public long getCreatedById() {
+    /*
+    public Long getCreatedById() {
         return createdById;
-    }
 
-    public long getLocationId() {
+    public void setCreatedById(Long createdById) {
+        this.createdById = createdById;
+    }
+    }*/
+
+    public Long getLocationId() {
         return locationId;
     }
     
@@ -62,20 +69,23 @@ public class Task implements Serializable{
         this.name = name;
     }
 
-    public void setCreatedById(long createdById) {
-        this.createdById = createdById;
-    }
-
-    public void setLocationId(long locationId) {
+    public void setLocationId(Long locationId) {
         this.locationId = locationId;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
+    public Long getFirstWaypointId() {
+        return firstWaypointId;
+    }
+
+    public void setFirstWaypointId(Long firstWaypointId) {
+        this.firstWaypointId = firstWaypointId;
+    }
 }

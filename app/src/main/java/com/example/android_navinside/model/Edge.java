@@ -26,19 +26,19 @@ import java.io.Serializable;
 public class Edge implements Serializable {
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private String description;
     private byte[] image;
-    private long taskId;
-    private long fromWaypointId;
-    private long toWaypointId;
+    private Long taskId;
+    private Long fromWaypointId;
+    private Long toWaypointId;
 
     public Edge(){
 
     }
 
     @Ignore
-    public Edge(long id, String description, byte[] image, long taskId, long fromWaypointId, long toWaypointId){
+    public Edge(Long id, String description, byte[] image, Long taskId, Long fromWaypointId, Long toWaypointId){
         this.id = id;
         this.description = description;
         this.image = image;
@@ -47,7 +47,7 @@ public class Edge implements Serializable {
         this.toWaypointId = toWaypointId;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -59,15 +59,15 @@ public class Edge implements Serializable {
         return image;
     }
 
-    public long getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public long getToWaypointId() {
+    public Long getToWaypointId() {
         return toWaypointId;
     }
 
-    public long getFromWaypointId() {
+    public Long getFromWaypointId() {
         return fromWaypointId;
     }
 
@@ -75,19 +75,19 @@ public class Edge implements Serializable {
         this.description = description;
     }
 
-    public void setTaskId(long taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 
-    public void setFromWaypointId(long fromWaypointId) {
+    public void setFromWaypointId(Long fromWaypointId) {
         this.fromWaypointId = fromWaypointId;
     }
 
-    public void setToWaypointId(long toWaypointId) {
+    public void setToWaypointId(Long toWaypointId) {
         this.toWaypointId = toWaypointId;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
