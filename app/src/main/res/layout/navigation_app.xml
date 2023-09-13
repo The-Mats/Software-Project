@@ -16,7 +16,7 @@
         android:elevation="4dp"
         android:theme="?attr/actionBarTheme">
 
-    <!-- Text "Reinigung Lms8" -->
+    <!-- Text "Reinigung Lms8" TODO add variabel for standort -->
         <TextView
             android:id="@+id/textView1"
             android:layout_width="wrap_content"
@@ -27,7 +27,7 @@
             android:textColor="#FFFFFF"
             android:layout_marginStart="50dp" />
 
-    <!-- Text "Verbleibende Objekte:" -->
+    <!-- Text "Verbleibende Objekte: TODO add variabel for amount of objects" -->
         <TextView
             android:id="@+id/textView2"
             android:layout_width="wrap_content"
@@ -76,26 +76,29 @@
         android:layout_margin="20dp"
         app:cardElevation="8dp"
         app:cardCornerRadius="4dp">
-        <LinearLayout
-            android:id="@+id/cardContentLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"/>
 
         <ImageView
             android:id="@+id/imageView2"
             android:layout_width="350dp"
-            android:layout_height="440dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center"
             tools:srcCompat="@tools:sample/backgrounds/scenic" />
     </androidx.cardview.widget.CardView>
 
-    <Button
-        android:id="@+id/button"
-        android:layout_width="350dp"
-        android:layout_gravity="center"
-        android:layout_height="wrap_content"
-        android:background="@drawable/rounded_corner"
-        android:text="Ich bin hier" />
+<RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <Button
+            android:id="@+id/button"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#4CAF50"
+            android:drawableLeft="?android:attr/textCheckMark"
+            android:drawableTint="@color/white"
+            android:text="Ich bin da"
+            android:textStyle="bold"
+            android:layout_centerInParent="true"/> <!-- Center horizontally and vertically -->
+</RelativeLayout>
+
 </LinearLayout>
