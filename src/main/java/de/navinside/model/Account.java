@@ -1,11 +1,11 @@
 package de.navinside.model;
 
-import javax.persistence.*;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 import java.util.List;
 
 @Entity
@@ -22,6 +22,7 @@ public class Account {
     @NotNull
     private String password;
 
+    @NotNull
     private String name;
 
     // Please don't edit this
@@ -30,8 +31,9 @@ public class Account {
 
     protected Account() {}
 
-    public Account(String username, String password) {
+    public Account(String name, String username, String password) {
         this.username = username;
         this.password = password;
+        this.name = name;
     }
 }

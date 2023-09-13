@@ -1,6 +1,6 @@
 package de.navinside.model;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,8 +11,8 @@ public class Manager extends Account {
 
     protected Manager() {}
 
-    public Manager(String username, String password) {
-        super(username, password);
+    public Manager(String name, String username, String password) {
+        super(name, username, password);
     }
 
 }
