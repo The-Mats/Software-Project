@@ -71,23 +71,28 @@
                 <Spinner
                     android:id="@+id/spinner_point_type"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:layout_marginLeft="5dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_weight="2" />
+                    android:layout_weight="2"
+                    android:textAlignment="center" />
 
-                <Spinner
-                    android:id="@+id/spinner_meters"
+
+                <EditText
+                    android:id="@+id/editTextNumber"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_weight="1" />
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:hint="Meter"
+                    android:inputType="number"
+                    android:textAlignment="center"/>
+
 
                 <ImageButton
                     android:id="@+id/button_upload"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@android:drawable/stat_sys_upload" />
+
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputEditText
