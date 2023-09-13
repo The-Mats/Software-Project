@@ -1,9 +1,8 @@
 package de.navinside.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.sun.tools.javac.Main;
-import javax.persistence.*;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
