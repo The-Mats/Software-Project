@@ -49,9 +49,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="12dp"
-            android:autofillHints="@string/prompt_email"
+            android:autofillHints="@string/prompt_username"
             android:hint="@string/prompt_username"
-            android:inputType="textEmailAddress"
+            android:inputType="text|textPersonName"
             android:selectAllOnFocus="true"
             tools:layout_editor_absoluteX="16dp"
             tools:layout_editor_absoluteY="432dp" />
