@@ -47,6 +47,7 @@ dependencies {
 
     implementation 'androidx.datastore:datastore-preferences-core:1.0.0'
     implementation 'androidx.datastore:datastore-preferences-rxjava3:1.0.0'
+    implementation 'androidx.camera:camera-core:1.2.3'
 
 
     // To avoid the use of duplicate classes:

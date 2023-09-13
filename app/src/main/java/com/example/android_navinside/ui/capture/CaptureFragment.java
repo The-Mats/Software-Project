@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ImageCapture;
 import androidx.camera.core.ImageCaptureException;
@@ -30,6 +31,7 @@ import java.util.concurrent.Executors;
 
 import com.example.android_navinside.R;
 
+
 public class CaptureFragment extends Fragment {
 
     private Spinner spinnerPointType;
@@ -43,41 +45,7 @@ public class CaptureFragment extends Fragment {
     //cameraExecutor = Executors.newSingleThreadExecutor();
     //outputDirectory = getOutputDirectory();
     //startCamera();
-    ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
 
-    public class CaptureFragment extends Fragment {
-
-        private Spinner spinnerPointType;
-        private Spinner spinnerDirectionIcon;
-        private Spinner spinnerSelectWaypoint;
-        private CaptureViewModel viewModel;
-
-        package com.example.android_navinside.ui.capture;
-
-import androidx.lifecycle.ViewModelProvider;
-
-import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.Spinner;
-
-import com.example.android_navinside.R;
-
-
-        public class CaptureFragment extends Fragment {
-
-            private Spinner spinnerPointType;
-            private Spinner spinnerDirectionIcon;
-            private Spinner spinnerSelectWaypoint;
-            private CaptureViewModel viewModel;
             public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
                 View root = inflater.inflate(R.layout.fragment_capture, container, false);
 
@@ -147,7 +115,8 @@ import com.example.android_navinside.R;
                     public void onNothingSelected(AdapterView<?> adapterView) {
 
                     }
-                }); view.findViewById(R.id.capture_button).setOnClickListener(new View.OnClickListener() {
+                });
+                root.findViewById(R.id.image_add_picture).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         takePhoto();
@@ -155,8 +124,8 @@ import com.example.android_navinside.R;
                 });
                 return root;
             }
-        }
-    }
+
+
     private void startCamera() {
         ProcessCameraProvider cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
 
