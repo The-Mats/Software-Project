@@ -3,8 +3,6 @@ package de.navinside;
 import de.navinside.model.*;
 import de.navinside.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -41,12 +39,7 @@ public class InitTestDatabaseService {
     String[] waypointNames = {"Treppe", "Flur", "Kreuzung", "Tür"};
 
     @Autowired
-    PasswordEncoder passwordEncoder;
-
-    @Bean
-    protected static PasswordEncoder getPasswordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+    private PasswordEncoder passwordEncoder;
 
     private List<MaintenanceObject> genObjects(Location loc1, Location loc2, int amount) {
         List<MaintenanceObject> objects = new ArrayList<>();
@@ -115,8 +108,8 @@ public class InitTestDatabaseService {
             return;
         }
 
-        Account account = new Account("Majolie", "test", passwordEncoder.encode("123"));
-        Manager manager = new Manager("admin", "admin", passwordEncoder.encode("password"));
+        Account account = new Account("Majolie", "test", passwordEncoder.encode("123"), "service");
+        Account manager = new Account("admin", "admin", passwordEncoder.encode("password"), "manager");
 
         Location loc1 = new Location("LMS8", "Ludewig-Meyn-Str. 8, 24118 Kiel");
         Location loc2 = new Location("CAP4", "Christian-Albrechts-Platz 4, 24118 Kiel");
