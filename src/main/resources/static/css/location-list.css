@@ -1,0 +1,16 @@
+tr.location td {
+    background-color: var(--grey);
+}
+
+td.table-arrow {
+    width: 30px;
+}
+
+tr.grouped-maintenanceObject {
+    width: 100%;
+}
+
+td.location {
+    width: 100px;
+}
+

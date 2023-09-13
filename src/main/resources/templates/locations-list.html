@@ -7,16 +7,34 @@
 <body>
 
     <th:block th:fragment="content">
+        <link rel="stylesheet" th:href="@{/css/location-list.css}">
         <div class="container">
     <h1>Standorte</h1>
-    <th:block th:each="location : ${locations}">
-        <h2 th:text="${location.name}"></h2>
-        <ul>
-            <li th:each="maintenanceObject : ${location.maintenanceObjects}" th:text="${maintenanceObject.name}"></li>
-        </ul>
-    </th:block>
+    <table class="table table-striped table-hover">
+        <thead>
+        <th></th>
+        <th>Standort</th>
+        <th></th>
+        </thead>
+        <tbody>
+        <th:block th:each="location : ${groupedLocations.keySet()}">
+        <tr class="location">
+            <td class="table-arrow"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+            <td class="location" th:text="${location.name}"></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="grouped-maintenanceObject" th:each="groupedObject : ${groupedLocations.get(location).keySet()}">
+            <td></td>
+            <td></td>
+            <td class="table-arrow"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+            <td th:text="${groupedObject + ' ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
+        </tr>
+        </th:block>
+        </tbody>
+        </table>
         </div>
-    </th:block>
+        </th:block>
 
 </body>
 </html>
