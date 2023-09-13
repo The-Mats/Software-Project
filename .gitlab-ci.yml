@@ -20,6 +20,11 @@ stages:          # List of stages for jobs, and their order of execution
   - build-gradle
   - build-docker
 
+cache:
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches
+
 build-gradle:
     stage: build-gradle
     image: openjdk:17-alpine
