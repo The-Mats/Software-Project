@@ -8,8 +8,10 @@ import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 
+import java.io.Serializable;
+
 @Entity(tableName = "location")
-public class Location {
+public class Location implements Serializable {
 
     @PrimaryKey
     private long id;
@@ -17,6 +19,17 @@ public class Location {
     private String name;
     private long createdById;
 
+    public Location(){
+    }
+
+    @Ignore
+    public Location(long id, String address, String name, long createdById){
+        this.id = id;
+        this.address = address;
+        this.name = name;
+        this.createdById = createdById;
+    }
+    
     public long getId() {
         return id;
     }

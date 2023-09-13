@@ -8,6 +8,7 @@ import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 
+import java.io.Serializable;
 import java.util.Date;
 
 
@@ -18,7 +19,7 @@ import java.util.Date;
                 @ForeignKey(entity = Job.class,
                             parentColumns = "id",
                             childColumns = "jobId")})
-public class JobLog {
+public class JobLog implements Serializable {
 
     @PrimaryKey
     private long id;
@@ -26,6 +27,16 @@ public class JobLog {
     private long maintenanceObjectId;
 
     private long jobId;
+
+    public JobLog(){}
+
+    @Ignore
+    public JobLog(long id, Date completed, long maintenanceObjectId, long jobId){
+        this.id = id;
+        this.completed = completed;
+        this.maintenanceObjectId = maintenanceObjectId;
+        this.jobId = jobId;
+    }
 
     public long getId() {
         return id;
@@ -42,7 +53,7 @@ public class JobLog {
     public long getJobId() {
         return jobId;
     }
-
+    
     public void setCompleted(Date completed) {
         this.completed = completed;
     }

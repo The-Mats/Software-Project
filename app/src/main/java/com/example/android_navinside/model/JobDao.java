@@ -14,4 +14,16 @@ import io.reactivex.rxjava3.core.Single;
 @Dao
 public interface JobDao {
 
+    // Database operations for Location
+    @Query("SELECT * FROM location WHERE id=:id LIMIT 1")
+    Single<Location> findOneLocationById(long id);
+
+    @Query("SELECT COUNT(*) FROM location")
+    int getLocationCount();
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    Completable insertLocation(Location location);
+
+    @Delete
+    Completable deleteOneLocation(Location location);
 }
