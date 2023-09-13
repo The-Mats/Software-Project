@@ -11,8 +11,8 @@ public class Manager extends Account {
 
     protected Manager() {}
 
-    public Manager(String username, String password) {
-        super(username, password);
+    public Manager(String name, String username, String password) {
+        super(name, username, password);
     }
 
 }

@@ -115,8 +115,8 @@ public class InitTestDatabaseService {
             return;
         }
 
-        Account account = new Account("test", passwordEncoder.encode("123"));
-        Manager manager = new Manager("admin", passwordEncoder.encode("password"));
+        Account account = new Account("Majolie", "test", passwordEncoder.encode("123"));
+        Manager manager = new Manager("admin", "admin", passwordEncoder.encode("password"));
 
         Location loc1 = new Location("LMS8", "Ludewig-Meyn-Str. 8, 24118 Kiel");
         Location loc2 = new Location("CAP4", "Christian-Albrechts-Platz 4, 24118 Kiel");
