@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="de" xmlns:th="http://www.thymeleaf.org" >
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
 <head>
     <meta charset="UTF-8">
     <title>Tasks Assignment</title>
 </head>
-<body th:include="layout :: page"  th:fragment="content">
+<body th:fragment="content">
 	<h1>Auträge Zuweisen</h1>
     <form action="#" th:action="@{/tasks-assignment}" th:object="${job}" method="post">
-
         <p>
             Auftrag:
         <select th:field="*{task}">
