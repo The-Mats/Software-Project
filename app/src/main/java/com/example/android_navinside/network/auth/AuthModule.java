@@ -2,7 +2,10 @@ package com.example.android_navinside.network.auth;
 
 import javax.inject.Singleton;
 
+import dagger.Module;
 import dagger.Provides;
+import dagger.hilt.InstallIn;
+import dagger.hilt.components.SingletonComponent;
 import okhttp3.Credentials;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -11,6 +14,8 @@ import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava3.RxJava3CallAdapterFactory;
 import retrofit2.converter.moshi.MoshiConverterFactory;
 
+@Module
+@InstallIn(SingletonComponent.class)
 public class AuthModule {
 
     private final String BASE_URL_LOCALHOST = "http://localhost:8080";
