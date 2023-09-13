@@ -1,11 +1,12 @@
 package com.example.android_navinside.ui.home;
 
 import android.util.Log;
-import com.example.android_navinside.network.*; // Import JobRepository
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
+
+import java.util.ArrayList;
 import java.util.List;
 import com.example.android_navinside.model.*;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
@@ -17,38 +18,35 @@ import retrofit2.Response;
 //import Job when rdy
 
 public class HomeViewModel extends ViewModel {
-    private MutableLiveData<List<Job>> jobs = new MutableLiveData();
-    private  JobRepository jobRepository;
+    private MutableLiveData<List<JobRepository>> jobs = new MutableLiveData();
+    private JobRepository jobRepository;
+
+    private final String TAG = "NavIns";
 
     public HomeViewModel(JobRepository jobRepository) {
         this.jobRepository = jobRepository;
     }
 
-    public LiveData<List<Job>> getJobs() {
-        return jobs;
-    }
+    //public LiveData<List<Job>> getJobs() {
+    //    return jobs;
+    //}
 
     public void synchronizeAllJobs() {
 
-        jobRepository.fetchJobs(new JobRepository.Callback() {
-            @Override
-            public void onResponse(@NonNull Call<List<Job>> call, @NonNull Response<List<Job>> response) {
-                if (response.isSuccessful()) {
-                    List<Job> fetchedJobs = response.body();
-                    jobs.postValue(fetchedJobs); // Update the LiveData with fetched data
-                } else {
-                    Log.e(TAG, "Failed to fetch jobs: " + response.message());
-                }
-            }
-            @Override
-            public void onFailure(@NonNull Call<Job> call, @NonNull Throwable t) {
-                Log.e("NavIns", "Could not update Job.", t);
-            }
-        });
+        JobRepository jobRepository2 = new JobRepository("Carl");
+
+        List<JobRepository> test = new ArrayList<JobRepository>();
+
+        test.add(jobRepository2);
+
+        jobs.postValue(test);
+
 
         //TODO: synchronize jobs here
 
-        jobRepository.getAllJobsFromDatabase().enqueue(new JobRepository.Callback() {
+
+    /*
+    jobRepository.getAllJobsFromDatabase().enqueue(new JobRepository.Callback() {
             //@Override
             public void onResponse(@NonNull Call<List<Job>> call, @NonNull Response<List<Job>> response) {
                 assert response.body() != null;
@@ -61,7 +59,8 @@ public class HomeViewModel extends ViewModel {
         });
 
     }
-    /*
+
+
     public void loadAllBooksFromDb() {
         JobRepository.getAllBooksFromDatabase()
                 .observeOn(AndroidSchedulers.mainThread())
@@ -71,4 +70,6 @@ public class HomeViewModel extends ViewModel {
                         throwable -> Log.e(TAG, "Could not retrieve books from database.", throwable));
     }
      */
+    }
+
 }

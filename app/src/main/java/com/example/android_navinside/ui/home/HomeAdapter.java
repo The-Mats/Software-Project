@@ -57,7 +57,7 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
 
         public JobHolder(@NonNull View itemView) {
             super(itemView);
-            this.textHome = itemView.findViewById(R.id.text_view_address);
+            this.textHome = itemView.findViewById(R.id.nameOfTask);
             itemView.setOnClickListener(this);
         }
         @Override

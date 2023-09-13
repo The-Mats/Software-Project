@@ -5,10 +5,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <variable
-            name="job"
-            type="String" />
-
+        <variable name="name" type="String"/>
     </data>
     <androidx.cardview.widget.CardView
         android:layout_width="wrap_content"
@@ -47,7 +44,7 @@
                 android:layout_toRightOf="@id/imageButton2"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="@"
+                android:text="@{name}"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
             <TextView
@@ -67,7 +64,7 @@
                 android:layout_marginLeft="10dp"
                 android:layout_marginTop="3dp"
                 android:layout_toRightOf="@id/textView2"
-                android:text="@{String.valueOf(variableValue != null ? variableValue : 0) + ' Objekte'}"
+                android:text="hi"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large" />
             <!-- android:text="@{String.valueOf(total_maintenance_objects) + 'Objekte'}" -->
 

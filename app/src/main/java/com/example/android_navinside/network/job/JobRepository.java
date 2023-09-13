@@ -13,19 +13,24 @@ import javax.inject.Inject;
 
 import retrofit2.Call;
 
+
 public class JobRepository {
-    private final JobService jobService;
+    //private final JobService jobService;
+
+    private String name = "haha";
+
 
 
     @Inject
-    public JobRepository(JobService jobService) {
-        this.jobService = jobService;
+    public JobRepository(String name) {
+        //this.jobService = jobService;
+        this.name = name;
 
     }
 
 
     //network
-    Call<List<Job>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
-    Call<Job> getJobById(long id) { return jobService.getJobById(id); }
-    Call<Job> updateJob(long id, Date completed) { return jobService.updateJob(id, completed); }
+   // Call<List<Job>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
+   // Call<Job> getJobById(long id) { return jobService.getJobById(id); }
+   // Call<Job> updateJob(long id, Date completed) { return jobService.updateJob(id, completed); }
 }
