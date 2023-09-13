@@ -38,7 +38,6 @@ public class TaskJobController {
         model.addAttribute("jobs", jobRepository.findAll());
 
         return "tasks-assignment";
-
     }
 
     @RequestMapping(value = "/tasks-assignment", method = RequestMethod.POST)

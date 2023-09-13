@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>NavInside</title>
+</head>
+<body>
+<th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/create-account.css}">
+    <div class="container">
+        <h2>Account erstellen</h2>
+            <p class="alert alert-danger" th:if="${username_taken}">Benutzername ist bereits vergeben.</p>
+            <form th:action="@{/accounts/new}" th:object="${account}" method="post">
+                <div class="form-group">
+                <label>
+                    <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>
+                </label>
+                </div>
+                <div class="form-group">
+                <label>
+                    <input type="text" name="username" class="form-control" th:field="*{username}" placeholder="Benutzername" required/>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="password" name="password" class="form-control" th:field="*{password}" placeholder="Passwort" required/>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <select name="role" th:field="*{role}" class="option form-label">
+                        <option class="placeholder" value="" hidden>Rolle auswählen</option>
+                        <option value="manager">Verwaltung</option>
+                        <option value="service">Service</option>
+                    </select>
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" class="btn btn-primary" value="Erstellen"/>
+            </div>
+
+            </form>
+    </div>
+</th:block>
+</body>
+</html>
