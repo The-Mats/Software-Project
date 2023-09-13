@@ -42,7 +42,12 @@ android {
 dependencies {
     implementation 'androidx.annotation:annotation:1.6.0'
     implementation 'androidx.preference:preference:1.2.0'
+
     implementation 'androidx.cardview:cardview:1.0.0'
+
+    implementation 'androidx.datastore:datastore-preferences-core:1.0.0'
+    implementation 'androidx.datastore:datastore-preferences-rxjava3:1.0.0'
+
 
     // To avoid the use of duplicate classes:
     constraints {
@@ -54,7 +59,28 @@ dependencies {
         }
     }
 
+    implementation "androidx.security:security-crypto:1.1.0-alpha06"
+
+    // For Identity Credential APIs
+    implementation "androidx.security:security-identity-credential:1.0.0-alpha03"
+
+    // For App Authentication APIs
+    implementation "androidx.security:security-app-authenticator:1.0.0-alpha02"
+
+    // For App Authentication API testing
+    androidTestImplementation "androidx.security:security-app-authenticator:1.0.0-alpha01"
+
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+
+    //datastore
+    implementation "androidx.datastore:datastore:1.0.0"
+
+    // optional - RxJava2 support
+    implementation "androidx.datastore:datastore-rxjava2:1.0.0"
+
+    // optional - RxJava3 support
+    implementation "androidx.datastore:datastore-rxjava3:1.0.0"
+
 
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.9.0'

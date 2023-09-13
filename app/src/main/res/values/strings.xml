@@ -3,16 +3,9 @@
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
-    <string-array name="type">
-        <item>Start</item>
-        <item>Wegpunkt</item>
-        <item>Wartungsobjekt</item>
-        <item>Ende</item>
-    </string-array>
 
-    <string name="total_maintenance_objects">Job</string>
     <!-- Strings related to login -->
-    <string name="prompt_email">User Name</string>
+    <string name="prompt_username">User-Name</string>
     <string name="prompt_password">Password</string>
     <string name="action_sign_in">Sign in</string>
     <string name="action_sign_in_short">Sign in</string>
