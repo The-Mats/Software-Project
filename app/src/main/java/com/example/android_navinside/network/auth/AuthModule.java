@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.auth;
 
+import com.example.android_navinside.network.HttpClientSingleton;
+
 import javax.inject.Singleton;
 
 import dagger.Module;
@@ -37,20 +39,8 @@ public class AuthModule {
     @Provides
     public AuthService provideAuthService() {
 
-        //OkHttpClient okHttpClient = new OkHttpClient().newBuilder().addInterceptor(chain -> {
-        //    Request originalRequest = chain.request();
-//
-        //    Request.Builder builder = originalRequest.newBuilder().header("Authorization",
-        //            Credentials.basic("admin", "password"));
-//
-        //    Request newRequest = builder.build();
-        //    return chain.proceed(newRequest);
-        //}).build();
-
-        OkHttpClient okHttpClient = new OkHttpClient().newBuilder().addInterceptor(new AuthInterceptor()).build();
-
         return new Retrofit.Builder().baseUrl(USED_URL)
-                .client(okHttpClient)
+                .client(HttpClientSingleton.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
                 .addConverterFactory(MoshiConverterFactory.create()).build()
                 .create(AuthService.class);
