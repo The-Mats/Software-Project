@@ -1,6 +1,7 @@
 package com.example.android_navinside;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.Location;
@@ -22,6 +23,11 @@ import com.example.android_navinside.model.Location;
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import io.reactivex.rxjava3.core.Completable;
+
 
 @AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
@@ -47,15 +53,33 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.navView, navController);
 
-        try {
-            if (database.getJobDao().getLocationCount() == 0) {
-                Location loc1 = new Location(2, "hallo", "world", 22);
-                database.getJobDao().insertLocation(loc1);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            // Handle the exception appropriately, e.g., log the error or display a message.
-        }
+
+
+        // Test code
+                try {
+                    ExecutorService executor = Executors.newSingleThreadExecutor();
+                    executor.execute(() -> {
+                        database.clearAllTables();
+
+                        Location loc2 = new Location(3, "hallo", "world", 22);
+                        Completable c = database.getJobDao().insertLocation(loc2);
+                        c.subscribe(
+                               () -> {
+                                   Log.d("Test2", "Suc");
+                               },
+                               throwable -> {
+                                    Log.d("Test2", throwable.getMessage());
+                                }
+                        );
+                        Log.d("Test2", "TRY");
+                    });
+                        executor.shutdown();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Log.d("Test2", e.toString());
+                    // Handle the exception appropriately, e.g., log the error or display a message.
+                }
+
     }
 
 }

@@ -24,11 +24,11 @@ public class Job implements Serializable{
     private long id;
     private Date completed;
     //Id from the User that is assigned to this job. In this Case should always be the logged in account.
-    private long assignedToUserId;
+    //private long assignedToUserId;
     //The Id of the Manager account that assigned the Job to the User.
-    private long assignedByManagerId;
-    //Task which has the information's about the job.
+    //private long assignedByManagerId;
 
+    //Task which has the information's about the job.
     private long taskId;
 
 
@@ -36,11 +36,11 @@ public class Job implements Serializable{
     }
 
     @Ignore
-    public Job(long id,Date completed, long assignedToUserId, long assignedByManagerId, long taskId) {
+    public Job(long id,Date completed, long taskId) {
         this.id = id;
         this.completed = completed;
-        this.assignedToUserId = assignedToUserId;
-        this.assignedByManagerId = assignedByManagerId;
+        //this.assignedToUserId = assignedToUserId;
+        //this.assignedByManagerId = assignedByManagerId;
         this.taskId = taskId;
     }
 
@@ -61,7 +61,7 @@ public class Job implements Serializable{
             return false;
         }
         Job job = (Job) obj;
-        return completed.equals(job.completed) && assignedToUserId == job.assignedToUserId && assignedByManagerId == job.assignedByManagerId && taskId == job.taskId;
+        return completed.equals(job.completed) && taskId == job.taskId;
     }
 
     public void setId(long id) {
@@ -72,14 +72,14 @@ public class Job implements Serializable{
             this.completed = completed;
     }
     
-
+    /*
     public void setAssignedToUserId(long assignedToUserId) {
         this.assignedToUserId = assignedToUserId;
     }
 
     public void setAssignedByManagerId(long assignedByManagerId) {
         this.assignedByManagerId = assignedByManagerId;
-    }
+    }*/
 
     public long getId() {
         return id;
@@ -89,16 +89,14 @@ public class Job implements Serializable{
         return completed;
     }
     
-
+    /*
     public long getAssignedToUserId() {
         return assignedToUserId;
     }
 
-
-
     public long getAssignedByManagerId() {
         return assignedByManagerId;
-    }
+    }*/
 
     public long getTaskId() {
         return taskId;

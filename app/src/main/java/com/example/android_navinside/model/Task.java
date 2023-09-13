@@ -24,17 +24,18 @@ public class Task implements Serializable{
     private long id;
     private Date lastComplete;
     private String name;
-    private long createdById;
+    //private long createdById;
     private long locationId;
+    private long firstWaypointId;
 
     public Task() {
     }
     @Ignore
-    public Task(long id, Date lastComplete, String name, long createdById, long locationId){
+    public Task(long id, Date lastComplete, String name, long locationId){
         this.id = id;
         this.lastComplete = lastComplete;
         this.name = name;
-        this.createdById = createdById;
+        //this.createdById = createdById;
         this.locationId = locationId;
     }
     
@@ -45,10 +46,14 @@ public class Task implements Serializable{
     public String getName() {
         return name;
     }
-
+    /*
     public long getCreatedById() {
         return createdById;
+        
+    public void setCreatedById(long createdById) {
+        this.createdById = createdById;
     }
+    }*/
 
     public long getLocationId() {
         return locationId;
@@ -60,10 +65,6 @@ public class Task implements Serializable{
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public void setCreatedById(long createdById) {
-        this.createdById = createdById;
     }
 
     public void setLocationId(long locationId) {
@@ -78,4 +79,11 @@ public class Task implements Serializable{
         this.id = id;
     }
 
+    public long getFirstWaypointId() {
+        return firstWaypointId;
+    }
+
+    public void setFirstWaypointId(long firstWaypointId) {
+        this.firstWaypointId = firstWaypointId;
+    }
 }

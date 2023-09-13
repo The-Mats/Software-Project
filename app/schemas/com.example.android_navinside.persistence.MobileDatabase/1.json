@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "96d5dfad0a09a30e437805e4ee1668ed",
+    "identityHash": "7935f19b96219e05a0f52a30495a28a6",
     "entities": [
       {
         "tableName": "edge",
@@ -90,7 +90,7 @@
       },
       {
         "tableName": "job",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `completed` INTEGER, `assignedToUserId` INTEGER NOT NULL, `assignedByManagerId` INTEGER NOT NULL, `taskId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `completed` INTEGER, `taskId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -103,18 +103,6 @@
             "columnName": "completed",
             "affinity": "INTEGER",
             "notNull": false
-          },
-          {
-            "fieldPath": "assignedToUserId",
-            "columnName": "assignedToUserId",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "assignedByManagerId",
-            "columnName": "assignedByManagerId",
-            "affinity": "INTEGER",
-            "notNull": true
           },
           {
             "fieldPath": "taskId",
@@ -313,7 +301,7 @@
       },
       {
         "tableName": "task",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `lastComplete` INTEGER, `name` TEXT, `createdById` INTEGER NOT NULL, `locationId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `lastComplete` INTEGER, `name` TEXT, `locationId` INTEGER NOT NULL, `firstWaypointId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -334,14 +322,14 @@
             "notNull": false
           },
           {
-            "fieldPath": "createdById",
-            "columnName": "createdById",
+            "fieldPath": "locationId",
+            "columnName": "locationId",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "locationId",
-            "columnName": "locationId",
+            "fieldPath": "firstWaypointId",
+            "columnName": "firstWaypointId",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -471,7 +459,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '96d5dfad0a09a30e437805e4ee1668ed')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7935f19b96219e05a0f52a30495a28a6')"
     ]
   }
 }

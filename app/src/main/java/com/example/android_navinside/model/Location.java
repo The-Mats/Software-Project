@@ -30,6 +30,11 @@ public class Location implements Serializable {
         this.createdById = createdById;
     }
     
+    public String toString(){
+        //todo
+        return name;
+    }
+    
     public long getId() {
         return id;
     }
