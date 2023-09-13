@@ -1,5 +1,6 @@
 package com.example.android_navinside.network.waypoint;
 
+import com.example.android_navinside.network.HttpClientSingleton;
 import com.example.android_navinside.network.auth.AuthInterceptor;
 import com.example.android_navinside.network.auth.AuthService;
 
@@ -38,10 +39,8 @@ public class WaypointModule {
     @Provides
     public WaypointService provideWaypointService() {
 
-        OkHttpClient okHttpClient = new OkHttpClient().newBuilder().addInterceptor(new AuthInterceptor()).build();
-
         return new Retrofit.Builder().baseUrl(USED_URL)
-                .client(okHttpClient)
+                .client(HttpClientSingleton.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
                 .addConverterFactory(MoshiConverterFactory.create()).build()
                 .create(WaypointService.class);

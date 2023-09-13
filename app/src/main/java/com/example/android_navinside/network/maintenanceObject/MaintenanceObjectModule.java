@@ -1,6 +1,7 @@
 package com.example.android_navinside.network.maintenanceObject;
 
 import com.example.android_navinside.model.MaintenanceObject;
+import com.example.android_navinside.network.HttpClientSingleton;
 import com.example.android_navinside.network.auth.AuthInterceptor;
 import com.example.android_navinside.network.auth.AuthService;
 
@@ -37,11 +38,9 @@ public class MaintenanceObjectModule {
     @Singleton
     @Provides
     public MaintenanceObjectService provideMaintenanceObjectService() {
-
-        OkHttpClient okHttpClient = new OkHttpClient().newBuilder().addInterceptor(new AuthInterceptor()).build();
-
+        
         return new Retrofit.Builder().baseUrl(USED_URL)
-                .client(okHttpClient)
+                .client(HttpClientSingleton.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
                 .addConverterFactory(MoshiConverterFactory.create()).build()
                 .create(MaintenanceObjectService.class);
