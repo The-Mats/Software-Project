@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="de" xmlns:th="http://www.thymeleaf.org">
-
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
 <head>
     <meta charset="UTF-8">
     <title>Tasks Assignment</title>
     <link rel="stylesheet" href="../static/css/auftrag_zuweisung.css">
 </head>
 
-<body th:include="layout :: page" th:fragment="content">
+<body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/auftrag_zuweisung.css}">
     <div class="main_container">
         <h1>Auträge Zuweisen</h1>
