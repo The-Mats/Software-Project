@@ -22,19 +22,25 @@ public class CaptureFragment extends Fragment {
 
     private Spinner spinner;
     private CaptureViewModel viewModel;
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup containter, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_capture, containter, false);
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.fragment_capture, container, false);
+
+        spinner = root.findViewById(R.id.spinner_point_type);
 
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                //@todo investigate usage
                 requireContext(),
                 R.array.spinner_items,
                 android.R.layout.simple_spinner_item
         );
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
+
+        viewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
+
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(AdapterView<?> adapterView, View selectItemView, int position, long id) {
+            public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
                 viewModel.onSpinnerItemSelected(selectedItem);
             }
@@ -44,6 +50,6 @@ public class CaptureFragment extends Fragment {
 
             }
         });
-        return view;
+        return root;
     }
 }
