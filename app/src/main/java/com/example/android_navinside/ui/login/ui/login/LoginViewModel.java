@@ -2,17 +2,14 @@ package com.example.android_navinside.ui.login.ui.login;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
 
 import android.util.Log;
 import android.util.Patterns;
-import android.widget.Toast;
 
 import com.example.android_navinside.network.auth.AuthRepository;
-import com.example.android_navinside.network.auth.TokenManagerSingleton;
+import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
-import com.example.android_navinside.R;
 
 import javax.inject.Inject;
 
@@ -39,12 +36,12 @@ public class LoginViewModel extends ViewModel {
      */
     private MutableLiveData<Integer> loginFormState = new MutableLiveData<>();
     private AuthRepository loginRepository;
-    private TokenManagerSingleton tokenManager;
+    private LoggedInUserManagerSingleton loggedInUserManager;
 
     @Inject
     public LoginViewModel(AuthRepository loginRepository) {
         this.loginRepository = loginRepository;
-        tokenManager = TokenManagerSingleton.getInstance();
+        loggedInUserManager = LoggedInUserManagerSingleton.getInstance();
     }
 
     LiveData<Integer> getLoginFormState() {
@@ -63,10 +60,10 @@ public class LoginViewModel extends ViewModel {
             @Override
             public void onResponse(Call<LoggedInUser> call, Response<LoggedInUser> response) {
                 if (response.isSuccessful()) {
-                    //TODO: Tokenmanager zu Loggedinuser ändern und entweder DataStore hinkriegen
-                    //      oder Room anbindung implementieren
 
-                    tokenManager.getTokenManager().saveToken(response.body().getToken());
+                    loggedInUserManager.getLoggedInUserManager().saveName(response.body().getDisplayName());
+                    loggedInUserManager.getLoggedInUserManager().saveToken(response.body().getToken());
+                    loggedInUserManager.getLoggedInUserManager().saveUserId(response.body().getUserId());
                     loginResult.setValue(0);
 
                 }else {
@@ -76,9 +73,6 @@ public class LoginViewModel extends ViewModel {
             }
             @Override
             public void onFailure(Call<LoggedInUser> call, Throwable t) {
-                tokenManager.getTokenManager().saveToken("DASDAWDADAD");
-                Log.d("Error", "bis hier kommt er noch");
-
                 loginResult.setValue(2);
             }
         });
@@ -99,11 +93,7 @@ public class LoginViewModel extends ViewModel {
         if (username == null) {
             return false;
         }
-        if (username.contains("@")) {
-            return Patterns.EMAIL_ADDRESS.matcher(username).matches();
-        } else {
-            return !username.trim().isEmpty();
-        }
+        return !username.trim().isEmpty();
     }
 
     // TODO: sinnvolle validation

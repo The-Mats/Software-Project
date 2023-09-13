@@ -2,8 +2,8 @@ package com.example.android_navinside;
 
 import android.os.Bundle;
 
-import com.example.android_navinside.network.auth.TokenManagerSingleton;
-import com.example.android_navinside.ui.login.data.model.TokenManager;
+import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
+import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -42,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(binding.navView, navController);
 
         try {
-            TokenManagerSingleton.getInstance().setTokenManager(new TokenManager(this));
+            LoggedInUserManagerSingleton.getInstance().setLoggedInUserManager(new LoggedInUserManager(this));
         } catch (GeneralSecurityException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {
