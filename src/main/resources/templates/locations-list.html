@@ -2,17 +2,21 @@
 <html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
 <head>
     <meta charset="UTF-8">
-    <title>Locations</title>
+    <title>Standorte</title>
 </head>
 <body>
+
     <th:block th:fragment="content">
-    <h1>Locations:</h1>
+        <div class="container">
+    <h1>Standorte</h1>
     <th:block th:each="location : ${locations}">
         <h2 th:text="${location.name}"></h2>
         <ul>
             <li th:each="maintenanceObject : ${location.maintenanceObjects}" th:text="${maintenanceObject.name}"></li>
         </ul>
     </th:block>
+        </div>
     </th:block>
+
 </body>
 </html>
