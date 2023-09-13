@@ -18,6 +18,7 @@ import retrofit2.Response;
 
 public class HomeViewModel extends ViewModel {
     private MutableLiveData<List<Job>> jobs = new MutableLiveData();
+    private  JobRepository jobRepository;
 
     public HomeViewModel(JobRepository jobRepository) {
         this.jobRepository = jobRepository;
