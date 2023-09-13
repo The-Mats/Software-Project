@@ -86,7 +86,7 @@ public class CaptureFragment extends Fragment {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
-                viewModel.onSpinnerItemSelected(spinnerSelectWaypoint.getId(), selectedItem); // Pass the Spinner's ID
+                viewModel.onSpinnerItemSelected(R.id.spinner_select_waypoint, selectedItem);
             }
 
             @Override

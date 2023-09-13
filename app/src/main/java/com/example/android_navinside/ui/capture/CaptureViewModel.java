@@ -14,6 +14,17 @@ public class CaptureViewModel extends ViewModel {
         } else if ("Ende".equals(selectedItem)) {
 
         }
+
+        if ("placeholderforicon".equals(selectedItem)){
+        } else if ("placeholder".equals(selectedItem)){
+
+        }
+
+        if ("placeholderforwaypointlist".equals(selectedItem)){
+        } else if ("placeholder".equals(selectedItem)) {
+
+        }
     }
+
     // TODO: Implement the ViewModel
 }
