@@ -21,22 +21,22 @@ import java.util.Date;
 public class Job implements Serializable{
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private Date completed;
     //Id from the User that is assigned to this job. In this Case should always be the logged in account.
-    //private long assignedToUserId;
+    //private Long assignedToUserId;
     //The Id of the Manager account that assigned the Job to the User.
-    //private long assignedByManagerId;
+    //private Long assignedByManagerId;
 
     //Task which has the information's about the job.
-    private long taskId;
+    private Long taskId;
 
 
     public Job(){
     }
 
     @Ignore
-    public Job(long id,Date completed, long taskId) {
+    public Job(Long id,Date completed, Long taskId) {
         this.id = id;
         this.completed = completed;
         //this.assignedToUserId = assignedToUserId;
@@ -64,7 +64,7 @@ public class Job implements Serializable{
         return completed.equals(job.completed) && taskId == job.taskId;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
     
@@ -73,15 +73,15 @@ public class Job implements Serializable{
     }
     
     /*
-    public void setAssignedToUserId(long assignedToUserId) {
+    public void setAssignedToUserId(Long assignedToUserId) {
         this.assignedToUserId = assignedToUserId;
     }
 
-    public void setAssignedByManagerId(long assignedByManagerId) {
+    public void setAssignedByManagerId(Long assignedByManagerId) {
         this.assignedByManagerId = assignedByManagerId;
     }*/
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
     
@@ -90,19 +90,19 @@ public class Job implements Serializable{
     }
     
     /*
-    public long getAssignedToUserId() {
+    public Long getAssignedToUserId() {
         return assignedToUserId;
     }
 
-    public long getAssignedByManagerId() {
+    public Long getAssignedByManagerId() {
         return assignedByManagerId;
     }*/
 
-    public long getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(long taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 }

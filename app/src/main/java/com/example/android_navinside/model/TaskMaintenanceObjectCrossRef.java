@@ -1,5 +1,6 @@
 package com.example.android_navinside.model;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
@@ -20,31 +21,33 @@ import java.util.List;
         childColumns = "maintenanceObjectId",
         onDelete = ForeignKey.CASCADE)})
 public class TaskMaintenanceObjectCrossRef implements Serializable{
-    private long taskId;
-    private long maintenanceObjectId;
+    @NonNull
+    private Long taskId;
+    @NonNull
+    private Long maintenanceObjectId;
 
     public TaskMaintenanceObjectCrossRef() {
     }
 
     @Ignore
-    public TaskMaintenanceObjectCrossRef(long taskId, long maintenanceObjectId) {
+    public TaskMaintenanceObjectCrossRef(Long taskId, Long maintenanceObjectId) {
         this.taskId = taskId;
         this.maintenanceObjectId = maintenanceObjectId;
     }
 
-    public long getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(long taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 
-    public long getMaintenanceObjectId() {
+    public Long getMaintenanceObjectId() {
         return maintenanceObjectId;
     }
 
-    public void setMaintenanceObjectId(long maintenanceObjectId) {
+    public void setMaintenanceObjectId(Long maintenanceObjectId) {
         this.maintenanceObjectId = maintenanceObjectId;
     }
 }

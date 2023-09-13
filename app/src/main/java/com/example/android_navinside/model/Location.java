@@ -14,16 +14,16 @@ import java.io.Serializable;
 public class Location implements Serializable {
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private String address;
     private String name;
-    private long createdById;
+    private Long createdById;
 
     public Location(){
     }
 
     @Ignore
-    public Location(long id, String address, String name, long createdById){
+    public Location(Long id, String address, String name, Long createdById){
         this.id = id;
         this.address = address;
         this.name = name;
@@ -35,7 +35,7 @@ public class Location implements Serializable {
         return name;
     }
     
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -47,7 +47,7 @@ public class Location implements Serializable {
         return name;
     }
 
-    public long getCreatedById() {
+    public Long getCreatedById() {
         return createdById;
     }
 
@@ -59,11 +59,11 @@ public class Location implements Serializable {
         this.name = name;
     }
 
-    public void setCreatedById(long createdById) {
+    public void setCreatedById(Long createdById) {
         this.createdById = createdById;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

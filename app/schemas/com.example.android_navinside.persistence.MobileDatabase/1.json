@@ -2,17 +2,17 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "7935f19b96219e05a0f52a30495a28a6",
+    "identityHash": "17b490a30b71ee7059bb167f4d8d2b0a",
     "entities": [
       {
         "tableName": "edge",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `description` TEXT, `image` BLOB, `taskId` INTEGER NOT NULL, `fromWaypointId` INTEGER NOT NULL, `toWaypointId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`fromWaypointId`) REFERENCES `waypoint`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`toWaypointId`) REFERENCES `waypoint`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `description` TEXT, `image` BLOB, `taskId` INTEGER, `fromWaypointId` INTEGER, `toWaypointId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`fromWaypointId`) REFERENCES `waypoint`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`toWaypointId`) REFERENCES `waypoint`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "description",
@@ -30,19 +30,19 @@
             "fieldPath": "taskId",
             "columnName": "taskId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "fromWaypointId",
             "columnName": "fromWaypointId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "toWaypointId",
             "columnName": "toWaypointId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -90,13 +90,13 @@
       },
       {
         "tableName": "job",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `completed` INTEGER, `taskId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `taskId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "completed",
@@ -108,7 +108,7 @@
             "fieldPath": "taskId",
             "columnName": "taskId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -134,13 +134,13 @@
       },
       {
         "tableName": "joblog",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `completed` INTEGER, `maintenanceObjectId` INTEGER NOT NULL, `jobId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`maintenanceObjectId`) REFERENCES `maintenanceobject`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`jobId`) REFERENCES `job`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `maintenanceObjectId` INTEGER, `jobId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`maintenanceObjectId`) REFERENCES `maintenanceobject`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`jobId`) REFERENCES `job`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "completed",
@@ -152,13 +152,13 @@
             "fieldPath": "maintenanceObjectId",
             "columnName": "maintenanceObjectId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "jobId",
             "columnName": "jobId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -195,13 +195,13 @@
       },
       {
         "tableName": "location",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `address` TEXT, `name` TEXT, `createdById` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `address` TEXT, `name` TEXT, `createdById` INTEGER, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "address",
@@ -219,7 +219,7 @@
             "fieldPath": "createdById",
             "columnName": "createdById",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -233,7 +233,7 @@
       },
       {
         "tableName": "maintenanceobject",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER NOT NULL, `id` INTEGER NOT NULL, `name` TEXT, `image` BLOB, `taskId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER, `id` INTEGER, `name` TEXT, `image` BLOB, `taskId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "qrURL",
@@ -251,13 +251,13 @@
             "fieldPath": "locationId",
             "columnName": "locationId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "name",
@@ -275,7 +275,7 @@
             "fieldPath": "taskId",
             "columnName": "taskId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -301,13 +301,13 @@
       },
       {
         "tableName": "task",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `lastComplete` INTEGER, `name` TEXT, `locationId` INTEGER NOT NULL, `firstWaypointId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `lastComplete` INTEGER, `name` TEXT, `locationId` INTEGER, `firstWaypointId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "lastComplete",
@@ -325,13 +325,13 @@
             "fieldPath": "locationId",
             "columnName": "locationId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "firstWaypointId",
             "columnName": "firstWaypointId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -357,13 +357,13 @@
       },
       {
         "tableName": "waypoint",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `name` TEXT, `image` BLOB, `taskId` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `name` TEXT, `image` BLOB, `taskId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "name",
@@ -381,7 +381,7 @@
             "fieldPath": "taskId",
             "columnName": "taskId",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -459,7 +459,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7935f19b96219e05a0f52a30495a28a6')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '17b490a30b71ee7059bb167f4d8d2b0a')"
     ]
   }
 }

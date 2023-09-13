@@ -19,14 +19,14 @@ public class MaintenanceObject extends Waypoint implements Serializable {
 
     private String qrURL;
     private Date lastCompleted;
-    private long locationId;
+    private Long locationId;
 
     public MaintenanceObject(){
         super();
     }
 
     @Ignore
-    public MaintenanceObject(String qrURL, Date lastCompleted, long locationId, long id, String name, byte[] image, long taskId) {
+    public MaintenanceObject(String qrURL, Date lastCompleted, Long locationId, Long id, String name, byte[] image, Long taskId) {
         super(id, name, image, taskId);
         this.qrURL = qrURL;
         this.lastCompleted = lastCompleted;
@@ -49,11 +49,11 @@ public class MaintenanceObject extends Waypoint implements Serializable {
         this.lastCompleted = lastCompleted;
     }
 
-    public long getLocationId() {
+    public Long getLocationId() {
         return locationId;
     }
 
-    public void setLocationId(long locationId) {
+    public void setLocationId(Long locationId) {
         this.locationId = locationId;
     }
 }

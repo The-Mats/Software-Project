@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 
+import com.example.android_navinside.model.Waypoint;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.example.android_navinside.model.JobDao;
@@ -20,9 +21,20 @@ import androidx.room.Insert;
 import com.example.android_navinside.databinding.ActivityMainBinding;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
+import java.util.Date;
 //Database test imports
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.example.android_navinside.model.Location;
+import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.JobLog;
+import com.example.android_navinside.model.JobDao;
+import com.example.android_navinside.model.MaintenanceObject;
+import com.example.android_navinside.model.Task;
+import com.example.android_navinside.model.TaskMaintenanceObjectCrossRef;
+import com.example.android_navinside.model.Waypoint;
+import com.example.android_navinside.model.WaypointDao;
+import com.example.android_navinside.model.Job;
+
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -62,11 +74,30 @@ public class MainActivity extends AppCompatActivity {
         try {
             ExecutorService executor = Executors.newSingleThreadExecutor();
             executor.execute(() -> {
-                database.clearAllTables();
+                byte[] img = new byte[10];
+                Date date = new Date();
+                Waypoint waypoint2 = new Waypoint(2L,"test1",img,2L);
+                Waypoint waypoint1 = new Waypoint(3L,"test2",img,2L);
+                Edge edge = new Edge(2L,"hallo",img,2L,waypoint1.getId(),waypoint2.getId());
+                Job job = new Job(2L,date,2L);
+                JobLog joblog = new JobLog(2L,date,2L,2L);
+                Location loc = new Location(2L, "hallo", "world", 2L);
+                MaintenanceObject maintenanceobject = new MaintenanceObject("hallo",date,2L,4L,"hallo",img,2L);
+                Task task = new Task(2L,date,"hello",2L, null);
+                TaskMaintenanceObjectCrossRef taskmaintenanceobjectcrossref = new  TaskMaintenanceObjectCrossRef(2L,2L);
 
-                Location loc2 = new Location(3, "hallo", "world", 22);
-                Completable c = database.getJobDao().insertLocation(loc2);
+
+                Completable c = database.getWaypointDao().insertWaypoint(waypoint1);
                 c.subscribe(
+                        () -> {
+                            Log.d("Test2", "Suc");
+                        },
+                        throwable -> {
+                            Log.d("Test2", throwable.getMessage());
+                        }
+                );
+                Completable c2 = database.getTaskDao().updateTask(task);
+                c2.subscribe(
                         () -> {
                             Log.d("Test2", "Suc");
                         },
@@ -89,16 +120,5 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        try {
-            if (database.getJobDao().getLocationCount() == 0) {
-                Location loc1 = new Location(2, "hallo", "world", 22);
-                database.getJobDao().insertLocation(loc1);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            // Handle the exception appropriately, e.g., log the error or display a message.
-        }
-
     }
-
 }
