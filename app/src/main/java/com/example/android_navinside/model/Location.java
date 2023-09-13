@@ -17,17 +17,17 @@ public class Location implements Serializable {
     private Long id;
     private String address;
     private String name;
-    private Long createdById;
+    //private Long createdById;
 
     public Location(){
     }
 
     @Ignore
-    public Location(Long id, String address, String name, Long createdById){
+    public Location(Long id, String address, String name){
         this.id = id;
         this.address = address;
         this.name = name;
-        this.createdById = createdById;
+        //this.createdById = createdById;
     }
     
     public String toString(){
@@ -46,10 +46,10 @@ public class Location implements Serializable {
     public String getName() {
         return name;
     }
-
+    /*
     public Long getCreatedById() {
         return createdById;
-    }
+    }*/
 
     public void setAddress(String address) {
         this.address = address;
@@ -58,10 +58,10 @@ public class Location implements Serializable {
     public void setName(String name) {
         this.name = name;
     }
-
+    /*
     public void setCreatedById(Long createdById) {
         this.createdById = createdById;
-    }
+    }*/
 
     public void setId(Long id) {
         this.id = id;

@@ -81,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
                 Edge edge = new Edge(2L,"hallo",img,2L,waypoint1.getId(),waypoint2.getId());
                 Job job = new Job(2L,date,2L);
                 JobLog joblog = new JobLog(2L,date,2L,2L);
-                Location loc = new Location(2L, "hallo", "world", 2L);
+                Location loc = new Location(2L, "hallo", "world");
                 MaintenanceObject maintenanceobject = new MaintenanceObject("hallo",date,2L,4L,"hallo",img,2L);
                 Task task = new Task(2L,date,"hello",2L, null);
                 TaskMaintenanceObjectCrossRef taskmaintenanceobjectcrossref = new  TaskMaintenanceObjectCrossRef(2L,2L);
