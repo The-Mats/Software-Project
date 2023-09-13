@@ -10,7 +10,7 @@ import java.util.List;
 import com.example.android_navinside.model.*;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
-
+import com.example.android_navinside.network.job.JobRepository;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
