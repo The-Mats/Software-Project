@@ -60,6 +60,7 @@ public class LoginFragment extends Fragment {
         final EditText usernameEditText = binding.username;
         final EditText passwordEditText = binding.password;
         final Button loginButton = binding.login;
+        final ProgressBar loadingProgressBar = binding.loading;
 
         loginViewModel.getLoginFormState().observe(getViewLifecycleOwner(), new Observer<Integer>() {
             @Override
@@ -84,6 +85,7 @@ public class LoginFragment extends Fragment {
                 if (loginResult == null) {
                     return;
                 }
+                loadingProgressBar.setVisibility(View.GONE);
 
                 if (loginResult == 0) {
                     // TODO:gültigen Navigation-Pfad zur Homeview eintragen
@@ -138,6 +140,7 @@ public class LoginFragment extends Fragment {
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                loadingProgressBar.setVisibility(View.VISIBLE);
                 loginViewModel.login(usernameEditText.getText().toString(),
                         passwordEditText.getText().toString());
             }
