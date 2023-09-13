@@ -8,12 +8,14 @@ import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 
+import java.io.Serializable;
+
 
 @Entity(tableName = "waypoint", foreignKeys = {@ForeignKey(entity = Task.class,
         parentColumns = "id",
         childColumns = "taskId",
         onDelete = ForeignKey.CASCADE)})
-public class Waypoint {
+public class Waypoint implements Serializable {
 
     @PrimaryKey
     private long id;
@@ -22,6 +24,16 @@ public class Waypoint {
     private byte[] image;
 
     private long taskId;
+
+    public Waypoint(){}
+
+    @Ignore
+    public Waypoint(long id, String name, byte[] image, long taskId ){
+        this.id = id;
+        this.name = name;
+        this.image = image;
+        this.taskId = taskId;
+    }
 
     public long getId() {
         return id;

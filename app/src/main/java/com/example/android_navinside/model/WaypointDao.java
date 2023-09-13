@@ -13,4 +13,6 @@ import io.reactivex.rxjava3.core.Single;
 
 @Dao
 public interface WaypointDao {
+
+    
 }

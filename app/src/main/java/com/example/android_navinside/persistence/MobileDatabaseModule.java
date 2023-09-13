@@ -21,11 +21,11 @@ import com.example.android_navinside.model.WaypointDao;
 public class MobileDatabaseModule {
 
     @Singleton
-        @Provides
-        public MobileDatabase provideDatabase(@ApplicationContext Context appContext) {
-            return Room.databaseBuilder(appContext, MobileDatabase.class, "Mobile-Database")
-                    .addTypeConverter(new Converter()).build();
-        }
+    @Provides
+    public MobileDatabase provideDatabase(@ApplicationContext Context appContext) {
+        return Room.databaseBuilder(appContext, MobileDatabase.class, "Mobile-Database")
+                .build();
+    }
 
     @Singleton
     @Provides
