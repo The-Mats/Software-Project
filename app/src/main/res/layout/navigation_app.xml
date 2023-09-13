@@ -7,12 +7,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#8693FA">
+    android:background="#4CAF50">
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#8693FA"
+        android:background="#4CAF50"
         android:elevation="4dp"
         android:theme="?attr/actionBarTheme">
 
@@ -89,16 +89,17 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <Button
-            android:id="@+id/button"
-            android:layout_width="200dp"
-            android:layout_height="wrap_content"
-            android:backgroundTint="#4CAF50"
-            android:drawableLeft="?android:attr/textCheckMark"
-            android:drawableTint="@color/white"
-            android:text="Ich bin da"
-            android:textStyle="bold"
-            android:layout_centerInParent="true"/> <!-- Center horizontally and vertically -->
+    <Button
+        android:id="@+id/button"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:backgroundTint="#FFFFFF"
+        android:drawableLeft="?android:attr/textCheckMark"
+        android:drawableTint="#4CAF50"
+        android:text="Ich bin da"
+        android:textColor="@color/black"
+        android:textStyle="bold" /> <!-- Center horizontally and vertically -->
 </RelativeLayout>
 
 </LinearLayout>

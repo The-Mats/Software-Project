@@ -5,7 +5,7 @@
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#8693FA"
+    android:background="#4CAF50"
     tools:context="com.example.android_navinside.ui.login.ui.login.LoginFragment">
 
     <ImageView
