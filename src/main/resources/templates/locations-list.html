@@ -8,32 +8,31 @@
 
     <th:block th:fragment="content">
         <link rel="stylesheet" th:href="@{/css/location-list.css}">
+
         <div class="container">
     <h1>Standorte</h1>
     <table class="table table-striped table-hover">
         <thead>
-        <th></th>
-        <th>Standort</th>
+        <th class="arrow-column"></th>
         <th></th>
         </thead>
         <tbody>
         <th:block th:each="location : ${groupedLocations.keySet()}">
-        <tr class="location">
-            <td class="table-arrow"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
-            <td class="location" th:text="${location.name}"></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr class="grouped-maintenanceObject" th:each="groupedObject : ${groupedLocations.get(location).keySet()}">
-            <td></td>
-            <td></td>
-            <td class="table-arrow"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
-            <td th:text="${groupedObject + ' ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
-        </tr>
+            <tr th:id="${'group_elem_0_' + location.id}" class="location">
+                <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+                <td class="location" th:text="${location.name}"></td>
+            </tr>
+
+                <tr th:id="${'group_elem_1_' + location.id}" class="grouped-maintenanceObject" th:each="groupedObject : ${groupedLocations.get(location).keySet()}" hidden>
+                    <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+                    <td th:text="${groupedObject + ' ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
+                </tr>
+
         </th:block>
         </tbody>
         </table>
         </div>
+        <script th:src="@{/js/location-list.js}"></script>
         </th:block>
 
 </body>
