@@ -113,9 +113,12 @@
         android:id="@+id/text_welcome_loginhint"
         android:layout_width="344dp"
         android:layout_height="23dp"
+        android:layout_marginTop="-16dp"
         android:text="Logge dich ein um deine Aufträge sehen zu können:"
         android:textColor="@color/black"
-        tools:layout_editor_absoluteX="38dp"
-        tools:layout_editor_absoluteY="173dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/imageView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView3" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
