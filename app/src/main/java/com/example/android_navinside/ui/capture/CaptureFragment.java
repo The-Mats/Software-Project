@@ -26,10 +26,12 @@ import androidx.lifecycle.ViewModelProvider;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 import com.example.android_navinside.R;
+import com.google.common.util.concurrent.ListenableFuture;
 
 
 public class CaptureFragment extends Fragment {
@@ -127,24 +129,31 @@ public class CaptureFragment extends Fragment {
 
 
     private void startCamera() {
-        ProcessCameraProvider cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+                ProcessCameraProvider.getInstance(requireContext());
 
         cameraProviderFuture.addListener(() -> {
-            ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
-
-            Preview preview = new Preview.Builder().build();
-            preview.setSurfaceProvider(viewFinder.createSurfaceProvider());
-
-            imageCapture = new ImageCapture.Builder().build();
-
-            CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
-
             try {
-                cameraProvider.unbindAll();
-                cameraProvider.bindToLifecycle(
-                        this, cameraSelector, preview, imageCapture);
-            } catch (Exception exc) {
-                // Handle exceptions
+                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(viewFinder.createSurfaceProvider());
+
+                imageCapture = new ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                        .build();
+
+                CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
+
+                try {
+                    cameraProvider.unbindAll();
+                    cameraProvider.bindToLifecycle(
+                            this, cameraSelector, preview, imageCapture);
+                } catch (Exception exc) {
+                    // Handle exceptions
+                }
+            } catch (ExecutionException | InterruptedException e) {
+                // Handle exceptions that occurred during camera provider initialization
+                e.printStackTrace(); // You can log the exception or take other appropriate actions
             }
         }, ContextCompat.getMainExecutor(requireContext()));
     }
