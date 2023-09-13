@@ -4,6 +4,7 @@ import com.example.android_navinside.model.Job;
 
 import java.util.List;
 
+import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
@@ -22,11 +23,11 @@ public interface JobService {
     @Streaming
     @GET("/api/jobs")
     Call<List<Job>> getJobsByUser(@Query("assignedToUserId") long assignedToUserId);
-
+    @Streaming
     @GET("/api/jobs/{id}")
     Call<Job> getJobById(@Path("id") long id);
 
     @Multipart
     @PUT("/api/jobs/{id}")
-    Call<Job> updateJob(@Path("id") long id, @Part("") Date completed);
+    Call<Job> updateJob(@Path("id") long id, @Part MultipartBody.Part JobWrapper);
 }
