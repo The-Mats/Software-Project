@@ -30,6 +30,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 import com.example.android_navinside.R;
+import com.google.common.util.concurrent.ListenableFuture;
 
 
 public class CaptureFragment extends Fragment {
@@ -47,11 +48,11 @@ public class CaptureFragment extends Fragment {
     //startCamera();
 
             public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
-                View root = inflater.inflate(R.layout.fragment_capture, container, false);
+                View view = inflater.inflate(R.layout.fragment_capture, container, false);
 
-                spinnerPointType = root.findViewById(R.id.spinner_point_type);
-                spinnerDirectionIcon = root.findViewById(R.id.spinner_direction_icon);
-                spinnerSelectWaypoint = root.findViewById(R.id.spinner_select_waypoint);
+                spinnerPointType = view.findViewById(R.id.spinner_point_type);
+                spinnerDirectionIcon = view.findViewById(R.id.spinner_direction_icon);
+                spinnerSelectWaypoint = view.findViewById(R.id.spinner_select_waypoint);
 
                 ArrayAdapter<CharSequence> pointTypeAdapter = ArrayAdapter.createFromResource(
                         requireContext(),
@@ -116,18 +117,19 @@ public class CaptureFragment extends Fragment {
 
                     }
                 });
-                root.findViewById(R.id.image_add_picture).setOnClickListener(new View.OnClickListener() {
+                view.findViewById(R.id.image_add_picture).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         takePhoto();
                     }
                 });
-                return root;
+                return view;
             }
 
 
     private void startCamera() {
-        ProcessCameraProvider cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+                ProcessCameraProvider.getInstance(this);
 
         cameraProviderFuture.addListener(() -> {
             ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
