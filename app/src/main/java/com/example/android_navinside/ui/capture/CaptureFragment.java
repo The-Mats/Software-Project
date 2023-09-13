@@ -20,29 +20,73 @@ import com.example.android_navinside.R;
 
 public class CaptureFragment extends Fragment {
 
-    private Spinner spinner;
+    private Spinner spinnerPointType;
+    private Spinner spinnerDirectionIcon;
+    private Spinner spinnerSelectWaypoint;
     private CaptureViewModel viewModel;
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_capture, container, false);
 
-        spinner = root.findViewById(R.id.spinner_point_type);
+        spinnerPointType = root.findViewById(R.id.spinner_point_type);
+        spinnerDirectionIcon = root.findViewById(R.id.spinner_direction_icon);
+        spinnerSelectWaypoint = root.findViewById(R.id.spinner_select_waypoint);
 
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                //@todo investigate usage
+        ArrayAdapter<CharSequence> pointTypeAdapter = ArrayAdapter.createFromResource(
                 requireContext(),
                 R.array.spinner_items,
                 android.R.layout.simple_spinner_item
         );
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(adapter);
+        pointTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerPointType.setAdapter(pointTypeAdapter);
+
+        ArrayAdapter<CharSequence> directionIconAdapter = ArrayAdapter.createFromResource(
+                requireContext(),
+                R.array.direction_icons,
+                android.R.layout.simple_spinner_item
+        );
+        directionIconAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerDirectionIcon.setAdapter(directionIconAdapter);
+
+        ArrayAdapter<CharSequence> selectWaypointAdapter = ArrayAdapter.createFromResource(
+                requireContext(),
+                R.array.spinner_select_waypoint, // Use the correct array resource for select waypoint
+                android.R.layout.simple_spinner_item
+        );
+        selectWaypointAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerSelectWaypoint.setAdapter(selectWaypointAdapter);
 
         viewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
 
-        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        spinnerPointType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
-                viewModel.onSpinnerItemSelected(selectedItem);
+                viewModel.onSpinnerItemSelected(R.id.spinner_point_type,selectedItem);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+        spinnerDirectionIcon.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
+                String selectedItem = parentView.getItemAtPosition(position).toString();
+                viewModel.onSpinnerItemSelected(R.id.spinner_direction_icon,selectedItem);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        }
+        );
+        spinnerSelectWaypoint.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
+                String selectedItem = parentView.getItemAtPosition(position).toString();
+                viewModel.onSpinnerItemSelected(spinnerSelectWaypoint.getId(), selectedItem); // Pass the Spinner's ID
             }
 
             @Override
