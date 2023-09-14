@@ -6,7 +6,9 @@ import de.navinside.repository.LocationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.*;
@@ -54,7 +56,18 @@ public class LocationController {
         return "location-new";
     }
 
-
-
+    @PostMapping("/new")
+    public String saveLocation(Location location, BindingResult bindingResult, Model model) {
+        List<Location> existingLocations = locationRepository.findByName(location.getName());
+        for (Location existingLocation : existingLocations) {
+            if (existingLocation.getAddress().equals(location.getAddress())) {
+                model.addAttribute("location", location);
+                model.addAttribute("location_exists", true);
+                return "location-new";
+            }
+        }
+        locationRepository.save(location);
+        return "redirect:/locations";
+    }
 
 }

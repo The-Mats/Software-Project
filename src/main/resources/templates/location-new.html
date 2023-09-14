@@ -6,9 +6,30 @@
 </head>
 <body>
 <th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/create-button.css}">
+    <link rel="stylesheet" th:href="@{/css/location-new.css}">
     <div class="container">
         <h2>Standort erstellen</h2>
+        <p class="alert alert-danger" th:if="${location_exists}">Ein Standort mit diesen Angaben existiert bereits.</p>
+        <form th:action="@{/locations/new}" th:object="${location}" method="post">
+            <div class="form-group">
+                <label>
+                    <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="text" name="address" class="form-control" th:field="*{address}" placeholder="Adresse" required/>
+                </label>
+            </div>
+            <p>Wartungsobjekte hinzufügen</p>
+            <button type="button" class="btn btn-primary">+</button>
+            <div class="form-group">
+                <input type="submit" class="btn btn-primary" value="Erstellen"/>
+            </div>
+        </form>
     </div>
+    <script th:src="@{/js/location-new.js}"></script>
 </th:block>
 </body>
 </html>

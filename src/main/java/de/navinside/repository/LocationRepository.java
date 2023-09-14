@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface LocationRepository extends JpaRepository<Location, Long> {
     List<Location> findByNameContains(String name);
+
+    List<Location> findByName(String name);
 }

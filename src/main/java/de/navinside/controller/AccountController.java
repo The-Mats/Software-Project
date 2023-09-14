@@ -97,16 +97,16 @@ public class AccountController {
 
     @GetMapping("/accounts/new")
     public String showCreateAccount(Model model, Account account) {
-        return "create-account";
+        return "account-new";
     }
 
     @PostMapping("/accounts/new")
     public String saveAccount(Account account, BindingResult bindingResult, Model model) {
         if (accountRepository.findByUsernameIgnoreCase(account.getUsername()) != null) {
-            System.out.println("Username is taken." + account.getRole());
+            //System.out.println("Username is taken." + account.getRole());
             model.addAttribute("account", account);
             model.addAttribute("username_taken", true);
-            return "create-account";
+            return "account-new";
         }
         String pw = passwordEncoder.encode(account.getPassword());
         System.out.println(pw);

@@ -6,9 +6,6 @@ input.btn-primary {
     margin: 0 auto 0 auto;
 }
 
-a {
-    text-decoration: none;
-}
 
 input.btn-primary:hover {
     background-color: var(--aqua);

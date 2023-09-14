@@ -21,3 +21,7 @@ tr img {
 tr.maintenanceObject {
     background-color: white;
 }
+
+th.location-column {
+    width: 50%;
+}
