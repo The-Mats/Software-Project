@@ -31,11 +31,12 @@ public class NavigationFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        // TODO attachToParent vll besser True?
         binding = FragmentNavigationBinding.inflate(inflater,container,false);
         View root = binding.getRoot();
 
         navigationViewModel = new ViewModelProvider(this).get(NavigationViewModel.class);
+        
+        
 
 
         return root;
