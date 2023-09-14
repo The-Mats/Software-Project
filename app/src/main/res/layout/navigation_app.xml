@@ -98,6 +98,7 @@
         android:drawableLeft="?android:attr/textCheckMark"
         android:drawableTint="#4CAF50"
         android:text="Ich bin da"
+
         android:textColor="@color/black"
         android:textStyle="bold" /> <!-- Center horizontally and vertically -->
 </RelativeLayout>
