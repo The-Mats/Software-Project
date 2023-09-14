@@ -36,7 +36,9 @@ import java.util.concurrent.Executors;
 import com.example.android_navinside.R;
 import com.google.common.util.concurrent.ListenableFuture;
 
+import dagger.hilt.android.AndroidEntryPoint;
 
+@AndroidEntryPoint
 public class CaptureFragment extends Fragment {
 
     private Spinner spinnerPointType;
@@ -60,7 +62,7 @@ public class CaptureFragment extends Fragment {
             /*    //camera
                 previewView = view.findViewById(R.id.previewView);
                 // maybe swap requireContext() for this
-                cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
+                cameraProviderFuture = ProcessCameraProvider.getInstance(this);
 
                 cameraProviderFuture.addListener(() -> {
                     try {

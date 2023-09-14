@@ -25,7 +25,7 @@ public class NavigationFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_navigation, container, false);
+        return inflater.inflate(R.layout.navigation_app, container, false);
     }
 
     @Override
