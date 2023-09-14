@@ -22,6 +22,7 @@ import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
 
+
 public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
@@ -41,6 +42,8 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
         recyclerView = root.findViewById(R.id.home_recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(homeAdapter);
+
+        binding.setUsername("Test");
 
         return root;
     }

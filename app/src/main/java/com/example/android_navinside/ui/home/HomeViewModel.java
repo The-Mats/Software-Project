@@ -17,6 +17,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 //import Job when rdy
 
+@HiltViewModel
 public class HomeViewModel extends ViewModel {
     private MutableLiveData<List<JobRepository>> jobs = new MutableLiveData();
     private JobRepository jobRepository;
