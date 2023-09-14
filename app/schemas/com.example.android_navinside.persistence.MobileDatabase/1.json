@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "f7aed36fed1dafb6ca72fdbe46333eb3",
+    "identityHash": "da8b48c95c64453928bcbd666ca2d799",
     "entities": [
       {
         "tableName": "edge",
@@ -90,7 +90,7 @@
       },
       {
         "tableName": "job",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `taskId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `taskId` INTEGER, `needsSyncUpdate` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -109,6 +109,12 @@
             "columnName": "taskId",
             "affinity": "INTEGER",
             "notNull": false
+          },
+          {
+            "fieldPath": "needsSyncUpdate",
+            "columnName": "needsSyncUpdate",
+            "affinity": "INTEGER",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -414,7 +420,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f7aed36fed1dafb6ca72fdbe46333eb3')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'da8b48c95c64453928bcbd666ca2d799')"
     ]
   }
 }

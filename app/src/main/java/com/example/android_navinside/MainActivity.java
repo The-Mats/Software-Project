@@ -74,16 +74,32 @@ public class MainActivity extends AppCompatActivity {
                 Node node2 =  Node.createWaypoint(2L,"test1",img);
                 Node node1 = Node.createWaypoint(3L,"test2",img);
                 Node node3 = Node.createMaintenanceObject(4L,"test2",img,"img",date,2L);
-                Edge edge = new Edge(2L,"hallo",img,2L, node1.getId(), node2.getId());
+                Edge edge = new Edge(4L,"hallo",img,2L, 3423L, 4L);
                 Edge edge2 = new Edge(1L,"hallo2",img,2L, node1.getId(), node3.getId());
                 Job job = new Job(2L,date,2L);
-                JobLog joblog = new JobLog(2L,date,2L,2L);
+                JobLog joblog = new JobLog(2L,date,4L,2L);
                 Location loc = new Location(2L, "hallo", "world");
                 // MaintenanceObject maintenanceobject = new MaintenanceObject("hallo",date,2L,4L,"hallo",img,2L);
                 Task task = new Task(2L,date,"hello",2L, null);
                 // TaskNodeCrossRef taskmaintenanceobjectcrossref = new TaskNodeCrossRef(2L,2L);
+                Runnable transaction = new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            // database.getJobDao().updateNeedsSyncUpdateByJobLogId(2L, true);
+                            Completable c1 = database.getJobLogDao().insertJobLog(joblog);
+                            c1.subscribe(()->{}, throwable -> {Log.d("Test3", throwable.getMessage());});
+                            database.getJobDao().updateNeedsSyncUpdateByJobLogId(2L, true).subscribe(()->{}, throwable -> {Log.d("Test3", throwable.getMessage());});
+                            Log.d("Test3", "Suc");
+                        }catch (Exception e ){
+                            Log.e("Test3",e.getMessage());
+                        }
+                    }
+                };
 
+                database.runInTransaction(transaction);
                 Completable c00 = database.getLocationDao().insertLocation(loc);
+                /*
                 c00.subscribe(
                         () -> {
                             Log.d("Test2", "Suc");
@@ -101,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
                             Log.d("Test2", throwable.getMessage());
                         }
                 );
-                Completable c = database.getWaypointDao().insertWaypoint(node1);
+                Completable c = database.getJobDao().insertJob(job);
                 c.subscribe(
                         () -> {
                             Log.d("Test2", "Suc");
@@ -119,7 +135,7 @@ public class MainActivity extends AppCompatActivity {
                             Log.d("Test2", throwable.getMessage());
                         }
                 );
-                Completable c3 = database.getEdgeDao().insertEdge(edge2);
+                Completable c3 = database.getMaintenanceObjectDao().insertMaintenanceObject(node3);
                 c3.subscribe(
                         () -> {
                             Log.d("Test2", "Suc");
@@ -128,6 +144,8 @@ public class MainActivity extends AppCompatActivity {
                             Log.d("Test2", throwable.getMessage());
                         }
                 );
+
+                 */
                 Log.d("Test2", "TRY");
             });
                 executor.shutdown();
