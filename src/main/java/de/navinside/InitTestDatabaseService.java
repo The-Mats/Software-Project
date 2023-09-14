@@ -45,8 +45,7 @@ public class InitTestDatabaseService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    private List<Waypoint> genObjects(Location loc1, Location loc2, int amount) {
-        List<Waypoint> objects = new ArrayList<>();
+
     private List<Node> genObjects(Location loc1, Location loc2, int amount) {
         List<Node> objects = new ArrayList<>();
         Random rand = new Random();

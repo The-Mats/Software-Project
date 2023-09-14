@@ -1,7 +1,7 @@
 package de.navinside.controller;
 
-import de.navinside.model.Waypoint;
-import de.navinside.repository.WaypointRepository;
+import de.navinside.model.Node;
+import de.navinside.repository.NodeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,11 +16,11 @@ import java.util.Optional;
 public class MaintenanceObjectController {
 
     @Autowired
-    WaypointRepository waypointRepository;
+    NodeRepository nodeRepository;
 
     @GetMapping("/{id}")
     public String showMaintenancenObject(Model model, @PathVariable Long id) {
-        Optional<Waypoint> maintenanceObject = waypointRepository.findById(id);
+        Optional<Node> maintenanceObject = nodeRepository.findById(id);
         if (maintenanceObject.isPresent() && maintenanceObject.get().isMaintenanceObject()) {
             model.addAttribute("object", maintenanceObject.get());
             return "maintenance-object";

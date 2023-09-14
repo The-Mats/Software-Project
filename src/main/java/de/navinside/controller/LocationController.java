@@ -1,7 +1,7 @@
 package de.navinside.controller;
 
 import de.navinside.model.Location;
-import de.navinside.model.Waypoint;
+import de.navinside.model.Node;
 import de.navinside.repository.LocationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -24,13 +24,13 @@ public class LocationController {
         List<Location> locationList = locationRepository.findAll();
 
         // Create LinkedHashMap, to keep the sequence and sort it by the Location Name
-        Map<Location, Map<String, List<Waypoint>>> groupedLocations = new LinkedHashMap<>();
+        Map<Location, Map<String, List<Node>>> groupedLocations = new LinkedHashMap<>();
         locationList.sort(Comparator.comparing(Location::getName));
 
         // Create the LinkedHashMap for each different MaintenanceObject of the Location and store them in one list
         for (Location loc : locationList) {
-            Map<String, List<Waypoint>> groupedObjects = new LinkedHashMap<>();
-            for (Waypoint object : loc.getMaintenanceObjects()) {
+            Map<String, List<Node>> groupedObjects = new LinkedHashMap<>();
+            for (Node object : loc.getMaintenanceObjects()) {
                 if (!object.isMaintenanceObject()) {
                     continue;
                 }

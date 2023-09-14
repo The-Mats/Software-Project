@@ -1,7 +1,7 @@
 package de.navinside.model;
 
-import javax.persistence.*;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import com.fasterxml.jackson.annotation.*;
 import lombok.Getter;
@@ -40,15 +40,6 @@ public class Job {
 
     // Default Constructor to create Empty Job.
     protected Job() {}
-
-    /**
-     * Konstruktor mit allen notwendigen Informationen
-     * @param task Der Template Auftrag
-     */
-    public Job(Task task, Account assigned) {
-        this.task = task;
-        this.assigned = assigned;
-    }
 
     /**
      * Konstruktor mit allen notwendigen Informationen

@@ -2,8 +2,8 @@ package de.navinside.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-import javax.persistence.*;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import lombok.Getter;
 import lombok.Setter;
