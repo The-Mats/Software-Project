@@ -44,8 +44,8 @@
                 android:layout_toRightOf="@id/imageButton2"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="@{name}"
-                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+                android:text="@string/default_job_name"
+                android:textAlignment="center"/>
 
             <TextView
                 android:id="@+id/textView2"
@@ -56,7 +56,7 @@
                 android:layout_toRightOf="@id/nameOfTask"
                 android:text="-"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large" />
-
+            <!-- To do android:text="hi" to countWartungsobjecte() + "Objecte"-->
             <TextView
                 android:id="@+id/total_amount_maintenanceobjects"
                 android:layout_width="92dp"

@@ -18,7 +18,7 @@
 
     <!-- Text "Reinigung Lms8" TODO add variabel for standort -->
         <TextView
-            android:id="@+id/nameOfTask"
+            android:id="@+id/nameOfJob"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Reinigung Lms8"

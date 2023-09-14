@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.camera.core.Camera;
 import androidx.camera.view.PreviewView;
 import androidx.fragment.app.Fragment;
 
@@ -55,8 +56,8 @@ public class CaptureFragment extends Fragment {
 
             public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
 
-                View view = inflater.inflate(R.layout.fragment_capture, container, false);
-                //camera
+                View root = inflater.inflate(R.layout.fragment_capture, container, false);
+            /*    //camera
                 previewView = view.findViewById(R.id.previewView);
                 // maybe swap requireContext() for this
                 cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
@@ -70,10 +71,10 @@ public class CaptureFragment extends Fragment {
                     }
                     // maybe swap requireContext() for this
                 }, ContextCompat.getMainExecutor(requireContext()));
-
-                spinnerPointType = view.findViewById(R.id.spinner_point_type);
-                spinnerDirectionIcon = view.findViewById(R.id.spinner_direction_icon);
-                spinnerSelectWaypoint = view.findViewById(R.id.spinner_select_waypoint);
+               */
+                spinnerPointType = root.findViewById(R.id.spinner_point_type);
+                spinnerDirectionIcon = root.findViewById(R.id.spinner_direction_icon);
+                spinnerSelectWaypoint = root.findViewById(R.id.spinner_select_waypoint);
 
                 ArrayAdapter<CharSequence> pointTypeAdapter = ArrayAdapter.createFromResource(
                         requireContext(),
@@ -138,20 +139,32 @@ public class CaptureFragment extends Fragment {
 
                     }
                 });
-                view.findViewById(R.id.image_add_picture).setOnClickListener(new View.OnClickListener() {
+               /* view.findViewById(R.id.image_add_picture).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         takePhoto();
                     }
                 });
+                */
 
 
-
-                return view;
+                return root;
             }
 
+    /*
+            void bindPreview(@NonNull ProcessCameraProvider cameraProvider){
+        Preview preview = new Preview.Builder().build();
 
-    private void startCamera() {
+        CameraSelector cameraSelector = new CameraSelector.Builder()
+                .requireLensFacing(CameraSelector.LENS_FACING_BACK)
+                .build();
+
+        preview.setSurfaceProvider(previewView.getSurfaceProvider());
+
+        Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview);
+    }
+
+       private void startCamera() {
                 ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
                 ProcessCameraProvider.getInstance(requireContext());
 
@@ -221,4 +234,6 @@ public class CaptureFragment extends Fragment {
         }
         return appDir;
     }
+    */
+
 }

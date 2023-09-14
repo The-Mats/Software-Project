@@ -24,8 +24,11 @@ import java.security.GeneralSecurityException;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.example.android_navinside.model.Location;
 import javax.inject.Inject;
+/*
 import com.example.android_navinside.databinding.PlainActivityBinding;
+*/
 import dagger.hilt.android.AndroidEntryPoint;
+
 
 @AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
@@ -40,6 +43,9 @@ public class MainActivity extends AppCompatActivity {
 
         String jobName = "Hello";
 
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        /*
         ActivityMainBinding binding = DataBindingUtil.setContentView(this, R.layout.job_item);
         JobRepository jobRepository2 = new JobRepository("Carl");
         binding.setname("Your name");
@@ -48,7 +54,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
 
-
+*/
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
         // Passing each menu ID as a set of Ids because each
