@@ -7,11 +7,12 @@ import android.util.Log;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
+import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-
+import androidx.databinding.DataBindingUtil;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -29,7 +30,9 @@ import com.example.android_navinside.model.Task;
 import com.example.android_navinside.model.Job;
 
 import javax.inject.Inject;
-
+/*
+import com.example.android_navinside.databinding.PlainActivityBinding;
+*/
 import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.concurrent.ExecutorService;
@@ -50,8 +53,20 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        String jobName = "Hello";
+
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        /*
+        ActivityMainBinding binding = DataBindingUtil.setContentView(this, R.layout.job_item);
+        JobRepository jobRepository2 = new JobRepository("Carl");
+        binding.setname("Your name");
+
+        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+
+*/
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
         // Passing each menu ID as a set of Ids because each

@@ -13,12 +13,16 @@ import retrofit2.Call;
 import retrofit2.http.Multipart;
 
 public class JobRepository {
-    private final JobService jobService;
+    //private final JobService jobService;
+
+    //private String name = "haha";
+
 
 
     @Inject
-    public JobRepository(JobService jobService) {
-        this.jobService = jobService;
+    public JobRepository() {
+        //this.jobService = jobService;
+        //this.name = name;
 
     }
     //network
