@@ -6,7 +6,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.camera.core.Camera;
-import androidx.camera.view.PreviewView;
+//import androidx.camera.view.PreviewView;
 import androidx.fragment.app.Fragment;
 
 import androidx.camera.core.CameraSelector;
@@ -48,7 +48,7 @@ public class CaptureFragment extends Fragment {
     private Executor cameraExecutor;
     private ListenableFuture<ProcessCameraProvider> cameraProviderFuture;
 
-    private PreviewView previewView;
+    //private PreviewView previewView;
     // Initialize CameraX
     //cameraExecutor = Executors.newSingleThreadExecutor();
     //outputDirectory = getOutputDirectory();
