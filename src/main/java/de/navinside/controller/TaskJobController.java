@@ -31,6 +31,11 @@ public class TaskJobController {
         return "task-list";
     }
 
+    @GetMapping("/tasks/new")
+    public String showNewTask(Model model) {
+        return "task-new";
+    }
+
     @RequestMapping(value = "/tasks-assignment", method = RequestMethod.GET)
     public String showTasksAndAccounts(final Job job, Model model) {
         model.addAttribute("tasks", taskRepository.findAll());

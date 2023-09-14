@@ -8,7 +8,7 @@
 
     <th:block th:fragment="content">
         <link rel="stylesheet" th:href="@{/css/location-list.css}">
-
+        <link rel="stylesheet" th:href="@{/css/create-button.css}">
         <div class="container">
     <h1>Standorte</h1>
     <table class="table table-hover">
@@ -27,7 +27,8 @@
                         <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
                         <td th:text="${groupedObject + ' - ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
                     </tr>
-                    <tr th:id="${'c_' + location.id + '_' + iterStat.index}" class="maintenanceObject" th:each="object : ${groupedLocations.get(location).get(groupedObject)}" hidden>
+                    <tr th:id="${'c_' + location.id + '_' + iterStat.index}" class="maintenanceObject clickable-href-row"
+                        th:href="${'/maintenance-objects/' + object.id}" th:each="object : ${groupedLocations.get(location).get(groupedObject)}" hidden>
                         <td></td>
                         <td th:text="${object.name + ' ' + object.id}"></td>
                     </tr>
@@ -35,9 +36,11 @@
         </th:block>
         </tbody>
         </table>
+        <a th:href="@{/locations/new}">
+            <input class="btn btn-primary" value="Erstellen"/>
+        </a>
         </div>
         <script th:src="@{/js/location-list.js}"></script>
         </th:block>
-
 </body>
 </html>

@@ -27,7 +27,7 @@ public class Location {
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL, fetch = FetchType.EAGER) // fetch = FetchType.LAZY
     @JsonIgnore
-    private List<MaintenanceObject> maintenanceObjects;
+    private List<Waypoint> maintenanceObjects;
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
     private List<Task> tasks;

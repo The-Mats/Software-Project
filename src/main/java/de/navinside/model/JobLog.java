@@ -21,7 +21,7 @@ public class JobLog {
     private Job job;
 
     @ManyToOne @JoinColumn(name = "maintenanceObject_id")
-    private MaintenanceObject maintenanceObject;
+    private Waypoint maintenanceObject;
     //@ManyToOne
     //????
     //private Object object;

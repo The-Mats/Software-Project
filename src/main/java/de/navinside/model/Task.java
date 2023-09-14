@@ -37,7 +37,7 @@ public class Task {
             joinColumns = @JoinColumn(name = "task_id"),
             inverseJoinColumns = @JoinColumn(name = "maintenance_id")
     )
-    private List<MaintenanceObject> maintenanceObjects;
+    private List<Waypoint> maintenanceObjects;
 
 
     @JsonIgnore
@@ -50,7 +50,7 @@ public class Task {
 
     protected Task() {}
 
-    public Task(String name, Location location, List<MaintenanceObject> maintenanceObjects) {
+    public Task(String name, Location location, List<Waypoint> maintenanceObjects) {
         this.name = name;
         this.location = location;
         this.maintenanceObjects = maintenanceObjects;

@@ -41,14 +41,13 @@ public class InitTestDatabaseService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    private List<MaintenanceObject> genObjects(Location loc1, Location loc2, int amount) {
-        List<MaintenanceObject> objects = new ArrayList<>();
+    private List<Waypoint> genObjects(Location loc1, Location loc2, int amount) {
+        List<Waypoint> objects = new ArrayList<>();
         Random rand = new Random();
 
         for (int i = 0; i < amount; i++) {
-            int loc = rand.nextInt(2);
             Location location;
-            if (loc < 1) {
+            if (rand.nextInt(2) < 1) {
                 location = loc1;
             } else {
                 location = loc2;
@@ -57,17 +56,17 @@ public class InitTestDatabaseService {
             String name;
             name = maintenanceObjectNames[rand.nextInt(maintenanceObjectNames.length)];
 
-            objects.add(new MaintenanceObject(name, location));
+            objects.add(new Waypoint(name, location, true));
 
         }
 
         return objects;
     }
 
-    private Task genTask(Location loc, List<MaintenanceObject> objects) {
+    private Task genTask(Location loc, List<Waypoint> objects) {
         Random rand = new Random();
-        List<MaintenanceObject> taskObjects = new ArrayList<>();
-        for (MaintenanceObject object : objects) {
+        List<Waypoint> taskObjects = new ArrayList<>();
+        for (Waypoint object : objects) {
             if (loc.equals(object.getLocation())) {
                 taskObjects.add(object);
             }
@@ -75,12 +74,12 @@ public class InitTestDatabaseService {
         return new Task(loc.getName() + " " + taskNames[rand.nextInt(taskNames.length)], loc, taskObjects);
     }
 
-    private List<Waypoint> genWaypoints(int amount) {
+    private List<Waypoint> genWaypoints(Location location, int amount) {
         List<Waypoint> waypoints = new ArrayList<>();
         Random rand = new Random();
 
         for (int i = 0; i < amount; i++) {
-            waypoints.add(new Waypoint(waypointNames[rand.nextInt(waypointNames.length)] + " " + i));
+            waypoints.add(new Waypoint(waypointNames[rand.nextInt(waypointNames.length)] + " " + i, location, false));
         }
 
         return waypoints;
@@ -115,20 +114,20 @@ public class InitTestDatabaseService {
         Location loc2 = new Location("CAP4", "Christian-Albrechts-Platz 4, 24118 Kiel");
         Location loc3 = new Location("Mats WG", "Ludewig-Meyn-Str. 15, 24118 Kiel");
 
-        List<MaintenanceObject> maintenanceObjects = genObjects(loc1, loc2, 50);
+        List<Waypoint> maintenanceObjects = genObjects(loc1, loc2, 50);
 
         Task task1 = genTask(loc1, maintenanceObjects);
         Task task2 = genTask(loc2, maintenanceObjects);
 
         task1.setLastComplete(Date.from(Instant.now()));
 
-        List<Waypoint> waypoints1 = genWaypoints(20);
-        List<Waypoint> waypoints2 = genWaypoints(10);
+        List<Waypoint> waypoints1 = genWaypoints(loc1, 30);
+        List<Waypoint> waypoints2 = genWaypoints(loc2, 15);
 
         List<Edge> edges1 = genEdges(task1, waypoints1, 30);
         List<Edge> edges2 = genEdges(task2, waypoints2, 50);
 
-        List<MaintenanceObject> maintenanceObjects2 = genObjects(loc1, loc2, 25);
+        List<Waypoint> maintenanceObjects2 = genObjects(loc1, loc2, 25);
 
         locationRepository.save(loc1);
         locationRepository.save(loc2);
