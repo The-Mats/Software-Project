@@ -35,12 +35,18 @@ public class CurrentStepFragment extends Fragment {
 
         navigationViewModel = new ViewModelProvider(getParentFragment()).get(NavigationViewModel.class);
 
+        // TODO so sinnvoll?
+        Long startId = navigationViewModel.getStartStep();
+        navigationViewModel.setCurrentStep(startId);
+
         return root;
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // TODO Button Logik implementieren
 
         navigationViewModel.getCurrentStep().observe(getViewLifecycleOwner(), new Observer<Long>() {
             @Override
@@ -56,6 +62,7 @@ public class CurrentStepFragment extends Fragment {
                     } else {
                         buildMaintenanceObjectView();
                     }
+
                 } else {
                     buildEdgeView();
                 }
@@ -64,7 +71,9 @@ public class CurrentStepFragment extends Fragment {
     }
 
     private void buildWaypointView() {
-
+        binding.maintenanceObjectView.setVisible(false);
+        binding.edgeView.setVisible(false);
+        binding.waypointView.setVisible(true);
     }
 
     private void buildMaintenanceObjectView() {

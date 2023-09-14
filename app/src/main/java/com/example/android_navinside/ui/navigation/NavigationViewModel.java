@@ -18,7 +18,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 @HiltViewModel
 public class NavigationViewModel extends ViewModel {
 
-    //TODO Datenzugriff könnnte so nicht funktionieren
     private JobRepository jobRepository;
     private MaintenanceObjectRepository maintenanceObjectRepository;
     private WaypointRepository waypointRepository;
@@ -33,7 +32,7 @@ public class NavigationViewModel extends ViewModel {
 
     //true if currentStep is a node, false for edge
     private boolean nodeFlag = true;
-    
+
 
     @Inject
     NavigationViewModel(JobRepository jobRepository,
@@ -55,7 +54,7 @@ public class NavigationViewModel extends ViewModel {
 
     public boolean getNodeFlag() { return nodeFlag; }
 
-    public boolean currentIsWaypoint() { 
+    public boolean currentIsWaypoint() {
         // TODO DB Anfrage mit Currentstep
         return true;
     }
@@ -95,7 +94,11 @@ public class NavigationViewModel extends ViewModel {
         }
     }
 
+    public Long getStartStep() {
 
+        return (long)0;
+        // TODO DB Anfrage mit der JobId
+    }
 
 
     // TODO insert für current (dadurch wird job modified)
