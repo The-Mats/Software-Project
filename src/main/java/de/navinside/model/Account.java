@@ -46,4 +46,8 @@ public class Account {
         this.name = name;
         this.role = role;
     }
+
+    public boolean isEquals(Account account) {
+        return this.username.equals(account.username) && this.password.equals(account.password) && this.name.equals(account.name) && this.role.equals(account.role) ;
+    }
 }

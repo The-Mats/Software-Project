@@ -11,7 +11,7 @@
     <div class="main_container">
         <h1>Neues Konto erstellen</h1>
 
-        <form class="form_container" action="#" th:action="@{/accounts-management}" th:object="${account}"
+        <form class="form_container" action="#" th:action="@{'/edit_account/' + ${actualAccount.id}}" th:object="${account}"
             method="post">
 
             <p class="form_item">
@@ -49,7 +49,9 @@
             </p>
 
 
-            <p><input type="submit" value="Submit" class="submit" /> <input class="reset" type="reset" value="Cancel" />
+            <p>
+                <input type="submit" value="Submit" class="btn btn-success submit" /> 
+                <a th:href="@{/accounts-management}" class="btn btn-danger reset">Cancel</a>
             </p>
         </form>
 
