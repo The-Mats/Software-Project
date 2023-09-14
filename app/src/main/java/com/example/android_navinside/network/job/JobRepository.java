@@ -14,14 +14,14 @@ import retrofit2.http.Multipart;
 public class JobRepository {
     //private final JobService jobService;
 
-    private String name = "haha";
+    //private String name = "haha";
 
 
 
     @Inject
-    public JobRepository(String name) {
+    public JobRepository() {
         //this.jobService = jobService;
-        this.name = name;
+        //this.name = name;
 
     }
     //network

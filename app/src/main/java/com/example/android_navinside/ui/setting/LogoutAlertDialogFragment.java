@@ -22,9 +22,9 @@ public class LogoutAlertDialogFragment extends DialogFragment {
 
         // Use the Builder class for convenient dialog construction
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        builder.setMessage("Server lehnt logout ab. Bitte prüfe Sync")
+        builder.setMessage("Server lehnt logout ab. Bitte pruefe Sync")
                .setTitle("Aaaaah Ogott Ogott")
-               .setPositiveButton("Ja, DB löschen", new DialogInterface.OnClickListener() {
+               .setPositiveButton("Ja, DB loeschen", new DialogInterface.OnClickListener() {
                    public void onClick(DialogInterface dialog, int id) {
                         settingViewModel.setLOADResult(true);
                    }

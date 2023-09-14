@@ -9,12 +9,18 @@ import androidx.lifecycle.ViewModel;
 import java.util.ArrayList;
 import java.util.List;
 import com.example.android_navinside.model.*;
+
+import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import com.example.android_navinside.network.job.JobRepository;
+
+import javax.inject.Inject;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
 //import Job when rdy
 
 @HiltViewModel
@@ -24,6 +30,7 @@ public class HomeViewModel extends ViewModel {
 
     private final String TAG = "NavIns";
 
+    @Inject
     public HomeViewModel(JobRepository jobRepository) {
         this.jobRepository = jobRepository;
     }
@@ -34,11 +41,11 @@ public class HomeViewModel extends ViewModel {
 
     public void synchronizeAllJobs() {
 
-        JobRepository jobRepository2 = new JobRepository("Carl");
+        //JobRepository jobRepository2 = new JobRepository("Carl");
 
         List<JobRepository> test = new ArrayList<JobRepository>();
 
-        test.add(jobRepository2);
+       // test.add(jobRepository2);
 
         jobs.postValue(test);
 
