@@ -28,7 +28,7 @@ public class JobInserter {
                 .subscribe(() -> Log.d("Database", "Updated database."),
                         throwable -> Log.e("Database", "Could not update database.", throwable));
 
-        database.getWaypointDao().insertWaypoints(jobWrapper.getNodes()).subscribeOn(Schedulers.io())
+        database.getNodeDao().insertNodes(jobWrapper.getNodes()).subscribeOn(Schedulers.io())
                 .subscribe(() -> Log.d("Database", "Updated database."),
                         throwable -> Log.e("Database", "Could not update database.", throwable));
 
