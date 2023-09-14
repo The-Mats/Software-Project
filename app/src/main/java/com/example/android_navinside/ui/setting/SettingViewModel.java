@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel;
 import com.example.android_navinside.network.auth.AuthRepository;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
+import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 
 import javax.inject.Inject;
 
@@ -18,7 +19,7 @@ import retrofit2.Response;
 @HiltViewModel
 public class SettingViewModel extends ViewModel {
 
-    private LoggedInUserManagerSingleton loggedInUserManager;
+    private LoggedInUserManager loggedInUserManager;
 
     private AuthRepository logoutRepository;
 
@@ -30,31 +31,35 @@ public class SettingViewModel extends ViewModel {
  */
     private MutableLiveData<Integer> logoutResult = new MutableLiveData<>();
 
+    private MutableLiveData<Boolean> LOADResult = new MutableLiveData<>();
+
+
     @Inject
     public SettingViewModel(AuthRepository logoutRepository) {
         this.logoutRepository = logoutRepository;
-        loggedInUserManager = LoggedInUserManagerSingleton.getInstance();
+        loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
     }
 
 
-    public LoggedInUserManagerSingleton getLoggedInUserManager() { return loggedInUserManager;}
+    public LoggedInUserManager getLoggedInUserManager() { return loggedInUserManager; }
 
-    public LiveData<Integer> getLogoutResult() {
-        return logoutResult;
-    }
-    public String getName() {
-        return loggedInUserManager.getLoggedInUserManager().getName();
-    }
+    public LiveData<Integer> getLogoutResult() { return logoutResult; }
+    
+    public LiveData<Boolean> getLOADResult() { return LOADResult; }
+        
+    public String getName() { return loggedInUserManager.getName(); }
+    
+    public void setLOADResult(Boolean res) { LOADResult.setValue(res); }
+
 
     public void logout() {
+        //TODO: Hier muss zunächst versucht werden, die DB zu Synchen (LogoutResultObserver muss später in Synchobserver teilweise übertragen werden)
 
         Call<String> result = logoutRepository.logout();
-
         result.enqueue(new Callback<String>() {
             @Override
             public void onResponse(Call<String> call, Response<String> response) {
                 if (response.isSuccessful()) {
-                    //TODO: Drop DB und WL an HomeView
                     logoutResult.setValue(0);
 
                 } else {
@@ -64,15 +69,12 @@ public class SettingViewModel extends ViewModel {
             }
             @Override
             public void onFailure(Call<String> call, Throwable t) {
-                //TODO: Toast no connection
                 logoutResult.setValue(2);
             }
         });
-
     }
 
-
     public void erasePreferences() {
-        //TODO SharedPref löschen
+        loggedInUserManager.deleteAll();
     }
 }

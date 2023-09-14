@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -29,6 +30,10 @@ public class SettingFragment extends Fragment {
 
     private SettingViewModel settingViewModel;
 
+    public SettingViewModel getSettingViewModel() {
+        return settingViewModel;
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -45,9 +50,6 @@ public class SettingFragment extends Fragment {
 
         settingViewModel = new ViewModelProvider(this).get(SettingViewModel.class);
 
-
-
-
         //Willkommenstext zu Usernamen ändern
         UserData userData = new UserData(settingViewModel.getName());
         if (userData.getName() == null) {
@@ -55,6 +57,10 @@ public class SettingFragment extends Fragment {
         }
         binding.setUserData(userData);
 
+        NavHostFragment navHostFragment =
+                (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_activity_main);
+        assert navHostFragment != null;
+        NavController navController = navHostFragment.getNavController();
 
         settingViewModel.getLogoutResult().observe(getViewLifecycleOwner(), new Observer<Integer>() {
             @Override
@@ -64,35 +70,18 @@ public class SettingFragment extends Fragment {
                 }
 
                 if (logoutResult == 0) {
-                    // TODO:gültigen Navigation-Pfad zur Homeview eintragen, Drop DB
-                    // this.navController.navigate(R.id.action_navigation_database_to_navigation_book, payload);
+                    // TODO: Drop DB
+                    settingViewModel.erasePreferences();
+                    Toast.makeText(
+                            getContext().getApplicationContext(),
+                            "logout successful",
+                            Toast.LENGTH_LONG).show();
+                    navController.navigate(R.id.action_navigation_setting_to_navigation_home);
                 }
                 if (logoutResult == 2) {
-                    Log.d("logout","Ichkomm hier an. wirrkrkrlriche");
-
-                    NavHostFragment navHostFragment =
-                            (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_activity_main);
-                    assert navHostFragment != null;
-                    NavController navController = navHostFragment.getNavController();
-
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-                    builder.setMessage("Server lehnt logout ab. Bitte prüfe Sync")
-                            .setTitle("Aaaaah Ogott Ogott");
-                    builder.setPositiveButton("Ja dann lösch doch die Datenbank", new DialogInterface.OnClickListener() {
-                        public void onClick(DialogInterface dialog, int id) {
-                            // TODO: Drop DB
-                            settingViewModel.erasePreferences();
-                            // gültigen Navigation-Pfad zur Homeview eintragen
-                            // this.navController.navigate(R.id.action_navigation_database_to_navigation_book, payload);
-                        }
-                    });
-                    builder.setNegativeButton("Eingeloggt bleiben", new DialogInterface.OnClickListener() {
-                        public void onClick(DialogInterface dialog, int id) {
-                            // User cancelled the dialog
-                        }
-                    });
-
-                    AlertDialog dialog = builder.create();
+                    // TODO vertauscht
+                    LogoutAlertDialogFragment logoutfragment = new LogoutAlertDialogFragment();
+                    logoutfragment.show(getChildFragmentManager(), LogoutAlertDialogFragment.TAG);
 
                 }
                 if (logoutResult == 1) {
@@ -102,6 +91,32 @@ public class SettingFragment extends Fragment {
                             Toast.LENGTH_LONG).show();
 
                 }
+            }
+        });
+
+        settingViewModel.getLOADResult().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(@Nullable Boolean LOADResult) {
+                if (LOADResult == null) {
+                    return;
+                }
+                Log.d("SettingFragment", "Button wurde gedrückt");
+
+                if (LOADResult) {
+                    // TODO: Drop DB
+                    settingViewModel.erasePreferences();
+                    Toast.makeText(
+                            getContext().getApplicationContext(),
+                            "logout successful",
+                            Toast.LENGTH_LONG).show();
+                    navController.navigate(R.id.action_navigation_setting_to_navigation_home);
+                } else {
+                    Toast.makeText(
+                            getContext().getApplicationContext(),
+                            "canceled",
+                            Toast.LENGTH_LONG).show();
+                }
+
             }
         });
 
