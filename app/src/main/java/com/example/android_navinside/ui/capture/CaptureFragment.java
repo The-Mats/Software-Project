@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.camera.view.PreviewView;
 import androidx.fragment.app.Fragment;
 
 import androidx.camera.core.CameraSelector;
@@ -13,6 +14,7 @@ import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,11 +23,12 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 
-import androidx.lifecycle.ViewModelProvider;
+
 
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -42,13 +45,31 @@ public class CaptureFragment extends Fragment {
     private ImageCapture imageCapture;
     private File outputDirectory;
     private Executor cameraExecutor;
+    private ListenableFuture<ProcessCameraProvider> cameraProviderFuture;
+
+    private PreviewView previewView;
     // Initialize CameraX
     //cameraExecutor = Executors.newSingleThreadExecutor();
     //outputDirectory = getOutputDirectory();
     //startCamera();
 
             public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
+
                 View view = inflater.inflate(R.layout.fragment_capture, container, false);
+                //camera
+                previewView = view.findViewById(R.id.previewView);
+                // maybe swap requireContext() for this
+                cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
+
+                cameraProviderFuture.addListener(() -> {
+                    try {
+                        ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+                        bindPreview(cameraProvider);
+                    } catch (ExecutionException | InterruptedException e) {
+                        // Handle exceptions
+                    }
+                    // maybe swap requireContext() for this
+                }, ContextCompat.getMainExecutor(requireContext()));
 
                 spinnerPointType = view.findViewById(R.id.spinner_point_type);
                 spinnerDirectionIcon = view.findViewById(R.id.spinner_direction_icon);
@@ -123,30 +144,40 @@ public class CaptureFragment extends Fragment {
                         takePhoto();
                     }
                 });
+
+
+
                 return view;
             }
 
 
     private void startCamera() {
-        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
-                ProcessCameraProvider.getInstance(this);
+                ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+                ProcessCameraProvider.getInstance(requireContext());
+
 
         cameraProviderFuture.addListener(() -> {
-            ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
-
-            Preview preview = new Preview.Builder().build();
-            preview.setSurfaceProvider(viewFinder.createSurfaceProvider());
-
-            imageCapture = new ImageCapture.Builder().build();
-
-            CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
-
             try {
-                cameraProvider.unbindAll();
-                cameraProvider.bindToLifecycle(
-                        this, cameraSelector, preview, imageCapture);
-            } catch (Exception exc) {
-                // Handle exceptions
+                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(viewFinder.createSurfaceProvider());
+
+                imageCapture = new ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                        .build();
+
+                CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
+
+                try {
+                    cameraProvider.unbindAll();
+                    cameraProvider.bindToLifecycle(
+                            this, cameraSelector, preview, imageCapture);
+                } catch (Exception exc) {
+                    // Handle exceptions
+                }
+            } catch (ExecutionException | InterruptedException e) {
+                // Handle exceptions that occurred during camera provider initialization
+                e.printStackTrace(); // You can log the exception or take other appropriate actions
             }
         }, ContextCompat.getMainExecutor(requireContext()));
     }
