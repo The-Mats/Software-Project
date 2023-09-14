@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" xmlns:th="http://www.thymeleaf.org" th:include="layout :: page">
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
 
 <head>
     <title>Aufträge</title>
@@ -7,8 +7,9 @@
 
 <body>
     <th:block th:fragment="content">
+        <link rel="stylesheet" th:href="@{/css/create-button.css}">
         <div class="container">
-            <h1>Aufträge</h1>
+            <h2>Aufträge</h2>
             <table class="table table-striped table-hover">
             <thead>
                 <th>Auftrag</th>
@@ -21,12 +22,17 @@
                 <td th:text="${task.name}"></td>
                 <td th:text="${task.location.name}"></td>
                 <td th:text="${#dates.format(task.lastComplete, 'dd.MM.yyyy')}"></td>
-                <td><a href="/tasks">
-                    <img src="webjars/bootstrap-icons/1.10.5/icons/clock-history.svg" alt="History"/>
+                <td><a th:href="@{/tasks}">
+                    <img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/clock-history.svg}" alt="History"/>
                 </a></td>
             </tr>
             </tbody>
             </table>
+            <a th:href="@{/tasks/new}">
+
+                <input class="btn btn-primary" value="Erstellen"/>
+
+            </a>
         </div>
     </th:block>
 </body>

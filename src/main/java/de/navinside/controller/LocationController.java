@@ -1,22 +1,57 @@
 package de.navinside.controller;
 
+import de.navinside.model.Location;
+import de.navinside.model.Waypoint;
 import de.navinside.repository.LocationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.*;
 
 @Controller
+@RequestMapping("/locations")
 public class LocationController {
 
     @Autowired
     LocationRepository locationRepository;
 
 
-    @GetMapping("/locations")
+    @GetMapping("")
     public String showLocationList(Model model) {
-        model.addAttribute("locations", locationRepository.findAll());
-        return "locations-list";
+        List<Location> locationList = locationRepository.findAll();
+
+        // Create LinkedHashMap, to keep the sequence and sort it by the Location Name
+        Map<Location, Map<String, List<Waypoint>>> groupedLocations = new LinkedHashMap<>();
+        locationList.sort(Comparator.comparing(Location::getName));
+
+        // Create the LinkedHashMap for each different MaintenanceObject of the Location and store them in one list
+        for (Location loc : locationList) {
+            Map<String, List<Waypoint>> groupedObjects = new LinkedHashMap<>();
+            for (Waypoint object : loc.getMaintenanceObjects()) {
+                if (!object.isMaintenanceObject()) {
+                    continue;
+                }
+                if (!groupedObjects.containsKey(object.getName())) {
+                    groupedObjects.put(object.getName(), new ArrayList<>());
+                }
+                groupedObjects.get(object.getName()).add(object);
+            }
+            groupedLocations.put(loc, groupedObjects);
+        }
+
+
+
+        model.addAttribute("groupedLocations", groupedLocations);
+
+        return "location-list";
+    }
+
+    @GetMapping("/new")
+    public String showNewLocation(Location location, Model model) {
+        return "location-new";
     }
 
 

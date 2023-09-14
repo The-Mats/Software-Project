@@ -50,4 +50,14 @@ public class Job {
         this.assigned = assigned;
     }
 
+    /**
+     * Konstruktor mit allen notwendigen Informationen
+     * @param task Der Template Auftrag
+     * @param assigned Der zugewiesene Account
+     */
+    public Job(Task task, Account assigned) {
+        this.task = task;
+        this.assigned = assigned;
+    }
+
 }

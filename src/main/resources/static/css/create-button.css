@@ -1,0 +1,16 @@
+input.btn-primary {
+    background-color: var(--green);
+    border-color: var(--green);
+    width: 100px;
+    display: flex;
+    margin: 0 auto 0 auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+input.btn-primary:hover {
+    background-color: var(--aqua);
+    border-color: var(--aqua);
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Accounts Management</title>
+</head>
+
+<body th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/acounts_management.css}">
+    <div class="main_container">
+        <h1>Neues Konto erstellen</h1>
+
+        <form class="form_container" action="#" th:action="@{'/edit_account/' + ${actualAccount.id}}" th:object="${account}"
+            method="post">
+
+            <p class="form_item">
+                <span class="label">Name: </span>
+                <span>
+                    <input type="text" name="name" id="name" class="input" th:value="${actualAccount.name}" />
+                    <div class="form_error" th:if="${#fields.hasErrors('name')}" th:errorclass="error"
+                        th:errors="*{name}" />
+                </span>
+            </p>
+
+
+            <p class="form_item">
+                <span class="label">Username: </span>
+                <span>
+                    <input type="text"  name="username" id="username" class="input"
+                    th:value="${actualAccount.username}"  />
+                    <div class="form_error" th:if="${#fields.hasErrors('username')}" th:errorclass="error"
+                        th:errors="*{username}" />
+                </span>
+            </p>
+            <p class="form_item">
+                <span class="label">Password: </span>
+                <span>
+                    <input type="password" name="password" id="password" class="input"
+                    th:value="1234"/>
+                    <div class="form_error" th:if="${#fields.hasErrors('password')}" th:errorclass="error"
+                        th:errors="*{password}" />
+                </span>
+            </p>
+
+            <p class="form_item">
+                <span class="label">Rolle: </span>
+                <input type="text" name="role" id="role" class="input" th:value="${actualAccount.role}"/>
+            </p>
+
+
+            <p>
+                <input type="submit" value="Submit" class="btn btn-success submit" /> 
+                <a th:href="@{/accounts-management}" class="btn btn-danger reset">Cancel</a>
+            </p>
+        </form>
+
+        <br />
+        <br />
+
+        <th:block>
+            <div class="col-lg-10 mt-5 mb-5">
+                <h1>Konto</h1>
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <th>Name</th>
+                        <th>Benutzername</th>
+                        <th>Rolle</th>
+                        <th>Password</th>
+                    </thead>
+                    <tbody>
+                        <tr th:each="currentAccount : ${accounts}">
+                            <td th:text="${currentAccount.name}"></td>
+                            <td th:text="${currentAccount.username}"></td>
+                            <td th:text="${currentAccount.role}"></td>
+                            <td  th:text=".........."></td>
+                            <td>
+                                <a th:href="@{'/edit_account/' + ${currentAccount.id}}" class="btn btn-primary">Edit</a>
+                                <a th:href="@{/accounts-management/delete(accountId=${currentAccount.id})}" class="btn btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </th:block>
+    </div>
+</body>
+
+</html>

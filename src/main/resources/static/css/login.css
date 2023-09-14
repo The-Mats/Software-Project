@@ -1,0 +1,35 @@
+.alert {
+    width: max(300px, 30%);
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+}
+
+div.form-group {
+    width: auto;
+}
+
+form input {
+    margin: 5px 0 5px 0;
+}
+
+form {
+    text-align: center;
+}
+
+input.btn-primary {
+    background-color: var(--green);
+    border-color: var(--green);
+}
+
+input.btn-primary:hover {
+    background-color: var(--aqua);
+    border-color: var(--aqua);
+}
+
+
+

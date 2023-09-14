@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>Standorte</title>
+</head>
+<body>
+
+    <th:block th:fragment="content">
+        <link rel="stylesheet" th:href="@{/css/location-list.css}">
+        <link rel="stylesheet" th:href="@{/css/create-button.css}">
+        <div class="container">
+    <h1>Standorte</h1>
+    <table class="table table-hover">
+        <thead>
+        <th class="arrow-column"></th>
+        <th></th>
+        </thead>
+        <tbody>
+        <th:block th:each="location : ${groupedLocations.keySet()}">
+            <tr th:id="${'a_' + location.id}" class="location">
+                <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+                <td class="location" th:text="${location.name}"></td>
+            </tr>
+                <th:block th:each="groupedObject, iterStat : ${groupedLocations.get(location).keySet()}">
+                    <tr th:id="${'b_' + location.id}" class="grouped-maintenanceObject" hidden>
+                        <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+                        <td th:text="${groupedObject + ' - ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
+                    </tr>
+                    <tr th:id="${'c_' + location.id + '_' + iterStat.index}" class="maintenanceObject clickable-href-row"
+                        th:href="${'/maintenance-objects/' + object.id}" th:each="object : ${groupedLocations.get(location).get(groupedObject)}" hidden>
+                        <td></td>
+                        <td th:text="${object.name + ' ' + object.id}"></td>
+                    </tr>
+                </th:block>
+        </th:block>
+        </tbody>
+        </table>
+        <a th:href="@{/locations/new}">
+            <input class="btn btn-primary" value="Erstellen"/>
+        </a>
+        </div>
+        <script th:src="@{/js/location-list.js}"></script>
+        </th:block>
+</body>
+</html>

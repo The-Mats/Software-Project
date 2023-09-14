@@ -3,6 +3,7 @@ package de.navinside;
 import de.navinside.model.*;
 import de.navinside.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -41,6 +42,11 @@ public class InitTestDatabaseService {
 
     String[] waypointNames = {"Treppe", "Flur", "Kreuzung", "Tür"};
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    private List<Waypoint> genObjects(Location loc1, Location loc2, int amount) {
+        List<Waypoint> objects = new ArrayList<>();
     private List<Node> genObjects(Location loc1, Location loc2, int amount) {
         List<Node> objects = new ArrayList<>();
         Random rand = new Random();
@@ -116,8 +122,8 @@ public class InitTestDatabaseService {
             return;
         }
 
-        Account account = new Account("test", "123");
-        Manager manager = new Manager("admin", "passwort");
+        Account account = new Account("Majolie", "test", passwordEncoder.encode("123"), "service");
+        Account manager = new Account("admin", "admin", passwordEncoder.encode("password"), "manager");
 
         Location loc1 = new Location("LMS8", "Ludewig-Meyn-Str. 8, 24118 Kiel");
         Location loc2 = new Location("CAP4", "Christian-Albrechts-Platz 4, 24118 Kiel");
