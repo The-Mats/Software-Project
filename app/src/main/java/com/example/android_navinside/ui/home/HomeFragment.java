@@ -22,7 +22,6 @@ import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
 
-
 public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
@@ -53,5 +52,8 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
         super.onDestroyView();
         binding = null;
     }
-
+    @Override
+    public void onListItemClick(int position) {
+        // do nothing
+    }
 }
