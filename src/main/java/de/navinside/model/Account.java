@@ -2,6 +2,7 @@ package de.navinside.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,17 +17,22 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
-    @NotNull
+    @NotNull(message = "Benutzername kann nicht leer sein")
+    @Size(min = 1, message = "Benutzername kann nicht leer sein")
     private String username;
 
-    @NotNull
+    @NotNull(message = "Passwort kann nicht leer sein")
+    @Size(min = 1, message = "Passwort kann nicht leer sein")
     private String password;
 
-    @NotNull
+    @NotNull(message = "Name kann nicht leer sein")
+    @Size(min = 1, message = "Name kann nicht leer sein")
     private String name;
 
-    @NotNull
+    @NotNull(message = "Rolle kann nicht leer sein")
+    @Size(min = 1, message = "Rolle kann nicht leer sein")
     private String role;
+
 
     // Please don't edit this
     @OneToMany(mappedBy = "assigned", cascade = CascadeType.ALL)
