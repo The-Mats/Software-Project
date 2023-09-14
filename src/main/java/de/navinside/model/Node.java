@@ -1,0 +1,88 @@
+package de.navinside.model;
+
+import javax.persistence.*;
+import javax.validation.constraints.NotNull;
+
+import com.fasterxml.jackson.annotation.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
+public class Node {
+    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    // Common attributes
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
+
+    private boolean isMaintenanceObject;
+
+    @NotNull
+    private String name;
+
+    private byte[] image;
+
+    @OneToMany(mappedBy = "start", cascade = CascadeType.ALL)
+    //@JsonIgnoreProperties("start")
+    @JsonIgnore
+    private List<Edge> startEdges;
+
+    @OneToMany(mappedBy = "end", cascade = CascadeType.ALL)
+    //@JsonIgnoreProperties("end")
+    @JsonIgnore
+    private List<Edge> endEdges;
+
+    // Waypoints and MaintenanceObjects both can have multiple tasks
+    @ManyToMany(mappedBy = "nodes")
+    @JsonIgnore // Andere Aufträge interessieren uns nicht
+    private List<Task> tasks = new ArrayList<>();
+
+
+    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    // Only MaintenanceObject attributes
+    @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "location_id")
+    @JsonIdentityReference(alwaysAsId = true)
+    @JsonProperty(value = "locationId")
+    private Location location;
+
+    private Date lastCompleted;
+
+    private String qrURL;
+
+    @OneToMany(mappedBy = "maintenanceObject", cascade = CascadeType.ALL)
+    @JsonIgnore // Joblogs über Tasks erhalten
+    private List<JobLog> jobLogs;
+
+
+
+    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    // Constructor logic
+    private Node(String name){
+        this.name = name;
+        this.isMaintenanceObject = false;
+    }
+
+    private Node(String name, Location location){
+        this.name = name;
+        this.qrURL = qrURL;
+        this.location = location;
+        this.isMaintenanceObject = true;
+    }
+    protected Node() {}
+
+    public static Node createWaypoint(String name, Task task){
+        return new Node(name);
+    }
+
+    public static Node createMaintenanceObject(String name, Location location){
+        return new Node(name,location);
+    }
+
+}

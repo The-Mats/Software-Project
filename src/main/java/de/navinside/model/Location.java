@@ -1,11 +1,10 @@
 package de.navinside.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.*;
+
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -15,6 +14,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Location {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -27,12 +27,10 @@ public class Location {
     private String name;
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL, fetch = FetchType.EAGER) // fetch = FetchType.LAZY
-    //@JsonIgnoreProperties("location")
     @JsonIgnore
-    private List<MaintenanceObject> maintenanceObjects;
+    private List<Node> maintenanceObjects;
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
-    //@JsonIgnoreProperties("location")
     @JsonIgnore
     private List<Task> tasks;
     protected Location() {}

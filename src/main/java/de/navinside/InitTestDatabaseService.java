@@ -2,12 +2,10 @@ package de.navinside;
 
 import de.navinside.model.*;
 import de.navinside.repository.*;
-import org.jboss.jandex.Main;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.*;
 
 @Service
@@ -29,7 +27,11 @@ public class InitTestDatabaseService {
     TaskRepository taskRepository;
 
     @Autowired
-    WaypointRepository waypointRepository;
+    NodeRepository nodeRepository;
+
+    @Autowired
+    JobLogRepository jobLogRepository;
+
 
     String[] maintenanceObjectNames = {"Seifenspender", "Feuerlöscher", "Fenster", "Waschbecken", "Toilette"};
 
@@ -39,8 +41,8 @@ public class InitTestDatabaseService {
 
     String[] waypointNames = {"Treppe", "Flur", "Kreuzung", "Tür"};
 
-    private List<MaintenanceObject> genObjects(Location loc1, Location loc2, int amount) {
-        List<MaintenanceObject> objects = new ArrayList<>();
+    private List<Node> genObjects(Location loc1, Location loc2, int amount) {
+        List<Node> objects = new ArrayList<>();
         Random rand = new Random();
 
         for (int i = 0; i < amount; i++) {
@@ -55,17 +57,17 @@ public class InitTestDatabaseService {
             String name;
             name = maintenanceObjectNames[rand.nextInt(maintenanceObjectNames.length)];
 
-            objects.add(new MaintenanceObject(name, location));
+            objects.add(Node.createMaintenanceObject(name, location));
 
         }
 
         return objects;
     }
 
-    private Task genTask(Location loc, List<MaintenanceObject> objects) {
+    private Task genTask(Location loc, List<Node> objects) {
         Random rand = new Random();
-        List<MaintenanceObject> taskObjects = new ArrayList<>();
-        for (MaintenanceObject object : objects) {
+        List<Node> taskObjects = new ArrayList<>();
+        for (Node object : objects) {
             if (loc.equals(object.getLocation())) {
                 taskObjects.add(object);
             }
@@ -73,36 +75,44 @@ public class InitTestDatabaseService {
         return new Task(loc.getName() + " " + taskNames[rand.nextInt(taskNames.length)], loc, taskObjects);
     }
 
-    private List<Waypoint> genWaypoints(Task task, int amount) {
-        List<Waypoint> waypoints = new ArrayList<>();
+    private List<Node> genWaypoints(Task task, int amount) {
+        List<Node> nodes = new ArrayList<>();
         Random rand = new Random();
 
         for (int i = 0; i < amount; i++) {
-            waypoints.add(new Waypoint(waypointNames[rand.nextInt(waypointNames.length)] + " " + i));
+            nodes.add(Node.createWaypoint(waypointNames[rand.nextInt(waypointNames.length)] + " " + i, task));
         }
 
-        return waypoints;
+        return nodes;
     }
 
-    private List<Edge> genEdges(Task task, List<Waypoint> waypoints, int amount) {
+    private List<Edge> genEdges(Task task, List<Node> nodes, int amount) {
         List<Edge> edges = new ArrayList<>();
         Random rand = new Random();
 
-        List<Waypoint> allWaypoints = new ArrayList<>(waypoints);
+        List<Node> allNodes = new ArrayList<>(nodes);
 
-        allWaypoints.addAll(task.getMaintenanceObjects());
+        allNodes.addAll(task.getNodes());
 
         for (int i = 0; i < amount; i++) {
-            edges.add(new Edge(allWaypoints.get(rand.nextInt(allWaypoints.size())), allWaypoints.get(rand.nextInt(allWaypoints.size())), edgeDescriptions[rand.nextInt(edgeDescriptions.length)]));
+            edges.add(new Edge(task, allNodes.get(rand.nextInt(allNodes.size())), allNodes.get(rand.nextInt(allNodes.size())), edgeDescriptions[rand.nextInt(edgeDescriptions.length)]));
         }
 
         return edges;
     }
 
+    private List<JobLog> genJobLogs(Job job) {
+        List<JobLog> jobLogs = new ArrayList<>();
+        for (Node maintenanceObject : job.getTask().getMaintenanceObjects()) {
+            jobLogs.add(new JobLog(job, maintenanceObject));
+        }
+        return jobLogs;
+    }
+
     public void init() {
 
         // Don't insert Testdata, if Database is already filled.
-        if (!(accountRepository.count() == 0 && edgeRepository.count() == 0 && jobRepository.count() == 0 && locationRepository.count() == 0 && taskRepository.count() == 0 && waypointRepository.count() == 0)) {
+        if (!(accountRepository.count() == 0 && edgeRepository.count() == 0 && jobRepository.count() == 0 && locationRepository.count() == 0 && taskRepository.count() == 0 && nodeRepository.count() == 0)) {
             return;
         }
 
@@ -113,34 +123,35 @@ public class InitTestDatabaseService {
         Location loc2 = new Location("CAP4", "Christian-Albrechts-Platz 4, 24118 Kiel");
         Location loc3 = new Location("Mats WG", "Ludewig-Meyn-Str. 15, 24118 Kiel");
 
-        List<MaintenanceObject> maintenanceObjects = genObjects(loc1, loc2, 50);
+        List<Node> maintenanceObjects = genObjects(loc1, loc2, 50);
 
         Task task1 = genTask(loc1, maintenanceObjects);
         Task task2 = genTask(loc2, maintenanceObjects);
 
         task1.setLastComplete(Date.from(Instant.now()));
 
-        List<Waypoint> waypoints1 = genWaypoints(task1, 20);
-        List<Waypoint> waypoints2 = genWaypoints(task2, 10);
+        List<Node> waypoints1 = genWaypoints(task1, 20);
+        List<Node> waypoints2 = genWaypoints(task2, 10);
 
         List<Edge> edges1 = genEdges(task1, waypoints1, 30);
         List<Edge> edges2 = genEdges(task2, waypoints2, 50);
 
-        List<MaintenanceObject> maintenanceObjects2 = genObjects(loc1, loc2, 25);
+        List<Node> maintenanceObjects2 = genObjects(loc1, loc2, 25);
 
         Job job1 = new Job(task1, account);
         Job job2 = new Job(task2, account);
 
+        List<JobLog> jobLogs = genJobLogs(job1);
 
         locationRepository.save(loc1);
         locationRepository.save(loc2);
         locationRepository.save(loc3);
 
-        waypointRepository.saveAll(maintenanceObjects);
-        waypointRepository.saveAll(maintenanceObjects2);
+        nodeRepository.saveAll(maintenanceObjects);
+        nodeRepository.saveAll(maintenanceObjects2);
 
-        waypointRepository.saveAll(waypoints1);
-        waypointRepository.saveAll(waypoints2);
+        nodeRepository.saveAll(waypoints1);
+        nodeRepository.saveAll(waypoints2);
 
         taskRepository.save(task1);
         taskRepository.save(task2);
@@ -154,8 +165,7 @@ public class InitTestDatabaseService {
         jobRepository.save(job1);
         jobRepository.save(job2);
 
-
+        jobLogRepository.saveAll(jobLogs);
     }
-
 }
 

@@ -13,6 +13,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Job {
 
     @Id
@@ -23,16 +24,18 @@ public class Job {
 
     @NotNull
     @ManyToOne @JoinColumn(name = "task_id")
+    @JsonIdentityReference(alwaysAsId = true)
+    @JsonProperty(value = "taskId")
     private Task task;
 
 
     @ManyToOne @JoinColumn(name = "assigned_id")
-    @JsonIgnore // Account ist nicht im Android-Model
+    @JsonIgnore // Account is not needed in Android-Model
     private Account assigned;
 
 
     @OneToMany(mappedBy = "job", cascade = CascadeType.ALL)
-    @JsonIgnoreProperties("job")
+    @JsonIgnore
     private List<JobLog> jobLogs;
 
     // Default Constructor to create Empty Job.

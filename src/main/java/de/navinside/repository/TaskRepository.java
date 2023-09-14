@@ -8,6 +8,6 @@ import java.util.List;
 public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByNameContains(String name);
     List<Task> findByLocationNameContains(String name);
-    List<Task> findByMaintenanceObjectsNameContains(String name);
+    List<Task> findByNodesIsMaintenanceObjectTrueAndNodesNameContains(String name);
 
 }

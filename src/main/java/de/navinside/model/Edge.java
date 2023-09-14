@@ -3,7 +3,8 @@ package de.navinside.model;
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIdentityReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -26,13 +27,19 @@ public class Edge {
 
     @NotNull
     @ManyToOne @JoinColumn(name = "start_id")
-    private Waypoint start;
+    @JsonIdentityReference(alwaysAsId = true)
+    @JsonProperty(value = "fromWaypointId")
+    private Node start;
 
     @NotNull
     @ManyToOne @JoinColumn(name = "end_id")
-    private Waypoint end;
+    @JsonIdentityReference(alwaysAsId = true)
+    @JsonProperty(value = "toWaypointId")
+    private Node end;
 
     @ManyToOne @JoinColumn(name = "task_id")
+    @JsonIdentityReference(alwaysAsId = true)
+    @JsonProperty(value = "taskId")
     private Task task;
 
     // Default Constructor to create Empty Edge.
@@ -44,7 +51,8 @@ public class Edge {
      * @param end Endknote, auf welchem die Kante endet
      * @param description Wegbeschreibung für die Kante
      */
-    public Edge(Waypoint start, Waypoint end, String description) {
+    public Edge(Task task, Node start, Node end, String description) {
+        this.task = task;
         this.start = start;
         this.end = end;
         this.description = description;

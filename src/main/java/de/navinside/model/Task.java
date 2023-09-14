@@ -1,21 +1,21 @@
 package de.navinside.model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.sun.tools.javac.Main;
+import com.fasterxml.jackson.annotation.*;
+
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.sql.Array;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 @Entity
 @Getter
 @Setter
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -28,10 +28,12 @@ public class Task {
 
     @NotNull
     @ManyToOne @JoinColumn(name = "location_id")
+    @JsonIdentityReference(alwaysAsId = true)
+    @JsonProperty(value = "locationId")
     private Location location;
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
-    @JsonIgnoreProperties("task")
+    @JsonIgnore
     private List<Edge> edges;
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
@@ -40,27 +42,40 @@ public class Task {
 
     // Maintenance Objects und Wegpunkte sind relevant
     @NotNull
+    @JsonIgnore
     @ManyToMany @JoinTable(
-            name = "maintenance_task",
+            name = "node_task",
             joinColumns = @JoinColumn(name = "task_id"),
-            inverseJoinColumns = @JoinColumn(name = "maintenance_id")
+            inverseJoinColumns = @JoinColumn(name = "node_id")
     )
-    private List<MaintenanceObject> maintenanceObjects;
+    private List<Node> nodes;
 
 
-    @ManyToMany @JoinTable(
-            name = "waypoint_task",
-            joinColumns = @JoinColumn(name = "task_id"),
-            inverseJoinColumns = @JoinColumn(name = "waypoint_id")
-    )
-    private List<Waypoint> waypoints;
+    // This is the starting waypoint! The edges can then be user for further navigation
+    // Realtion is UNI-Directional
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "start_id")
+    @JsonIdentityReference(alwaysAsId = true)
+    @JsonProperty(value = "firstWaypointId")
+    private Node start;
 
     protected Task() {}
 
-    public Task(String name, Location location, List<MaintenanceObject> maintenanceObjects) {
+    public Task(String name, Location location, List<Node> maintenanceObjects) {
         this.name = name;
         this.location = location;
-        this.maintenanceObjects = maintenanceObjects;
+        this.nodes = maintenanceObjects;
+    }
+
+    @JsonIgnore
+    public List<Node> getMaintenanceObjects() {
+        List<Node> maintenanceObjects = new ArrayList<>();
+        for (Node node : nodes) {
+            if (node.isMaintenanceObject()) {
+                maintenanceObjects.add(node);
+            }
+        }
+        return maintenanceObjects;
     }
 
 }
