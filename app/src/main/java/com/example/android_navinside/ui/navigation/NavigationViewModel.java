@@ -1,5 +1,7 @@
 package com.example.android_navinside.ui.navigation;
 
+import android.graphics.Bitmap;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -10,7 +12,7 @@ import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.maintenanceObject.MaintenanceObjectRepository;
 import com.example.android_navinside.network.waypoint.WaypointRepository;
-
+import android.graphics.BitmapFactory;
 import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
@@ -59,6 +61,10 @@ public class NavigationViewModel extends ViewModel {
         return true;
     }
 
+    public void setStartStep() {
+        // TODO DB Anfrage an Start und in current packen
+    }
+
 
 
     //TODO nullpointer bei start und Endpunkt vermeiden!!!
@@ -94,10 +100,25 @@ public class NavigationViewModel extends ViewModel {
         }
     }
 
-    public Long getStartStep() {
+    public Bitmap getPicture() {
 
-        return (long)0;
-        // TODO DB Anfrage mit der JobId
+        // TODO Eigentlich hier eine DB Anfrage
+        byte[] image = new byte[0];
+        return BitmapFactory.decodeByteArray(image, 0, image.length, null);
+    }
+
+    public String getDescription() {
+
+        // TODO Eigentlich hier eine DB Anfrage
+
+        return "Hallo";
+    }
+
+    public String getName() {
+
+        // TODO Eigentlich hier eine DB Anfrage
+
+        return "Hallo";
     }
 
 

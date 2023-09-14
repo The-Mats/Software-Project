@@ -1,6 +1,7 @@
 package com.example.android_navinside.ui.navigation;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,14 +14,18 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.android_navinside.databinding.FragmentCurrentstepBinding;
 import com.example.android_navinside.databinding.FragmentNavigationBinding;
+import com.example.android_navinside.databinding.NavigationAppBinding;
+
+import java.util.zip.Inflater;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class CurrentStepFragment extends Fragment {
 
-    private FragmentNavigationBinding binding;
+    private FragmentCurrentstepBinding binding;
     private NavigationViewModel navigationViewModel;
 
     public static NavigationFragment newInstance() {
@@ -30,14 +35,15 @@ public class CurrentStepFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        binding = FragmentNavigationBinding.inflate(inflater, container, true);
+
+        binding = FragmentCurrentstepBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        navigationViewModel = new ViewModelProvider(getParentFragment()).get(NavigationViewModel.class);
+        navigationViewModel = new ViewModelProvider(getActivity()).get(NavigationViewModel.class);
 
-        // TODO so sinnvoll?
-        Long startId = navigationViewModel.getStartStep();
-        navigationViewModel.setCurrentStep(startId);
+        navigationViewModel.setStartStep();
+
+        buildMaintenanceObjectView();
 
         return root;
     }
@@ -46,7 +52,42 @@ public class CurrentStepFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        Log.d("CurrentStepFragment", "Ich wurde kreiert");
+
         // TODO Button Logik implementieren
+
+        //TODO Spinner mit Nodes?
+
+        //-----------------Waypoint-----------------------------------------------------------------
+
+        //TODO Button previous
+
+        //TODO Button next
+
+        //TODO Button Bearbeiten ?
+
+        //-----------------MaintenanceObject--------------------------------------------------------
+
+        //TODO Button Wartung durchgeführt
+
+        //TODO QR-Button/identifizieren
+
+        //TODO Button previous
+
+        //TODO Button next
+
+        //TODO Button Bearbeiten ?
+
+        //-----------------Edge---------------------------------------------------------------------
+
+        //TODO Button previous
+
+        //TODO Button next
+
+        //TODO Button Bearbeiten ?
+
+
+        //Ändert sich der Standpunkt auf der Route, wird das Fragment umgebaut
 
         navigationViewModel.getCurrentStep().observe(getViewLifecycleOwner(), new Observer<Long>() {
             @Override
@@ -71,17 +112,31 @@ public class CurrentStepFragment extends Fragment {
     }
 
     private void buildWaypointView() {
-        binding.maintenanceObjectView.setVisible(false);
-        binding.edgeView.setVisible(false);
-        binding.waypointView.setVisible(true);
+        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
+        binding.edgeView.setVisibility(View.GONE);
+        binding.waypointView.setVisibility(View.VISIBLE);
+
     }
 
     private void buildMaintenanceObjectView() {
+        binding.waypointView.setVisibility(View.GONE);
+        binding.edgeView.setVisibility(View.GONE);
+        binding.maintenanceObjectView.getRoot().setVisibility(View.VISIBLE);
 
+        NavigationAppBinding mainObView = binding.maintenanceObjectView;
+
+        mainObView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
+        mainObView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
+        // TODO Name der id im binding ist etwas irreführend
+        mainObView.nameOfJob.setText(navigationViewModel.getName());
+
+        // TODO Datum speichern im Joblog
     }
 
     private void buildEdgeView(){
-
+        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
+        binding.waypointView.setVisibility(View.GONE);
+        binding.edgeView.setVisibility(View.VISIBLE);
     }
 
     @Override

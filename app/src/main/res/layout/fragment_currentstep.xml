@@ -7,7 +7,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.navigation.CurrentStepFragment">
+    tools:context="com.example.android_navinside.ui.navigation.CurrentStepFragment">
+
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
 
     <LinearLayout
@@ -15,30 +19,28 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:visibility="visible"
         tools:context=".ui.navigation.CurrentStepFragment">
 
 
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/maintenanceObjectView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        tools:context=".ui.navigation.CurrentStepFragment">
+    <include  layout="@layout/navigation_app"
+        android:id="@+id/maintenanceObjectView" />
 
-
-    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/edgeView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        tools:context=".ui.navigation.CurrentStepFragment">
+        tools:context=".ui.navigation.CurrentStepFragment"
+        tools:visibility="visible">
+
 
 
     </LinearLayout>
 
+</FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

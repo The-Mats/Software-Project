@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/navigation_home">
+    app:startDestination="@id/currentStepFragment">
 
     <fragment
         android:id="@+id/navigation_home"
@@ -53,5 +53,15 @@
         android:name="com.example.android_navinside.ui.capture.CaptureFragment"
         android:label="fragment_capture"
         tools:layout="@layout/fragment_capture" />
+    <fragment
+        android:id="@+id/currentStepFragment"
+        android:name="com.example.android_navinside.ui.navigation.CurrentStepFragment"
+        android:label="fragment_currentstep"
+        tools:layout="@layout/fragment_currentstep" />
+    <fragment
+        android:id="@+id/navigationFragment"
+        android:name="com.example.android_navinside.ui.navigation.NavigationFragment"
+        android:label="fragment_navigation"
+        tools:layout="@layout/fragment_navigation" />
 
 </navigation>
