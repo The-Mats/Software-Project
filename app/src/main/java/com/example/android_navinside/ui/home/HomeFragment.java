@@ -6,18 +6,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-
-import java.util.ArrayList;
-import java.util.List;
-
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.android_navinside.model.Job;
-import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
@@ -28,10 +20,6 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
-    /*
-    @ Inject
-      MobileDatabase;
-     */
     private FragmentHomeBinding binding;
 
 
@@ -53,6 +41,8 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
 
         binding.setUsername("Test");
 
+        final TextView textView = binding.textHome;
+        homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
 

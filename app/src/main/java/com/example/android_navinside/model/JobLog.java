@@ -22,23 +22,23 @@ import java.util.Date;
 public class JobLog implements Serializable {
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private Date completed;
-    private long maintenanceObjectId;
+    private Long maintenanceObjectId;
 
-    private long jobId;
+    private Long jobId;
 
     public JobLog(){}
 
     @Ignore
-    public JobLog(long id, Date completed, long maintenanceObjectId, long jobId){
+    public JobLog(Long id, Date completed, Long maintenanceObjectId, Long jobId){
         this.id = id;
         this.completed = completed;
         this.maintenanceObjectId = maintenanceObjectId;
         this.jobId = jobId;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -46,11 +46,11 @@ public class JobLog implements Serializable {
         return completed;
     }
 
-    public long getMaintenanceObjectId() {
+    public Long getMaintenanceObjectId() {
         return maintenanceObjectId;
     }
 
-    public long getJobId() {
+    public Long getJobId() {
         return jobId;
     }
     
@@ -58,15 +58,15 @@ public class JobLog implements Serializable {
         this.completed = completed;
     }
 
-    public void setMaintenanceObjectId(long maintenanceObjectId) {
+    public void setMaintenanceObjectId(Long maintenanceObjectId) {
         this.maintenanceObjectId = maintenanceObjectId;
     }
 
-    public void setJobId(long jobId) {
+    public void setJobId(Long jobId) {
         this.jobId = jobId;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 }

@@ -88,6 +88,7 @@ public class LoginViewModel extends ViewModel {
         }
     }
 
+
     // TODO: sinnvolle validation
     private boolean isUserNameValid(String username) {
         if (username == null) {
@@ -99,5 +100,9 @@ public class LoginViewModel extends ViewModel {
     // TODO: sinnvolle validation
     private boolean isPasswordValid(String password) {
         return password != null && password.trim().length() > 5;
+    }
+
+    public void resetLoginResult() {
+        loginResult.setValue(null);
     }
 }

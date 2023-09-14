@@ -11,6 +11,7 @@ public interface AuthService {
     @POST("/api/login")
     Call<LoggedInUser> login(@Query("username") String username,@Query("password") String password);
 
+    
     // TODO: bei Logout alle Daten löschen
     @POST("/api/logout")
     Call<String> logout();

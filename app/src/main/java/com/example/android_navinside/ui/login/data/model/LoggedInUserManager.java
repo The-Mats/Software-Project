@@ -72,4 +72,8 @@ public class LoggedInUserManager {
         sharedPrefsEditor.remove(NAME_KEY);
         sharedPrefsEditor.apply();
     }
+    public void deleteAll() {
+        SharedPreferences.Editor sharedPrefsEditor = sharedPreferences.edit();
+        sharedPrefsEditor.clear();
+    }
 }

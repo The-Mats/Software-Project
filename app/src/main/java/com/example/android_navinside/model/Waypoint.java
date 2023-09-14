@@ -18,24 +18,24 @@ import java.io.Serializable;
 public class Waypoint implements Serializable {
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private String name;
 
     private byte[] image;
 
-    private long taskId;
+    private Long taskId;
 
     public Waypoint(){}
 
     @Ignore
-    public Waypoint(long id, String name, byte[] image, long taskId ){
+    public Waypoint(Long id, String name, byte[] image, Long taskId ){
         this.id = id;
         this.name = name;
         this.image = image;
         this.taskId = taskId;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -47,15 +47,15 @@ public class Waypoint implements Serializable {
         return image;
     }
 
-    public long getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(long taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
