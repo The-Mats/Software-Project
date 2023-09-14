@@ -35,9 +35,9 @@ public class AccountController {
 
     @RequestMapping(value = "/accounts-management", method = RequestMethod.POST)
     public String createAccount(@Valid Account account, final BindingResult bindingResult, Model model) {
-        Account newAccount = new Account("Name", "Benutzername", "Passwort", "Rolle");
+        
         if (bindingResult.hasErrors()) {
-            model.addAttribute("actualAccount", newAccount);
+            model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
             model.addAttribute("accounts", accountRepository.findAll());
             return "accounts-management";
         }
@@ -51,20 +51,18 @@ public class AccountController {
         String pw = passwordEncoder.encode(account.getPassword());
         account.setPassword(pw);
         accountRepository.save(account);
-        model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
-        model.addAttribute("accounts", accountRepository.findAll());
         return "redirect:/accounts-management";
     }
 
     @RequestMapping(value = "/accounts-management/delete", method = RequestMethod.GET)
-    public String deleteAccount(@RequestParam(name="accountId") String accountId, Model model) {
+    public String deleteAccount(@RequestParam(name = "accountId") String accountId, Model model) {
         Account account = accountRepository.findById(Long.parseLong(accountId)).get();
         accountRepository.delete(account);
         return "redirect:/accounts-management";
     }
 
     @RequestMapping(value = "/edit_account/{accountId}", method = RequestMethod.GET)
-    public String getAccounts( @PathVariable("accountId") String accountId, final Account account, Model model) {
+    public String getAccounts(@PathVariable("accountId") String accountId, final Account account, Model model) {
         Account actualAccount = accountRepository.findById(Long.parseLong(accountId)).get();
         model.addAttribute("actualAccount", actualAccount);
         model.addAttribute("accounts", accountRepository.findAll());
@@ -72,25 +70,28 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/edit_account/{accountId}", method = RequestMethod.POST)
-    public String createAccount(@PathVariable("accountId") String accountId, @Valid Account account, final BindingResult bindingResult, Model model) {
+    public String createAccount(@PathVariable("accountId") String accountId, @Valid Account account,
+            final BindingResult bindingResult, Model model) {
+        System.out.println("AccountEdit: " + account.getPassword());
         Account actualAccount = accountRepository.findById(Long.parseLong(accountId)).get();
         if (bindingResult.hasErrors()) {
-        model.addAttribute("actualAccount", actualAccount);
-            model.addAttribute("accounts", accountRepository.findAll());
-            return "accounts-management";
+            return getAccounts(accountId, account, model);
+        }
+        if (account.isEquals(actualAccount)) {
+            return getAccounts(accountId, account, model);
         }
 
-        if (accountRepository.findByUsernameIgnoreCase(account.getUsername()) != null) {
-            model.addAttribute("actualAccount", actualAccount);
-            model.addAttribute("accounts", accountRepository.findAll());
-            return "accounts-management";
+        String pw;
+        if ("1234".equals(account.getPassword())) {
+            System.out.println("AccountEdit: " + "1234");
+            pw = actualAccount.getPassword();
+        } else {
+            System.out.println("AccountEdit: " + "NOT 1234");
+            pw = passwordEncoder.encode(account.getPassword());
         }
-
-        String pw = passwordEncoder.encode(account.getPassword());
         account.setPassword(pw);
         accountRepository.save(account);
-        model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
-        model.addAttribute("accounts", accountRepository.findAll());
+        accountRepository.delete(actualAccount);
         return "redirect:/accounts-management";
     }
 
