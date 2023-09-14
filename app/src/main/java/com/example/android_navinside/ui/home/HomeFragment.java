@@ -38,8 +38,11 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
                              ViewGroup container, Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_home, container, false);
 
-        recyclerView = root.findViewById(R.id.home_recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+       // recyclerView = root.findViewById(R.id.home_recycler_view);
+        RecyclerView recyclerView = binding.homeRecyclerView;
+        recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
+        recyclerView.setHasFixedSize(true);
+        HomeAdapter adapter = new HomeAdapter(this);
         recyclerView.setAdapter(homeAdapter);
 
         binding.setUsername("Test");
