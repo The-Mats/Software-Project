@@ -23,8 +23,10 @@ import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
 import dagger.hilt.android.AndroidEntryPoint;
 
+
 @AndroidEntryPoint
-public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener {
+public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener{
+    //https://developer.android.com/topic/libraries/view-binding
 
     /*
     @ Inject
@@ -41,12 +43,15 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
         binding = FragmentHomeBinding.inflate(inflater,container,false);
         View root = binding.getRoot();
 
+
         RecyclerView recyclerView = binding.homeRecyclerView;
         recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
         recyclerView.setHasFixedSize(true);
 
         HomeAdapter adapter = new HomeAdapter(this);
         recyclerView.setAdapter(homeAdapter);
+
+        binding.setUsername("Test");
 
         return root;
     }
