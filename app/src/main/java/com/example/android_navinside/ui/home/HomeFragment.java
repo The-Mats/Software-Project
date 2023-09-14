@@ -12,40 +12,58 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.android_navinside.R;
+import com.example.android_navinside.databinding.ActivityMainBinding;
 import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
+
+import java.util.ArrayList;
+
 import dagger.hilt.android.AndroidEntryPoint;
 
 
 @AndroidEntryPoint
-public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener{
+public class HomeFragment extends Fragment{
     //https://developer.android.com/topic/libraries/view-binding
 
-    private FragmentHomeBinding binding;
 
+
+    ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
+
+    private FragmentHomeBinding binding;
 
     private HomeAdapter homeAdapter;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        HomeViewModel homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
-        binding = FragmentHomeBinding.inflate(inflater,container,false);
+
+        super.onCreate(savedInstanceState);
+
+
+        binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-
         RecyclerView recyclerView = binding.homeRecyclerView;
+
+        setUpUserModel();
+
+        HomeAdapter adapter = new HomeAdapter(root.getContext(),usertestmodels);
+        recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
-        recyclerView.setHasFixedSize(true);
-
-        //HomeAdapter adapter = new HomeAdapter(this);
-        recyclerView.setAdapter(homeAdapter);
-
-        binding.setUsername("Test");
 
        // final TextView textView = binding.textHome;
        // homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
+    }
+
+    private void setUpUserModel () {
+        String [] usernames = getResources().getStringArray(R.array.testusertxt);
+
+        for (int i = 0; i<usernames.length; i++) {
+            usertestmodels.add(new Usertestmodel(usernames[i]));
+
+        }
     }
 
     @Override
@@ -53,7 +71,7 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
         super.onDestroyView();
         binding = null;
     }
-    @Override
+    //@Override
     public void onListItemClick(int position) {
         // do nothing
     }

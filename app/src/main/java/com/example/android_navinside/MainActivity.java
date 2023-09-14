@@ -71,13 +71,6 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        RecyclerView recyclerView = findViewById(R.id.home_recycler_view);
-
-        setUpUserModel();
-
-        HomeAdapter adapter = new HomeAdapter(this,usertestmodels);
-        recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         /*
         ActivityMainBinding binding = DataBindingUtil.setContentView(this, R.layout.job_item);
         JobRepository jobRepository2 = new JobRepository("Carl");
@@ -85,12 +78,7 @@ public class MainActivity extends AppCompatActivity {
 
         ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-
 */
-
-
-
         BottomNavigationView navView = findViewById(R.id.nav_view);
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
