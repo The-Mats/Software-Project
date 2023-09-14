@@ -34,7 +34,7 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     @Override
     public void onBindViewHolder(@NonNull JobHolder holder, int position) {
         Job currentJob = jobs.get(position);
-        holder.textHome.setText(
+        holder.textViewJobName.setText(
                 String.format("Willkommen %s, hier sind deine aktuellen Jobs:","User.getUser().getName()")
         );
     }
@@ -53,11 +53,11 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     }
     // @todo Add remaining xml files to JobHolder
     class JobHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
-        private final TextView textHome;
+        private final TextView textViewJobName;
 
         public JobHolder(@NonNull View itemView) {
             super(itemView);
-            this.textHome = itemView.findViewById(R.id.nameOfTask);
+            this.textViewJobName = itemView.findViewById(R.id.nameOfTask);
             itemView.setOnClickListener(this);
         }
         @Override
