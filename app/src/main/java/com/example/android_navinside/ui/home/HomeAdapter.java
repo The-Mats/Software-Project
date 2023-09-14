@@ -20,6 +20,7 @@ import com.example.android_navinside.model.Job;
 public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
 
     private List<Job> jobs = new ArrayList<>();
+
     private final ListItemClickListener onClickListener;
 
     public HomeAdapter(ListItemClickListener onClickListener) {
@@ -28,20 +29,23 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     @NonNull
     @Override
     public JobHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        //Inflate the layout (Giving a look to the rows)
         View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.job_item, parent,false);
         return new JobHolder(itemView);
     }
     @Override
     public void onBindViewHolder(@NonNull JobHolder holder, int position) {
-        Job currentJob = jobs.get(position);
+        //assing values to the views we created in the layout file based on the position of the recycler view
+        //Job currentJob = jobs.get(position);
         holder.textViewJobName.setText(
-                String.format("Willkommen %s, hier sind deine aktuellen Jobs:","User.getUser().getName()")
+                String.format("test")
         );
     }
 
 
     @Override
     public int getItemCount() {
+        //how many items do you want to display on the recycler view
         return this.jobs.size();
     }
 
@@ -54,7 +58,7 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     // @todo Add remaining xml files to JobHolder
     class JobHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final TextView textViewJobName;
-
+    // grabbing the views from the job_item layout (the row design)
         public JobHolder(@NonNull View itemView) {
             super(itemView);
             this.textViewJobName = itemView.findViewById(R.id.nameOfTask);
