@@ -9,6 +9,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
@@ -27,7 +29,7 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        HomeViewModel homeViewModel = new HomeViewModel(this).get(HomeViewModel.class);
+        HomeViewModel homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
         binding = FragmentHomeBinding.inflate(inflater,container,false);
         View root = binding.getRoot();
 
@@ -41,8 +43,8 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
 
         binding.setUsername("Test");
 
-        final TextView textView = binding.textHome;
-        homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+       // final TextView textView = binding.textHome;
+       // homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
 
