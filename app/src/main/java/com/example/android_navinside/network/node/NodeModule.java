@@ -1,4 +1,4 @@
-package com.example.android_navinside.network.maintenanceObject;
+package com.example.android_navinside.network.node;
 
 import com.example.android_navinside.network.HttpClientSingleton;
 
@@ -14,7 +14,7 @@ import retrofit2.converter.moshi.MoshiConverterFactory;
 
 @Module
 @InstallIn(SingletonComponent.class)
-public class MaintenanceObjectModule {
+public class NodeModule {
 
     private final String BASE_URL_LOCALHOST = "http://localhost:8080";
     private final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
@@ -24,21 +24,22 @@ public class MaintenanceObjectModule {
      */
     private String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
 
-    public MaintenanceObjectModule() {
+    public NodeModule() {
     }
 
-    public MaintenanceObjectModule(String url) {
+    public NodeModule(String url) {
         this.USED_URL = url;
     }
 
+
     @Singleton
     @Provides
-    public MaintenanceObjectService provideMaintenanceObjectService() {
-        
+    public NodeService provideWaypointService() {
+
         return new Retrofit.Builder().baseUrl(USED_URL)
                 .client(HttpClientSingleton.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
                 .addConverterFactory(MoshiConverterFactory.create()).build()
-                .create(MaintenanceObjectService.class);
+                .create(NodeService.class);
     }
 }

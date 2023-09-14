@@ -7,12 +7,11 @@ import androidx.room.TypeConverters;
 import com.example.android_navinside.model.EdgeDao;
 import com.example.android_navinside.model.JobLogDao;
 import com.example.android_navinside.model.LocationDao;
-import com.example.android_navinside.model.MaintenanceObjectDao;
 import com.example.android_navinside.model.Node;
+import com.example.android_navinside.model.NodeDao;
 import com.example.android_navinside.model.TaskDao;
 import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.model.TaskNodeCrossRefDao;
-import com.example.android_navinside.model.WaypointDao;
 
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Job;
@@ -28,8 +27,7 @@ public abstract class MobileDatabase extends RoomDatabase{
     public abstract JobDao getJobDao();
     public abstract JobLogDao getJobLogDao();
     public abstract LocationDao getLocationDao();
-    public abstract MaintenanceObjectDao getMaintenanceObjectDao();
     public abstract TaskDao getTaskDao();
-    public abstract WaypointDao getWaypointDao();
+    public abstract NodeDao getNodeDao();
     public abstract TaskNodeCrossRefDao getTaskNodeCrossRefDao();
 }

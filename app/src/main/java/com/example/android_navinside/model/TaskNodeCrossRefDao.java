@@ -19,7 +19,7 @@ public interface TaskNodeCrossRefDao {
     Single<List<Node>> findAllMaintenanceObjectsByTaskId(Long taskId);
 
     @Query("SELECT B.* FROM tasknodecrossref A , task B WHERE A.taskId = B.id AND A.nodeId=:nodeId")
-    Single<List<Task>> findAllTasksByMaintenanceObjectId(Long nodeId);
+    Single<List<Task>> findAllTasksByNodeId(Long nodeId);
 
     @Query("SELECT B.* FROM tasknodecrossref A , node B WHERE A.nodeId = B.id AND A.taskId=:taskId AND NOT B.isMaintenanceObject")
     Single<List<Node>> findAllWaypointsByTaskId(Long taskId);

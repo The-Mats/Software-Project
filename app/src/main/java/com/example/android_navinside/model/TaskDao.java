@@ -26,6 +26,7 @@ public interface TaskDao {
     @Update
     Completable updateTask(Task task);
 
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTasks(List<Task> tasks);
 

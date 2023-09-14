@@ -17,10 +17,9 @@ import com.example.android_navinside.model.EdgeDao;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.JobLogDao;
 import com.example.android_navinside.model.LocationDao;
-import com.example.android_navinside.model.MaintenanceObjectDao;
+import com.example.android_navinside.model.NodeDao;
 import com.example.android_navinside.model.TaskDao;
 import com.example.android_navinside.model.TaskNodeCrossRefDao;
-import com.example.android_navinside.model.WaypointDao;
 
 @Module
 @InstallIn({SingletonComponent.class})
@@ -55,10 +54,6 @@ public class MobileDatabaseModule {
 
     @Singleton
     @Provides
-    public MaintenanceObjectDao provideMaintenanceObjectDao(MobileDatabase database) { return database.getMaintenanceObjectDao();}
-
-    @Singleton
-    @Provides
     public TaskDao provideTaskDao(MobileDatabase database) {return database.getTaskDao();}
 
     @Singleton
@@ -67,5 +62,5 @@ public class MobileDatabaseModule {
 
     @Singleton
     @Provides
-    public WaypointDao provideWaypointDao(MobileDatabase database) { return database.getWaypointDao(); }
+    public NodeDao provideNodeDao(MobileDatabase database) { return database.getNodeDao(); }
 }
