@@ -11,23 +11,27 @@
 
         <div class="container">
     <h1>Standorte</h1>
-    <table class="table table-striped table-hover">
+    <table class="table table-hover">
         <thead>
         <th class="arrow-column"></th>
         <th></th>
         </thead>
         <tbody>
         <th:block th:each="location : ${groupedLocations.keySet()}">
-            <tr th:id="${'group_elem_0_' + location.id}" class="location">
+            <tr th:id="${'a_' + location.id}" class="location">
                 <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
                 <td class="location" th:text="${location.name}"></td>
             </tr>
-
-                <tr th:id="${'group_elem_1_' + location.id}" class="grouped-maintenanceObject" th:each="groupedObject : ${groupedLocations.get(location).keySet()}" hidden>
-                    <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
-                    <td th:text="${groupedObject + ' ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
-                </tr>
-
+                <th:block th:each="groupedObject, iterStat : ${groupedLocations.get(location).keySet()}">
+                    <tr th:id="${'b_' + location.id}" class="grouped-maintenanceObject" hidden>
+                        <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+                        <td th:text="${groupedObject + ' - ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
+                    </tr>
+                    <tr th:id="${'c_' + location.id + '_' + iterStat.index}" class="maintenanceObject" th:each="object : ${groupedLocations.get(location).get(groupedObject)}" hidden>
+                        <td></td>
+                        <td th:text="${object.name + ' ' + object.id}"></td>
+                    </tr>
+                </th:block>
         </th:block>
         </tbody>
         </table>

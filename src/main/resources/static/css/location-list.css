@@ -17,3 +17,7 @@ table th:hover, table tr:hover {
 tr img {
     margin: auto;
 }
+
+tr.maintenanceObject {
+    background-color: white;
+}
