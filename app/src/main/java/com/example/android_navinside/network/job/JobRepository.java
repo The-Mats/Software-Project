@@ -26,7 +26,6 @@ public class JobRepository {
     private final JobService jobService;
     private final MobileDatabase mobileDatabase;
 
-
     @Inject
     public JobRepository(JobService jobService, MobileDatabase mobileDatabase) {
         this.jobService = jobService;
