@@ -102,4 +102,8 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
+    public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
+        //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
+        return (long)0;
+    }
 }
