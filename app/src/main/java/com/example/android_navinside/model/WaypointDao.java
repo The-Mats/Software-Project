@@ -15,22 +15,22 @@ import io.reactivex.rxjava3.core.Single;
 public interface WaypointDao {
     // Database operations for Waypoints
 
-    @Query("SELECT * FROM waypoint WHERE id=:id LIMIT 1 ")
-    Single<Waypoint> findOneWaypointById(Long id);
+    @Query("SELECT * FROM Node WHERE id=:id AND NOT isMaintenanceObject LIMIT 1 ")
+    Single<Node> findOneWaypointById(Long id);
 
-    @Query("SELECT * FROM waypoint")
-    Single<List<Waypoint>> findAllWaypoints();
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    Completable insertWaypoint(Waypoint waypoint);
+    @Query("SELECT * FROM Node WHERE NOT isMaintenanceObject")
+    Single<List<Node>> findAllWaypoints();
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    Completable insertWaypoints(List<Waypoint> waypoints);
+    Completable insertWaypoint(Node node);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    Completable insertWaypoints(List<Node> nodes);
 
     @Delete
-    Completable deleteOneWaypoint(Waypoint waypoint);
+    Completable deleteOneWaypoint(Node node);
 
     @Delete
-    Completable deleteAllWaypoints(List<Waypoint> waypoints);
+    Completable deleteAllWaypoints(List<Node> nodes);
     
 }

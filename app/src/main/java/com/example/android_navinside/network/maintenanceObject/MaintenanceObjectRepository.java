@@ -1,18 +1,12 @@
 package com.example.android_navinside.network.maintenanceObject;
 
-import com.example.android_navinside.model.MaintenanceObject;
-import com.example.android_navinside.network.waypoint.WaypointService;
+import com.example.android_navinside.model.Node;
 
 import java.util.Date;
 
 import javax.inject.Inject;
 
 import retrofit2.Call;
-import retrofit2.http.DELETE;
-import retrofit2.http.POST;
-import retrofit2.http.PUT;
-import retrofit2.http.Path;
-import retrofit2.http.Query;
 
 public class MaintenanceObjectRepository {
     private final MaintenanceObjectService maintenanceObjectService;
@@ -24,13 +18,13 @@ public class MaintenanceObjectRepository {
 
     }
     //network
-    Call<MaintenanceObject> createMaintenanceObject(MaintenanceObject maintenanceObject) {
-        return maintenanceObjectService.createMaintenanceObject(maintenanceObject);
+    Call<Node> createMaintenanceObject(Node node) {
+        return maintenanceObjectService.createMaintenanceObject(node);
     }
-    Call<MaintenanceObject> updateMaintenanceObject(long id, byte[] image, String name, Date lastComplete) {
+    Call<Node> updateMaintenanceObject(long id, byte[] image, String name, Date lastComplete) {
         return maintenanceObjectService.updateMaintenanceObject(id, image, name, lastComplete);
     }
-    Call<MaintenanceObject> deleteMaintenanceObject(long id) {
+    Call<Node> deleteMaintenanceObject(long id) {
         return maintenanceObjectService.deleteMaintenanceObject(id);
     }
 }
