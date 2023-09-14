@@ -21,7 +21,7 @@ public class Node {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
-
+    @JsonProperty(value = "isMaintenanceObject")
     private boolean isMaintenanceObject;
 
     @NotNull
