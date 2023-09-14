@@ -1,6 +1,7 @@
 package com.example.android_navinside.network.job;
 
 import com.example.android_navinside.model.Job;
+import com.example.android_navinside.network.interaction.JobWrapper;
 
 import java.util.Date;
 import java.util.List;
@@ -25,7 +26,7 @@ public class JobRepository {
 
     }
     //network
-   // Call<List<Job>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
-   // Call<Job> getJobById(long id) { return jobService.getJobById(id); }
-   // Call<Job> updateJob(long id, Date completed) { return jobService.updateJob(id, completed); }
+    public Call<List<Job>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
+    public Call<JobWrapper> getJobById(long id) { return jobService.getJobById(id); }
+    public Call<JobWrapper> updateJob(long id, JobWrapper jobwrapper) { return jobService.updateJob(id, jobwrapper);}
 }

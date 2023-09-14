@@ -1,9 +1,6 @@
 package com.example.android_navinside.network.maintenanceObject;
 
-import com.example.android_navinside.model.MaintenanceObject;
 import com.example.android_navinside.network.HttpClientSingleton;
-import com.example.android_navinside.network.auth.AuthInterceptor;
-import com.example.android_navinside.network.auth.AuthService;
 
 import javax.inject.Singleton;
 
@@ -11,7 +8,6 @@ import dagger.Module;
 import dagger.Provides;
 import dagger.hilt.InstallIn;
 import dagger.hilt.components.SingletonComponent;
-import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava3.RxJava3CallAdapterFactory;
 import retrofit2.converter.moshi.MoshiConverterFactory;

@@ -14,21 +14,21 @@ import io.reactivex.rxjava3.core.Single;
 public interface MaintenanceObjectDao {
     
     // Database operations for MantenanceObjects
-    @Query("SELECT * FROM maintenanceObject WHERE id=:id LIMIT 1 ")
-    Single<MaintenanceObject> findOneMaintenanceObjectById(Long id);
+    @Query("SELECT * FROM node WHERE id=:id AND isMaintenanceObject LIMIT 1 ")
+    Single<Node> findOneMaintenanceObjectById(Long id);
     
-    @Query("SELECT * FROM maintenanceObject")
-    Single<List<MaintenanceObject>> findAllMaintenanceObject();
-    
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    Completable insertMaintenanceObject(MaintenanceObject maintenanceObject);
+    @Query("SELECT * FROM node WHERE isMaintenanceObject")
+    Single<List<Node>> findAllMaintenanceObject();
     
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    Completable insertMaintenanceObjects(List<MaintenanceObject> maintenanceObjects);
+    Completable insertMaintenanceObject(Node node);
+    
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    Completable insertMaintenanceObjects(List<Node> nodes);
 
     @Delete
-    Completable deleteOneMaintenanceObject(MaintenanceObject maintenanceObject);
+    Completable deleteOneMaintenanceObject(Node node);
     
     @Delete
-    Completable deleteAllMaintenanceObjects(List<MaintenanceObject> maintenanceObjects);
+    Completable deleteAllMaintenanceObjects(List<Node> nodes);
 }

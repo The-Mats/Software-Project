@@ -1,6 +1,6 @@
 package com.example.android_navinside.network.waypoint;
 
-import com.example.android_navinside.model.Waypoint;
+import com.example.android_navinside.model.Node;
 
 import javax.inject.Inject;
 
@@ -16,8 +16,8 @@ public class WaypointRepository {
 
     }
     //network
-    Call<Waypoint> createWaypoint(Waypoint waypoint) { return waypointService.createWaypoint(waypoint); }
-    Call<Waypoint> updateWaypoint(long id, byte[] image, String name) { return waypointService.updateWaypoint(id, image, name); }
-    Call<Waypoint> deleteWaypoint(long id) { return waypointService.deleteWaypoint(id); }
+    Call<Node> createWaypoint(Node node) { return waypointService.createWaypoint(node); }
+    Call<Node> updateWaypoint(long id, byte[] image, String name) { return waypointService.updateWaypoint(id, image, name); }
+    Call<Node> deleteWaypoint(long id) { return waypointService.deleteWaypoint(id); }
 
 }
