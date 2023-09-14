@@ -21,7 +21,9 @@ import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
+import dagger.hilt.android.AndroidEntryPoint;
 
+@AndroidEntryPoint
 public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener {
 
     /*
@@ -30,15 +32,20 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
      */
     private FragmentHomeBinding binding;
 
-    private RecyclerView recyclerView;
+
     private HomeAdapter homeAdapter;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        View root = inflater.inflate(R.layout.fragment_home, container, false);
+        HomeViewModel homeViewModel = new HomeViewModel(this).get(HomeViewModel.class);
+        binding = FragmentHomeBinding.inflate(inflater,container,false);
+        View root = binding.getRoot();
 
-        recyclerView = root.findViewById(R.id.home_recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        RecyclerView recyclerView = binding.homeRecyclerView;
+        recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
+        recyclerView.setHasFixedSize(true);
+
+        HomeAdapter adapter = new HomeAdapter(this);
         recyclerView.setAdapter(homeAdapter);
 
         return root;
