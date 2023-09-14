@@ -75,6 +75,7 @@ public class Node {
         this.location = location;
         this.isMaintenanceObject = true;
     }
+
     protected Node() {}
 
     public static Node createWaypoint(String name, Task task){
@@ -84,5 +85,6 @@ public class Node {
     public static Node createMaintenanceObject(String name, Location location){
         return new Node(name,location);
     }
+
 
 }

@@ -4,10 +4,13 @@ import de.navinside.model.Job;
 import de.navinside.model.Node;
 import de.navinside.model.Task;
 import de.navinside.repository.JobRepository;
+import de.navinside.repository.NodeRepository;
+import de.navinside.repository.TaskRepository;
 import de.navinside.restController.pojo.JobWrapper;
 import de.navinside.restController.pojo.TaskNodeCrossRef;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -15,23 +18,19 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@RequestMapping("/api/jobs")
 public class JobRestController {
     @Autowired
     JobRepository jobRepository;
 
-    @GetMapping("/api/job/{userId}")
-    public List<Job> getJobsByUser(@PathVariable long userId) {
-        return jobRepository.findByAssignedId(userId);
-    }
 
-
-    @PutMapping("/api/jobs/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Void> updateJob(@PathVariable long id, @RequestBody JobWrapper jobWrapper){
         System.out.println(jobWrapper.getJob().getTask().getName());
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/api/jobs/{id}")
+    @GetMapping("/{id}")
     public JobWrapper getJob(@PathVariable long id) {
         Optional<Job> oJob = jobRepository.findById(id);
         if (oJob.isPresent()) {
@@ -47,6 +46,4 @@ public class JobRestController {
         }
         return null;
     }
-
-
 }

@@ -67,6 +67,10 @@ public class Task {
         this.nodes = maintenanceObjects;
     }
 
+    public void addNode(Node node) {
+        nodes.add(node);
+    }
+
     @JsonIgnore
     public List<Node> getMaintenanceObjects() {
         List<Node> maintenanceObjects = new ArrayList<>();

@@ -21,3 +21,4 @@ public class AuthRestController {
         return new ResponseEntity<>(new LoggedInUser(3, "Cooler Mann", "1w43"), new HttpHeaders(), HttpStatus.OK);
     }
 }
+//401 zurücksenden
