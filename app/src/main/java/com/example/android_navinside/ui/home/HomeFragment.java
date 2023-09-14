@@ -38,7 +38,7 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
         recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
         recyclerView.setHasFixedSize(true);
 
-        HomeAdapter adapter = new HomeAdapter(this);
+        //HomeAdapter adapter = new HomeAdapter(this);
         recyclerView.setAdapter(homeAdapter);
 
         binding.setUsername("Test");

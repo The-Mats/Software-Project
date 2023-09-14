@@ -7,6 +7,8 @@ import android.util.Log;
 import com.example.android_navinside.model.Waypoint;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.job.JobRepository;
+import com.example.android_navinside.ui.home.HomeAdapter;
+import com.example.android_navinside.ui.home.Usertestmodel;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.Location;
@@ -18,10 +20,13 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.room.Insert;
 import com.example.android_navinside.databinding.ActivityMainBinding;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
+import java.util.ArrayList;
 import java.util.Date;
 //Database test imports
 import com.example.android_navinside.persistence.MobileDatabase;
@@ -54,16 +59,25 @@ public class MainActivity extends AppCompatActivity {
 
     private NavController navController;
 
+    ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
+
     @Inject
     MobileDatabase database;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        String jobName = "Hello";
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        RecyclerView recyclerView = findViewById(R.id.home_recycler_view);
+
+        setUpUserModel();
+
+        HomeAdapter adapter = new HomeAdapter(this,usertestmodels);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         /*
         ActivityMainBinding binding = DataBindingUtil.setContentView(this, R.layout.job_item);
         JobRepository jobRepository2 = new JobRepository("Carl");
@@ -74,6 +88,8 @@ public class MainActivity extends AppCompatActivity {
 
 
 */
+
+
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
         // Passing each menu ID as a set of Ids because each
@@ -136,6 +152,16 @@ public class MainActivity extends AppCompatActivity {
             throw new RuntimeException(e);
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+
+    private void setUpUserModel () {
+        String [] usernames = getResources().getStringArray(R.array.testusertxt);
+
+        for (int i = 0; i<usernames.length; i++) {
+            usertestmodels.add(new Usertestmodel(usernames[i]));
+
         }
     }
 
