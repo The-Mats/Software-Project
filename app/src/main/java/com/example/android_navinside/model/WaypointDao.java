@@ -18,6 +18,9 @@ public interface WaypointDao {
     @Query("SELECT * FROM Node WHERE id=:id AND NOT isMaintenanceObject LIMIT 1 ")
     Single<Node> findOneWaypointById(Long id);
 
+    @Query("SELECT * FROM Node WHERE id=:id LIMIT 1 ")
+    Single<Node> findOneNodeById(Long id);
+
     @Query("SELECT * FROM Node WHERE NOT isMaintenanceObject")
     Single<List<Node>> findAllWaypoints();
 
