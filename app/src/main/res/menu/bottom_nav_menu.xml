@@ -19,5 +19,9 @@
         android:id="@+id/navigation_login"
         android:icon="@drawable/ic_launcher_foreground"
         android:title="Login" />
+    <item
+        android:id="@+id/navigation_camera"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:title="Camera" />
 
 </menu>
