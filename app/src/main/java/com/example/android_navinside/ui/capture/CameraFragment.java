@@ -3,15 +3,14 @@ package com.example.android_navinside.ui.capture;
 import java.text.SimpleDateFormat;
 
 import android.content.pm.PackageManager;
-import android.widget.ArrayAdapter;
-import android.widget.AdapterView;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
-import androidx.camera.core.Camera;
+
 import androidx.camera.view.PreviewView;
 
 import androidx.annotation.NonNull;
@@ -25,7 +24,7 @@ import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
-import androidx.lifecycle.ViewModelProvider;
+
 
 import android.Manifest;
 import com.example.android_navinside.R;
@@ -45,7 +44,7 @@ public class CameraFragment extends Fragment {
     private PreviewView previewView;
     private ImageCapture imageCapture;
     private File outputDirectory;
-    private static final int CAMERA_PERMISSION_CODE = 101;
+    private static final int CAMERA_PERMISSION_CODE = 100;
     private Executor cameraExecutor = Executors.newSingleThreadExecutor();
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.preview, container, false);
@@ -125,14 +124,22 @@ public class CameraFragment extends Fragment {
                 outputOptions, cameraExecutor, new ImageCapture.OnImageSavedCallback() {
                     @Override
                     public void onImageSaved(ImageCapture.OutputFileResults outputFileResults) {
-                        // Handle the saved image URI, e.g., display it or save it to your database
-                        Toast.makeText(requireContext(),"Photo saved", Toast.LENGTH_SHORT).show();
+                        requireActivity().runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(requireContext(), "Photo saved", Toast.LENGTH_SHORT).show();
+                            }
+                        });
                     }
 
                     @Override
                     public void onError(@NonNull ImageCaptureException exception) {
-                        // Handle capture error
-                        Toast.makeText(requireContext(),"Capture failed: " + exception.getMessage(),Toast.LENGTH_SHORT).show();
+                        requireActivity().runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(requireContext(), "Capture failed: " + exception.getMessage(), Toast.LENGTH_SHORT).show();
+                            }
+                        });
                     }
                 });
     }
@@ -159,17 +166,4 @@ public class CameraFragment extends Fragment {
             }
         }
     }
-    /*
-        void bindPreview(@NonNull ProcessCameraProvider cameraProvider){
-        Preview preview = new Preview.Builder().build();
-
-        CameraSelector cameraSelector = new CameraSelector.Builder()
-                .requireLensFacing(CameraSelector.LENS_FACING_BACK)
-                .build();
-
-        preview.setSurfaceProvider(previewView.getSurfaceProvider());
-
-        Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview);
-    }
-*/
 }
