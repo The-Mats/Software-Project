@@ -37,6 +37,4 @@ public interface JobLogDao{
 
         @Delete
         Completable deleteAllJobLogs(List<JobLog> jobLogs);
-
-
 }
