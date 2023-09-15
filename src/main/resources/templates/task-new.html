@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>NavInside</title>
+    <link rel="stylesheet" href="../static/css/location-list.css">
 </head>
 <body>
 <th:block th:fragment="content">
@@ -25,8 +26,19 @@
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" value="Erstellen"/>
             </div>
+            <table class="table maintenanceObjects-table" hidden>
+                <thead>
+                    <th class="arrow-column"></th>
+                    <th>Wartungsobjekt</th>
+                    <th>Ausgewählt</th>
+                </thead>
+                <tbody id="maintenanceObjects">
+
+                </tbody>
+            </table>
         </form>
     </div>
+    <script th:src="@{/js/task-new.js}"></script>
 </th:block>
 </body>
 </html>

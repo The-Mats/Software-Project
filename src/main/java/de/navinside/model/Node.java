@@ -60,8 +60,6 @@ public class Node {
     @JsonIgnore // Joblogs über Tasks erhalten
     private List<JobLog> jobLogs;
 
-
-
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     // Constructor logic
     private Node(String name){

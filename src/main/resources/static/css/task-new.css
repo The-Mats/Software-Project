@@ -1,3 +1,11 @@
 .container {
     text-align: center;
 }
+
+th.arrow-column, tr.arrow-column {
+    width: 35px;
+}
+
+table {
+    text-align: left;
+}
