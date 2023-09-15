@@ -62,7 +62,7 @@
 
                 <!-- TextView f端r die Beschreibung -->
                 <TextView
-                    android:id="@+id/description_waypoint"
+                    android:id="@+id/descriptionEdge"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="16dp"
@@ -83,7 +83,7 @@
             app:cardElevation="8dp">
 
             <ImageView
-                android:id="@+id/picture_waypoint"
+                android:id="@+id/picture_edge"
                 android:layout_width="350dp"
                 android:layout_height="299dp"
                 android:layout_gravity="center"

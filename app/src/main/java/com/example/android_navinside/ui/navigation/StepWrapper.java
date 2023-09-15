@@ -93,6 +93,7 @@ public class StepWrapper {
     public String provideName() {
         return nodeAsCurrent.getName();
     }
+    public String provideTaskName() {return task.getName();}
 
     public boolean isCurrentNodeWaypoint() {
         return !nodeAsCurrent.getMaintenanceObject();

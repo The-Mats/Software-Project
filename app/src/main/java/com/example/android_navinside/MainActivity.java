@@ -116,6 +116,7 @@ public class MainActivity extends AppCompatActivity {
 
                 database.runInTransaction(transaction);
                 Completable c00 = database.getLocationDao().insertLocation(loc);
+                Completable c01 = database.getJobDao().insertJob(job);
                 /*
                 c00.subscribe(
                         () -> {

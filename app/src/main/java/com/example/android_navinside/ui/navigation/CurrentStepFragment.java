@@ -47,7 +47,7 @@ public class CurrentStepFragment extends Fragment{
 
         navigationViewModel = new ViewModelProvider(getActivity()).get(NavigationViewModel.class);
 
-        //navigationViewModel.setStartStep();
+        navigationViewModel.setStartStep();
 
 
         return root;
@@ -56,11 +56,6 @@ public class CurrentStepFragment extends Fragment{
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        buildMaintenanceObjectView();
-
-        Log.d("CurrentStepFragment", "Ich wurde kreiert");
-
-
 
 
         // TODO Button Logik implementieren
@@ -73,8 +68,6 @@ public class CurrentStepFragment extends Fragment{
             @Override
             public void onClick(View view) {
                 navigationViewModel.nextStep();
-                Log.d("CurrentStepFragment", "buttonnextw");
-                buildEdgeView();
             }
         });
 
@@ -82,8 +75,6 @@ public class CurrentStepFragment extends Fragment{
             @Override
             public void onClick(View view) {
                 navigationViewModel.previousStep();
-                Log.d("CurrentStepFragment", "buttonprevw");
-                buildMaintenanceObjectView();
             }
         });
 
@@ -99,7 +90,7 @@ public class CurrentStepFragment extends Fragment{
         binding.maintenanceObjectView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                navigationViewModel.setMaintenanceConfirmed();
             }
         });
 
@@ -113,19 +104,14 @@ public class CurrentStepFragment extends Fragment{
         binding.maintenanceObjectView.ButtonNextm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Log.d("CurrentStepFragment", "buttonnextm");
-                //navigationViewModel.nextStep();
-                buildEdgeView();
+                navigationViewModel.nextStep();
             }
         });
 
         binding.maintenanceObjectView.ButtonPreviousm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Log.d("CurrentStepFragment", "buttonprevm");
-                //navigationViewModel.nextStep();
-                buildWaypointView();
-
+                navigationViewModel.nextStep();
             }
         });
 
@@ -141,20 +127,14 @@ public class CurrentStepFragment extends Fragment{
         binding.edgeView.ButtonNexte.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //navigationViewModel.nextStep();
-                Log.d("CurrentStepFragment", "buttonnexte");
-                //navigationViewModel.nextStep();
-                buildMaintenanceObjectView();
+                navigationViewModel.nextStep();
             }
         });
 
         binding.edgeView.ButtonPreviouse.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //navigationViewModel.previousStep();
-                Log.d("CurrentStepFragment", "buttonpreve");
-                buildWaypointView();
-
+                navigationViewModel.previousStep();
             }
         });
 
@@ -199,67 +179,44 @@ public class CurrentStepFragment extends Fragment{
         binding.maintenanceObjectView.getRoot().setEnabled(false);
         binding.edgeView.getRoot().setVisibility(View.GONE);
         binding.edgeView.getRoot().setEnabled(false);
+        //build
+        binding.waypointView.descriptionWaypoint.setText(navigationViewModel.getDescription());
+        binding.waypointView.pictureWaypoint.setImageBitmap(navigationViewModel.getPicture());
+        binding.waypointView.nameOfJob.setText(navigationViewModel.getTaskName());
         binding.waypointView.getRoot().setVisibility(View.VISIBLE);
         binding.waypointView.getRoot().setEnabled(true);
 
     }
-
+    private void buildEdgeView() {
+        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
+        binding.maintenanceObjectView.getRoot().setEnabled(false);
+        binding.waypointView.getRoot().setVisibility(View.GONE);
+        binding.waypointView.getRoot().setEnabled(false);
+        //build
+        binding.edgeView.descriptionEdge.setText(navigationViewModel.getDescription());
+        binding.edgeView.pictureEdge.setImageBitmap(navigationViewModel.getPicture());
+        binding.edgeView.nameOfJob.setText(navigationViewModel.getTaskName());
+        binding.edgeView.getRoot().setVisibility(View.VISIBLE);
+        binding.edgeView.getRoot().setEnabled(true);
+    }
     private void buildMaintenanceObjectView() {
         Log.d("CurrentStepFragment", "buildmain");
         binding.waypointView.getRoot().setVisibility(View.GONE);
         binding.waypointView.getRoot().setEnabled(false);
         binding.edgeView.getRoot().setVisibility(View.GONE);
         binding.edgeView.getRoot().setEnabled(false);
+        //build
+        binding.maintenanceObjectView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
+        binding.maintenanceObjectView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
+        binding.maintenanceObjectView.nameOfJob.setText(navigationViewModel.getTaskName());
+        binding.maintenanceObjectView.nameOfObject.setText(navigationViewModel.getName());
         binding.maintenanceObjectView.getRoot().setVisibility(View.VISIBLE);
         binding.maintenanceObjectView.getRoot().setEnabled(true);
-
-
-        //mainObView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
-        //mainObView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
-        //// TODO Name der id im binding ist etwas irreführend
-        //mainObView.nameOfJob.setText(navigationViewModel.getName());
-
-        // TODO Datum speichern im Joblog
     }
-
-    private void buildEdgeView(){
-        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
-        binding.maintenanceObjectView.getRoot().setEnabled(false);
-        binding.waypointView.getRoot().setVisibility(View.GONE);
-        binding.waypointView.getRoot().setEnabled(false);
-        binding.edgeView.getRoot().setVisibility(View.VISIBLE);
-        binding.edgeView.getRoot().setEnabled(true);
-    }
-
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
     }
-
-
-/*    public void buttonClicked(View view) {
-        R.id.Button_nextw
-        switch (view.getId()) {
-            case R.id.Butto
-        }
-    }*/
-/*    @Override
-    public void onClick(View v) {
-
-        final int vId = v.getId();
-
-        switch (vId) {
-
-            case R.id.Button_nextw:
-
-                break;
-
-            default:
-                break;
-        }
-
-
-    }*/
 
 }

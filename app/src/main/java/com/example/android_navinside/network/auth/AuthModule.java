@@ -15,6 +15,7 @@ import okhttp3.Request;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava3.RxJava3CallAdapterFactory;
 import retrofit2.converter.moshi.MoshiConverterFactory;
+import retrofit2.http.Headers;
 
 @Module
 @InstallIn(SingletonComponent.class)
@@ -22,11 +23,13 @@ public class AuthModule {
 
     private final String BASE_URL_LOCALHOST = "http://localhost:8080";
     private final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
+
+    private final String SERVER_URL = "http://134.245.1.240:1500";
     // Necessary for the mocking:
     /**
      * Set the currently used URL.
      */
-    private String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
+    private String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR ;
 
     public AuthModule() {
     }
@@ -38,6 +41,7 @@ public class AuthModule {
     @Singleton
     @Provides
     public AuthService provideAuthService() {
+
 
         return new Retrofit.Builder().baseUrl(USED_URL)
                 .client(HttpClientSingleton.getOkHttpClient())

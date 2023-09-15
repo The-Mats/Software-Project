@@ -56,25 +56,26 @@ public class NavigationViewModel extends ViewModel {
     
    @SuppressLint("CheckResult")
     public void setStartStep() {
-        /*this.currentJobObj = jobRepository.findJobByIdFromDatabase(currentJob.getValue()).blockingGet();
+        //this.currentJobObj = jobRepository.findJobByIdFromDatabase(currentJob.getValue()).blockingGet();
+        currentJob.setValue(2L);
+        this.currentJobObj = jobRepository.findJobByIdFromDatabase(2L).
         stepWrapper.setTask(currentJobObj.getTaskId());
         stepWrapper.setJob(currentJobObj.getId());
         currentStep.setValue(stepWrapper.provideNodeId());
-        nodeFlag = true;*/
-       currentStep.setValue((long)1);
+        nodeFlag = true;
     }
 
     //TODO nullpointer bei start und Endpunkt vermeiden!!!
     public void nextStep() {
-        //nodeFlag = !nodeFlag;
-        //currentStep.setValue(stepWrapper.nextStep());
+        nodeFlag = !nodeFlag;
+        currentStep.setValue(stepWrapper.nextStep());
         currentStep.setValue((long)2);
     }
 
     public void previousStep() {
-        //nodeFlag = !nodeFlag;
-        //currentStep.setValue(stepWrapper.previousStep());
-        currentStep.setValue((long)3);
+        nodeFlag = !nodeFlag;
+        currentStep.setValue(stepWrapper.previousStep());
+
     }
 
     public Bitmap getPicture() {
@@ -87,8 +88,12 @@ public class NavigationViewModel extends ViewModel {
     public String getName() {
         return stepWrapper.provideName();
     }
+    public String getTaskName() {
+        return stepWrapper.provideTaskName();
+    }
 
-    public void setMaintenanceObjectDate() {
+
+    public void setMaintenanceConfirmed() {
         stepWrapper.setMaintenanceObjectDate();
     }
 

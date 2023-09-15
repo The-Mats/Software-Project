@@ -9,7 +9,7 @@ import retrofit2.http.Query;
 
 public interface AuthService {
     @POST("/api/login")
-    Call<LoggedInUser> login(@Query("username") String username,@Query("password") String password);
+    Call<LoggedInUser> login(@Query("username") String username, @Query("password") String password);
 
     
     // TODO: bei Logout alle Daten löschen
