@@ -58,6 +58,7 @@ public class NavigationViewModel extends ViewModel {
     public void setStartStep() {
         this.currentJobObj = jobRepository.findJobByIdFromDatabase(currentJob.getValue()).blockingGet();
         stepWrapper.setTask(currentJobObj.getTaskId());
+        stepWrapper.setJob(currentJobObj.getId());
         currentStep.setValue(stepWrapper.provideNodeId());
         nodeFlag = true;
     }
