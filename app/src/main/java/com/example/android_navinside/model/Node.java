@@ -25,7 +25,7 @@ public class Node implements Serializable {
 
     private boolean isMaintenanceObject = false;
 
-    private boolean isNew = false;
+    private boolean isNewNode = false;
 
     private String description;
 
@@ -122,7 +122,25 @@ public class Node implements Serializable {
         return isMaintenanceObject;
     }
 
+    public boolean isNewNode() {
+        return isNewNode;
+    }
+
+    public void setNewNode(boolean newNode) {
+        isNewNode = newNode;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     public void setMaintenanceObject(Boolean maintenanceObject) {
         isMaintenanceObject = maintenanceObject;
+
+
     }
 }
