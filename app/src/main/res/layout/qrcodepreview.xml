@@ -24,22 +24,20 @@
 
         </androidx.camera.view.PreviewView>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|center"
-            android:layout_marginBottom="100dp">
+        <!-- RelativeLayout to overlay the TextView on top of the PreviewView -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-            <Button
-                android:id="@+id/qrcodepreview_scanQr"
-                android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/qrCodeTextView"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Scan for Qr-code"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                android:layout_centerInParent="true"
+                android:text=""
+                android:textColor="#F44336"
+                android:textSize="48sp" />
+        </RelativeLayout>
 
     </FrameLayout>
 
