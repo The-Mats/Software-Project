@@ -4,10 +4,14 @@ import java.text.SimpleDateFormat;
 
 import android.content.pm.PackageManager;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 
@@ -24,6 +28,7 @@ import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
+import androidx.navigation.Navigation;
 
 
 import android.Manifest;
@@ -43,14 +48,17 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class CameraFragment extends Fragment {
     private PreviewView previewView;
     private ImageCapture imageCapture;
+    private ImageView photoImageView;
     private File outputDirectory;
+
     private static final int CAMERA_PERMISSION_CODE = 100;
     private Executor cameraExecutor = Executors.newSingleThreadExecutor();
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.preview, container, false);
-        previewView = root.findViewById(R.id.previewView);
 
+        previewView = root.findViewById(R.id.previewView);
         outputDirectory = getOutputDirectory();
+        photoImageView = root.findViewById(R.id.photoImageView);
 
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             // Permission not granted, request it from the user
@@ -60,13 +68,21 @@ public class CameraFragment extends Fragment {
             startCamera();
         }
         root.findViewById(R.id.captureButton).setOnClickListener(new View.OnClickListener() {
-
             @Override
             public void onClick(View v) {
                 takePhoto();
             }
         });
 
+        // Button OnClickListener to add picture to object
+       root.findViewById(R.id.addToObjButton).setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v){
+
+                Toast.makeText(requireContext(), "Das Bild wurde hinzugefügt", Toast.LENGTH_SHORT).show();
+                Navigation.findNavController(v).navigateUp();
+            }
+        });
         return root;
     }
     public void  onViewCreated(@NonNull View view, @Nullable Bundle savedInsanceState){
@@ -128,6 +144,22 @@ public class CameraFragment extends Fragment {
                             @Override
                             public void run() {
                                 Toast.makeText(requireContext(), "Photo saved", Toast.LENGTH_SHORT).show();
+
+                                // After capturing the photo successfully
+                                Button captureButton = requireView().findViewById(R.id.captureButton);
+                                captureButton.setVisibility(View.INVISIBLE);
+
+                                // Make the camera invisible
+                                previewView.setVisibility(View.INVISIBLE);
+                                // Display the photo (assuming you have an ImageView with id imageView)
+                                photoImageView.findViewById(R.id.photoImageView);
+                                photoImageView.setVisibility(View.VISIBLE);
+                                Bitmap bitmap = BitmapFactory.decodeFile(photoFile.getAbsolutePath());
+                                photoImageView.setImageBitmap(bitmap);
+
+                                // Show the addToObjButton
+                                Button addToObjButton = requireView().findViewById(R.id.addToObjButton);
+                                addToObjButton.setVisibility(View.VISIBLE);
                             }
                         });
                     }

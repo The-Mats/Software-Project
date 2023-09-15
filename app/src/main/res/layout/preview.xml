@@ -7,11 +7,18 @@
     tools:context=".MainActivity">
 
     <!-- PreviewView for displaying camera preview -->
+
     <FrameLayout
 
         android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/photoImageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"/>
 
         <androidx.camera.view.PreviewView
             android:id="@+id/previewView"
@@ -29,6 +36,18 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|center"
             android:layout_marginBottom="100dp">
+
+            <Button
+                android:id="@+id/addToObjButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Objekt hinzufügen"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:visibility="gone"/>
 
             <Button
                 android:id="@+id/captureButton"

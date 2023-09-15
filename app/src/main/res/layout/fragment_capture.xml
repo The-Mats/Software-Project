@@ -11,7 +11,7 @@
     android:background="#4CAF50"
     android:orientation="vertical"
     android:padding="16dp"
-    android:id="@+id/linearLayout_mainlayout"
+    android:id="@+id/fragment_capture_view"
     tools:context="com.example.android_navinside.ui.capture.CaptureFragment">
 
     <FrameLayout
