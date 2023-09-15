@@ -23,8 +23,11 @@ public class JobLog implements Serializable {
 
     @PrimaryKey
     private Long id;
+
     private Date completed;
+
     private Long maintenanceObjectId;
+
     private Long jobId;
 
     public JobLog(){}

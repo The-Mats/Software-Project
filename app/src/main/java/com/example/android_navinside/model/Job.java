@@ -29,6 +29,7 @@ public class Job implements Serializable{
     //private Long assignedByManagerId;
 
     //Task which has the information's about the job.
+
     private Long taskId;
 
     private boolean needsSyncUpdate = false;

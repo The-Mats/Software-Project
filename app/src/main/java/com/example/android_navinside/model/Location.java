@@ -16,6 +16,7 @@ public class Location implements Serializable {
     @PrimaryKey
     private Long id;
     private String address;
+
     private String name;
     //private Long createdById;
 

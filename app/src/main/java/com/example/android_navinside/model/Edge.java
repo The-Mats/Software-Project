@@ -1,5 +1,6 @@
 package com.example.android_navinside.model;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
@@ -24,10 +25,14 @@ public class Edge implements Serializable {
 
     @PrimaryKey(autoGenerate = true)
     private Long id;
+
     private String description;
     private byte[] image;
+
     private Long taskId;
+
     private Long fromNodeId;
+
     private Long toNodeId;
 
     public Edge(){

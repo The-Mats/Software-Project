@@ -1,7 +1,6 @@
 package com.example.android_navinside;
 
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.util.Log;
 
@@ -11,18 +10,15 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Job;
-import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.Task;
-import com.example.android_navinside.persistence.Converter;
 import com.example.android_navinside.persistence.MobileDatabase;
 
 
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -31,19 +27,19 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.inject.Inject;
-
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Single;
 
 
 @RunWith(AndroidJUnit4.class)
-public class DatenbankInsertTest {
+public class DatenbankTests {
 
 
     private MobileDatabase database;
     private Node waypoint1;
     private Node waypoint10;
+
+    private Node waypoint11;
 
     private Node maintenanceObject1;
 
@@ -62,7 +58,11 @@ public class DatenbankInsertTest {
         Date date = new Date();
 
         Location location = new Location(1L,"Lms8,24106,Kiel","Cau");
+        // Nicht hinzugefügte waypoints
         this.waypoint10 = Node.createWaypoint(20L,"name",img);
+        this.waypoint11 = Node.createWaypoint(21L,"name",img);
+
+        //Hinzugefügte Waypoints
         this.waypoint1 = Node.createWaypoint(1L,"Eingang",img);
         Node waypoint2 = Node.createWaypoint(2L,"Flur1",img);
         Node waypoint3 = Node.createWaypoint(3L,"Flur2",img);
@@ -82,7 +82,7 @@ public class DatenbankInsertTest {
         nodes.add(maintenanceObject2);
         nodes.add(maintenanceObject3);
         nodes.add(maintenanceObject4);
-
+        // zusammenhängende Routenführung
         Task task = new Task(1L,date,"FeuerLöscher und FeuerMelder Warten",1L,1L);
         Job job = new Job(1L,date,1L);
 
@@ -107,11 +107,13 @@ public class DatenbankInsertTest {
         edges.add(edge8);
         edges.add(edge9);
 
-
+        // inserts werden in einer anderen klasse getestet
         Completable c0 = database.getLocationDao().insertLocation(location);
         Completable c1 = database.getNodeDao().insertNodes(nodes);
         Completable c2 = database.getNodeDao().insertNode(waypoint5);
         Completable c3 = database.getNodeDao().insertNode(maintenanceObject5);
+
+
         Completable c4 = database.getTaskDao().insertTask(task);
         Completable c5 = database.getJobDao().insertJob(job);
 
@@ -149,20 +151,7 @@ public class DatenbankInsertTest {
         );
     }
 
-    @Test
-    public void insertNode() throws IOException{
-        Completable c = database.getNodeDao().insertNode(this.waypoint10);
 
-        c.subscribe(
-                () -> {
-
-                },
-                throwable -> {
-                    Assert.fail("Fehler beim hinzufügen einer Node"+ throwable.getMessage());
-                }
-        );
-
-    }
 
 
     //Schlägt noch nicht fehl ...

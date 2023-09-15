@@ -92,11 +92,11 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(binding.navView, navController);
 
         // Test code
-        //ExecutorService executor = Executors.newSingleThreadExecutor();
-        //executor.execute(()-> {
-        //            database.clearAllTables();
-        //        });
-        //executor.shutdown();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        executor.execute(()-> {
+                   database.clearAllTables();
+               });
+        executor.shutdown();
         Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
         JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
         JobInserter inserter = new JobInserter(database);
