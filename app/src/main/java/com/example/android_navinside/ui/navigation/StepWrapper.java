@@ -1,15 +1,18 @@
 package com.example.android_navinside.ui.navigation;
 
 import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.Task;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeRepository;
 
-import java.security.Timestamp;
-import java.sql.Date;
 
+import java.util.Date;
+import java.sql.Timestamp;
 import javax.inject.Inject;
+
+import io.reactivex.rxjava3.schedulers.Schedulers;
 
 
 public class StepWrapper {
@@ -25,6 +28,7 @@ public class StepWrapper {
 
     private JobRepository jobRepository;
     private NodeRepository nodeRepository;
+    private Long jobId;
 
     @Inject
     public StepWrapper(JobRepository jobRepository, NodeRepository nodeRepository) {
@@ -39,6 +43,7 @@ public class StepWrapper {
         // TODO Find ONE Edge By FromNodeID and taskId
         this.nextEdge = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
     }
+    public void setJob(Long jobId) { this.jobId = jobId; }
 
     public Long nextStep() {
         if (isNode) {
@@ -106,9 +111,22 @@ public class StepWrapper {
     }
 
     public void setMaintenanceObjectDate() {
-        //try {
-        //    Date date = Timestamp
-        //    this.nodeAsCurrent.setLastCompleted();
-        //}
+        try {
+            Timestamp ts = new Timestamp(System.currentTimeMillis());
+            Date date    = ts;
+            this.nodeAsCurrent.setLastCompleted(date);
+            nodeRepository.UpdateNodeInDatabase(nodeAsCurrent, task.getId()).
+                subscribeOn(Schedulers.io()).
+                subscribe();
+            JobLog jobLog = jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), jobId).blockingGet();
+            jobLog.setCompleted(date);
+            jobRepository.Upda(nodeAsCurrent, task.getId()).
+                    subscribeOn(Schedulers.io()).
+                    subscribe();
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException(e);
+        }
     }
+
+
 }
