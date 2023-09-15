@@ -1,30 +1,20 @@
 package com.example.android_navinside.persistence;
 
-import androidx.annotation.NonNull;
-import androidx.room.ProvidedTypeConverter;
 import androidx.room.TypeConverter;
 
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Location;
-import com.example.android_navinside.model.MaintenanceObject;
-import com.example.android_navinside.model.TaskMaintenanceObjectCrossRef;
-import com.example.android_navinside.model.Waypoint;
+import com.example.android_navinside.model.Node;
+import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.squareup.moshi.JsonAdapter;
 import com.squareup.moshi.Moshi;
-import com.squareup.moshi.Types;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Date;
 
-import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.JobLog;
-import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Task;
-import com.example.android_navinside.model.Waypoint;
-import com.example.android_navinside.model.MaintenanceObject;
 
 
 public class Converter {
@@ -33,10 +23,9 @@ public class Converter {
     JsonAdapter<Job> jsonJobAdapter = new Moshi.Builder().build().adapter(Job.class);
     JsonAdapter<JobLog> jsonJobLogAdapter = new Moshi.Builder().build().adapter(JobLog.class);
     JsonAdapter<Location> jsonLocationAdapter = new Moshi.Builder().build().adapter(Location.class);
-    JsonAdapter<MaintenanceObject> jsonMaintenanceObjectAdapter = new Moshi.Builder().build().adapter(MaintenanceObject.class);
+    JsonAdapter<Node> jsonNodeAdapter = new Moshi.Builder().build().adapter(Node.class);
     JsonAdapter<Task> jsonTaskAdapter = new Moshi.Builder().build().adapter(Task.class);
-    JsonAdapter<Waypoint> jsonWaypointAdapter = new Moshi.Builder().build().adapter(Waypoint.class);
-    JsonAdapter<TaskMaintenanceObjectCrossRef> jsonTaskMaintenanceObjectCrossRefAdapter = new Moshi.Builder().build().adapter(TaskMaintenanceObjectCrossRef.class);
+    JsonAdapter<TaskNodeCrossRef> jsonTaskMaintenanceObjectCrossRefAdapter = new Moshi.Builder().build().adapter(TaskNodeCrossRef.class);
 
 
     @TypeConverter
@@ -85,18 +74,18 @@ public class Converter {
     }
 
     @TypeConverter
-    public String maintenanceObjectToJsonString(MaintenanceObject maintenanceObject){
-        return jsonMaintenanceObjectAdapter.toJson(maintenanceObject);
+    public String nodeToJsonString(Node node){
+        return jsonNodeAdapter.toJson(node);
     }
 
     @TypeConverter
-    public MaintenanceObject jsonStringToMaintenanceObject(String string) {
+    public Node jsonStringToNode(String string) {
         try {
-            return jsonMaintenanceObjectAdapter.fromJson(string);
+            return jsonNodeAdapter.fromJson(string);
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return new MaintenanceObject();
+        return new Node();
     }
 
     @TypeConverter
@@ -114,34 +103,20 @@ public class Converter {
         return new Task();
     }
 
+
     @TypeConverter
-    public String WaypointToJsonString(Waypoint waypoint){
-        return jsonWaypointAdapter.toJson(waypoint);
+    public String TaskMaintenanceObjectCrossRefToJsonString(TaskNodeCrossRef taskNodeCrossRef){
+        return jsonTaskMaintenanceObjectCrossRefAdapter.toJson(taskNodeCrossRef);
     }
 
     @TypeConverter
-    public Waypoint jsonStringToWaypoint(String string) {
-        try {
-            return jsonWaypointAdapter.fromJson(string);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return new Waypoint();
-    }
-
-    @TypeConverter
-    public String TaskMaintenanceObjectCrossRefToJsonString(TaskMaintenanceObjectCrossRef taskMaintenanceObjectCrossRef){
-        return jsonTaskMaintenanceObjectCrossRefAdapter.toJson(taskMaintenanceObjectCrossRef);
-    }
-
-    @TypeConverter
-    public TaskMaintenanceObjectCrossRef jsonStringToTaskMaintenanceObjectCrossRef(String string) {
+    public TaskNodeCrossRef jsonStringToTaskMaintenanceObjectCrossRef(String string) {
         try {
             return jsonTaskMaintenanceObjectCrossRefAdapter.fromJson(string);
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return new TaskMaintenanceObjectCrossRef();
+        return new TaskNodeCrossRef();
     }
 
     @TypeConverter
