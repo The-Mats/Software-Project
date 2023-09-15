@@ -62,4 +62,13 @@
         android:label="fragment_navigation"
         tools:layout="@layout/navigation_app" />
 
+    <fragment
+        android:id="@+id/navigation_camera"
+        android:name="com.example.android_navinside.ui.capture.CameraFragment"
+        android:label="Camera"
+        tools:layout="@layout/preview">
+
+        <!-- Define any actions for CameraFragment if needed -->
+
+    </fragment>
 </navigation>
