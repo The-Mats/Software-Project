@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "da8b48c95c64453928bcbd666ca2d799",
+    "identityHash": "426dc9c0efeaf6d85c492859fde4f469",
     "entities": [
       {
         "tableName": "edge",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `description` TEXT, `image` BLOB, `taskId` INTEGER, `fromNodeId` INTEGER, `toNodeId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`fromNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`toNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `description` TEXT, `image` BLOB, `taskId` INTEGER, `fromWaypointId` INTEGER, `toWaypointId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`fromWaypointId`) REFERENCES `waypoint`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`toWaypointId`) REFERENCES `waypoint`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -33,14 +33,14 @@
             "notNull": false
           },
           {
-            "fieldPath": "fromNodeId",
-            "columnName": "fromNodeId",
+            "fieldPath": "fromWaypointId",
+            "columnName": "fromWaypointId",
             "affinity": "INTEGER",
             "notNull": false
           },
           {
-            "fieldPath": "toNodeId",
-            "columnName": "toNodeId",
+            "fieldPath": "toWaypointId",
+            "columnName": "toWaypointId",
             "affinity": "INTEGER",
             "notNull": false
           }
@@ -65,22 +65,22 @@
             ]
           },
           {
-            "table": "node",
+            "table": "waypoint",
             "onDelete": "CASCADE",
             "onUpdate": "NO ACTION",
             "columns": [
-              "fromNodeId"
+              "fromWaypointId"
             ],
             "referencedColumns": [
               "id"
             ]
           },
           {
-            "table": "node",
+            "table": "waypoint",
             "onDelete": "CASCADE",
             "onUpdate": "NO ACTION",
             "columns": [
-              "toNodeId"
+              "toWaypointId"
             ],
             "referencedColumns": [
               "id"
@@ -90,7 +90,7 @@
       },
       {
         "tableName": "job",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `taskId` INTEGER, `needsSyncUpdate` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `taskId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -109,12 +109,6 @@
             "columnName": "taskId",
             "affinity": "INTEGER",
             "notNull": false
-          },
-          {
-            "fieldPath": "needsSyncUpdate",
-            "columnName": "needsSyncUpdate",
-            "affinity": "INTEGER",
-            "notNull": true
           }
         ],
         "primaryKey": {
@@ -140,7 +134,7 @@
       },
       {
         "tableName": "joblog",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `maintenanceObjectId` INTEGER, `jobId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`maintenanceObjectId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`jobId`) REFERENCES `job`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `completed` INTEGER, `maintenanceObjectId` INTEGER, `jobId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`maintenanceObjectId`) REFERENCES `maintenanceobject`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`jobId`) REFERENCES `job`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "id",
@@ -176,7 +170,7 @@
         "indices": [],
         "foreignKeys": [
           {
-            "table": "node",
+            "table": "maintenanceobject",
             "onDelete": "CASCADE",
             "onUpdate": "NO ACTION",
             "columns": [
@@ -232,8 +226,76 @@
         "foreignKeys": []
       },
       {
+        "tableName": "maintenanceobject",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER, `id` INTEGER, `name` TEXT, `image` BLOB, `taskId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "qrURL",
+            "columnName": "qrURL",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lastCompleted",
+            "columnName": "lastCompleted",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "locationId",
+            "columnName": "locationId",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "image",
+            "columnName": "image",
+            "affinity": "BLOB",
+            "notNull": false
+          },
+          {
+            "fieldPath": "taskId",
+            "columnName": "taskId",
+            "affinity": "INTEGER",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "location",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "locationId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
         "tableName": "task",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `lastComplete` INTEGER, `name` TEXT, `locationId` INTEGER, `firstNodeId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`firstNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `lastComplete` INTEGER, `name` TEXT, `locationId` INTEGER, `firstWaypointId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -260,8 +322,8 @@
             "notNull": false
           },
           {
-            "fieldPath": "firstNodeId",
-            "columnName": "firstNodeId",
+            "fieldPath": "firstWaypointId",
+            "columnName": "firstWaypointId",
             "affinity": "INTEGER",
             "notNull": false
           }
@@ -284,23 +346,12 @@
             "referencedColumns": [
               "id"
             ]
-          },
-          {
-            "table": "node",
-            "onDelete": "CASCADE",
-            "onUpdate": "NO ACTION",
-            "columns": [
-              "firstNodeId"
-            ],
-            "referencedColumns": [
-              "id"
-            ]
           }
         ]
       },
       {
-        "tableName": "node",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `name` TEXT, `image` BLOB, `isMaintenanceObject` INTEGER, `qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "tableName": "waypoint",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `name` TEXT, `image` BLOB, `taskId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -321,26 +372,8 @@
             "notNull": false
           },
           {
-            "fieldPath": "isMaintenanceObject",
-            "columnName": "isMaintenanceObject",
-            "affinity": "INTEGER",
-            "notNull": false
-          },
-          {
-            "fieldPath": "qrURL",
-            "columnName": "qrURL",
-            "affinity": "TEXT",
-            "notNull": false
-          },
-          {
-            "fieldPath": "lastCompleted",
-            "columnName": "lastCompleted",
-            "affinity": "INTEGER",
-            "notNull": false
-          },
-          {
-            "fieldPath": "locationId",
-            "columnName": "locationId",
+            "fieldPath": "taskId",
+            "columnName": "taskId",
             "affinity": "INTEGER",
             "notNull": false
           }
@@ -354,11 +387,11 @@
         "indices": [],
         "foreignKeys": [
           {
-            "table": "location",
+            "table": "task",
             "onDelete": "CASCADE",
             "onUpdate": "NO ACTION",
             "columns": [
-              "locationId"
+              "taskId"
             ],
             "referencedColumns": [
               "id"
@@ -367,8 +400,8 @@
         ]
       },
       {
-        "tableName": "tasknodecrossref",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`taskId` INTEGER NOT NULL, `nodeId` INTEGER NOT NULL, PRIMARY KEY(`taskId`, `nodeId`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`nodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "tableName": "taskmaintenanceobjectcrossref",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`taskId` INTEGER NOT NULL, `maintenanceObjectId` INTEGER NOT NULL, PRIMARY KEY(`taskId`, `maintenanceObjectId`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`maintenanceObjectId`) REFERENCES `maintenanceobject`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "taskId",
@@ -377,8 +410,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "nodeId",
-            "columnName": "nodeId",
+            "fieldPath": "maintenanceObjectId",
+            "columnName": "maintenanceObjectId",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -387,7 +420,7 @@
           "autoGenerate": false,
           "columnNames": [
             "taskId",
-            "nodeId"
+            "maintenanceObjectId"
           ]
         },
         "indices": [],
@@ -404,11 +437,11 @@
             ]
           },
           {
-            "table": "node",
+            "table": "maintenanceobject",
             "onDelete": "CASCADE",
             "onUpdate": "NO ACTION",
             "columns": [
-              "nodeId"
+              "maintenanceObjectId"
             ],
             "referencedColumns": [
               "id"
@@ -420,7 +453,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'da8b48c95c64453928bcbd666ca2d799')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '426dc9c0efeaf6d85c492859fde4f469')"
     ]
   }
 }

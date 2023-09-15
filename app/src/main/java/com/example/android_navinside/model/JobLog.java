@@ -12,7 +12,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 
-@Entity(tableName = "joblog", foreignKeys = {@ForeignKey(entity = Node.class,
+@Entity(tableName = "joblog", foreignKeys = {@ForeignKey(entity = MaintenanceObject.class,
         parentColumns = "id",
         childColumns = "maintenanceObjectId",
         onDelete = ForeignKey.CASCADE),

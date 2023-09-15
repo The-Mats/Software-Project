@@ -31,7 +31,6 @@ public class Job implements Serializable{
     //Task which has the information's about the job.
     private Long taskId;
 
-    private boolean needsSyncUpdate = false;
 
     public Job(){
     }
@@ -105,13 +104,5 @@ public class Job implements Serializable{
 
     public void setTaskId(Long taskId) {
         this.taskId = taskId;
-    }
-
-    public boolean getNeedsSyncUpdate() {
-        return needsSyncUpdate;
-    }
-
-    public void setNeedsSyncUpdate(boolean needsSyncUpdate) {
-        this.needsSyncUpdate = needsSyncUpdate;
     }
 }

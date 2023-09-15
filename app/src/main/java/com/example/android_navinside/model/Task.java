@@ -17,10 +17,6 @@ import java.util.Date;
 @Entity(tableName = "task", foreignKeys = {@ForeignKey(entity = Location.class,
         parentColumns = "id",
         childColumns = "locationId",
-        onDelete = ForeignKey.CASCADE),
-        @ForeignKey(entity = Node.class,
-        parentColumns = "id",
-        childColumns = "firstNodeId",
         onDelete = ForeignKey.CASCADE)})
 public class Task implements Serializable{
 
@@ -31,18 +27,18 @@ public class Task implements Serializable{
     //private Long createdById;
     private Long locationId;
     @Nullable
-    private Long firstNodeId;
+    private Long firstWaypointId;
 
     public Task() {
     }
     @Ignore
-    public Task(Long id, Date lastComplete, String name, Long locationId, Long firstNodeId){
+    public Task(Long id, Date lastComplete, String name, Long locationId, Long firstWaypointId){
         this.id = id;
         this.lastComplete = lastComplete;
         this.name = name;
         //this.createdById = createdById;
         this.locationId = locationId;
-        this.firstNodeId = firstNodeId;
+        this.firstWaypointId = firstWaypointId;
     }
     
     public Date getLastComplete() {
@@ -85,11 +81,11 @@ public class Task implements Serializable{
         this.id = id;
     }
 
-    public Long getFirstNodeId() {
-        return firstNodeId;
+    public Long getFirstWaypointId() {
+        return firstWaypointId;
     }
 
-    public void setFirstNodeId(Long firstNodeId) {
-        this.firstNodeId = firstNodeId;
+    public void setFirstWaypointId(Long firstWaypointId) {
+        this.firstWaypointId = firstWaypointId;
     }
 }

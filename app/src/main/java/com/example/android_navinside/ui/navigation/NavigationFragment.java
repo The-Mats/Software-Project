@@ -13,17 +13,10 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.android_navinside.R;
-import com.example.android_navinside.databinding.FragmentHomeBinding;
-import com.example.android_navinside.databinding.FragmentNavigationBinding;
-import com.example.android_navinside.ui.setting.LogoutAlertDialogFragment;
 
-import dagger.hilt.android.AndroidEntryPoint;
-
-@AndroidEntryPoint
 public class NavigationFragment extends Fragment {
 
-    private FragmentNavigationBinding binding;
-    private NavigationViewModel navigationViewModel;
+    private NavigationViewModel mViewModel;
 
     public static NavigationFragment newInstance() {
         return new NavigationFragment();
@@ -41,6 +34,5 @@ public class NavigationFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(NavigationViewModel.class);
         // TODO: Use the ViewModel
     }
-
 
 }
