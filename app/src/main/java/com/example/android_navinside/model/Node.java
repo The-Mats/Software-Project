@@ -18,7 +18,7 @@ import java.util.Date;
                     onDelete = ForeignKey.CASCADE) })
 public class Node implements Serializable {
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     private Long id;
 
     private String name;
@@ -41,6 +41,7 @@ public class Node implements Serializable {
 
     public Node(){}
 
+    // Constructor for a Waypoint that already exists in the database
     @Ignore
     private Node(Long id, String name, byte[] image){
         this.id = id;
@@ -49,6 +50,17 @@ public class Node implements Serializable {
         this.isMaintenanceObject = false;
         this.isNewNode = true;
     }
+
+    // Constructor for a Waypoint that doesn't already exists in the database
+    @Ignore
+    private Node(String name, byte[] image){
+        this.name = name;
+        this.image = image;
+        this.isMaintenanceObject = false;
+        this.isNewNode = true;
+    }
+
+    // Constructor for a MaintenanceObject that already exists in the database
     @Ignore
     private Node(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
         this.id = id;
@@ -61,12 +73,33 @@ public class Node implements Serializable {
         this.isNewNode = true;
     }
 
+    // Constructor for a MaintenanceObject that doesn't already exists in the database
+    @Ignore
+    private Node(String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
+        this.name = name;
+        this.image = image;
+        this.qrURL = qrURL;
+        this.lastCompleted = lastCompleted;
+        this.locationId = locationId;
+        this.isMaintenanceObject = true;
+        this.isNewNode = true;
+    }
+
+
     public static Node createWaypoint(Long id, String name, byte[] image){
         return new Node(id,name,image);
     }
 
+    public static Node createNewWaypoint(String name, byte[] image){
+        return  new Node(name, image);
+    }
+
     public static Node createMaintenanceObject(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
         return new Node(id,name,image,qrURL,lastCompleted,locationId);
+    }
+
+    public static Node createNewMaintenanceObject(String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
+        return new Node(name,image,qrURL,lastCompleted,locationId);
     }
 
     public Long getId() {

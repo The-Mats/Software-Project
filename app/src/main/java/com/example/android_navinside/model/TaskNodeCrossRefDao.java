@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import java.util.List;
 
@@ -29,6 +30,8 @@ public interface TaskNodeCrossRefDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTaskNodeCrossRefs(List<TaskNodeCrossRef> tNCRs);
+
+
 
     @Delete
     Completable deleteOneTaskNodeCrossRef(TaskNodeCrossRef tNCR);
