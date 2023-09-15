@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import java.util.List;
 
@@ -29,6 +30,9 @@ public interface NodeDao {
 
     @Delete
     Completable deleteAllNodes(List<Node> nodes);
+    
+    @Update
+    Completable updateNode(Node node);
 
     // Database operations for MantenanceObjects
     @Query("SELECT * FROM node WHERE id=:id AND isMaintenanceObject LIMIT 1 ")

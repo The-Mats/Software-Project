@@ -25,7 +25,6 @@ public class JobLog implements Serializable {
     private Long id;
     private Date completed;
     private Long maintenanceObjectId;
-
     private Long jobId;
 
     public JobLog(){}

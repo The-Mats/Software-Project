@@ -23,7 +23,11 @@ public class Node implements Serializable {
 
     private byte[] image;
 
-    private Boolean isMaintenanceObject;
+    private boolean isMaintenanceObject = false;
+
+    private boolean isNew = false;
+
+    private String description;
 
     // Only attributes for MaintenanceObjects Null for Waypoints
     @Nullable
@@ -32,6 +36,7 @@ public class Node implements Serializable {
     private Date lastCompleted;
     @Nullable
     private Long locationId;
+
     public Node(){}
 
     @Ignore
@@ -40,6 +45,7 @@ public class Node implements Serializable {
         this.name = name;
         this.image = image;
         this.isMaintenanceObject = false;
+        this.isNewNode = true;
     }
     @Ignore
     private Node(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
@@ -50,6 +56,7 @@ public class Node implements Serializable {
         this.lastCompleted = lastCompleted;
         this.locationId = locationId;
         this.isMaintenanceObject = true;
+        this.isNewNode = true;
     }
 
     public static Node createWaypoint(Long id, String name, byte[] image){

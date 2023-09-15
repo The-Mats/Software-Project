@@ -52,13 +52,13 @@ public class NodeRepository {
         return Completable.mergeArray(c1,c2,c3);
     }
 
-    /*
-    public Completable UpdateNodeInDatabase(Node node){
+
+    public Completable UpdateNodeInDatabase(Node node, Long id){
         // Hier müssen alle syncs für die Tasks gesetzt werden
-        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(taskId,true);
-        Completable c2 = this.mobileDatabase.getWaypointDao().insertWaypoint(node);
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(id,true);
+        Completable c2 = this.mobileDatabase.getNodeDao().updateNode(node);
         return Completable.mergeArray(c1,c2);
-    }*/
+    }
 
     // Database operations for Waypoints
     public Single<Node> findOneWaypointByIdFromDatabase(Long id){
@@ -73,43 +73,4 @@ public class NodeRepository {
     }
 
 
-    public boolean isNodeWaypointFromDatabase(Long value) {
-        // TODO
-        return true;
-    }
-
-    public long findToNodeIdFromEdgeByIdFromDatabase(long nextStep) {
-        // TODO
-        return 0;
-    }
-
-    public long findFromNodeIdFromEdgeByIdFromDatabase(long previousStep) {
-        // TODO
-        return 0;
-    }
-
-    public String findDescriptionFromNodeById(Long value) {
-        //TODO
-        return "";
-    }
-
-    public String findDescriptionFromEdgeById(Long value) {
-        //TODO
-        return "";
-    }
-
-    public byte[] findImageFromEdgeByIdFromDatabase(Long value) {
-        //TODO
-        return new byte[1];
-    }
-
-    public byte[] findImageFromNodeByIdFromDatabase(Long value) {
-        //TODO
-        return new byte[1];
-    }
-
-    public String findNameFromNodeById(Long value) {
-        //TODO
-        return "";
-    }
 }
