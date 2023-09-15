@@ -71,45 +71,5 @@ public class NodeRepository {
     public Single<Node> findOneMaintenanceObjectDatabase(Long id){
         return this.mobileDatabase.getNodeDao().findOneMaintenanceObjectById(id);
     }
-
-
-    public boolean isNodeWaypointFromDatabase(Long value) {
-        // TODO
-        return true;
-    }
-
-    public long findToNodeIdFromEdgeByIdFromDatabase(long nextStep) {
-        // TODO
-        return 0;
-    }
-
-    public long findFromNodeIdFromEdgeByIdFromDatabase(long previousStep) {
-        // TODO
-        return 0;
-    }
-
-    public String findDescriptionFromNodeById(Long value) {
-        //TODO
-        return "";
-    }
-
-    public String findDescriptionFromEdgeById(Long value) {
-        //TODO
-        return "";
-    }
-
-    public byte[] findImageFromEdgeByIdFromDatabase(Long value) {
-        //TODO
-        return new byte[1];
-    }
-
-    public byte[] findImageFromNodeByIdFromDatabase(Long value) {
-        //TODO
-        return new byte[1];
-    }
-
-    public String findNameFromNodeById(Long value) {
-        //TODO
-        return "";
-    }
+    
 }

@@ -51,21 +51,16 @@ public class NavigationViewModel extends ViewModel {
     public LiveData<Long> getCurrentStep() { return currentStep; }
 
     public String getCurrentType() {
-        return stepWrapper.getCurrentType();
+        return stepWrapper.provideCurrentType();
     }
     
     @SuppressLint("CheckResult")
     public void setStartStep() {
-
         this.currentJobObj = jobRepository.findJobByIdFromDatabase(currentJob.getValue()).blockingGet();
         stepWrapper.setTask(currentJobObj.getTaskId());
-
-        currentStep.setValue(stepWrapper.getNodeId());
-
+        currentStep.setValue(stepWrapper.provideNodeId());
         nodeFlag = true;
     }
-
-
 
     //TODO nullpointer bei start und Endpunkt vermeiden!!!
     public void nextStep() {
@@ -79,25 +74,18 @@ public class NavigationViewModel extends ViewModel {
     }
 
     public Bitmap getPicture() {
-        if (nodeFlag) {
-            byte[] image = nodeRepository.findImageFromNodeByIdFromDatabase(currentStep.getValue());
+            byte [] image = stepWrapper.providePicture();
             return BitmapFactory.decodeByteArray(image, 0, image.length);
-        } else {
-            byte[] image = nodeRepository.findImageFromEdgeByIdFromDatabase(currentStep.getValue());
-            return BitmapFactory.decodeByteArray(image, 0, image.length);
-        }
     }
 
-    public String getDescription() {
-        if (nodeFlag) {
-            return nodeRepository.findDescriptionFromNodeById(currentStep.getValue());
-        } else {
-            return nodeRepository.findDescriptionFromEdgeById(currentStep.getValue());
-        }
-    }
+    public String getDescription() { return stepWrapper.provideDescription(); }
 
     public String getName() {
-        return nodeRepository.findNameFromNodeById(currentStep.getValue());
+        return stepWrapper.provideName();
+    }
+
+    public void setMaintenanceObjectDate() {
+        stepWrapper.setMaintenanceObjectDate();
     }
 
 

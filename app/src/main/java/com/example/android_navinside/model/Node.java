@@ -118,4 +118,5 @@ public class Node implements Serializable {
     public void setMaintenanceObject(Boolean maintenanceObject) {
         isMaintenanceObject = maintenanceObject;
     }
+    public String getDescription() { return "description"; }
 }

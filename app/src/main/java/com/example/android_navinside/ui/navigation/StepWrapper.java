@@ -34,7 +34,7 @@ public class StepWrapper {
         this.nodeAsCurrent = nodeRepository.findOneNodeByIdFromDatabase(task.getFirstNodeId()).blockingGet();
         this.isNode = true;
         // TODO Find ONE Edge By FromNodeID and taskId
-        this.nextEdge = jobRepository.findAllEdgesFromNodeIdFromDatabase(this.nodeAsCurrent.getId()).blockingGet().get(0);
+        this.nextEdge = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
     }
 
     public Long nextStep() {
@@ -45,7 +45,7 @@ public class StepWrapper {
         } else {
             nodeAsCurrent = nodeRepository.findOneNodeByIdFromDatabase(edgeAsCurrent.getToNodeId()).blockingGet();
             prevEdge      = edgeAsCurrent;
-            nextEdge      = jobRepository.findAllEdgesFromNodeIdFromDatabase(this.nodeAsCurrent.getId()).blockingGet().get(0);
+            nextEdge      = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
             isNode        = !isNode;
             return nodeAsCurrent.getId();
         }
@@ -57,22 +57,40 @@ public class StepWrapper {
             return edgeAsCurrent.getId();
         } else {
             nodeAsCurrent = nodeRepository.findOneNodeByIdFromDatabase(edgeAsCurrent.getFromNodeId()).blockingGet();
-            prevEdge      = jobRepository.findAllEdgesFromNodeIdFromDatabase(this.nodeAsCurrent.getId()).blockingGet().get(0);
+            prevEdge      = jobRepository.findEdgeByToNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
             nextEdge      = edgeAsCurrent;
             isNode        = !isNode;
             return nodeAsCurrent.getId();
         }
     }
 
-    public Long getNodeId() {
+    public byte[] providePicture() {
+        if(isNode) {
+            return nodeAsCurrent.getImage();
+        } else {
+            return edgeAsCurrent.getImage();
+        }
+    }
+
+    public String provideDescription() {
+        if(isNode) {
+            return nodeAsCurrent.getDescription();
+        } else {
+            return edgeAsCurrent.getDescription();
+        }
+    }
+    public Long provideNodeId() {
         return nodeAsCurrent.getId();
+    }
+    public String provideName() {
+        return nodeAsCurrent.getName();
     }
 
     public boolean isCurrentNodeWaypoint() {
         return !nodeAsCurrent.getMaintenanceObject();
     }
 
-    public String getCurrentType() {
+    public String provideCurrentType() {
         if (isNode) {
             if(isCurrentNodeWaypoint()) {
                 return "Waypoint";
@@ -81,6 +99,12 @@ public class StepWrapper {
             }
         } else {
             return "Edge";
+        }
+    }
+
+    public void setMaintenanceObjectDate() {
+        try {
+            this.nodeAsCurrent.s
         }
     }
 }
