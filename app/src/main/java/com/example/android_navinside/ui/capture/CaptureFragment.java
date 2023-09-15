@@ -22,6 +22,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.Spinner;
 
 
@@ -41,7 +42,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class CaptureFragment extends Fragment {
 
-    private Spinner spinnerPointType;
+    private Spinner spinnerPointType ;
     private Spinner spinnerDirectionIcon;
     private Spinner spinnerSelectWaypoint;
     private CaptureViewModel viewModel;
@@ -50,17 +51,15 @@ public class CaptureFragment extends Fragment {
     private Executor cameraExecutor;
     private ListenableFuture<ProcessCameraProvider> cameraProviderFuture;
 
-    //private PreviewView previewView;
-    // Initialize CameraX
-    //cameraExecutor = Executors.newSingleThreadExecutor();
-    //outputDirectory = getOutputDirectory();
-    //startCamera();
+
+
 
             public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
 
                 View root = inflater.inflate(R.layout.fragment_capture, container, false);
 
                 spinnerPointType = root.findViewById(R.id.spinner_point_type);
+                Button addPointButton = root.findViewById(R.id.add_point_button);
                 spinnerDirectionIcon = root.findViewById(R.id.spinner_direction_icon);
                 spinnerSelectWaypoint = root.findViewById(R.id.spinner_select_waypoint);
 
@@ -94,7 +93,11 @@ public class CaptureFragment extends Fragment {
                     @Override
                     public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                         String selectedItem = parentView.getItemAtPosition(position).toString();
-                        viewModel.onSpinnerItemSelected(R.id.spinner_point_type,selectedItem);
+                        if ("Wartungsobjekt".equals(selectedItem)) {
+                            addPointButton.setVisibility(View.VISIBLE);
+                        } else {
+                            addPointButton.setVisibility(View.GONE);
+                        }
                     }
 
                     @Override
