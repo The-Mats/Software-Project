@@ -31,7 +31,6 @@ public class HomeFragment extends Fragment implements ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
 
-
     ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
 
     private FragmentHomeBinding binding;
@@ -43,7 +42,6 @@ public class HomeFragment extends Fragment implements ListItemClickListener{
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
-       // super.onCreate(savedInstanceState);
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
@@ -59,20 +57,6 @@ public class HomeFragment extends Fragment implements ListItemClickListener{
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
 
-/*
-        captureButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Navigation.findNavController(view).navigate(R.id.action_navigation_home_to_auftragsuebersicht);
-            }
-
-
-            // Navigate to CaptureFragment when the button is clicked
-   //         NavController navController = Navigation.findNavController(requireActivity(), R.id.nav_host_fragment_activity_main);
-     //       navController.navigate(R.id.action_navigation_home_to_auftragsuebersicht);
-        });*/
-       // final TextView textView = binding.textHome;
-       // homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
 
@@ -92,8 +76,7 @@ public class HomeFragment extends Fragment implements ListItemClickListener{
     }
     @Override
     public void onListItemClick(int position) {
-        // NavController navController = Navigation.findNavController(requireActivity(), R.id.nav_host_fragment_activity_main);
-        // navController.navigate(R.id.action_navigation_home_to_auftragsuebersicht);
+
     }
 
 

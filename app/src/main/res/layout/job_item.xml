@@ -15,8 +15,8 @@
         android:layout_marginEnd="8dp">
 
         <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="400dp"
+            android:layout_height="match_parent"
             android:background="#FFFFFF"
             android:padding="4dp">
 
@@ -29,57 +29,48 @@
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="10dp"
                 android:background="#FFFFFF"
-                android:rotation="180"
                 android:clickable="true"
+                android:rotation="180"
                 app:srcCompat="?attr/actionModeCloseDrawable"
                 tools:layout_editor_absoluteX="30dp"
                 tools:layout_editor_absoluteY="118dp" />
 
             <TextView
                 android:id="@+id/nameOfTask"
-                android:layout_width="93dp"
+                android:layout_width="120dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="15dp"
-                android:layout_marginLeft="12dp"
                 android:layout_marginTop="3dp"
                 android:layout_toRightOf="@id/submit_job_redirect_next_view"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/default_job_name"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-                android:textAlignment="center"/>
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+
+            <!-- To do android:text="hi" to countWartungsobjecte() + "Objecte"-->
 
             <TextView
                 android:id="@+id/textView2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="13dp"
+                android:layout_marginLeft="25dp"
                 android:layout_marginTop="3dp"
                 android:layout_toRightOf="@id/nameOfTask"
                 android:text="-"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-            <!-- To do android:text="hi" to countWartungsobjecte() + "Objecte"-->
+
             <TextView
                 android:id="@+id/total_amount_maintenanceobjects"
                 android:layout_width="92dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
+                android:layout_marginStart="25dp"
                 android:layout_marginTop="3dp"
+                android:layout_toEndOf="@+id/textView2"
                 android:layout_toRightOf="@id/textView2"
                 android:text="5 Objekte"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
             <!-- android:text="@{String.valueOf(total_maintenance_objects) + 'Objekte'}" -->
-
-            <ImageButton
-                android:id="@+id/imageButton"
-                android:layout_width="38dp"
-                android:layout_height="37dp"
-                android:layout_marginLeft="14dp"
-                android:layout_marginTop="3dp"
-                android:layout_toRightOf="@id/total_amount_maintenanceobjects"
-                android:background="#FFFFFF"
-                app:srcCompat="@android:drawable/stat_sys_download"
-                app:tint="@android:color/black" />
 
         </RelativeLayout>
 

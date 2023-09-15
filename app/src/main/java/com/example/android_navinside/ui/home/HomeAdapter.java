@@ -22,7 +22,6 @@ import com.example.android_navinside.R;
 import com.example.android_navinside.model.Job;
 
 
-
 public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
 
     private List<Job> jobs = new ArrayList<>();
@@ -44,7 +43,6 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     public JobHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         //Inflate the layout (Giving a look to the rows)
         LayoutInflater inflater = LayoutInflater.from(context);
-        //View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.job_item, parent,false);
         View view = inflater.inflate(R.layout.job_item, parent, false);
         return new HomeAdapter.JobHolder(view);
     }
