@@ -1,6 +1,7 @@
 package com.example.android_navinside.ui.navigation;
 
 import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.Task;
@@ -18,17 +19,14 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 public class StepWrapper {
 
     private Task task;
-
+    private Job job;
     private Edge edgeAsCurrent;
     private Node nodeAsCurrent;
     private Edge prevEdge;
     private Edge nextEdge;
-
     boolean isNode;
-
     private JobRepository jobRepository;
     private NodeRepository nodeRepository;
-    private Long jobId;
 
     @Inject
     public StepWrapper(JobRepository jobRepository, NodeRepository nodeRepository) {
@@ -43,7 +41,9 @@ public class StepWrapper {
         // TODO Find ONE Edge By FromNodeID and taskId
         this.nextEdge = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
     }
-    public void setJob(Long jobId) { this.jobId = jobId; }
+    public void setJob(Long jobId) {
+        this.job = jobRepository.findJobByIdFromDatabase(jobId).blockingGet();
+    }
 
     public Long nextStep() {
         if (isNode) {
@@ -118,9 +118,10 @@ public class StepWrapper {
             nodeRepository.UpdateNodeInDatabase(nodeAsCurrent, task.getId()).
                 subscribeOn(Schedulers.io()).
                 subscribe();
-            JobLog jobLog = jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), jobId).blockingGet();
+
+            JobLog jobLog = jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), job.getId()).blockingGet();
             jobLog.setCompleted(date);
-            jobRepository.Upda(nodeAsCurrent, task.getId()).
+            jobRepository.updateJobLogInDatabase(jobLog).
                     subscribeOn(Schedulers.io()).
                     subscribe();
         } catch (IllegalArgumentException e) {
@@ -129,4 +130,17 @@ public class StepWrapper {
     }
 
 
+    public void setJobCompleted() {
+        setMaintenanceObjectDate();
+        Timestamp ts = new Timestamp(System.currentTimeMillis());
+        Date date    = ts;
+        job.setCompleted(date);
+        jobRepository.updateJobInDatabase(this.job).
+                subscribeOn(Schedulers.io()).
+                subscribe();
+        task.setLastComplete(date);
+        jobRepository.updateTaskInDatabase(this.task).
+                subscribeOn(Schedulers.io()).
+                subscribe();
+    }
 }

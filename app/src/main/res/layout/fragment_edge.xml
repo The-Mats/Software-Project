@@ -118,7 +118,7 @@
 
 
             <Button
-                android:id="@+id/Button_previousObject"
+                android:id="@+id/Button_previouse"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -128,7 +128,7 @@
 
 
             <Button
-                android:id="@+id/Button_nextObject"
+                android:id="@+id/Button_nexte"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

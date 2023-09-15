@@ -13,13 +13,14 @@
 
     <include
         layout="@layout/fragment_waypoint"
-        android:id="@+id/waypointView" />
+        android:id="@+id/waypointView"
+        android:visibility="gone" />
 
 
     <include
         android:id="@+id/maintenanceObjectView"
         layout="@layout/fragment_maintenanceobject"
-        android:visibility="gone" />
+         />
 
 
     <include

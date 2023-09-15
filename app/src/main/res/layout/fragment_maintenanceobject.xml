@@ -192,7 +192,8 @@
 
 
         <Button
-            android:id="@+id/Button_previousObject"
+            android:id="@+id/Button_previousm"
+            android:onClick="buttonClicked"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="10dp"
@@ -201,7 +202,7 @@
 
 
         <Button
-            android:id="@+id/Button_nextObject"
+            android:id="@+id/Button_nextm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="10dp"

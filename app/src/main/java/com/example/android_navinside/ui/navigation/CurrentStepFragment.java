@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.Observer;
@@ -13,7 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-
+import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentCurrentstepBinding;
 import com.example.android_navinside.databinding.FragmentEdgeBinding;
 import com.example.android_navinside.databinding.FragmentMaintenanceobjectBinding;
@@ -26,14 +27,12 @@ import java.util.zip.Inflater;
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
-public class CurrentStepFragment extends Fragment {
+public class CurrentStepFragment extends Fragment{
 
     private FragmentCurrentstepBinding binding;
     private NavigationViewModel navigationViewModel;
 
-    private FragmentMaintenanceobjectBinding mainObView;
-    private FragmentWaypointBinding waypointView;
-    private FragmentEdgeBinding edgeView;
+
 
     //public static NavigationFragment newInstance() {
     //    return new NavigationFragment();
@@ -48,13 +47,8 @@ public class CurrentStepFragment extends Fragment {
 
         navigationViewModel = new ViewModelProvider(getActivity()).get(NavigationViewModel.class);
 
-        navigationViewModel.setStartStep();
+        //navigationViewModel.setStartStep();
 
-        mainObView = binding.maintenanceObjectView;
-        waypointView = binding.waypointView;
-        edgeView = binding.edgeView;
-
-        buildMaintenanceObjectView();
 
         return root;
     }
@@ -62,8 +56,12 @@ public class CurrentStepFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        buildMaintenanceObjectView();
 
         Log.d("CurrentStepFragment", "Ich wurde kreiert");
+
+
+
 
         // TODO Button Logik implementieren
 
@@ -71,21 +69,25 @@ public class CurrentStepFragment extends Fragment {
 
         //-----------------Waypoint-----------------------------------------------------------------
 
-        waypointView.ButtonNextObject.setOnClickListener(new View.OnClickListener() {
+        binding.waypointView.ButtonNextw.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                navigationViewModel.nextStep();
+                Log.d("CurrentStepFragment", "buttonnextw");
+                buildEdgeView();
             }
         });
 
-        waypointView.ButtonPreviousObject.setOnClickListener(new View.OnClickListener() {
+        binding.waypointView.ButtonPreviousw.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                navigationViewModel.previousStep();
+                Log.d("CurrentStepFragment", "buttonprevw");
+                buildMaintenanceObjectView();
             }
         });
 
-        waypointView.buttonEditWaypoint.setOnClickListener(new View.OnClickListener() {
+        binding.waypointView.buttonEditWaypoint.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 //TODO Button Bearbeiten ?
@@ -94,35 +96,40 @@ public class CurrentStepFragment extends Fragment {
 
         //-----------------MaintenanceObject--------------------------------------------------------
 
-        mainObView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
+        binding.maintenanceObjectView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
             }
         });
 
-        mainObView.buttonScanQrCode.setOnClickListener(new View.OnClickListener() {
+        binding.maintenanceObjectView.buttonScanQrCode.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
             }
         });
 
-        mainObView.ButtonNextObject.setOnClickListener(new View.OnClickListener() {
+        binding.maintenanceObjectView.ButtonNextm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                Log.d("CurrentStepFragment", "buttonnextm");
+                //navigationViewModel.nextStep();
+                buildEdgeView();
+            }
+        });
+
+        binding.maintenanceObjectView.ButtonPreviousm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Log.d("CurrentStepFragment", "buttonprevm");
+                //navigationViewModel.nextStep();
+                buildWaypointView();
 
             }
         });
 
-        mainObView.ButtonPreviousObject.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-            }
-        });
-
-        mainObView.buttonEditMaintenanceobject.setOnClickListener(new View.OnClickListener() {
+        binding.maintenanceObjectView.buttonEditMaintenanceobject.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 //TODO Button Bearbeiten ?
@@ -131,21 +138,27 @@ public class CurrentStepFragment extends Fragment {
 
         //-----------------Edge---------------------------------------------------------------------
 
-        edgeView.ButtonNextObject.setOnClickListener(new View.OnClickListener() {
+        binding.edgeView.ButtonNexte.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                //navigationViewModel.nextStep();
+                Log.d("CurrentStepFragment", "buttonnexte");
+                //navigationViewModel.nextStep();
+                buildMaintenanceObjectView();
+            }
+        });
+
+        binding.edgeView.ButtonPreviouse.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //navigationViewModel.previousStep();
+                Log.d("CurrentStepFragment", "buttonpreve");
+                buildWaypointView();
 
             }
         });
 
-        edgeView.ButtonPreviousObject.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-            }
-        });
-
-        edgeView.buttonEditEdge.setOnClickListener(new View.OnClickListener() {
+        binding.edgeView.buttonEditEdge.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 //TODO Button Bearbeiten ?
@@ -182,30 +195,40 @@ public class CurrentStepFragment extends Fragment {
     }
 
     private void buildWaypointView() {
-        mainObView.getRoot().setVisibility(View.GONE);
-        edgeView.getRoot().setVisibility(View.GONE);
-        waypointView.getRoot().setVisibility(View.VISIBLE);
+        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
+        binding.maintenanceObjectView.getRoot().setEnabled(false);
+        binding.edgeView.getRoot().setVisibility(View.GONE);
+        binding.edgeView.getRoot().setEnabled(false);
+        binding.waypointView.getRoot().setVisibility(View.VISIBLE);
+        binding.waypointView.getRoot().setEnabled(true);
 
     }
 
     private void buildMaintenanceObjectView() {
-        waypointView.getRoot().setVisibility(View.GONE);
-        edgeView.getRoot().setVisibility(View.GONE);
-        mainObView.getRoot().setVisibility(View.VISIBLE);
+        Log.d("CurrentStepFragment", "buildmain");
+        binding.waypointView.getRoot().setVisibility(View.GONE);
+        binding.waypointView.getRoot().setEnabled(false);
+        binding.edgeView.getRoot().setVisibility(View.GONE);
+        binding.edgeView.getRoot().setEnabled(false);
+        binding.maintenanceObjectView.getRoot().setVisibility(View.VISIBLE);
+        binding.maintenanceObjectView.getRoot().setEnabled(true);
 
 
-        mainObView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
-        mainObView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
-        // TODO Name der id im binding ist etwas irreführend
-        mainObView.nameOfJob.setText(navigationViewModel.getName());
+        //mainObView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
+        //mainObView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
+        //// TODO Name der id im binding ist etwas irreführend
+        //mainObView.nameOfJob.setText(navigationViewModel.getName());
 
         // TODO Datum speichern im Joblog
     }
 
     private void buildEdgeView(){
-        mainObView.getRoot().setVisibility(View.GONE);
-        waypointView.getRoot().setVisibility(View.GONE);
-        edgeView.getRoot().setVisibility(View.VISIBLE);
+        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
+        binding.maintenanceObjectView.getRoot().setEnabled(false);
+        binding.waypointView.getRoot().setVisibility(View.GONE);
+        binding.waypointView.getRoot().setEnabled(false);
+        binding.edgeView.getRoot().setVisibility(View.VISIBLE);
+        binding.edgeView.getRoot().setEnabled(true);
     }
 
     @Override
@@ -213,5 +236,30 @@ public class CurrentStepFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
+
+
+/*    public void buttonClicked(View view) {
+        R.id.Button_nextw
+        switch (view.getId()) {
+            case R.id.Butto
+        }
+    }*/
+/*    @Override
+    public void onClick(View v) {
+
+        final int vId = v.getId();
+
+        switch (vId) {
+
+            case R.id.Button_nextw:
+
+                break;
+
+            default:
+                break;
+        }
+
+
+    }*/
 
 }
