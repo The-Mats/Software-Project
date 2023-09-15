@@ -53,7 +53,7 @@ public class CurrentStepFragment extends Fragment {
         mainObView = binding.maintenanceObjectView;
         waypointView = binding.waypointView;
         edgeView = binding.edgeView;
-        
+
         buildMaintenanceObjectView();
 
         return root;
@@ -71,31 +71,86 @@ public class CurrentStepFragment extends Fragment {
 
         //-----------------Waypoint-----------------------------------------------------------------
 
-        //TODO Button previous
+        waypointView.ButtonNextObject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
 
-        //TODO Button next
+            }
+        });
 
-        //TODO Button Bearbeiten ?
+        waypointView.ButtonPreviousObject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        waypointView.buttonEditWaypoint.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //TODO Button Bearbeiten ?
+            }
+        });
 
         //-----------------MaintenanceObject--------------------------------------------------------
 
-        //TODO Button Wartung durchgeführt
+        mainObView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
 
-        //TODO QR-Button/identifizieren
+            }
+        });
 
-        //TODO Button previous
+        mainObView.buttonScanQrCode.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
 
-        //TODO Button next
+            }
+        });
 
-        //TODO Button Bearbeiten ?
+        mainObView.ButtonNextObject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        mainObView.ButtonPreviousObject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        mainObView.buttonEditMaintenanceobject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //TODO Button Bearbeiten ?
+            }
+        });
 
         //-----------------Edge---------------------------------------------------------------------
 
-        //TODO Button previous
+        edgeView.ButtonNextObject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
 
-        //TODO Button next
+            }
+        });
 
-        //TODO Button Bearbeiten ?
+        edgeView.ButtonPreviousObject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        edgeView.buttonEditEdge.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //TODO Button Bearbeiten ?
+            }
+        });
 
 
         //Ändert sich der Standpunkt auf der Route, wird das Fragment umgebaut
