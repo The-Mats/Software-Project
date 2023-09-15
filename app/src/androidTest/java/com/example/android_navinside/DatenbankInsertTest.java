@@ -1,6 +1,7 @@
 package com.example.android_navinside;
 
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.util.Log;
 
@@ -19,6 +20,7 @@ import com.example.android_navinside.persistence.MobileDatabase;
 
 
 import org.junit.After;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -40,6 +42,11 @@ public class DatenbankInsertTest {
 
 
     private MobileDatabase database;
+    private Node waypoint1;
+    private Node waypoint10;
+
+    private Node maintenanceObject1;
+
 
     @Before
     public void createDb() throws IOException{
@@ -55,22 +62,23 @@ public class DatenbankInsertTest {
         Date date = new Date();
 
         Location location = new Location(1L,"Lms8,24106,Kiel","Cau");
-        Node waypoint1 = Node.createWaypoint(1L,"Eingang",img);
+        this.waypoint10 = Node.createWaypoint(20L,"name",img);
+        this.waypoint1 = Node.createWaypoint(1L,"Eingang",img);
         Node waypoint2 = Node.createWaypoint(2L,"Flur1",img);
         Node waypoint3 = Node.createWaypoint(3L,"Flur2",img);
         Node waypoint4 = Node.createWaypoint(4L,"Raum4",img);
         Node waypoint5 = Node.createWaypoint(5L,"Raum9",img);
-        Node maintenanceObject1 = Node.createMaintenanceObject(6L,"Feuerlöscher123",img, "hallo",date,1L);
+        this.maintenanceObject1 = Node.createMaintenanceObject(6L,"Feuerlöscher123",img, "hallo",date,1L);
         Node maintenanceObject2 = Node.createMaintenanceObject(7L,"Feuerlöscher234",img, "hallo",date,1L);
         Node maintenanceObject3 = Node.createMaintenanceObject(8L,"Feuerlöscher567",img, "hallo",date,1L);
         Node maintenanceObject4 = Node.createMaintenanceObject(9L,"Feuermelder123",img, "hallo",date,1L);
         Node maintenanceObject5 = Node.createMaintenanceObject(10L,"Feuermelder234",img, "hallo",date,1L);
 
-        nodes.add(waypoint1);
+        nodes.add(this.waypoint1);
         nodes.add(waypoint2);
         nodes.add(waypoint3);
         nodes.add(waypoint4);
-        nodes.add(maintenanceObject1);
+        nodes.add(this.maintenanceObject1);
         nodes.add(maintenanceObject2);
         nodes.add(maintenanceObject3);
         nodes.add(maintenanceObject4);
@@ -104,16 +112,19 @@ public class DatenbankInsertTest {
         Completable c1 = database.getNodeDao().insertNodes(nodes);
         Completable c2 = database.getNodeDao().insertNode(waypoint5);
         Completable c3 = database.getNodeDao().insertNode(maintenanceObject5);
-        Completable c4 = database.getEdgeDao().insertEdges(edges);
-        Completable c5 = database.getEdgeDao().insertEdge(edge10);
+        Completable c4 = database.getTaskDao().insertTask(task);
+        Completable c5 = database.getJobDao().insertJob(job);
 
-        Completable c = Completable.mergeArray(c0,c1,c2,c3,c4,c5);
+        Completable c6 = database.getEdgeDao().insertEdges(edges);
+        Completable c7 = database.getEdgeDao().insertEdge(edge10);
+        Completable c = Completable.mergeArray(c0,c1,c2,c3,c4,c5,c6,c7);
         c.subscribe(
                 () -> {
                     Log.d("Test2", "Suc");
                 },
                 throwable -> {
-                    Log.e("Test2", throwable.getMessage(),throwable);
+                    Assert.fail("Fehler beim Erstellen der Datenbank" +throwable.getMessage());
+
                 }
         );
 
@@ -121,15 +132,69 @@ public class DatenbankInsertTest {
 
 
 
+
     @Test
-    public void test1() throws IOException{
-        Log.d("Test2","succsess");
-       Single<List<Job>> c10 = database.getJobDao().findAllJobs();
+    public void findNodeById() throws IOException{
+        Single<Node> node = database.getNodeDao().findOneNodeById(this.waypoint1.getId());
+
+        node.subscribe(
+                result -> {
+                    if (result == null){
+                        Assert.fail("Die Node wurde nicht gefunden");
+                    }
+                },
+                throwable -> {
+                    Assert.fail("Fehler beim Abrufen des Node-Objekts"+ throwable.getMessage());
+                }
+        );
+    }
+
+    @Test
+    public void insertNode() throws IOException{
+        Completable c = database.getNodeDao().insertNode(this.waypoint10);
+
+        c.subscribe(
+                () -> {
+
+                },
+                throwable -> {
+                    Assert.fail("Fehler beim hinzufügen einer Node"+ throwable.getMessage());
+                }
+        );
 
     }
+
+
+    //Schlägt noch nicht fehl ...
+    @Test
+    public void deleteNode() throws IOException {
+        Completable c = database.getNodeDao().deleteOneNode(this.waypoint10);
+
+        c.subscribe(
+                () -> {
+                    // Die Operation wurde erfolgreich abgeschlossen
+                    // Sie können optional weitere Prüfungen durchführen, um sicherzustellen, dass das Node-Objekt tatsächlich gelöscht wurde
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    // Führen Sie den folgenden Code aus, um den Test als fehlgeschlagen zu markieren
+                    Assert.fail("Fehler beim Löschen der Node: " + throwable.getMessage());
+                }
+        );
+    }
+
+
+
+
+
+
+
+
+
     @After
     public void tearDown() throws IOException{
-        database.close();
+
+
     }
 
 }

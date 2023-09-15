@@ -1,5 +1,6 @@
 package com.example.android_navinside.model;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -19,6 +20,7 @@ public class Node implements Serializable {
 
     @PrimaryKey
     private Long id;
+
     private String name;
 
     private byte[] image;
