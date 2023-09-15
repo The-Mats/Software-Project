@@ -15,7 +15,10 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.android_navinside.databinding.FragmentCurrentstepBinding;
+import com.example.android_navinside.databinding.FragmentEdgeBinding;
+import com.example.android_navinside.databinding.FragmentMaintenanceobjectBinding;
 import com.example.android_navinside.databinding.FragmentNavigationBinding;
+import com.example.android_navinside.databinding.FragmentWaypointBinding;
 import com.example.android_navinside.databinding.NavigationAppBinding;
 
 import java.util.zip.Inflater;
@@ -28,9 +31,13 @@ public class CurrentStepFragment extends Fragment {
     private FragmentCurrentstepBinding binding;
     private NavigationViewModel navigationViewModel;
 
-    public static NavigationFragment newInstance() {
-        return new NavigationFragment();
-    }
+    private FragmentMaintenanceobjectBinding mainObView;
+    private FragmentWaypointBinding waypointView;
+    private FragmentEdgeBinding edgeView;
+
+    //public static NavigationFragment newInstance() {
+    //    return new NavigationFragment();
+    //}
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -43,6 +50,10 @@ public class CurrentStepFragment extends Fragment {
 
         navigationViewModel.setStartStep();
 
+        mainObView = binding.maintenanceObjectView;
+        waypointView = binding.waypointView;
+        edgeView = binding.edgeView;
+        
         buildMaintenanceObjectView();
 
         return root;
@@ -116,18 +127,17 @@ public class CurrentStepFragment extends Fragment {
     }
 
     private void buildWaypointView() {
-        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
-        binding.edgeView.setVisibility(View.GONE);
-        binding.waypointView.setVisibility(View.VISIBLE);
+        mainObView.getRoot().setVisibility(View.GONE);
+        edgeView.getRoot().setVisibility(View.GONE);
+        waypointView.getRoot().setVisibility(View.VISIBLE);
 
     }
 
     private void buildMaintenanceObjectView() {
-        binding.waypointView.setVisibility(View.GONE);
-        binding.edgeView.setVisibility(View.GONE);
-        binding.maintenanceObjectView.getRoot().setVisibility(View.VISIBLE);
+        waypointView.getRoot().setVisibility(View.GONE);
+        edgeView.getRoot().setVisibility(View.GONE);
+        mainObView.getRoot().setVisibility(View.VISIBLE);
 
-        NavigationAppBinding mainObView = binding.maintenanceObjectView;
 
         mainObView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
         mainObView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
@@ -138,9 +148,9 @@ public class CurrentStepFragment extends Fragment {
     }
 
     private void buildEdgeView(){
-        binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
-        binding.waypointView.setVisibility(View.GONE);
-        binding.edgeView.setVisibility(View.VISIBLE);
+        mainObView.getRoot().setVisibility(View.GONE);
+        waypointView.getRoot().setVisibility(View.GONE);
+        edgeView.getRoot().setVisibility(View.VISIBLE);
     }
 
     @Override

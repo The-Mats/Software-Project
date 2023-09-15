@@ -106,9 +106,9 @@ public class StepWrapper {
     }
 
     public void setMaintenanceObjectDate() {
-        try {
-            Date date = Timestamp
-            this.nodeAsCurrent.setLastCompleted();
-        }
+        //try {
+        //    Date date = Timestamp
+        //    this.nodeAsCurrent.setLastCompleted();
+        //}
     }
 }
