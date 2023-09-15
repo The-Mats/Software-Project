@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -151,12 +152,16 @@ public class CameraFragment extends Fragment {
 
                                 // Make the camera invisible
                                 previewView.setVisibility(View.INVISIBLE);
-                                //@todo change file path to match most recent picture
-                                // Display the photo (assuming you have an ImageView with id imageView)
-                                photoImageView.findViewById(R.id.photoImageView);
+
                                 photoImageView.setVisibility(View.VISIBLE);
                                 Bitmap bitmap = BitmapFactory.decodeFile(photoFile.getAbsolutePath());
-                                photoImageView.setImageBitmap(bitmap);
+
+                                // Rotate the bitmap by 90 degrees
+                                Matrix matrix = new Matrix();
+                                matrix.postRotate(90);
+                                Bitmap rotatedBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+
+                                photoImageView.setImageBitmap(rotatedBitmap);
 
                                 // Show the addToObjButton
                                 Button addToObjButton = requireView().findViewById(R.id.addToObjButton);
