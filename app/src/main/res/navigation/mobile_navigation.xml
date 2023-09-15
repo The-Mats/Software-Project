@@ -68,7 +68,7 @@
         android:label="Camera"
         tools:layout="@layout/preview">
 
-        <!-- Define any actions for CameraFragment if needed -->
+
 
     </fragment>
 </navigation>

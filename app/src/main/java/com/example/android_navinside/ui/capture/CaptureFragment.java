@@ -5,16 +5,11 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.core.Camera;
-//import androidx.camera.view.PreviewView;
+
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
-import androidx.camera.core.CameraSelector;
-import androidx.camera.core.ImageCapture;
-import androidx.camera.core.ImageCaptureException;
-import androidx.camera.core.Preview;
-import androidx.camera.lifecycle.ProcessCameraProvider;
-import androidx.core.content.ContextCompat;
+
 import androidx.lifecycle.ViewModelProvider;
 
 import android.view.LayoutInflater;
@@ -23,19 +18,15 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
+
+import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.Spinner;
 
-
-
-import java.io.File;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
-
 import com.example.android_navinside.R;
-import com.google.common.util.concurrent.ListenableFuture;
+import com.example.android_navinside.databinding.FragmentCaptureBinding;
+
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -45,23 +36,40 @@ public class CaptureFragment extends Fragment {
     private Spinner spinnerPointType ;
     private Spinner spinnerDirectionIcon;
     private Spinner spinnerSelectWaypoint;
+    private ImageButton imageAddQrButton;
     private CaptureViewModel viewModel;
-    private ImageCapture imageCapture;
-    private File outputDirectory;
-    private Executor cameraExecutor;
-    private ListenableFuture<ProcessCameraProvider> cameraProviderFuture;
-
-
+    private View cameraView;
 
 
             public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
 
                 View root = inflater.inflate(R.layout.fragment_capture, container, false);
 
+                // Spinner
                 spinnerPointType = root.findViewById(R.id.spinner_point_type);
-                Button addPointButton = root.findViewById(R.id.add_point_button);
                 spinnerDirectionIcon = root.findViewById(R.id.spinner_direction_icon);
                 spinnerSelectWaypoint = root.findViewById(R.id.spinner_select_waypoint);
+
+                // Buttons
+                Button addPointButton = root.findViewById(R.id.add_point_button);
+                imageAddQrButton = root.findViewById(R.id.image_add_qr);
+
+                // CardView
+                CardView cardViewQrCode = root.findViewById(R.id.cardView_QrCode);
+
+                // Text
+                EditText editTextNumber = root.findViewById(R.id.editTextNumber);
+
+                cameraView = root.findViewById(R.id.cameraView);
+
+                imageAddQrButton.setOnClickListener(new View.OnClickListener(){
+                    public void onClick(View v){
+                        cameraView.setVisibility(View.VISIBLE);
+                        openCamera();
+                    }
+                });
+
+                addPointButton.setVisibility(View.VISIBLE);
 
                 ArrayAdapter<CharSequence> pointTypeAdapter = ArrayAdapter.createFromResource(
                         requireContext(),
@@ -93,10 +101,19 @@ public class CaptureFragment extends Fragment {
                     @Override
                     public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                         String selectedItem = parentView.getItemAtPosition(position).toString();
+
                         if ("Wartungsobjekt".equals(selectedItem)) {
-                            addPointButton.setVisibility(View.VISIBLE);
+
+                            cardViewQrCode.setVisibility(View.VISIBLE);
+                            editTextNumber.setVisibility(View.GONE);
+                        } else if ("Ende".equals(selectedItem)) {
+
+                            cardViewQrCode.setVisibility(View.GONE);
+                            editTextNumber.setVisibility(View.VISIBLE);
                         } else {
-                            addPointButton.setVisibility(View.GONE);
+
+                            cardViewQrCode.setVisibility(View.GONE);
+                            editTextNumber.setVisibility(View.GONE);
                         }
                     }
 
@@ -132,6 +149,14 @@ public class CaptureFragment extends Fragment {
                 });
 
                 return root;
+            }
+            private void openCamera() {
+                CameraFragment cameraFragment = new CameraFragment();
+                requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.cameraView,cameraFragment)
+                        .addToBackStack(null)
+                        .commit();
             }
 
 }
