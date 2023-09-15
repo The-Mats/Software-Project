@@ -73,6 +73,15 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
+    public Completable updateJobLogInDatabase(JobLog joblog){
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByJobLogId(joblog.getId(), true);
+        Completable c2 = this.mobileDatabase.getJobLogDao().updateJobLog(joblog);
+        return Completable.mergeArray(c1,c2);
+    }
+    public Single<JobLog> findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(long maintenanceObjectId, long jobId){
+        return this.mobileDatabase.getJobLogDao().findOneJobLogByMaintenanceObjectIdAndJobId(maintenanceObjectId, jobId);
+    }
+
     public Single<List<JobLog>> findAllJobLogsByJobIdFromDatabase(long id){
         return this.mobileDatabase.getJobLogDao().findAllJobLogsByJobId(id);
     }
@@ -82,8 +91,11 @@ public class JobRepository {
     }
 
     // For edges
-    public Single<List<Edge>> findAllEdgesFromNodeIdFromDatabase(Long fromNodeId){
-        return this.mobileDatabase.getEdgeDao().findAllEdgesFromNodeId(fromNodeId);
+    public Single<Edge> findEdgeByFromNodeIdFromDatabase(Long fromNodeId, Long taskId){
+        return this.mobileDatabase.getEdgeDao().findEdgeByFromNodeId(fromNodeId, taskId);
+    }
+    public Single<Edge> findEdgeByToNodeIdFromDatabase(Long toNodeId, Long taskId){
+        return this.mobileDatabase.getEdgeDao().findEdgeByFromNodeId(toNodeId, taskId);
     }
 
     public Single<List<Edge>> findAllEdgesFromTaskIdFromDatabase(Long taskId){
@@ -102,8 +114,4 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
-    public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
-        //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
-        return (long)0;
-    }
 }

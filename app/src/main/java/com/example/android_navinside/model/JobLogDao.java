@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import java.util.List;
 
@@ -23,6 +24,9 @@ public interface JobLogDao{
         @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId")
         Single<List<JobLog>> findAllJobLogsByMaintenanceObjectId(Long maintenanceObjectId);
 
+        @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId AND jobId =:jobId")
+        Single<JobLog> findOneJobLogByMaintenanceObjectIdAndJobId(Long maintenanceObjectId, Long jobId);
+
         @Query("SELECT * FROM joblog WHERE jobId =:jobId")
         Single<List<JobLog>> findAllJobLogsByJobId(Long jobId);
 
@@ -37,6 +41,9 @@ public interface JobLogDao{
 
         @Delete
         Completable deleteAllJobLogs(List<JobLog> jobLogs);
+
+        @Update
+        Completable updateJobLog(JobLog jobLog);
 
 
 }

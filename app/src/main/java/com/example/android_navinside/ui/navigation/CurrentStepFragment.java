@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.Observer;
@@ -13,9 +14,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-
+import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentCurrentstepBinding;
+import com.example.android_navinside.databinding.FragmentEdgeBinding;
+import com.example.android_navinside.databinding.FragmentMaintenanceobjectBinding;
 import com.example.android_navinside.databinding.FragmentNavigationBinding;
+import com.example.android_navinside.databinding.FragmentWaypointBinding;
 import com.example.android_navinside.databinding.NavigationAppBinding;
 
 import java.util.zip.Inflater;
@@ -23,14 +27,16 @@ import java.util.zip.Inflater;
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
-public class CurrentStepFragment extends Fragment {
+public class CurrentStepFragment extends Fragment{
 
     private FragmentCurrentstepBinding binding;
     private NavigationViewModel navigationViewModel;
 
-    public static NavigationFragment newInstance() {
-        return new NavigationFragment();
-    }
+
+
+    //public static NavigationFragment newInstance() {
+    //    return new NavigationFragment();
+    //}
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -43,7 +49,6 @@ public class CurrentStepFragment extends Fragment {
 
         navigationViewModel.setStartStep();
 
-        buildMaintenanceObjectView();
 
         return root;
     }
@@ -52,7 +57,6 @@ public class CurrentStepFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        Log.d("CurrentStepFragment", "Ich wurde kreiert");
 
         // TODO Button Logik implementieren
 
@@ -60,31 +64,86 @@ public class CurrentStepFragment extends Fragment {
 
         //-----------------Waypoint-----------------------------------------------------------------
 
-        //TODO Button previous
+        binding.waypointView.ButtonNextw.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                navigationViewModel.nextStep();
+            }
+        });
 
-        //TODO Button next
+        binding.waypointView.ButtonPreviousw.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                navigationViewModel.previousStep();
+            }
+        });
 
-        //TODO Button Bearbeiten ?
+        binding.waypointView.buttonEditWaypoint.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //TODO Button Bearbeiten ?
+            }
+        });
 
         //-----------------MaintenanceObject--------------------------------------------------------
 
-        //TODO Button Wartung durchgeführt
+        binding.maintenanceObjectView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                navigationViewModel.setMaintenanceConfirmed();
+            }
+        });
 
-        //TODO QR-Button/identifizieren
+        binding.maintenanceObjectView.buttonScanQrCode.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
 
-        //TODO Button previous
+            }
+        });
 
-        //TODO Button next
+        binding.maintenanceObjectView.ButtonNextm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                navigationViewModel.nextStep();
+            }
+        });
 
-        //TODO Button Bearbeiten ?
+        binding.maintenanceObjectView.ButtonPreviousm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                navigationViewModel.nextStep();
+            }
+        });
+
+        binding.maintenanceObjectView.buttonEditMaintenanceobject.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //TODO Button Bearbeiten ?
+            }
+        });
 
         //-----------------Edge---------------------------------------------------------------------
 
-        //TODO Button previous
+        binding.edgeView.ButtonNexte.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                navigationViewModel.nextStep();
+            }
+        });
 
-        //TODO Button next
+        binding.edgeView.ButtonPreviouse.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                navigationViewModel.previousStep();
+            }
+        });
 
-        //TODO Button Bearbeiten ?
+        binding.edgeView.buttonEditEdge.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //TODO Button Bearbeiten ?
+            }
+        });
 
 
         //Ändert sich der Standpunkt auf der Route, wird das Fragment umgebaut
@@ -95,17 +154,21 @@ public class CurrentStepFragment extends Fragment {
                 if (currentStepId == null) {
                     return;
                 }
-
-                if (navigationViewModel.getNodeFlag()) {
-
-                    if (navigationViewModel.currentIsWaypoint()) {
+                switch(navigationViewModel.getCurrentType()) {
+                    case "Waypoint" :
                         buildWaypointView();
-                    } else {
-                        buildMaintenanceObjectView();
-                    }
+                        break;
 
-                } else {
-                    buildEdgeView();
+                    case "Maintenance" :
+                        buildMaintenanceObjectView();
+                        break;
+
+                    case "Edge" :
+                        buildEdgeView();
+                        break;
+
+                    default:
+                        break;
                 }
             }
         });
@@ -113,32 +176,43 @@ public class CurrentStepFragment extends Fragment {
 
     private void buildWaypointView() {
         binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
-        binding.edgeView.setVisibility(View.GONE);
-        binding.waypointView.setVisibility(View.VISIBLE);
+        binding.maintenanceObjectView.getRoot().setEnabled(false);
+        binding.edgeView.getRoot().setVisibility(View.GONE);
+        binding.edgeView.getRoot().setEnabled(false);
+        //build
+        binding.waypointView.descriptionWaypoint.setText(navigationViewModel.getDescription());
+        binding.waypointView.pictureWaypoint.setImageBitmap(navigationViewModel.getPicture());
+        binding.waypointView.nameOfJob.setText(navigationViewModel.getTaskName());
+        binding.waypointView.getRoot().setVisibility(View.VISIBLE);
+        binding.waypointView.getRoot().setEnabled(true);
 
     }
-
-    private void buildMaintenanceObjectView() {
-        binding.waypointView.setVisibility(View.GONE);
-        binding.edgeView.setVisibility(View.GONE);
-        binding.maintenanceObjectView.getRoot().setVisibility(View.VISIBLE);
-
-        NavigationAppBinding mainObView = binding.maintenanceObjectView;
-
-        mainObView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
-        mainObView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
-        // TODO Name der id im binding ist etwas irreführend
-        mainObView.nameOfJob.setText(navigationViewModel.getName());
-
-        // TODO Datum speichern im Joblog
-    }
-
-    private void buildEdgeView(){
+    private void buildEdgeView() {
         binding.maintenanceObjectView.getRoot().setVisibility(View.GONE);
-        binding.waypointView.setVisibility(View.GONE);
-        binding.edgeView.setVisibility(View.VISIBLE);
+        binding.maintenanceObjectView.getRoot().setEnabled(false);
+        binding.waypointView.getRoot().setVisibility(View.GONE);
+        binding.waypointView.getRoot().setEnabled(false);
+        //build
+        binding.edgeView.descriptionEdge.setText(navigationViewModel.getDescription());
+        binding.edgeView.pictureEdge.setImageBitmap(navigationViewModel.getPicture());
+        binding.edgeView.nameOfJob.setText(navigationViewModel.getTaskName());
+        binding.edgeView.getRoot().setVisibility(View.VISIBLE);
+        binding.edgeView.getRoot().setEnabled(true);
     }
-
+    private void buildMaintenanceObjectView() {
+        Log.d("CurrentStepFragment", "buildmain");
+        binding.waypointView.getRoot().setVisibility(View.GONE);
+        binding.waypointView.getRoot().setEnabled(false);
+        binding.edgeView.getRoot().setVisibility(View.GONE);
+        binding.edgeView.getRoot().setEnabled(false);
+        //build
+        binding.maintenanceObjectView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
+        binding.maintenanceObjectView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
+        binding.maintenanceObjectView.nameOfJob.setText(navigationViewModel.getTaskName());
+        binding.maintenanceObjectView.nameOfObject.setText(navigationViewModel.getName());
+        binding.maintenanceObjectView.getRoot().setVisibility(View.VISIBLE);
+        binding.maintenanceObjectView.getRoot().setEnabled(true);
+    }
     @Override
     public void onDestroyView() {
         super.onDestroyView();

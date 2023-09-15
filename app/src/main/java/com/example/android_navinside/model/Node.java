@@ -178,4 +178,5 @@ public class Node implements Serializable {
 
 
     }
+    public String getDescription() { return "description"; }
 }
