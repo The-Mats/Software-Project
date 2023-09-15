@@ -39,6 +39,7 @@ public class CaptureFragment extends Fragment {
     private Spinner spinnerDirectionIcon;
     private Spinner spinnerSelectWaypoint;
     private ImageButton imageAddQrButton;
+    private ImageButton imageAddPicture;
     private CaptureViewModel viewModel;
     private View cameraView;
 
@@ -55,6 +56,7 @@ public class CaptureFragment extends Fragment {
                 // Buttons
                 Button addPointButton = root.findViewById(R.id.add_point_button);
                 imageAddQrButton = root.findViewById(R.id.image_add_qr);
+                imageAddPicture = root.findViewById(R.id.image_add_picture);
 
                 // CardView
                 CardView cardViewQrCode = root.findViewById(R.id.cardView_QrCode);
@@ -70,10 +72,15 @@ public class CaptureFragment extends Fragment {
                 // OnClickListener to open the camera
                 imageAddQrButton.setOnClickListener(new View.OnClickListener(){
                     public void onClick(View v){
-                        Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
+                        Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
                     }
                 });
 
+                imageAddPicture.setOnClickListener(new View.OnClickListener(){
+                    public void onClick(View v) {
+                        Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
+                    }
+                });
 
                 // make the button addPointButton always visible if not changed
                 addPointButton.setVisibility(View.VISIBLE);

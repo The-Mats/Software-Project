@@ -151,6 +151,7 @@ public class CameraFragment extends Fragment {
 
                                 // Make the camera invisible
                                 previewView.setVisibility(View.INVISIBLE);
+                                //@todo change file path to match most recent picture
                                 // Display the photo (assuming you have an ImageView with id imageView)
                                 photoImageView.findViewById(R.id.photoImageView);
                                 photoImageView.setVisibility(View.VISIBLE);

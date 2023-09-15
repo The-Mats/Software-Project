@@ -1,0 +1,137 @@
+package com.example.android_navinside.ui.capture;
+
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.camera.core.CameraSelector;
+import androidx.camera.core.ImageAnalysis;
+import androidx.camera.core.ImageCapture;
+import androidx.camera.core.ImageCaptureException;
+import androidx.camera.core.ImageProxy;
+import androidx.camera.core.Preview;
+import androidx.camera.lifecycle.ProcessCameraProvider;
+import androidx.camera.view.PreviewView;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+
+import com.example.android_navinside.R;
+import com.google.common.util.concurrent.ListenableFuture;
+
+import com.google.zxing.BinaryBitmap;
+import com.google.zxing.LuminanceSource;
+import com.google.zxing.MultiFormatReader;
+import com.google.zxing.PlanarYUVLuminanceSource;
+import com.google.zxing.Result;
+import com.google.zxing.common.HybridBinarizer;
+
+import com.example.android_navinside.R;
+import com.google.common.util.concurrent.ListenableFuture;
+
+import java.nio.ByteBuffer;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
+public class QrCodeFragment extends Fragment {
+    private PreviewView qrcodepreviewView;
+    private ImageCapture imageCapture;
+    private static final int CAMERA_PERMISSION_CODE = 100;
+    private Executor cameraExecutor = Executors.newSingleThreadExecutor();
+    private MultiFormatReader multiFormatReader;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.qrcodepreview,container,false);
+        qrcodepreviewView = root.findViewById(R.id.qrcodepreviewView);
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            // Permission not granted, request it from the user
+            ActivityCompat.requestPermissions(requireActivity(), new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_CODE);
+        } else {
+            // Permission already granted, you can proceed with camera initialization
+            startCamera();
+        }
+        // Initialize ZXing MultiFormatReader
+        multiFormatReader = new MultiFormatReader();
+        multiFormatReader.setHints(null);
+        return root;
+    }
+    public void  onViewCreated(@NonNull View view, @Nullable Bundle savedInsanceState){
+        super.onViewCreated(view, savedInsanceState);
+        startCamera();
+    }
+    private void startCamera() {
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+                ProcessCameraProvider.getInstance(requireContext());
+
+        cameraProviderFuture.addListener(() -> {
+            try {
+                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(qrcodepreviewView.getSurfaceProvider());
+
+                imageCapture = new ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                        .build();
+
+                CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
+
+
+                cameraProvider.unbindAll();
+                cameraProvider.bindToLifecycle(
+                        this, cameraSelector, preview, imageCapture);
+
+            } catch (ExecutionException | InterruptedException e) {
+                // Handle exceptions that occurred during camera provider initialization
+                e.printStackTrace(); // You can log the exception or take other appropriate actions
+                Toast.makeText(requireContext(),"Camera initialization failed", Toast.LENGTH_SHORT).show();
+            }
+        }, ContextCompat.getMainExecutor(requireContext()));
+    }
+    private void analyzeImage(ImageProxy imageProxy) {
+        // Convert the imageProxy to bytes (as required by ZXing)
+        ByteBuffer buffer = imageProxy.getPlanes()[0].getBuffer();
+        byte[] data = new byte[buffer.remaining()];
+        buffer.get(data);
+
+        // Create LuminanceSource for ZXing
+        LuminanceSource source = new PlanarYUVLuminanceSource(
+                data,
+                imageProxy.getWidth(),
+                imageProxy.getHeight(),
+                0,
+                0,
+                imageProxy.getWidth(),
+                imageProxy.getHeight(),
+                false
+        );
+        BinaryBitmap binaryBitmap = new BinaryBitmap(new HybridBinarizer(source));
+
+        try {
+            Result result = multiFormatReader.decode(binaryBitmap);
+            // Handle the QR code result from ZXing
+            handleQRCodeData(result.getText());
+        } catch (Exception e) {
+            // No QR code detected by ZXing
+        } finally {
+            // Close the imageProxy to release resources
+            imageProxy.close();
+        }
+    }
+    private void handleQRCodeData(String qrCodeData) {
+        // Handle the QR code data as needed (e.g., display it, perform an action)
+        Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
+    }
+}

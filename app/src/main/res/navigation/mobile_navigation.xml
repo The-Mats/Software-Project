@@ -59,6 +59,9 @@
         <action
             android:id="@+id/action_navigation_capture_to_navigation_camera"
             app:destination="@id/navigation_camera" />
+        <action
+            android:id="@+id/action_navigation_capture_to_qrCodeFragment"
+            app:destination="@id/qrCodeFragment" />
     </fragment>
     <fragment
         android:id="@+id/navigationFragment"
@@ -75,4 +78,8 @@
 
 
     </fragment>
+    <fragment
+        android:id="@+id/qrCodeFragment"
+        android:name="com.example.android_navinside.ui.capture.QrCodeFragment"
+        android:label="QrCodeFragment" />
 </navigation>
