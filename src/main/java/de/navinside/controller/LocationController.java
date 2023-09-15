@@ -3,12 +3,15 @@ package de.navinside.controller;
 import de.navinside.model.Location;
 import de.navinside.model.Node;
 import de.navinside.repository.LocationRepository;
+import de.navinside.repository.NodeRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.*;
@@ -19,6 +22,9 @@ public class LocationController {
 
     @Autowired
     LocationRepository locationRepository;
+
+    @Autowired
+    NodeRepository nodeRepository;
 
 
     @GetMapping("")
@@ -57,7 +63,7 @@ public class LocationController {
     }
 
     @PostMapping("/new")
-    public String saveLocation(Location location, BindingResult bindingResult, Model model) {
+    public String saveLocation(Location location, BindingResult bindingResult, Model model, HttpServletRequest request) {
         List<Location> existingLocations = locationRepository.findByName(location.getName());
         for (Location existingLocation : existingLocations) {
             if (existingLocation.getAddress().equals(location.getAddress())) {
@@ -66,7 +72,18 @@ public class LocationController {
                 return "location-new";
             }
         }
+
+        Enumeration<String> parameterNames = request.getParameterNames();
+        List<Node> maintenanceObjects = new ArrayList<>();
+
+        while (parameterNames.hasMoreElements()) {
+            String parameterName = parameterNames.nextElement();
+            if (!parameterName.startsWith("object")) continue;
+            maintenanceObjects.add(Node.createMaintenanceObject(request.getParameter(parameterName), location));
+        }
+
         locationRepository.save(location);
+        nodeRepository.saveAll(maintenanceObjects);
         return "redirect:/locations";
     }
 

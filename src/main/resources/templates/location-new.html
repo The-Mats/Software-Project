@@ -11,7 +11,7 @@
     <div class="container">
         <h2>Standort erstellen</h2>
         <p class="alert alert-danger" th:if="${location_exists}">Ein Standort mit diesen Angaben existiert bereits.</p>
-        <form th:action="@{/locations/new}" th:object="${location}" method="post">
+        <form th:action="@{/locations/new}" th:object="${location}" method="POST">
             <div class="form-group">
                 <label>
                     <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>
@@ -22,8 +22,11 @@
                     <input type="text" name="address" class="form-control" th:field="*{address}" placeholder="Adresse" required/>
                 </label>
             </div>
+            <p></p>
             <p>Wartungsobjekte hinzufügen</p>
-            <button type="button" class="btn btn-primary">+</button>
+            <div class="maintenanceObjects"></div>
+            <p></p>
+            <button type="button" class="btn btn-primary new-maintenance">+</button>
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" value="Erstellen"/>
             </div>

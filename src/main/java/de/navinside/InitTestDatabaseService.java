@@ -36,6 +36,8 @@ public class InitTestDatabaseService {
 
     String[] maintenanceObjectNames = {"Seifenspender", "Feuerlöscher", "Fenster", "Waschbecken", "Toilette"};
 
+    String[] maintenanceObjectAdditionals = {"1.OG", "2.OG", "EG", "Keller"};
+
     String[] edgeDescriptions = {"Geradeaus.", "Links.", "Rechts.", "Hoch.", "Runter."};
 
     String[] taskNames = {"Reinigen", "Putzen", "Warten"};
@@ -60,7 +62,7 @@ public class InitTestDatabaseService {
             }
 
             String name;
-            name = maintenanceObjectNames[rand.nextInt(maintenanceObjectNames.length)];
+            name = maintenanceObjectNames[rand.nextInt(maintenanceObjectNames.length)] + " " + maintenanceObjectAdditionals[rand.nextInt(maintenanceObjectAdditionals.length)];
 
             objects.add(Node.createMaintenanceObject(name, location));
 

@@ -11,3 +11,7 @@ input.btn-primary:hover {
     background-color: var(--aqua);
     border-color: var(--aqua);
 }
+
+a {
+    text-decoration: none;
+}

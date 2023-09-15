@@ -23,7 +23,6 @@ public class SecurityConfiguration {
                 .csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/console/**"), AntPathRequestMatcher.antMatcher("/api/**")))
                 .formLogin(form -> form.loginPage("/login").permitAll())
                 .authorizeHttpRequests(authorize -> authorize
-
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/login")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/css/*")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/webjars/**")).permitAll()
