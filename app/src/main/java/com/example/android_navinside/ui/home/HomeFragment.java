@@ -4,11 +4,14 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
-
+import android.widget.Button;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -24,7 +27,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 
 @AndroidEntryPoint
-public class HomeFragment extends Fragment{
+public class HomeFragment extends Fragment implements ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
 
@@ -32,6 +35,8 @@ public class HomeFragment extends Fragment{
     ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
 
     private FragmentHomeBinding binding;
+
+    private ImageButton captureButton;
 
     private HomeAdapter homeAdapter;
 
@@ -48,10 +53,17 @@ public class HomeFragment extends Fragment{
 
         setUpUserModel();
 
-        HomeAdapter adapter = new HomeAdapter(root.getContext(),usertestmodels);
+        HomeAdapter adapter = new HomeAdapter(root.getContext(), usertestmodels, this);
+
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
 
+        captureButton = root.findViewById(R.id.submit_job_redirect_next_view);
+        captureButton.setOnClickListener(v -> {
+            // Navigate to CaptureFragment when the button is clicked
+            NavController navController = Navigation.findNavController(requireActivity(), R.id.nav_host_fragment_activity_main);
+            navController.navigate(R.id.action_navigation_home_to_auftragsuebersicht);
+        });
        // final TextView textView = binding.textHome;
        // homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
@@ -73,6 +85,7 @@ public class HomeFragment extends Fragment{
     }
     //@Override
     public void onListItemClick(int position) {
-        // do nothing
+        NavController navController = Navigation.findNavController(requireActivity(), R.id.nav_host_fragment_activity_main);
+        navController.navigate(R.id.action_navigation_home_to_auftragsuebersicht);
     }
 }

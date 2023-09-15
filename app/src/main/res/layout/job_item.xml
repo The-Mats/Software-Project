@@ -21,7 +21,7 @@
             android:padding="4dp">
 
             <ImageButton
-                android:id="@+id/imageButton2"
+                android:id="@+id/submit_job_redirect_next_view"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_marginStart="10dp"
@@ -30,6 +30,7 @@
                 android:layout_marginBottom="10dp"
                 android:background="#FFFFFF"
                 android:rotation="180"
+                android:clickable="true"
                 app:srcCompat="?attr/actionModeCloseDrawable"
                 tools:layout_editor_absoluteX="30dp"
                 tools:layout_editor_absoluteY="118dp" />
@@ -41,10 +42,11 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginLeft="12dp"
                 android:layout_marginTop="3dp"
-                android:layout_toRightOf="@id/imageButton2"
+                android:layout_toRightOf="@id/submit_job_redirect_next_view"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/default_job_name"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                 android:textAlignment="center"/>
 
             <TextView
@@ -55,7 +57,7 @@
                 android:layout_marginTop="3dp"
                 android:layout_toRightOf="@id/nameOfTask"
                 android:text="-"
-                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
             <!-- To do android:text="hi" to countWartungsobjecte() + "Objecte"-->
             <TextView
                 android:id="@+id/total_amount_maintenanceobjects"
@@ -64,8 +66,8 @@
                 android:layout_marginLeft="10dp"
                 android:layout_marginTop="3dp"
                 android:layout_toRightOf="@id/textView2"
-                android:text="hi"
-                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+                android:text="5 Objekte"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
             <!-- android:text="@{String.valueOf(total_maintenance_objects) + 'Objekte'}" -->
 
             <ImageButton

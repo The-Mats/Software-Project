@@ -14,6 +14,9 @@
         <action
             android:id="@+id/action_navigation_home_to_captureFragment"
             app:destination="@id/captureFragment" />
+        <action
+            android:id="@+id/action_navigation_home_to_auftragsuebersicht"
+            app:destination="@id/auftragsuebersicht" />
     </fragment>
 
     <fragment
@@ -53,5 +56,11 @@
         android:name="com.example.android_navinside.ui.capture.CaptureFragment"
         android:label="fragment_capture"
         tools:layout="@layout/fragment_capture" />
+
+    <fragment
+        android:id="@+id/auftragsuebersicht"
+        android:name="com.example.android_navinside.ui.home.AuftragsuebersichtFragment"
+        android:label="Auftragsübersicht"
+        tools:layout="@layout/auftrags_uebersicht" />
 
 </navigation>
