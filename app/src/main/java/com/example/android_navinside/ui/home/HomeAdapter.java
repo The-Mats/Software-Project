@@ -56,16 +56,14 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
         holder.textViewJobName.setText(usertestmodels.get(position).getArea());
         holder.submitJobRedirectNextView.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
+            public void onClick(View v) {
                 // Handle the click event here
                 // You can access the position of the clicked item via the 'position' variable
                 int clickedPosition = holder.getAdapterPosition();
                 if (clickedPosition != RecyclerView.NO_POSITION) {
-                    // Ensure that the clicked position is valid
-                    NavController navController = Navigation.findNavController((Activity) context, R.id.nav_host_fragment_activity_main);
 
-                    // Navigate to the AuftragsuebersichtFragment using the action
-                    navController.navigate(R.id.action_navigation_home_to_auftragsuebersicht);
+                    Navigation.findNavController(v).navigate((R.id.action_navigation_home_to_auftragsuebersicht));
+
                 }
             }
         });
@@ -107,6 +105,10 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
             });
         }
 
+        @Override
+        public void onClick(View view) {
+
+        }
     }
 }
 
