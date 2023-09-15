@@ -7,6 +7,9 @@ import android.util.Log;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
+import com.example.android_navinside.network.interaction.JobInserter;
+import com.example.android_navinside.network.interaction.JobWrapper;
+import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.example.android_navinside.model.Location;
@@ -20,7 +23,12 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import com.example.android_navinside.databinding.ActivityMainBinding;
+
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
 import java.util.Date;
 //Database test imports
@@ -28,6 +36,8 @@ import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Task;
 import com.example.android_navinside.model.Job;
+import com.squareup.moshi.JsonAdapter;
+import com.squareup.moshi.Moshi;
 
 import javax.inject.Inject;
 /*
@@ -38,6 +48,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Scheduler;
 
 
 @AndroidEntryPoint
@@ -80,8 +91,51 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.navView, navController);
 
+        // Test code
+        //ExecutorService executor = Executors.newSingleThreadExecutor();
+        //executor.execute(()-> {
+        //            database.clearAllTables();
+        //        });
+        //executor.shutdown();
+        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
+        JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
+        JobInserter inserter = new JobInserter(database);
+        String json;
+        try {
+            InputStream inputStream = this.getAssets().open("bspJson.json");
+            int size = inputStream.available();
+            byte[] buffer = new byte[size];
+            inputStream.read(buffer);
+            json = new String(buffer, "UTF-8");
+            JobWrapper jobWrapper = jobWrapperAdapter.fromJson(json);
+            inserter.insertWrapper(jobWrapper);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
-
+        /*
+        Node node = Node.createNewWaypoint("TestWay3",null);
+        Node node2 = Node.createWaypoint(5L,"TestWay4",null);
+        Location loc = new Location(2L, "hallo", "world");
+        Location loc2 = new Location(2L, "hello", "world");
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        executor.execute(()->{
+            Runnable trans1 = new Runnable() {
+                @Override
+                public void run() {
+                    Log.d("Test","before "+node.getId());
+                    Completable c1 = database.getLocationDao().insertLocation(loc);
+                    Completable c3 = Completable.complete();
+                    Completable.mergeArray(c1,c3).subscribe(()-> Log.d("Test","succ"),throwable -> Log.e("Test","failure",throwable));
+                    int test = database.getLocationDao().updateLocationReturnInt(loc2);
+                    Log.d("Test","after "+ test);
+                }
+            };
+            database.runInTransaction(trans1);
+        });
+        executor.shutdown();
+        */
+       /*
         // Test code
         try {
             ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -116,8 +170,7 @@ public class MainActivity extends AppCompatActivity {
 
                 database.runInTransaction(transaction);
                 Completable c00 = database.getLocationDao().insertLocation(loc);
-                Completable c01 = database.getJobDao().insertJob(job);
-                /*
+
                 c00.subscribe(
                         () -> {
                             Log.d("Test2", "Suc");
@@ -163,7 +216,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                 );
 
-                 */
+
                 Log.d("Test2", "TRY");
             });
                 executor.shutdown();
@@ -179,7 +232,9 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        */
     }
+
 
     @Override
     public boolean onSupportNavigateUp() {

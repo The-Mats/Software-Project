@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "da8b48c95c64453928bcbd666ca2d799",
+    "identityHash": "d23aec460626672dce9aa37cce5f6c80",
     "entities": [
       {
         "tableName": "edge",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `description` TEXT, `image` BLOB, `taskId` INTEGER, `fromNodeId` INTEGER, `toNodeId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`fromNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`toNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `description` TEXT, `image` BLOB, `taskId` INTEGER, `fromNodeId` INTEGER, `toNodeId` INTEGER, FOREIGN KEY(`taskId`) REFERENCES `task`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`fromNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`toNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -46,7 +46,7 @@
           }
         ],
         "primaryKey": {
-          "autoGenerate": false,
+          "autoGenerate": true,
           "columnNames": [
             "id"
           ]
@@ -300,7 +300,7 @@
       },
       {
         "tableName": "node",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `name` TEXT, `image` BLOB, `isMaintenanceObject` INTEGER, `qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT, `image` BLOB, `isMaintenanceObject` INTEGER NOT NULL, `isNewNode` INTEGER NOT NULL, `description` TEXT, `qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER, FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -324,6 +324,18 @@
             "fieldPath": "isMaintenanceObject",
             "columnName": "isMaintenanceObject",
             "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isNewNode",
+            "columnName": "isNewNode",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
             "notNull": false
           },
           {
@@ -346,7 +358,7 @@
           }
         ],
         "primaryKey": {
-          "autoGenerate": false,
+          "autoGenerate": true,
           "columnNames": [
             "id"
           ]
@@ -420,7 +432,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'da8b48c95c64453928bcbd666ca2d799')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd23aec460626672dce9aa37cce5f6c80')"
     ]
   }
 }

@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import java.util.List;
 
@@ -20,6 +21,9 @@ public interface LocationDao {
 
     @Query("SELECT COUNT(*) FROM location")
     int getLocationCount();
+
+    @Update
+    int updateLocationReturnInt(Location location);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertLocation(Location location);

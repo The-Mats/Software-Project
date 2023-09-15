@@ -33,6 +33,12 @@ public interface NodeDao {
 
     @Delete
     Completable deleteAllNodes(List<Node> nodes);
+    
+    @Update
+    Completable updateNode(Node node);
+
+    @Update
+    int updateNodeReturnInt(Node node);
 
     // Database operations for MantenanceObjects
     @Query("SELECT * FROM node WHERE id=:id AND isMaintenanceObject LIMIT 1 ")

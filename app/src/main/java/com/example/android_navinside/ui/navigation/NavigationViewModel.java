@@ -17,7 +17,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
-@HiltViewModel
+// @HiltViewModel
 public class NavigationViewModel extends ViewModel {
 
     private JobRepository jobRepository;
