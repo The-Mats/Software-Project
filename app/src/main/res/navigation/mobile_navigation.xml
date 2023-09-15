@@ -74,5 +74,10 @@
 
 
 
-    </fragment>
+    <fragment
+        android:id="@+id/auftragsuebersicht"
+        android:name="com.example.android_navinside.ui.home.AuftragsuebersichtFragment"
+        android:label="Auftragsübersicht"
+        tools:layout="@layout/auftrags_uebersicht" />
+
 </navigation>

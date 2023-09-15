@@ -32,4 +32,14 @@
     <string name="attachment_summary_on">Automatically download attachments for incoming emails
     </string>
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
+
+
+    <string-array name="testusertxt">testeruser
+        <item>LMS8</item>
+        <item>CAP2</item>
+        <item>CAP3</item>
+        <item>Mensa</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
