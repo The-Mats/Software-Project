@@ -13,17 +13,19 @@
 
     <include
         layout="@layout/fragment_waypoint"
-        android:id="@+id/waypointObjectView" />
+        android:id="@+id/waypointView" />
 
 
     <include
+        android:id="@+id/maintenanceObjectView"
         layout="@layout/fragment_maintenanceobject"
-        android:id="@+id/maintenanceObjectView" />
+        android:visibility="gone" />
 
 
     <include
+        android:id="@+id/edgeView"
         layout="@layout/fragment_edge"
-        android:id="@+id/edgeView" />
+        android:visibility="gone" />
 
 
 </FrameLayout>
