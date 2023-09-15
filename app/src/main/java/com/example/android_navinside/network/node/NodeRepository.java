@@ -52,13 +52,12 @@ public class NodeRepository {
         return Completable.mergeArray(c1,c2,c3);
     }
 
-    /*
-    public Completable UpdateNodeInDatabase(Node node){
+    public Completable UpdateNodeInDatabase(Node node, Long id){
         // Hier müssen alle syncs für die Tasks gesetzt werden
-        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(taskId,true);
-        Completable c2 = this.mobileDatabase.getWaypointDao().insertWaypoint(node);
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(id,true);
+        Completable c2 = this.mobileDatabase.getNodeDao().updateNode(node);
         return Completable.mergeArray(c1,c2);
-    }*/
+    }
 
     // Database operations for Waypoints
     public Single<Node> findOneWaypointByIdFromDatabase(Long id){

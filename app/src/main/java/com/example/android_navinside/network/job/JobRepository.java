@@ -73,6 +73,15 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
+    public Completable updateJobLogInDatabase(JobLog joblog){
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByJobLogId(joblog.getId(), true);
+        Completable c2 = this.mobileDatabase.getJobLogDao().updateJobLog(joblog);
+        return Completable.mergeArray(c1,c2);
+    }
+    public Single<JobLog> findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(long maintenanceObjectId, long jobId){
+        return this.mobileDatabase.getJobLogDao().findOneJobLogByMaintenanceObjectIdAndJobId(maintenanceObjectId, jobId);
+    }
+
     public Single<List<JobLog>> findAllJobLogsByJobIdFromDatabase(long id){
         return this.mobileDatabase.getJobLogDao().findAllJobLogsByJobId(id);
     }

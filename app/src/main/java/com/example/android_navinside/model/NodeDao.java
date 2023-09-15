@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import java.util.List;
 
@@ -26,6 +27,9 @@ public interface NodeDao {
 
     @Delete
     Completable deleteOneNode(Node node);
+
+    @Update
+    Completable updateNode(Node node);
 
     @Delete
     Completable deleteAllNodes(List<Node> nodes);

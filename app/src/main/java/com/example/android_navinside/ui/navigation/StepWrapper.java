@@ -6,6 +6,9 @@ import com.example.android_navinside.model.Task;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeRepository;
 
+import java.security.Timestamp;
+import java.sql.Date;
+
 import javax.inject.Inject;
 
 
@@ -104,7 +107,8 @@ public class StepWrapper {
 
     public void setMaintenanceObjectDate() {
         try {
-            this.nodeAsCurrent.s
+            Date date = Timestamp
+            this.nodeAsCurrent.setLastCompleted();
         }
     }
 }
