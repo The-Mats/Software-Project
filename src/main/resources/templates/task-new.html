@@ -6,8 +6,26 @@
 </head>
 <body>
 <th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/create-button.css}">
+    <link rel="stylesheet" th:href="@{/css/task-new.css}">
     <div class="container">
         <h2>Auftrag erstellen</h2>
+        <form th:action="@{/tasks/new}" th:object="${task}" method="POST">
+            <div class="form-group">
+                <label>
+                    <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>
+                </label>
+            </div>
+            <label>
+                <select name="location" th:field="*{location}" class="form-label">
+                    <option value="" name="location" class="placeholder" hidden>Standort auswählen</option>
+                    <option th:value="${location.id}" th:text="${location.name}" th:each="location : ${locations}"></option>
+                </select>
+            </label>
+            <div class="form-group">
+                <input type="submit" class="btn btn-primary" value="Erstellen"/>
+            </div>
+        </form>
     </div>
 </th:block>
 </body>
