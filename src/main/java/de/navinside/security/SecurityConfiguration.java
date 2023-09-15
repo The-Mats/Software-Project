@@ -1,7 +1,6 @@
 package de.navinside.security;
 
 
-import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -23,14 +22,15 @@ public class SecurityConfiguration {
                 .csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/console/**"), AntPathRequestMatcher.antMatcher("/api/**")))
                 .formLogin(form -> form.loginPage("/login").permitAll())
                 .authorizeHttpRequests(authorize -> authorize
-
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/login")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/css/*")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/webjars/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/images/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/console/**")).permitAll()
                         .anyRequest().authenticated()
+
                 ).headers(t -> t.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable));
+
 
 
         return http.build();
