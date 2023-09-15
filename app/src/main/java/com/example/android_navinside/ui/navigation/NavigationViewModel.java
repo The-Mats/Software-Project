@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeRepository;
+import com.example.android_navinside.model.Job;
 import android.graphics.BitmapFactory;
 import javax.inject.Inject;
 
@@ -21,25 +22,24 @@ public class NavigationViewModel extends ViewModel {
 
     private JobRepository jobRepository;
     private NodeRepository nodeRepository;
+    private StepWrapper stepWrapper;
+    private Job currentJobObj;
 
     private MutableLiveData<Long> currentJob = new MutableLiveData<Long>();
 
     private MutableLiveData<Long> currentStep = new MutableLiveData<Long>();
 
-    private long previousStep;
-
-    private long nextStep;
-
     //true if currentStep is a node, false for edge
-    private boolean nodeFlag = true;
+    private boolean nodeFlag;
 
 
     @Inject
     NavigationViewModel(JobRepository jobRepository,
-                        NodeRepository nodeRepository) {
+                        NodeRepository nodeRepository,
+                        StepWrapper stepWrapper) {
         this.jobRepository = jobRepository;
         this.nodeRepository = nodeRepository;
-
+        this.stepWrapper = stepWrapper;
     }
 
     public void setCurrentJob(Long jobId) { this.currentJob.setValue(jobId); }
@@ -50,56 +50,32 @@ public class NavigationViewModel extends ViewModel {
 
     public LiveData<Long> getCurrentStep() { return currentStep; }
 
-
-    public boolean getNodeFlag() { return nodeFlag; }
-
-    public boolean currentIsWaypoint() {
-        return nodeRepository.isNodeWaypointFromDatabase(getCurrentStep().getValue());
+    public String getCurrentType() {
+        return stepWrapper.getCurrentType();
     }
     
     @SuppressLint("CheckResult")
     public void setStartStep() {
-        //jobRepository.findFirstNodeIdByJobIdFromDatabase(currentJob.getValue()).
-        //    observeOn(AndroidSchedulers.mainThread()).
-        //    doAfterSuccess(currentJob::postValue).
-        //    subscribeOn(Schedulers.io());
-        
-        // TODO in current speichern
+
+        this.currentJobObj = jobRepository.findJobByIdFromDatabase(currentJob.getValue()).blockingGet();
+        stepWrapper.setTask(currentJobObj.getTaskId());
+
+        currentStep.setValue(stepWrapper.getNodeId());
+
+        nodeFlag = true;
     }
 
 
 
     //TODO nullpointer bei start und Endpunkt vermeiden!!!
     public void nextStep() {
-        if (nodeFlag) {
-            previousStep         = currentStep.getValue();
-            long nextCurrentStep = nextStep;
-            nextStep             = nodeRepository.findToNodeIdFromEdgeByIdFromDatabase(nextStep);
-            nodeFlag             = !nodeFlag;
-            currentStep.setValue(nextCurrentStep);
-        } else {
-            previousStep         = currentStep.getValue();
-            long nextCurrentStep = nextStep;
-            nextStep             = nodeRepository.findToNodeIdFromEdgeByIdFromDatabase(currentStep.getValue());
-            nodeFlag             = !nodeFlag;
-            currentStep.setValue(nextCurrentStep);
-        }
+        nodeFlag = !nodeFlag;
+        currentStep.setValue(stepWrapper.nextStep());
     }
 
     public void previousStep() {
-        if (nodeFlag) {
-            nextStep             = currentStep.getValue();
-            long nextCurrentStep = previousStep;
-            previousStep         = nodeRepository.findFromNodeIdFromEdgeByIdFromDatabase(previousStep);
-            nodeFlag             = !nodeFlag;
-            currentStep.setValue(nextCurrentStep);
-        } else {
-            nextStep             = currentStep.getValue();
-            long nextCurrentStep = previousStep;
-            previousStep         = nodeRepository.findFromNodeIdFromEdgeByIdFromDatabase(currentStep.getValue());
-            nodeFlag             = !nodeFlag;
-            currentStep.setValue(nextCurrentStep);
-        }
+        nodeFlag = !nodeFlag;
+        currentStep.setValue(stepWrapper.previousStep());
     }
 
     public Bitmap getPicture() {

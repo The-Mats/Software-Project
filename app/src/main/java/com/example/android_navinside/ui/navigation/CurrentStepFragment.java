@@ -95,17 +95,21 @@ public class CurrentStepFragment extends Fragment {
                 if (currentStepId == null) {
                     return;
                 }
-
-                if (navigationViewModel.getNodeFlag()) {
-
-                    if (navigationViewModel.currentIsWaypoint()) {
+                switch(navigationViewModel.getCurrentType()) {
+                    case "Waypoint" :
                         buildWaypointView();
-                    } else {
-                        buildMaintenanceObjectView();
-                    }
+                        break;
 
-                } else {
-                    buildEdgeView();
+                    case "Maintenance" :
+                        buildMaintenanceObjectView();
+                        break;
+
+                    case "Edge" :
+                        buildEdgeView();
+                        break;
+
+                    default:
+                        break;
                 }
             }
         });
