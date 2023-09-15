@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "da8b48c95c64453928bcbd666ca2d799",
+    "identityHash": "87fd45a1b258e997f425d6375f5b13ea",
     "entities": [
       {
         "tableName": "edge",
@@ -300,7 +300,7 @@
       },
       {
         "tableName": "node",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `name` TEXT, `image` BLOB, `isMaintenanceObject` INTEGER, `qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `name` TEXT, `image` BLOB, `isMaintenanceObject` INTEGER NOT NULL, `isNewNode` INTEGER NOT NULL, `description` TEXT, `qrURL` TEXT, `lastCompleted` INTEGER, `locationId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -324,6 +324,18 @@
             "fieldPath": "isMaintenanceObject",
             "columnName": "isMaintenanceObject",
             "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isNewNode",
+            "columnName": "isNewNode",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
             "notNull": false
           },
           {
@@ -420,7 +432,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'da8b48c95c64453928bcbd666ca2d799')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '87fd45a1b258e997f425d6375f5b13ea')"
     ]
   }
 }

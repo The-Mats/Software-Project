@@ -81,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(binding.navView, navController);
 
 
-
+       /*
         // Test code
         try {
             ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
 
                 database.runInTransaction(transaction);
                 Completable c00 = database.getLocationDao().insertLocation(loc);
-                /*
+
                 c00.subscribe(
                         () -> {
                             Log.d("Test2", "Suc");
@@ -162,7 +162,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                 );
 
-                 */
+
                 Log.d("Test2", "TRY");
             });
                 executor.shutdown();
@@ -178,7 +178,9 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        */
     }
+
 
     @Override
     public boolean onSupportNavigateUp() {

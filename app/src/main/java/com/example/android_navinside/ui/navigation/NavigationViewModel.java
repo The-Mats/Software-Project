@@ -16,7 +16,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
-@HiltViewModel
+// @HiltViewModel
 public class NavigationViewModel extends ViewModel {
 
     private JobRepository jobRepository;
@@ -54,7 +54,7 @@ public class NavigationViewModel extends ViewModel {
     public boolean getNodeFlag() { return nodeFlag; }
 
     public boolean currentIsWaypoint() {
-        return nodeRepository.isNodeWaypointFromDatabase(getCurrentStep().getValue());
+       return nodeRepository.isNodeWaypointFromDatabase(getCurrentStep().getValue());
     }
     
     @SuppressLint("CheckResult")
@@ -74,13 +74,13 @@ public class NavigationViewModel extends ViewModel {
         if (nodeFlag) {
             previousStep         = currentStep.getValue();
             long nextCurrentStep = nextStep;
-            nextStep             = nodeRepository.findToNodeIdFromEdgeByIdFromDatabase(nextStep);
+            // nextStep             = nodeRepository.findToNodeIdFromEdgeByIdFromDatabase(nextStep);
             nodeFlag             = !nodeFlag;
             currentStep.setValue(nextCurrentStep);
         } else {
             previousStep         = currentStep.getValue();
             long nextCurrentStep = nextStep;
-            nextStep             = nodeRepository.findToNodeIdFromEdgeByIdFromDatabase(currentStep.getValue());
+            // nextStep             = nodeRepository.findToNodeIdFromEdgeByIdFromDatabase(currentStep.getValue());
             nodeFlag             = !nodeFlag;
             currentStep.setValue(nextCurrentStep);
         }
@@ -96,7 +96,7 @@ public class NavigationViewModel extends ViewModel {
         } else {
             nextStep             = currentStep.getValue();
             long nextCurrentStep = previousStep;
-            previousStep         = nodeRepository.findFromNodeIdFromEdgeByIdFromDatabase(currentStep.getValue());
+           previousStep         = nodeRepository.findFromNodeIdFromEdgeByIdFromDatabase(currentStep.getValue());
             nodeFlag             = !nodeFlag;
             currentStep.setValue(nextCurrentStep);
         }
@@ -104,11 +104,11 @@ public class NavigationViewModel extends ViewModel {
 
     public Bitmap getPicture() {
         if (nodeFlag) {
-            byte[] image = nodeRepository.findImageFromNodeByIdFromDatabase(currentStep.getValue());
-            return BitmapFactory.decodeByteArray(image, 0, image.length);
+           byte[] image = nodeRepository.findImageFromNodeByIdFromDatabase(currentStep.getValue());
+           return BitmapFactory.decodeByteArray(image, 0, image.length);
         } else {
-            byte[] image = nodeRepository.findImageFromEdgeByIdFromDatabase(currentStep.getValue());
-            return BitmapFactory.decodeByteArray(image, 0, image.length);
+           byte[] image = nodeRepository.findImageFromEdgeByIdFromDatabase(currentStep.getValue());
+           return BitmapFactory.decodeByteArray(image, 0, image.length);
         }
     }
 
@@ -121,7 +121,7 @@ public class NavigationViewModel extends ViewModel {
     }
 
     public String getName() {
-        return nodeRepository.findNameFromNodeById(currentStep.getValue());
+         return nodeRepository.findNameFromNodeById(currentStep.getValue());
     }
 
 
