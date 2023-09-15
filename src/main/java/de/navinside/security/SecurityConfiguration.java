@@ -1,7 +1,6 @@
 package de.navinside.security;
 
 
-import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -29,7 +28,9 @@ public class SecurityConfiguration {
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/images/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/console/**")).permitAll()
                         .anyRequest().authenticated()
+
                 ).headers(t -> t.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable));
+
 
 
         return http.build();

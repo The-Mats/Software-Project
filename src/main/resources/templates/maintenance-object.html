@@ -15,7 +15,7 @@
         <p><strong>Standort</strong></p>
         <p th:text="${object.location.name}"></p>
         <p><strong>Zuletzt</strong></p>
-        <p th:if="${object.lastCompleted}" th:text="${object.lastComplete}"></p>
+        <p th:if="${object.lastCompleted}" th:text="${object.lastCompleted}"></p>
         <p th:unless="${object.lastCompleted}">Nie</p>
         <p><strong>QR-URL</strong></p>
         <p th:text="${object.qrURL}"></p>
