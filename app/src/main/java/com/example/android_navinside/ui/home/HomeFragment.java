@@ -45,9 +45,10 @@ public class HomeFragment extends Fragment implements ListItemClickListener{
 
         super.onCreate(savedInstanceState);
 
-
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
+
+        captureButton = root.findViewById(R.id.submit_job_redirect_next_view);
 
         RecyclerView recyclerView = binding.homeRecyclerView;
 
@@ -58,7 +59,7 @@ public class HomeFragment extends Fragment implements ListItemClickListener{
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
 
-        captureButton = root.findViewById(R.id.submit_job_redirect_next_view);
+
         captureButton.setOnClickListener(v -> {
             // Navigate to CaptureFragment when the button is clicked
             NavController navController = Navigation.findNavController(requireActivity(), R.id.nav_host_fragment_activity_main);
