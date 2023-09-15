@@ -22,7 +22,7 @@ import java.io.Serializable;
         })
 public class Edge implements Serializable {
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     private Long id;
     private String description;
     private byte[] image;
@@ -34,9 +34,19 @@ public class Edge implements Serializable {
 
     }
 
+    // Constructor for Edge that exists in the database
     @Ignore
     public Edge(Long id, String description, byte[] image, Long taskId, Long fromNodeId, Long toNodeId){
         this.id = id;
+        this.description = description;
+        this.image = image;
+        this.taskId = taskId;
+        this.fromNodeId = fromNodeId;
+        this.toNodeId = toNodeId;
+    }
+    // Constructor for new Edge that doesn't exist in the database
+    @Ignore
+    public Edge(String description, byte[] image, Long taskId, Long fromNodeId, Long toNodeId){
         this.description = description;
         this.image = image;
         this.taskId = taskId;

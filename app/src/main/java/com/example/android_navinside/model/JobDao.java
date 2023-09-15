@@ -44,6 +44,9 @@ public interface JobDao {
     @Update
     Completable updateJob(Job job);
 
+    @Update
+    int updateJobReturnInt(Job job);
+
     @Delete
     Completable deleteOneJob(Job job);
 
