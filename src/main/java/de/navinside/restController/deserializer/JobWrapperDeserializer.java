@@ -46,7 +46,9 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
         ObjectNode objectTaskNode = (ObjectNode) taskNode;
         if (! (objectTaskNode.get("locationId").asLong()==(location.getId()))) throw new IllegalArgumentException("Non Matching Ids");
         objectTaskNode.remove("locationId");
-        //((ObjectNode) taskNode).set("firstWaypointId", context.getNodeFactory().pojoNode(Node.createWaypoint("Test", null)));
+
+        long startNodeId = objectTaskNode.get("firstNodeId").asLong();
+        objectTaskNode.remove("firstNodeId");
         Task task = objectMapper.treeToValue(taskNode, Task.class);
         task.setLocation(location);
         jobWrapper.setTask(task);
@@ -78,6 +80,9 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
             }
         }
         jobWrapper.setNodes(new ArrayList<>(idToNode.values()));
+
+        // Set Task startNode
+        task.setStart(idToNode.get(startNodeId));
 
         // JobLogs Stuff: Here we use the idToNode Map from before to set the corresponding MaintenanceObjects to the jobLogs
         List<JobLog> jobLogs = new ArrayList<>();

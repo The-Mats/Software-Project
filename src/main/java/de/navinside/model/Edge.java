@@ -37,6 +37,7 @@ public class Edge {
     @JsonProperty(value = "toNodeId")
     private Node end;
 
+    @NotNull
     @ManyToOne @JoinColumn(name = "task_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "taskId")

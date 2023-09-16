@@ -31,6 +31,9 @@ public class Node {
 
     private String description;
 
+    @JsonProperty("isNew")
+    private boolean isNew;
+
     @OneToMany(mappedBy = "start", cascade = CascadeType.ALL)
     //@JsonIgnoreProperties("start")
     @JsonIgnore

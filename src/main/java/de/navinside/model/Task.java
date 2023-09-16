@@ -48,7 +48,7 @@ public class Task {
             joinColumns = @JoinColumn(name = "task_id"),
             inverseJoinColumns = @JoinColumn(name = "node_id")
     )
-    private List<Node> nodes;
+    private List<Node> nodes = new ArrayList<>();
 
 
     // This is the starting waypoint! The edges can then be user for further navigation
@@ -56,7 +56,7 @@ public class Task {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "start_id")
     @JsonIdentityReference(alwaysAsId = true)
-    @JsonProperty(value = "firstWaypointId")
+    @JsonProperty(value = "firstNodeId")
     private Node start;
 
     protected Task() {}
