@@ -94,6 +94,10 @@ public class JobRepository {
     public Single<Edge> findEdgeByFromNodeIdFromDatabase(Long fromNodeId, Long taskId){
         return this.mobileDatabase.getEdgeDao().findEdgeByFromNodeId(fromNodeId, taskId);
     }
+    public Single<Edge> findStartEdgeByJobIdFromDatabase(Long jobId){
+        return this.mobileDatabase.getEdgeDao().findStartEdgeByJobId(jobId);
+    }
+
     public Single<Edge> findEdgeByToNodeIdFromDatabase(Long toNodeId, Long taskId){
         return this.mobileDatabase.getEdgeDao().findEdgeByFromNodeId(toNodeId, taskId);
     }

@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.node;
 
+import android.util.Log;
+
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
@@ -62,6 +64,10 @@ public class NodeRepository {
     // Database operations for Waypoints
     public Single<Node> findOneWaypointByIdFromDatabase(Long id){
         return this.mobileDatabase.getNodeDao().findOneWaypointById(id);
+    }
+
+    public Single<Node> findStartNodeByJobIdFromDatabase(Long id){
+        return this.mobileDatabase.getNodeDao().findStartNodeByJobId(id);
     }
 
 
