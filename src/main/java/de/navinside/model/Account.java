@@ -14,7 +14,7 @@ import java.util.List;
 @Setter
 public class Account {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "global_sequence")
     private long id;
 
     @NotNull(message = "Benutzername kann nicht leer sein")

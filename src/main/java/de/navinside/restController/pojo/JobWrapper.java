@@ -27,4 +27,5 @@ public class JobWrapper {
         this.edges = edges;
         this.taskNodeCrossRefs = taskNodeCrossRefs;
     }
+    public JobWrapper() {}
 }

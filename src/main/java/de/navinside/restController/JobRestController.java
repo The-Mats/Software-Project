@@ -1,8 +1,6 @@
 package de.navinside.restController;
 
-import de.navinside.model.Job;
-import de.navinside.model.Node;
-import de.navinside.model.Task;
+import de.navinside.model.*;
 import de.navinside.repository.JobRepository;
 import de.navinside.restController.pojo.JobWrapper;
 import de.navinside.restController.pojo.TaskNodeCrossRef;
@@ -53,17 +51,24 @@ public class JobRestController {
         return new ResponseEntity<>(null, new HttpHeaders(), HttpStatus.NOT_FOUND);
     }
 
-    // Put and Delete only for single Jobs (should be sufficient)
+    // Put only for single Jobs (should be sufficient)
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateJob(@PathVariable long id, @RequestBody JobWrapper jobWrapper){
+    public ResponseEntity<JobWrapper> updateJob(@PathVariable long id, @RequestBody JobWrapper jobWrapper) {
+        // Step 1: Get the Job and get the current job representation to check for conflicting ids
+        Job jobFromApp = jobWrapper.getJob();
+        Job jobOld = jobRepository.findById(jobFromApp.getId()).get(); // Id can't be changed by app and jobs can't be created there
+
+        System.out.println(jobWrapper.getNodes().get(0).getName()+" W");
+        if(jobWrapper.getJob().getTask() == jobWrapper.getTask()) {
+            System.out.println(jobWrapper.getJob().getTask().getName());
+        } else System.out.println("Nö");
+
+        for (Edge e : jobWrapper.getEdges()) {
+            System.out.println(e.getStart().getName());
+        }
+
         // Testing needed here: Probably insert all Objects after another
-        return ResponseEntity.noContent().build();
+        return new ResponseEntity<>(null, new HttpHeaders(), HttpStatus.OK);
     }
 
-    // Is that even allowed?
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteJob(@PathVariable long id) {
-        jobRepository.deleteById(id);
-        return ResponseEntity.noContent().build();
-    }
 }

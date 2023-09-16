@@ -27,11 +27,10 @@ public class SecurityConfiguration {
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/webjars/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/images/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/console/**")).permitAll()
+                        .requestMatchers(AntPathRequestMatcher.antMatcher("/api/**")).permitAll()
                         .anyRequest().authenticated()
 
                 ).headers(t -> t.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable));
-
-
 
         return http.build();
     }

@@ -28,13 +28,13 @@ public class Edge {
     @NotNull
     @ManyToOne @JoinColumn(name = "start_id")
     @JsonIdentityReference(alwaysAsId = true)
-    @JsonProperty(value = "fromWaypointId")
+    @JsonProperty(value = "fromNodeId")
     private Node start;
 
     @NotNull
     @ManyToOne @JoinColumn(name = "end_id")
     @JsonIdentityReference(alwaysAsId = true)
-    @JsonProperty(value = "toWaypointId")
+    @JsonProperty(value = "toNodeId")
     private Node end;
 
     @ManyToOne @JoinColumn(name = "task_id")

@@ -29,6 +29,8 @@ public class Node {
 
     private byte[] image;
 
+    private String description;
+
     @OneToMany(mappedBy = "start", cascade = CascadeType.ALL)
     //@JsonIgnoreProperties("start")
     @JsonIgnore
@@ -59,7 +61,6 @@ public class Node {
     @OneToMany(mappedBy = "maintenanceObject", cascade = CascadeType.ALL)
     @JsonIgnore // Joblogs über Tasks erhalten
     private List<JobLog> jobLogs;
-
 
 
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
