@@ -25,9 +25,13 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.Spinner;
+import android.text.Editable;
+import android.text.TextWatcher;
 
 import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentCaptureBinding;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -42,6 +46,9 @@ public class CaptureFragment extends Fragment {
     private ImageButton imageAddPicture;
     private CaptureViewModel viewModel;
     private View cameraView;
+    private TextInputEditText textInputObjName;
+    private TextInputLayout nameInputLayout;
+
 
 
             public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
@@ -63,6 +70,8 @@ public class CaptureFragment extends Fragment {
 
                 // Text
                 EditText editTextNumber = root.findViewById(R.id.editTextNumber);
+                textInputObjName = root.findViewById(R.id.textInput_ObjName);
+                nameInputLayout = root.findViewById(R.id.nameInputLayout);
 
                 // Camera
                 cameraView = root.findViewById(R.id.cameraView);
@@ -164,6 +173,28 @@ public class CaptureFragment extends Fragment {
                 }
             });
 
+            // TextWatcher to overwrite the text hint for the Object Name
+            textInputObjName.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                        // Not needed, but you can implement it if required
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                        // Check if text is entered
+                        if (s.length() > 0) {
+                            nameInputLayout.setHint(null); // Hide the hint
+                        } else {
+                            nameInputLayout.setHint("hint"); // Show the hint
+                        }
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        // Not needed, but you can implement it if required
+                    }
+                });
         return root;
     }
 

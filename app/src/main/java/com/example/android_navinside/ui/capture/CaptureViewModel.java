@@ -11,7 +11,7 @@ public class CaptureViewModel extends ViewModel {
 
         } else if ("Wartungsobjekt".equals(selectedItem)) {
 
-        } else if ("Ende".equals(selectedItem)) {
+        } else if ("Weg".equals(selectedItem)) {
 
         }
 
