@@ -17,6 +17,9 @@
         <action
             android:id="@+id/action_navigation_home_to_navigationFragment"
             app:destination="@id/navigationFragment" />
+        <action
+            android:id="@+id/action_navigation_home_to_auftragsuebersicht"
+            app:destination="@id/auftragsuebersicht" />
     </fragment>
 
     <fragment
@@ -70,9 +73,7 @@
         android:id="@+id/navigation_camera"
         android:name="com.example.android_navinside.ui.capture.CameraFragment"
         android:label="Camera"
-        tools:layout="@layout/preview">
-
-
+        tools:layout="@layout/preview"></fragment>
 
     <fragment
         android:id="@+id/auftragsuebersicht"

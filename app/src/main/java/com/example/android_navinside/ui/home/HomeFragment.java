@@ -59,7 +59,7 @@ public class HomeFragment extends Fragment implements ListItemClickListener{
 
         return root;
     }
-
+    //Testing
     private void setUpUserModel () {
         String [] usernames = getResources().getStringArray(R.array.testusertxt);
 
