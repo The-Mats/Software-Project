@@ -6,39 +6,29 @@ import android.util.Log;
 
 import com.example.android_navinside.model.Waypoint;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
-import com.example.android_navinside.network.job.JobRepository;
-import com.example.android_navinside.ui.home.HomeAdapter;
 import com.example.android_navinside.ui.home.Usertestmodel;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
-import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import androidx.databinding.DataBindingUtil;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.room.Insert;
+
 import com.example.android_navinside.databinding.ActivityMainBinding;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.Date;
 //Database test imports
-import com.example.android_navinside.persistence.MobileDatabase;
-import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.JobLog;
-import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.MaintenanceObject;
 import com.example.android_navinside.model.Task;
 import com.example.android_navinside.model.TaskMaintenanceObjectCrossRef;
-import com.example.android_navinside.model.Waypoint;
-import com.example.android_navinside.model.WaypointDao;
 import com.example.android_navinside.model.Job;
 
 import javax.inject.Inject;
@@ -99,8 +89,7 @@ public class MainActivity extends AppCompatActivity {
                 Task task = new Task(2L,date,"hello",2L, null);
                 TaskMaintenanceObjectCrossRef taskmaintenanceobjectcrossref = new  TaskMaintenanceObjectCrossRef(2L,2L);
 
-
-                Completable c = database.getWaypointDao().insertWaypoint(waypoint1);
+                /* Completable c = database.getWaypointDao().insertWaypoint(waypoint1);
                 c.subscribe(
                         () -> {
                             Log.d("Test2", "Suc");
@@ -108,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
                         throwable -> {
                             Log.d("Test2", throwable.getMessage());
                         }
-                );
+                );*/
                 Completable c2 = database.getTaskDao().updateTask(task);
                 c2.subscribe(
                         () -> {
@@ -125,7 +114,7 @@ public class MainActivity extends AppCompatActivity {
             e.printStackTrace();
             Log.d("Test2", e.toString());
             // Handle the exception appropriately, e.g., log the error or display a message.
-        }
+       }
         try {
             LoggedInUserManagerSingleton.getInstance().setLoggedInUserManager(new LoggedInUserManager(this));
         } catch (GeneralSecurityException e) {
@@ -136,7 +125,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void setUpUserModel () {
+    private void setUpUserModel() {
         String [] usernames = getResources().getStringArray(R.array.testusertxt);
 
         for (int i = 0; i<usernames.length; i++) {
