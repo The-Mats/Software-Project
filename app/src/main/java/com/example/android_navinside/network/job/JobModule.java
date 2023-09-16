@@ -2,6 +2,9 @@ package com.example.android_navinside.network.job;
 
 
 import com.example.android_navinside.network.HttpClientSingleton;
+import com.example.android_navinside.network.interaction.SpringDateAdapter;
+import com.squareup.moshi.Moshi;
+
 import javax.inject.Singleton;
 import dagger.Module;
 import dagger.Provides;
@@ -37,7 +40,7 @@ public class JobModule {
         return new Retrofit.Builder().baseUrl(USED_URL)
                 .client(HttpClientSingleton.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
-                .addConverterFactory(MoshiConverterFactory.create()).build()
+                .addConverterFactory(MoshiConverterFactory.create(new Moshi.Builder().add(new SpringDateAdapter()).build())).build()
                 .create(JobService.class);
     }
 }

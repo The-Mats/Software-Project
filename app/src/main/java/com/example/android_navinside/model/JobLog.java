@@ -12,18 +12,20 @@ import java.io.Serializable;
 import java.util.Date;
 
 
-@Entity(tableName = "joblog", foreignKeys = {@ForeignKey(entity = MaintenanceObject.class,
+@Entity(tableName = "joblog", foreignKeys = {@ForeignKey(entity = Node.class,
         parentColumns = "id",
         childColumns = "maintenanceObjectId",
         onDelete = ForeignKey.CASCADE),
-                @ForeignKey(entity = Job.class,
-                            parentColumns = "id",
-                            childColumns = "jobId")})
+        @ForeignKey(entity = Job.class,
+                parentColumns = "id",
+                childColumns = "jobId")})
 public class JobLog implements Serializable {
 
     @PrimaryKey
     private Long id;
+
     private Date completed;
+
     private Long maintenanceObjectId;
 
     private Long jobId;
@@ -53,7 +55,7 @@ public class JobLog implements Serializable {
     public Long getJobId() {
         return jobId;
     }
-    
+
     public void setCompleted(Date completed) {
         this.completed = completed;
     }
