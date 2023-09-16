@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.Observer;
 
@@ -34,22 +35,19 @@ public class CurrentStepFragment extends Fragment{
     private NavigationViewModel navigationViewModel;
 
 
-
-    //public static NavigationFragment newInstance() {
-    //    return new NavigationFragment();
-    //}
-
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
+
+
 
         binding = FragmentCurrentstepBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
         navigationViewModel = new ViewModelProvider(getActivity()).get(NavigationViewModel.class);
 
-        navigationViewModel.setStartStep();
-
+        assert getArguments() != null;
+        navigationViewModel.setCurrentJobObj((Long) getArguments().get("jobId"));
 
         return root;
     }
@@ -59,11 +57,50 @@ public class CurrentStepFragment extends Fragment{
         super.onViewCreated(view, savedInstanceState);
 
 
+        //--------------StateObserverInit-----------------------------------------------------------
+        navigationViewModel.getCurrentJob().observe(getViewLifecycleOwner(), new Observer<Long>() {
+                    @Override
+                    public void onChanged(Long jobId) {
+                        navigationViewModel.setStartStep();
+                    }
+        });
+
+
+        //--------------StateObserverCurrent--------------------------------------------------------
+
+        //Ändert sich der Standpunkt auf der Route, wird das Fragment umgebaut
+
+        navigationViewModel.getCurrentStep().observe(getViewLifecycleOwner(), new Observer<Long>() {
+            @Override
+            public void onChanged(@Nullable Long currentStepId) {
+                if (currentStepId == null) {
+                    return;
+                }
+                switch(navigationViewModel.getCurrentType()) {
+                    case "Waypoint" :
+                        buildWaypointView();
+                        break;
+
+                    case "Maintenance" :
+                        buildMaintenanceObjectView();
+                        break;
+
+                    case "Edge" :
+                        buildEdgeView();
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        });
+
+
         // TODO Button Logik implementieren
 
         //TODO Spinner mit Nodes?
 
-        //-----------------Waypoint-----------------------------------------------------------------
+        //-----------------WaypointButtons----------------------------------------------------------
 
         binding.waypointView.ButtonNextw.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -86,7 +123,7 @@ public class CurrentStepFragment extends Fragment{
             }
         });
 
-        //-----------------MaintenanceObject--------------------------------------------------------
+        //-----------------MaintenanceObjectButtons-------------------------------------------------
 
         binding.maintenanceObjectView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -123,7 +160,7 @@ public class CurrentStepFragment extends Fragment{
             }
         });
 
-        //-----------------Edge---------------------------------------------------------------------
+        //-----------------EdgeButtons--------------------------------------------------------------
 
         binding.edgeView.ButtonNexte.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -146,42 +183,6 @@ public class CurrentStepFragment extends Fragment{
             }
         });
 
-
-        //Ändert sich der Standpunkt auf der Route, wird das Fragment umgebaut
-
-        navigationViewModel.getCurrentStep().observe(getViewLifecycleOwner(), new Observer<Long>() {
-            @Override
-            public void onChanged(@Nullable Long currentStepId) {
-                if (currentStepId == null) {
-                    return;
-                }
-                switch(navigationViewModel.getCurrentType()) {
-                    case "Waypoint" :
-                        buildWaypointView();
-                        break;
-
-                    case "Maintenance" :
-                        buildMaintenanceObjectView();
-                        break;
-
-                    case "Edge" :
-                        buildEdgeView();
-                        break;
-
-                    default:
-                        break;
-                }
-            }
-        });
-
-        navigationViewModel.getCurrentJobObj().observe(getViewLifecycleOwner(), new Observer<Job>() {
-            @Override
-            public void onChanged(@Nullable Job currentJobObj) {
-                Log.d("StepFragment", "Job Object changed" + currentJobObj.getId());
-            }
-
-
-        });
     }
 
     private void buildWaypointView() {

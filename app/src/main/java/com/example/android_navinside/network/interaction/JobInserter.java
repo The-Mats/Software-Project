@@ -72,7 +72,7 @@ public class JobInserter {
                     // TaskNodeCrossRefs can always be inserted because its not the foreignkey of another entity
                     cTNCR = database.getTaskNodeCrossRefDao().insertTaskNodeCrossRefs(jobWrapper.getTaskNodeCrossRefs());
 
-                    Completable.mergeArray(cLoc,cTask,cNode,cEdge,cJob,cJobLog,cTNCR).subscribe(()-> Log.d("JobInserter","Overall succ"),
+                    Completable.mergeArray(cLoc,cNode,cTask,cEdge,cJob,cJobLog,cTNCR).subscribe(()-> Log.d("JobInserter","Overall succ"),
                                                                                                 throwable ->Log.e("JobInserter","Overall failure", throwable));
                 }
             };

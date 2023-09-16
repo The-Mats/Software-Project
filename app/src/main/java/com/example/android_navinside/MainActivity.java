@@ -102,7 +102,7 @@ public class MainActivity extends AppCompatActivity {
         JobInserter inserter = new JobInserter(database);
         String json;
         try {
-            InputStream inputStream = this.getAssets().open("bspJson.json");
+            InputStream inputStream = this.getAssets().open("bspJson_new.json");
             int size = inputStream.available();
             byte[] buffer = new byte[size];
             inputStream.read(buffer);

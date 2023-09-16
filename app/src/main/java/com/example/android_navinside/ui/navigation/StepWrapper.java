@@ -1,5 +1,6 @@
 package com.example.android_navinside.ui.navigation;
 
+import android.annotation.SuppressLint;
 import android.util.Log;
 
 import com.example.android_navinside.model.Edge;
@@ -18,7 +19,9 @@ import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
 
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import kotlin.Triple;
 
 
 public class StepWrapper {
@@ -39,23 +42,38 @@ public class StepWrapper {
         this.nodeRepository = nodeRepository;
     }
 
+    @SuppressLint("CheckResult")
     public void setTask(Long taskId) {
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(()-> {
-            this.task = jobRepository.findOneTaskByIdFromDatabase(taskId).blockingGet();
-            this.nodeAsCurrent = nodeRepository.findOneNodeByIdFromDatabase(task.getFirstNodeId()).blockingGet();
-            Log.d("StepWrapper", "hier komm ich hin");
-            this.isNode = true;
-            // TODO Find ONE Edge By FromNodeID and taskId
-            this.nextEdge = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
 
-        });
-        executor.shutdown();
+            //this.task = jobRepository.findOneTaskByIdFromDatabase(taskId).blockingGet();
+            //this.nodeAsCurrent = nodeRepository.findOneNodeByIdFromDatabase(task.getFirstNodeId()).blockingGet();
+            //Log.d("StepWrapper", "hier komm ich hin");
+            //this.isNode = true;
+            //// TODO Find ONE Edge By FromNodeID and taskId
+            //this.nextEdge = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
 
+        jobRepository.findOneTaskByIdFromDatabase(taskId).
+                observeOn(AndroidSchedulers.mainThread()).
+                doAfterSuccess(task -> {this.task = task;
+                                        nodeRepository.findOneNodeByIdFromDatabase(task.getId()).
+                                                observeOn(AndroidSchedulers.mainThread()).
+                                                doAfterSuccess(node -> {this.nodeAsCurrent = node;
+                                                                        this.isNode = true;
+                                                                        jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).
+                                                                                observeOn(AndroidSchedulers.mainThread()).
+                                                                                doAfterSuccess((edge) -> this.nextEdge = edge).
+                                                                                subscribeOn(Schedulers.io()).
+                                                                                subscribe((edge) -> Log.d("StepWrapper", "Next Edge in setTask found"),
+                                                                                        throwable -> Log.e("StepWrapper", "Next Edge in setTask not found", throwable));
+                                             }).subscribeOn(Schedulers.io()).
+                                                subscribe((node) -> Log.d("StepWrapper", "Current Node in setTask found"),
+                                                        throwable -> Log.e("StepWrapper", "Current Node in setTask not found", throwable));
+             }).subscribeOn(Schedulers.io()).
+                subscribe((task) -> Log.d("StepWrapper", "Task in setTask found"),
+                        throwable -> Log.e("StepWrapper", "Task in setTask not found", throwable));
     }
-    public void setJob(Long jobId) {
-        this.job = jobRepository.findJobByIdFromDatabase(jobId).blockingGet();
-    }
+
+
 
     public Long nextStep() {
         if (isNode) {
@@ -84,76 +102,10 @@ public class StepWrapper {
         }
     }
 
-    public byte[] providePicture() {
-        if(isNode) {
-            return nodeAsCurrent.getImage();
-        } else {
-            return edgeAsCurrent.getImage();
-        }
-    }
-
-    public String provideDescription() {
-        if(isNode) {
-            return nodeAsCurrent.getDescription();
-        } else {
-            return edgeAsCurrent.getDescription();
-        }
-    }
-    public Long provideNodeId() {
-        return nodeAsCurrent.getId();
-    }
-    public String provideName() {
-        return nodeAsCurrent.getName();
-    }
-    public String provideTaskName() {return task.getName();}
-
-    public boolean isCurrentNodeWaypoint() {
-        return !nodeAsCurrent.getMaintenanceObject();
-    }
-
-    public String provideCurrentType() {
-        if (isNode) {
-            if(isCurrentNodeWaypoint()) {
-                return "Waypoint";
-            } else {
-                return "Maintenance";
-            }
-        } else {
-            return "Edge";
-        }
-    }
-
-    public void setMaintenanceObjectDate() {
-        try {
-            Timestamp ts = new Timestamp(System.currentTimeMillis());
-            Date date    = ts;
-            this.nodeAsCurrent.setLastCompleted(date);
-            nodeRepository.UpdateNodeInDatabase(nodeAsCurrent, task.getId()).
-                subscribeOn(Schedulers.io()).
-                subscribe();
-
-            JobLog jobLog = jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), job.getId()).blockingGet();
-            jobLog.setCompleted(date);
-            jobRepository.updateJobLogInDatabase(jobLog).
-                    subscribeOn(Schedulers.io()).
-                    subscribe();
-        } catch (IllegalArgumentException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
 
-    public void setJobCompleted() {
-        setMaintenanceObjectDate();
-        Timestamp ts = new Timestamp(System.currentTimeMillis());
-        Date date    = ts;
-        job.setCompleted(date);
-        jobRepository.updateJobInDatabase(this.job).
-                subscribeOn(Schedulers.io()).
-                subscribe();
-        task.setLastComplete(date);
-        jobRepository.updateTaskInDatabase(this.task).
-                subscribeOn(Schedulers.io()).
-                subscribe();
-    }
+
+
+
+
 }
