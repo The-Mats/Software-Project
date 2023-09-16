@@ -21,8 +21,17 @@ public interface EdgeDao {
     @Query("SELECT * FROM edge")
     Single<List<Edge>> findAllEdges();
 
-    @Query("SELECT * FROM edge WHERE fromNodeId=:fromNodeId")
-    Single<List<Edge>> findAllEdgesFromNodeId(Long fromNodeId);
+/*        @Query("SELECT * FROM edge WHERE fromNodeId=:fromNodeId")
+        Single<List<Edge>> findAllEdgesFromNodeId(Long fromNodeId);*/
+
+        @Query("SELECT edge.* FROM job JOIN task ON job.taskId = task.id JOIN node ON task.firstNodeId = node.id JOIN edge ON edge.fromNodeId = node.id WHERE job.id =:id")
+        Single<Edge> findStartEdgeByJobId(long id);
+
+        @Query("SELECT * FROM edge WHERE fromNodeId=:fromNodeId AND taskId=:taskId")
+        Single<Edge> findEdgeByFromNodeId(Long fromNodeId, Long taskId);
+
+        @Query("SELECT * FROM edge WHERE toNodeId=:toNodeId AND taskId=:taskId")
+        Single<Edge> findEdgeBytToNodeIdId(Long toNodeId, Long taskId);
 
     @Query("SELECT * FROM edge WHERE taskId=:taskId")
     Single<List<Edge>> findAllEdgesFromTaskId(Long taskId);

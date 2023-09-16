@@ -81,7 +81,7 @@ public class JobInserter {
                     cTNCR = database.getTaskNodeCrossRefDao().insertTaskNodeCrossRefs(jobWrapper.getTaskNodeCrossRefs());
 
                     Completable.mergeArray(cLoc,cNode,cTask,cEdge,cJob,cJobLog,cTNCR).subscribe(()-> Log.d("JobInserter","Overall succ"),
-                            throwable ->Log.e("JobInserter","Overall failure", throwable));
+                                                                                                throwable ->Log.e("JobInserter","Overall failure", throwable));
                 }
             };
             database.runInTransaction(trans);
