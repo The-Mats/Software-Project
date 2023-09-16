@@ -5,6 +5,8 @@ import de.navinside.model.Node;
 import de.navinside.model.Task;
 import de.navinside.repository.*;
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -40,6 +42,8 @@ public class TaskController {
     @Autowired
     NodeRepository nodeRepository;
 
+    Logger logger = LoggerFactory.getLogger(TaskController.class);
+
     @GetMapping("")
     public String showTasks(Model model) {
         model.addAttribute("tasks", taskRepository.findAll());
@@ -52,35 +56,68 @@ public class TaskController {
         return "task-new";
     }
 
-    @PostMapping("/new")
-    public String saveTask(Task task, Model model, HttpServletRequest request) {
-        System.out.println(task.getName() + " " + task.getLocation().getName());
-
+    private List<Node> getMaintenanceObjectsFromRequest(HttpServletRequest request) throws NumberFormatException, NullPointerException {
+        // Get all Parameternames, loop through them and identify the objects
         Enumeration<String> parameterNames = request.getParameterNames();
-
         List<Node> maintenanceObjects = new ArrayList<>();
-
         while (parameterNames.hasMoreElements()) {
-            String parameterName = parameterNames.nextElement();
-            if (!parameterName.startsWith("object")) {
-                continue;
-            }
-            try {
+            while (parameterNames.hasMoreElements()) {
+                String parameterName = parameterNames.nextElement();
+                if (!parameterName.startsWith("object")) {
+                    continue;
+                }
+
+                // try to get the node from the repository
                 long id = Long.parseLong(request.getParameter(parameterName));
                 Optional<Node> optionalNode = nodeRepository.findById(id);
-                if (optionalNode.isEmpty()) {
-                    return "redirect:/error";
-                }
+
+                // If Object wasn't found throw Exception
+                if (optionalNode.isEmpty()) throw new NullPointerException("Object wasn't found in Database");
+
                 maintenanceObjects.add(optionalNode.get());
-            } catch (Exception e) {
-                return "redirect:/error";
             }
         }
+        return maintenanceObjects;
+
+    }
+
+    @PostMapping("/new")
+    public String saveTask(Task task, Model model, HttpServletRequest request) {
+        Task existing_task = taskRepository.findByNameIgnoreCase(task.getName());
+
+
+        // check if task with given name already exists
+        // if so, load the same page with an error message
+        if (existing_task != null) {
+            model.addAttribute("task", task);
+            model.addAttribute("nameTaken", true);
+            model.addAttribute("locations", locationRepository.findAll());
+            model.addAttribute("maintenanceObjects", getMaintenanceObjectsFromRequest(request));
+            return "task-new";
+        }
+
+        // check if objects are in the correct location
+        // redirect to the error page if there's any error
+        List<Node> maintenanceObjects;
+        try {
+            maintenanceObjects = getMaintenanceObjectsFromRequest(request);
+            for (Node maintenanceObject : maintenanceObjects) {
+                if (!maintenanceObject.getLocation().equals(task.getLocation())) {
+                    throw new IllegalArgumentException("Maintenance Object is not in the same location as the task");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return "redirect:/error";
+        }
+
         task.setNodes(maintenanceObjects);
 
         taskRepository.save(task);
         return "redirect:/tasks";
     }
+
+
 
 
     @RequestMapping(value = "/assignment", method = RequestMethod.GET)

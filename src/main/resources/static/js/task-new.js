@@ -29,6 +29,7 @@ function get_check_cell(id, isObject) {
     }
     checkbox.value = id
     check_cell.appendChild(checkbox)
+    check_cell.classList.add("select_column")
     return check_cell
 }
 
@@ -48,7 +49,7 @@ function get_object_row(object, group_name) {
     return object_row
 }
 
-function load_objects() {
+function load_objects(check_boxes) {
     let selected_option = select_location.selectedOptions[0]
 
     if (selected_option.value === '') {
@@ -130,9 +131,21 @@ function load_objects() {
                 }
             }
 
-        })
+        }).then(() => {
+            if (maintenanceObjects != null) {
+                for (let checkbox of document.querySelectorAll('input[type=checkbox]')) {
+                    if (maintenanceObjects.some(object => object.id.toString() == checkbox.value)) {
+                        checkbox.checked = true;
+                    }
+                }
+            }
+        }
+
+    )
+
+
 }
 
-select_location.addEventListener('change', load_objects)
+select_location.addEventListener('change', load_objects(false))
 
-load_objects()
+load_objects(false)

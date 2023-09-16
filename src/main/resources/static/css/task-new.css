@@ -10,12 +10,32 @@ table {
     text-align: left;
 }
 
-.object-row {
-    width: 50%;
+th.object-column {
+    width: min(400px, 75vw)
 }
 
 .form-group {
     margin: 5px 0;
 }
 
+th.select-column, td.select-column {
+    width: 35px;
+}
+
+table.table {
+    margin: 0 auto;
+    align-self: center;
+    width: fit-content;
+}
+
+td.select_column {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    height: 41px;
+}
+
+tr {
+    height: 41px;
+}
 

@@ -10,4 +10,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByLocationNameContains(String name);
     List<Task> findByNodesIsMaintenanceObjectTrueAndNodesNameContains(String name);
 
+    Task findByNameIgnoreCase(String name);
+
 }
