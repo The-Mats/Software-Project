@@ -89,11 +89,11 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(binding.navView, navController);
 
         // Test code
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(()-> {
-                   database.clearAllTables();
-               });
-        executor.shutdown();
+        //ExecutorService executor = Executors.newSingleThreadExecutor();
+        //executor.execute(()-> {
+        //           database.clearAllTables();
+        //       });
+        //executor.shutdown();
         Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
         JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
         JobInserter inserter = new JobInserter(database);
@@ -109,6 +109,12 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        executor.execute(()-> {
+                   JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
+                   Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
+               });
+        executor.shutdown();
 
         /*
         Node node = Node.createNewWaypoint("TestWay3",null);
@@ -221,7 +227,7 @@ public class MainActivity extends AppCompatActivity {
             e.printStackTrace();
             Log.d("Test2", e.toString());
             // Handle the exception appropriately, e.g., log the error or display a message.
-        }
+        }*/
         try {
             LoggedInUserManagerSingleton.getInstance().setLoggedInUserManager(new LoggedInUserManager(this));
         } catch (GeneralSecurityException e) {
@@ -229,7 +235,6 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        */
     }
 
 
