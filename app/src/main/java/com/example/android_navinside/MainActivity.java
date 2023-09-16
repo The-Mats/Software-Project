@@ -8,6 +8,7 @@ import com.example.android_navinside.model.Waypoint;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.ui.home.HomeAdapter;
+import com.example.android_navinside.ui.home.Jobtestmodel;
 import com.example.android_navinside.ui.home.Usertestmodel;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.example.android_navinside.model.JobDao;
@@ -60,6 +61,8 @@ public class MainActivity extends AppCompatActivity {
     private NavController navController;
 
     ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
+    ArrayList<Jobtestmodel> Jobtestmodels = new ArrayList<>();
+    ArrayList<Jobtestmodel> Beschreibungtestmodels = new ArrayList<>();
 
     @Inject
     MobileDatabase database;
@@ -135,15 +138,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-
-    private void setUpUserModel () {
-        String [] usernames = getResources().getStringArray(R.array.testusertxt);
-
-        for (int i = 0; i<usernames.length; i++) {
-            usertestmodels.add(new Usertestmodel(usernames[i]));
-
-        }
-    }
 
     @Override
     public boolean onSupportNavigateUp() {

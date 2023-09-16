@@ -1,31 +1,96 @@
 package com.example.android_navinside.ui.home;
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Button;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.example.android_navinside.databinding.AuftragsUebersichtBinding;
+import com.example.android_navinside.R;
+import com.example.android_navinside.databinding.ActivityMainBinding;
+import com.example.android_navinside.databinding.FragmentHomeBinding;
+import com.example.android_navinside.model.JobDao;
+import com.example.android_navinside.persistence.MobileDatabase;
 
-public class AuftragsuebersichtFragment extends Fragment {
+import java.util.ArrayList;
+
+import dagger.hilt.android.AndroidEntryPoint;
+
+
+@AndroidEntryPoint
+public class AuftragsuebersichtFragment extends Fragment implements ListItemClickListener{
+    //https://developer.android.com/topic/libraries/view-binding
+
+    ArrayList<Jobtestmodel> Jobtestmodels = new ArrayList<>();
+
 
     private AuftragsUebersichtBinding binding;
 
-    @Override
+    private Button captureButton;
+
+    private HomeAdapter homeAdapter;
+
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
-        // Das übergeordnete onCreateView-Methode aufrufen
-        super.onCreateView(inflater, container, savedInstanceState);
 
-        // Das Binding-Objekt initialisieren und das Layout aufblasen
         binding = AuftragsUebersichtBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        // Die aufgeblasene Ansicht zurückgeben
+        captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
+
+        RecyclerView recyclerView = binding.auftragsuebersichtRecyclerView;
+
+        setUpJobModel();
+
+        captureButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Handle the click event here
+                // You can access the position of the clicked item via the 'position' variable
+                    Navigation.findNavController(v).navigate((R.id.action_auftragsuebersicht_to_navigation_capture));
+
+            }
+        });
+
+        AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), Jobtestmodels, this);
+
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
+
+
+
         return root;
     }
+    //Testing
+    private void setUpJobModel () {
+        String [] jobs = getResources().getStringArray(R.array.testjobtxt);
+        String [] beschreibungen = getResources().getStringArray(R.array.testbeschreibungtxt);
+
+        for (int i = 0; i<jobs.length; i++) {
+            Jobtestmodels.add(new Jobtestmodel(jobs[i],beschreibungen[i]));
+
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+    @Override
+    public void onListItemClick(int position) {
+
+    }
+
+
 }
