@@ -30,7 +30,7 @@ public interface NodeDao {
 
     @Delete
     Completable deleteAllNodes(List<Node> nodes);
-    
+
     @Update
     Completable updateNode(Node node);
 

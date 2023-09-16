@@ -16,9 +16,9 @@ import java.util.Date;
         parentColumns = "id",
         childColumns = "maintenanceObjectId",
         onDelete = ForeignKey.CASCADE),
-                @ForeignKey(entity = Job.class,
-                            parentColumns = "id",
-                            childColumns = "jobId")})
+        @ForeignKey(entity = Job.class,
+                parentColumns = "id",
+                childColumns = "jobId")})
 public class JobLog implements Serializable {
 
     @PrimaryKey
@@ -55,7 +55,7 @@ public class JobLog implements Serializable {
     public Long getJobId() {
         return jobId;
     }
-    
+
     public void setCompleted(Date completed) {
         this.completed = completed;
     }

@@ -11,7 +11,9 @@ import com.example.android_navinside.network.interaction.JobInserter;
 import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.example.android_navinside.network.job.JobRepository;
+import com.example.android_navinside.ui.home.Usertestmodel;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
+import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -30,8 +32,11 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
+import java.util.ArrayList;
 import java.util.Date;
 //Database test imports
+import com.example.android_navinside.persistence.MobileDatabase;
+import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Task;
@@ -58,6 +63,8 @@ public class MainActivity extends AppCompatActivity {
 
     private NavController navController;
 
+    ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
+
     @Inject
     MobileDatabase database;
     @Override
@@ -70,22 +77,12 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        /*
-        ActivityMainBinding binding = DataBindingUtil.setContentView(this, R.layout.job_item);
-        JobRepository jobRepository2 = new JobRepository("Carl");
-        binding.setname("Your name");
-
-        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
-
-*/
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.navigation_home, R.id.navigation_dashboard, R.id.navigation_notifications, R.id.navigation_login)
+                R.id.navigation_home, R.id.navigation_capture, R.id.navigationFragment, R.id.navigation_login)
                 .build();
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
@@ -235,6 +232,15 @@ public class MainActivity extends AppCompatActivity {
         */
     }
 
+
+    private void setUpUserModel () {
+        String [] usernames = getResources().getStringArray(R.array.testusertxt);
+
+        for (int i = 0; i<usernames.length; i++) {
+            usertestmodels.add(new Usertestmodel(usernames[i]));
+
+        }
+    }
 
     @Override
     public boolean onSupportNavigateUp() {

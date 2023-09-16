@@ -44,8 +44,6 @@ dependencies {
     implementation 'androidx.preference:preference:1.2.0'
     implementation 'androidx.datastore:datastore-preferences-core:1.0.0'
     implementation 'androidx.datastore:datastore-preferences-rxjava3:1.0.0'
-    //@todo remove if  implementation duplicate
-    // 'androidx.camera:camera-core:1.2.3'
 
     // To avoid the use of duplicate classes:
     constraints {
@@ -56,6 +54,8 @@ dependencies {
             because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
         }
     }
+    // QR-Code scanner
+    implementation group: 'com.google.zxing', name: 'core', version: '3.5.2'
 
     implementation "androidx.security:security-crypto:1.1.0-alpha06"
 

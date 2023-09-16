@@ -13,14 +13,14 @@ import java.io.Serializable;
         childColumns = "taskId",
         onDelete = ForeignKey.CASCADE),
         @ForeignKey(entity = Node.class,
-        parentColumns = "id",
-        childColumns =  "fromNodeId",
-        onDelete = ForeignKey.CASCADE),
+                parentColumns = "id",
+                childColumns =  "fromNodeId",
+                onDelete = ForeignKey.CASCADE),
         @ForeignKey(entity = Node.class,
                 parentColumns = "id",
                 childColumns =  "toNodeId",
                 onDelete = ForeignKey.CASCADE)
-        })
+})
 public class Edge implements Serializable {
 
     @PrimaryKey(autoGenerate = true)

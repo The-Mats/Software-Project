@@ -12,10 +12,10 @@ import java.util.Date;
 
 
 @Entity(tableName = "node", foreignKeys = {
-                @ForeignKey(entity = Location.class,
-                    parentColumns = "id",
-                    childColumns = "locationId",
-                    onDelete = ForeignKey.CASCADE) })
+        @ForeignKey(entity = Location.class,
+                parentColumns = "id",
+                childColumns = "locationId",
+                onDelete = ForeignKey.CASCADE) })
 public class Node implements Serializable {
 
     @PrimaryKey(autoGenerate = true)
