@@ -20,6 +20,9 @@ public interface TaskDao {
     @Query("SELECT * FROM task")
     Single<List<Task>> findAllTasks();
 
+    @Query("SELECT task.* FROM job JOIN task ON job.taskId = task.id WHERE job.id=:id ")
+    Single<Task> findOneTaskByJobId(long id);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTask(Task task);
 

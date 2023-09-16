@@ -66,6 +66,10 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
+    public Single<Task> findOneTaskByJobIdFromDatabase(long id){
+        return this.mobileDatabase.getTaskDao().findOneTaskByJobId(id);
+    }
+
     // For Joblog
     public Completable insertJobLogIntoDatabase(JobLog joblog){
         Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByJobLogId(joblog.getId(), true);

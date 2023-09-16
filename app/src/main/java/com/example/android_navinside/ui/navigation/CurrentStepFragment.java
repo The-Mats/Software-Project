@@ -17,11 +17,8 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentCurrentstepBinding;
-import com.example.android_navinside.databinding.FragmentEdgeBinding;
-import com.example.android_navinside.databinding.FragmentMaintenanceobjectBinding;
-import com.example.android_navinside.databinding.FragmentNavigationBinding;
-import com.example.android_navinside.databinding.FragmentWaypointBinding;
-import com.example.android_navinside.databinding.NavigationAppBinding;
+
+import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Job;
 
 import java.util.zip.Inflater;
@@ -45,26 +42,15 @@ public class CurrentStepFragment extends Fragment{
         View root = binding.getRoot();
 
         navigationViewModel = new ViewModelProvider(getActivity()).get(NavigationViewModel.class);
-
-        assert getArguments() != null;
-        navigationViewModel.setCurrentJobObj((Long) getArguments().get("jobId"));
-
+        //assert getArguments() != null;
+        //navigationViewModel.initCurrentStepWithJobId((Long) getArguments().get("jobId"));
+        navigationViewModel.initCurrentStepWithJobId(1l);
         return root;
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-
-        //--------------StateObserverInit-----------------------------------------------------------
-        navigationViewModel.getCurrentJob().observe(getViewLifecycleOwner(), new Observer<Long>() {
-                    @Override
-                    public void onChanged(Long jobId) {
-                        navigationViewModel.setStartStep();
-                    }
-        });
-
 
         //--------------StateObserverCurrent--------------------------------------------------------
 
@@ -91,6 +77,34 @@ public class CurrentStepFragment extends Fragment{
 
                     default:
                         break;
+                }
+            }
+        });
+
+        //................ButtonNPObserver----------------------------------------------------------
+
+        navigationViewModel.getNextEdge().observe(getViewLifecycleOwner(), new Observer<Edge>() {
+            @Override
+            public void onChanged(@Nullable Edge edge) {
+                if (edge == null) {
+                    binding.maintenanceObjectView.ButtonNextm.setEnabled(false);
+                    binding.waypointView.ButtonNextw.setEnabled(false);
+                } else {
+                    binding.maintenanceObjectView.ButtonNextm.setEnabled(true);
+                    binding.waypointView.ButtonNextw.setEnabled(true);
+                }
+            }
+        });
+
+        navigationViewModel.getPrevEdge().observe(getViewLifecycleOwner(), new Observer<Edge>() {
+            @Override
+            public void onChanged(@Nullable Edge edge) {
+                if (edge == null) {
+                    binding.maintenanceObjectView.ButtonPreviousm.setEnabled(false);
+                    binding.waypointView.ButtonPreviousw.setEnabled(false);
+                } else {
+                    binding.maintenanceObjectView.ButtonPreviousm.setEnabled(true);
+                    binding.waypointView.ButtonPreviousw.setEnabled(true);
                 }
             }
         });
@@ -128,7 +142,7 @@ public class CurrentStepFragment extends Fragment{
         binding.maintenanceObjectView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                navigationViewModel.setMaintenanceConfirmed();
+                //navigationViewModel.;
             }
         });
 
@@ -149,7 +163,7 @@ public class CurrentStepFragment extends Fragment{
         binding.maintenanceObjectView.ButtonPreviousm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                navigationViewModel.nextStep();
+                navigationViewModel.previousStep();
             }
         });
 
@@ -192,8 +206,8 @@ public class CurrentStepFragment extends Fragment{
         binding.edgeView.getRoot().setEnabled(false);
         //build
         binding.waypointView.descriptionWaypoint.setText(navigationViewModel.getDescription());
-        binding.waypointView.pictureWaypoint.setImageBitmap(navigationViewModel.getPicture());
-        binding.waypointView.nameOfJob.setText(navigationViewModel.getTaskName());
+        //binding.waypointView.pictureWaypoint.setImageBitmap(navigationViewModel.getPicture());
+        //binding.waypointView.nameOfJob.setText(navigationViewModel.getTaskName());
         binding.waypointView.getRoot().setVisibility(View.VISIBLE);
         binding.waypointView.getRoot().setEnabled(true);
 
@@ -205,8 +219,8 @@ public class CurrentStepFragment extends Fragment{
         binding.waypointView.getRoot().setEnabled(false);
         //build
         binding.edgeView.descriptionEdge.setText(navigationViewModel.getDescription());
-        binding.edgeView.pictureEdge.setImageBitmap(navigationViewModel.getPicture());
-        binding.edgeView.nameOfJob.setText(navigationViewModel.getTaskName());
+        //binding.edgeView.pictureEdge.setImageBitmap(navigationViewModel.getPicture());
+        //binding.edgeView.nameOfJob.setText(navigationViewModel.getTaskName());
         binding.edgeView.getRoot().setVisibility(View.VISIBLE);
         binding.edgeView.getRoot().setEnabled(true);
     }
@@ -218,8 +232,8 @@ public class CurrentStepFragment extends Fragment{
         binding.edgeView.getRoot().setEnabled(false);
         //build
         binding.maintenanceObjectView.descriptionMaintenanceobject.setText(navigationViewModel.getDescription());
-        binding.maintenanceObjectView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
-        binding.maintenanceObjectView.nameOfJob.setText(navigationViewModel.getTaskName());
+        //binding.maintenanceObjectView.pictureMaintenanceobject.setImageBitmap(navigationViewModel.getPicture());
+        //binding.maintenanceObjectView.nameOfJob.setText(navigationViewModel.getTaskName());
         binding.maintenanceObjectView.nameOfObject.setText(navigationViewModel.getName());
         binding.maintenanceObjectView.getRoot().setVisibility(View.VISIBLE);
         binding.maintenanceObjectView.getRoot().setEnabled(true);
