@@ -113,6 +113,7 @@ public class MainActivity extends AppCompatActivity {
             throw new RuntimeException(e);
         }
 
+
         /*
         Node node = Node.createNewWaypoint("TestWay3",null);
         Node node2 = Node.createWaypoint(5L,"TestWay4",null);
@@ -225,6 +226,8 @@ public class MainActivity extends AppCompatActivity {
             Log.d("Test2", e.toString());
             // Handle the exception appropriately, e.g., log the error or display a message.
         }
+        */
+
         try {
             LoggedInUserManagerSingleton.getInstance().setLoggedInUserManager(new LoggedInUserManager(this));
         } catch (GeneralSecurityException e) {
@@ -232,7 +235,7 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        */
+
     }
 
 

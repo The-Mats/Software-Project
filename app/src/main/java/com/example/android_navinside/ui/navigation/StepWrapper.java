@@ -1,5 +1,7 @@
 package com.example.android_navinside.ui.navigation;
 
+import android.util.Log;
+
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.JobLog;
@@ -11,6 +13,9 @@ import com.example.android_navinside.network.node.NodeRepository;
 
 import java.util.Date;
 import java.sql.Timestamp;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 import javax.inject.Inject;
 
 import io.reactivex.rxjava3.schedulers.Schedulers;
@@ -35,11 +40,18 @@ public class StepWrapper {
     }
 
     public void setTask(Long taskId) {
-        this.task = jobRepository.findOneTaskByIdFromDatabase(taskId).blockingGet();
-        this.nodeAsCurrent = nodeRepository.findOneNodeByIdFromDatabase(task.getFirstNodeId()).blockingGet();
-        this.isNode = true;
-        // TODO Find ONE Edge By FromNodeID and taskId
-        this.nextEdge = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        executor.execute(()-> {
+            this.task = jobRepository.findOneTaskByIdFromDatabase(taskId).blockingGet();
+            this.nodeAsCurrent = nodeRepository.findOneNodeByIdFromDatabase(task.getFirstNodeId()).blockingGet();
+            Log.d("StepWrapper", "hier komm ich hin");
+            this.isNode = true;
+            // TODO Find ONE Edge By FromNodeID and taskId
+            this.nextEdge = jobRepository.findEdgeByFromNodeIdFromDatabase(this.nodeAsCurrent.getId(), this.task.getId()).blockingGet();
+
+        });
+        executor.shutdown();
+
     }
     public void setJob(Long jobId) {
         this.job = jobRepository.findJobByIdFromDatabase(jobId).blockingGet();

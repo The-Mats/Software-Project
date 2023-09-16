@@ -55,8 +55,7 @@ public class LoginViewModel extends ViewModel {
     public void login(String username, String password) {
         // The request to the server with retrofit
         Call<LoggedInUser> result = loginRepository.login(username, password);
-        result.toString();
-        Log.d("lgin response", result.toString());
+
         result.enqueue(new Callback<LoggedInUser>() {
 
             @Override
@@ -66,8 +65,6 @@ public class LoginViewModel extends ViewModel {
                     loggedInUserManager.getLoggedInUserManager().saveName(response.body().getDisplayName());
                     loggedInUserManager.getLoggedInUserManager().saveToken(response.body().getToken());
                     loggedInUserManager.getLoggedInUserManager().saveUserId(response.body().getUserId());
-                    String token = loggedInUserManager.getLoggedInUserManager().getToken();
-                    Log.d("login", token);
                     loginResult.setValue(0);
 
                 }else {

@@ -21,6 +21,7 @@ import com.example.android_navinside.databinding.FragmentMaintenanceobjectBindin
 import com.example.android_navinside.databinding.FragmentNavigationBinding;
 import com.example.android_navinside.databinding.FragmentWaypointBinding;
 import com.example.android_navinside.databinding.NavigationAppBinding;
+import com.example.android_navinside.model.Job;
 
 import java.util.zip.Inflater;
 
@@ -171,6 +172,15 @@ public class CurrentStepFragment extends Fragment{
                         break;
                 }
             }
+        });
+
+        navigationViewModel.getCurrentJobObj().observe(getViewLifecycleOwner(), new Observer<Job>() {
+            @Override
+            public void onChanged(@Nullable Job currentJobObj) {
+                Log.d("StepFragment", "Job Object changed" + currentJobObj.getId());
+            }
+
+
         });
     }
 
