@@ -12,15 +12,15 @@ import java.util.Date;
 
 
 @Entity(tableName = "node", foreignKeys = {
-                @ForeignKey(entity = Location.class,
-                    parentColumns = "id",
-                    childColumns = "locationId",
-                    onDelete = ForeignKey.CASCADE) })
+        @ForeignKey(entity = Location.class,
+                parentColumns = "id",
+                childColumns = "locationId",
+                onDelete = ForeignKey.CASCADE) })
 public class Node implements Serializable {
 
     @PrimaryKey(autoGenerate = true)
     private Long id;
-
+    @NonNull
     private String name;
 
     private byte[] image;
@@ -32,11 +32,11 @@ public class Node implements Serializable {
     private String description;
 
     // Only attributes for MaintenanceObjects Null for Waypoints
-    @Nullable
+
     private String qrURL;
-    @Nullable
+
     private Date lastCompleted;
-    @Nullable
+
     private Long locationId;
 
     public Node(){}

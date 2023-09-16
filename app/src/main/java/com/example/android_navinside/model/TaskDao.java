@@ -13,7 +13,7 @@ import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Single;
 @Dao
 public interface TaskDao {
-     // Database operations for Task
+    // Database operations for Task
     @Query("SELECT * FROM task WHERE id=:id LIMIT 1")
     Single<Task> findOneTaskById(Long id);
 
@@ -31,7 +31,7 @@ public interface TaskDao {
 
     @Update
     int updateTaskReturnInt(Task task);
-    
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTasks(List<Task> tasks);
 

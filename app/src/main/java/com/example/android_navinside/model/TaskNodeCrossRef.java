@@ -9,13 +9,13 @@ import java.io.Serializable;
 
 @Entity(tableName ="tasknodecrossref",primaryKeys = {"taskId", "nodeId"}, foreignKeys = {
         @ForeignKey(entity = Task.class,
-        parentColumns = "id",
-        childColumns = "taskId",
-        onDelete = ForeignKey.CASCADE),
+                parentColumns = "id",
+                childColumns = "taskId",
+                onDelete = ForeignKey.CASCADE),
         @ForeignKey(entity = Node.class,
-        parentColumns = "id",
-        childColumns = "nodeId",
-        onDelete = ForeignKey.CASCADE)})
+                parentColumns = "id",
+                childColumns = "nodeId",
+                onDelete = ForeignKey.CASCADE)})
 
 public class TaskNodeCrossRef implements Serializable{
     @NonNull

@@ -1,0 +1,202 @@
+package com.example.android_navinside;
+
+import android.content.Context;
+
+import androidx.room.Room;
+import androidx.test.core.app.ApplicationProvider;
+
+import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.Job;
+import com.example.android_navinside.model.JobLog;
+import com.example.android_navinside.model.Location;
+import com.example.android_navinside.model.Node;
+import com.example.android_navinside.model.Task;
+import com.example.android_navinside.persistence.MobileDatabase;
+
+import org.junit.After;
+import org.junit.Assert;
+import org.junit.Before;
+import org.junit.Test;
+
+import java.io.IOException;
+import java.util.Date;
+
+import io.reactivex.rxjava3.core.Completable;
+
+public class DatenbankInsertTests {
+
+    private MobileDatabase database;
+    private Node waypoint;
+    private Node maintenanceObject;
+    private Location location;
+    private Edge edge;
+    private Task task;
+    private Job job;
+    private JobLog jobLog;
+
+
+    @Before
+    public void createDb() throws IOException {
+        Context context = ApplicationProvider.getApplicationContext();
+
+        byte[] img = new byte[10];
+        Date date = new Date();
+
+        this.location = new Location(1L, "Lms8,24106,Kiel", "Cau");
+
+        this.waypoint = Node.createWaypoint(2L, "name", img);
+        this.maintenanceObject = Node.createMaintenanceObject(1L, "name", img, "url ", date, 1L);
+
+        this.job = new Job(1L, date, 1L);
+        this.task = new Task(1L, date, "FeuerLöscher und FeuerMelder Warten", 1L, 1L);
+
+        this.edge = new Edge(1L, "gehe zum Feuerlöscher gerade aus", img, 1L, 1L, 2L);
+        this.jobLog = new JobLog(1L, date, 1L, 1L);
+
+
+        database = Room.inMemoryDatabaseBuilder(context, MobileDatabase.class).build();
+
+    }
+
+    @After
+    public void tearDown() throws IOException {
+
+
+    }
+
+    @Test
+    public void insertLocation() throws IOException {
+        Completable c = database.getLocationDao().insertLocation(this.location);
+
+        c.subscribe(
+                () -> {
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen einer Location: " + throwable.getMessage());
+                }
+        );
+    }
+
+    @Test
+    public void  insertWaypoint() throws IOException {
+        Completable c1 = database.getLocationDao().insertLocation(this.location);
+        Completable c2 = database.getNodeDao().insertNode(this.waypoint);
+
+        Completable c = Completable.mergeArray(c1,c1);
+
+        c.subscribe(
+                () -> {
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen einer Location: " + throwable.getMessage());
+                }
+        );
+
+    }
+    @Test
+    public void  insertMaintenanceObject() throws IOException {
+        Completable c1 = database.getLocationDao().insertLocation(this.location);
+        Completable c2 = database.getNodeDao().insertNode(this.maintenanceObject);
+
+        Completable c = Completable.mergeArray(c1,c2);
+
+        c.subscribe(
+                () -> {
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen eines MaintenanceObjects: " + throwable.getMessage());
+                }
+        );
+
+    }
+    @Test
+    public void  insertTask() throws IOException {
+        Completable c1 = database.getLocationDao().insertLocation(this.location);
+        Completable c2 = database.getNodeDao().insertNode(this.maintenanceObject);
+        Completable c3 = database.getTaskDao().insertTask(this.task);
+
+        Completable c = Completable.mergeArray(c1,c2,c3);
+
+        c.subscribe(
+                () -> {
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen einer Task: " + throwable.getMessage());
+                }
+        );
+
+    }
+
+    @Test
+    public void  insertJob() throws IOException {
+        Completable c1 = database.getLocationDao().insertLocation(this.location);
+        Completable c2 = database.getNodeDao().insertNode(this.maintenanceObject);
+        Completable c3 = database.getTaskDao().insertTask(this.task);
+        Completable c4 = database.getJobDao().insertJob(this.job);
+
+        Completable c = Completable.mergeArray(c1,c2,c3,c4);
+
+        c.subscribe(
+                () -> {
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen eines Jobs: " + throwable.getMessage());
+                }
+        );
+
+    }
+
+    @Test
+    public void  insertEdge() throws IOException {
+        Completable c1 = database.getLocationDao().insertLocation(this.location);
+        Completable c2 = database.getNodeDao().insertNode(this.maintenanceObject);
+        Completable c3 = database.getNodeDao().insertNode(this.waypoint);
+        Completable c4 = database.getTaskDao().insertTask(this.task);
+        Completable c5 = database.getEdgeDao().insertEdge(this.edge);
+
+
+        Completable c = Completable.mergeArray(c1,c2,c3,c4,c5);
+
+        c.subscribe(
+                () -> {
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen einer Edge: " + throwable.getMessage());
+                }
+        );
+
+    }
+    @Test
+    public void  insertJobLog() throws IOException {
+        Completable c1 = database.getLocationDao().insertLocation(this.location);
+        Completable c2 = database.getNodeDao().insertNode(this.maintenanceObject);
+        Completable c3 = database.getTaskDao().insertTask(this.task);
+        Completable c4 = database.getJobDao().insertJob(this.job);
+        Completable c5 = database.getJobLogDao().insertJobLog(this.jobLog);
+
+        Completable c = Completable.mergeArray(c1,c2,c3,c4,c5);
+
+        c.subscribe(
+                () -> {
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen einer Task: " + throwable.getMessage());
+                }
+        );
+
+    }
+
+
+
+
+
+
+
+}

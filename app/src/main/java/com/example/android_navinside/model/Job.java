@@ -29,6 +29,7 @@ public class Job implements Serializable{
     //private Long assignedByManagerId;
 
     //Task which has the information's about the job.
+
     private Long taskId;
 
     private boolean needsSyncUpdate = false;
@@ -52,7 +53,7 @@ public class Job implements Serializable{
         //ToDo
         return "";
     }
-    
+
     @Override
     public boolean equals(@Nullable Object obj){
         if (this == obj){
@@ -68,11 +69,11 @@ public class Job implements Serializable{
     public void setId(Long id) {
         this.id = id;
     }
-    
+
     public void setCompleted(Date completed) {
-            this.completed = completed;
+        this.completed = completed;
     }
-    
+
     /*
     public void setAssignedToUserId(Long assignedToUserId) {
         this.assignedToUserId = assignedToUserId;
@@ -85,11 +86,11 @@ public class Job implements Serializable{
     public Long getId() {
         return id;
     }
-    
+
     public Date getCompleted() {
         return completed;
     }
-    
+
     /*
     public Long getAssignedToUserId() {
         return assignedToUserId;

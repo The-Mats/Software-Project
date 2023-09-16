@@ -22,7 +22,7 @@ public class JobWrapper {
         this.edges = edges;
         this.taskNodeCrossRefs = taskNodeCrossRefs;
     }
-    
+
     public Job getJob() {
         return job;
     }

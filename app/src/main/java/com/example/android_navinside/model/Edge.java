@@ -1,5 +1,6 @@
 package com.example.android_navinside.model;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
@@ -12,22 +13,26 @@ import java.io.Serializable;
         childColumns = "taskId",
         onDelete = ForeignKey.CASCADE),
         @ForeignKey(entity = Node.class,
-        parentColumns = "id",
-        childColumns =  "fromNodeId",
-        onDelete = ForeignKey.CASCADE),
+                parentColumns = "id",
+                childColumns =  "fromNodeId",
+                onDelete = ForeignKey.CASCADE),
         @ForeignKey(entity = Node.class,
                 parentColumns = "id",
                 childColumns =  "toNodeId",
                 onDelete = ForeignKey.CASCADE)
-        })
+})
 public class Edge implements Serializable {
 
     @PrimaryKey(autoGenerate = true)
     private Long id;
+
     private String description;
     private byte[] image;
+
     private Long taskId;
+
     private Long fromNodeId;
+
     private Long toNodeId;
 
     public Edge(){
