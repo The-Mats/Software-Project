@@ -20,10 +20,13 @@ function get_arrow_cell() {
     return arrow_cell
 }
 
-function get_check_cell(id) {
+function get_check_cell(id, isObject) {
     let check_cell = document.createElement('td')
     let checkbox = document.createElement('input')
     checkbox.type = "checkbox"
+    if (isObject) {
+        checkbox.name = 'object' + id
+    }
     checkbox.value = id
     check_cell.appendChild(checkbox)
     return check_cell
@@ -33,8 +36,24 @@ function get_empty_cell() {
     return document.createElement('td')
 }
 
-select_location.addEventListener('change', () => {
+function get_object_row(object, group_name) {
+    let object_row = document.createElement('tr')
+    let object_cell = document.createElement('td')
+    object_cell.innerHTML = object.name
+
+    object_row.appendChild(get_empty_cell())
+    object_row.appendChild(object_cell)
+    object_row.appendChild(get_check_cell(object.id, true))
+    object_row.hidden = true
+    return object_row
+}
+
+function load_objects() {
     let selected_option = select_location.selectedOptions[0]
+
+    if (selected_option.value === '') {
+        return
+    }
 
     fetch('/webapi/maintenanceObjects/byLocationId/' + selected_option.value + '/grouped')
         .then(response => {
@@ -46,34 +65,74 @@ select_location.addEventListener('change', () => {
         .then(data => {
             // clear current table
             maintenanceObject_table_content.innerHTML = ""
+
+            // show the table
             maintenanceObject_table.hidden = false;
             for (let group_name in data) {
                 let maintenanceObjects = data[group_name]
 
-
                 let row = document.createElement('tr')
-                let cell = document.createElement('td');
+                let cell = document.createElement('td')
                 cell.innerHTML = group_name
                 row.appendChild(get_arrow_cell())
                 row.appendChild(cell);
-                row.appendChild(get_check_cell())
+                let check_cell = get_check_cell("", false)
+                let check_box = check_cell.querySelector('input[type=checkbox]')
+                row.appendChild(check_cell)
+
 
                 maintenanceObject_table_content.appendChild(row)
+                let html_objects = []
 
                 for (let i in maintenanceObjects) {
                     let object = maintenanceObjects[i]
 
-                    let object_row = document.createElement('tr')
-                    let object_cell = document.createElement('td')
-                    object_cell.innerHTML = object.name;
+                    let html_object = get_object_row(object, group_name)
 
-                    object_row.appendChild(get_empty_cell())
-                    object_row.appendChild(object_cell)
-                    object_row.appendChild(get_check_cell(object.id));
-                    object_row.hidden = true;
-                    maintenanceObject_table_content.appendChild(object_row)
+                    html_object.addEventListener('click', () => {
+                        let select = html_object.querySelector('input[type=checkbox]')
+                        select.checked = !select.checked
+                    })
+
+                    html_objects.push(html_object)
+
+                    maintenanceObject_table_content.appendChild(html_object)
+                }
+
+                // toggle visibility and arrow of group
+                row.addEventListener('click', () => {
+                    let unfold = row.classList.contains("unfolded")
+
+                    unfold ? row.classList.remove("unfolded") : row.classList.add('unfolded')
+                    for (let obj of html_objects) {
+                        obj.hidden = unfold
+                    }
+
+                    let img = row.querySelector('img')
+                    unfold ? img.src = arr_right : img.src = arr_down
+                })
+
+                // check all checkboxes of object group
+                check_box.addEventListener('click', (e) => {
+                    for (let obj of html_objects) {
+                        obj.querySelector('input[type=checkbox]').checked = check_box.checked
+                    }
+                    e.stopPropagation()
+                })
+
+            }
+
+            for (let checkbox of maintenanceObject_table_content.querySelectorAll('input[type=checkbox]')) {
+                if (checkbox.value !== "") {
+                    checkbox.addEventListener('click', () => {
+                        checkbox.checked = !checkbox.checked
+                    })
                 }
             }
-        })
 
-})
+        })
+}
+
+select_location.addEventListener('change', load_objects)
+
+load_objects()

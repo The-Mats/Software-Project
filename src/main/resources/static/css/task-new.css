@@ -9,3 +9,13 @@ th.arrow-column, tr.arrow-column {
 table {
     text-align: left;
 }
+
+.object-row {
+    width: 50%;
+}
+
+.form-group {
+    margin: 5px 0;
+}
+
+
