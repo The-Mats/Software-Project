@@ -37,6 +37,3 @@ button.addEventListener('click', (ev) => {
     count += 1
 })
 
-function delete_group(i) {
-
-}

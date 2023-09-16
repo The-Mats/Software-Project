@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>NavInside</title>
+</head>
+<body>
+<th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/create-button.css}">
+    <link rel="stylesheet" th:href="@{/css/maintenance-objects-new.css}">
+    <div class="container">
+        <h2>Wartungsobjekte erstellen</h2>
+        <form th:action="@{/maintenance-objects/new}"  method="POST">
+            <label>
+            <select th:object="${location}" name="location" class="form-label form-select">
+                <option value="" class="placeholder" hidden>Standort auswählen</option>
+                <option th:value="${location.id}" th:text="${location.name}" th:each="location : ${locations}"></option>
+            </select>
+            </label>
+            <p>Wartungsobjekte hinzufügen</p>
+            <div class="maintenanceObjects"></div>
+            <p></p>
+            <button type="button" class="btn btn-primary new-maintenance">+</button>
+            <div class="form-group">
+                <input type="submit" class="btn btn-primary" value="Erstellen"/>
+            </div>
+        </form>
+    </div>
+    <script th:src="@{/js/add-maintenance-objects.js}"></script>
+</th:block>
+</body>
+</html>
