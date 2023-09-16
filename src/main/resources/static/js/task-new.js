@@ -49,7 +49,7 @@ function get_object_row(object, group_name) {
     return object_row
 }
 
-function load_objects(check_boxes) {
+function load_objects() {
     let selected_option = select_location.selectedOptions[0]
 
     if (selected_option.value === '') {
@@ -146,6 +146,8 @@ function load_objects(check_boxes) {
 
 }
 
-select_location.addEventListener('change', load_objects(false))
+maintenanceObjects = null
 
-load_objects(false)
+select_location.addEventListener('change', load_objects)
+
+load_objects()
