@@ -20,6 +20,9 @@
         <action
             android:id="@+id/action_navigation_home_to_auftragsuebersicht"
             app:destination="@id/auftragsuebersicht" />
+        <action
+            android:id="@+id/action_navigation_home_to_auftragsuebersicht"
+            app:destination="@id/auftragsuebersicht" />
     </fragment>
 
     <fragment
@@ -62,6 +65,9 @@
         <action
             android:id="@+id/action_navigation_capture_to_navigation_camera"
             app:destination="@id/navigation_camera" />
+        <action
+            android:id="@+id/action_navigation_capture_to_qrCodeFragment"
+            app:destination="@id/qrCodeFragment" />
     </fragment>
     <fragment
         android:id="@+id/navigationFragment"
@@ -81,4 +87,8 @@
         android:label="Auftragsübersicht"
         tools:layout="@layout/auftrags_uebersicht" />
 
+    <fragment
+        android:id="@+id/qrCodeFragment"
+        android:name="com.example.android_navinside.ui.capture.QrCodeFragment"
+        android:label="QrCodeFragment" />
 </navigation>
