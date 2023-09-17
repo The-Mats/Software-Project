@@ -11,4 +11,7 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
     Account findByUsernameIgnoreCase(String username);
     List<Account> findByNameContains(String name);
 
+    Account findByUsername(String username);
+    Boolean existsByUsername(String username);
+
 }
