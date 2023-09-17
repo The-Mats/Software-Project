@@ -47,7 +47,7 @@ check-gradle:
     - ./gradlew check
 
   dependencies:
-    - build-gradle
+    - assemble-gradle
 
 build-docker:
     stage: build-docker
@@ -55,7 +55,7 @@ build-docker:
 
     dependencies:
         - assemble-gradle
-        - test-gradle
+        - check-gradle
     script:
         - docker compose down || true
         - docker compose build
