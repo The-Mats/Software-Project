@@ -37,7 +37,8 @@ public interface TaskNodeCrossRefDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTaskNodeCrossRefs(List<TaskNodeCrossRef> tNCRs);
 
-
+    @Query("DELETE FROM tasknodecrossref WHERE nodeId =:nodeId AND taskId =:taskId")
+    Completable deleteNodeForTask(Long taskId, Long nodeId);
 
     @Delete
     Completable deleteOneTaskNodeCrossRef(TaskNodeCrossRef tNCR);

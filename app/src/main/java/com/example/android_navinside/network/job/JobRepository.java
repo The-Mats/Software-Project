@@ -102,6 +102,12 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
+    public Completable deleteEdgeInDatabase(Edge edge){
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(edge.getTaskId(), true);
+        Completable c2 = this.mobileDatabase.getEdgeDao().deleteOneEdge(edge);
+        return Completable.mergeArray(c1,c2);
+    }
+
     public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
         //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
         return (long)0;

@@ -59,15 +59,15 @@ public class DatenbankTests {
 
         Location location = new Location(1L,"Lms8,24106,Kiel","Cau");
         // Nicht hinzugefügte waypoints
-        this.waypoint10 = Node.createWaypoint(20L,"name",img);
-        this.waypoint11 = Node.createWaypoint(21L,"name",img);
+        this.waypoint10 = Node.createWaypoint(20L,"name",img,1L);
+        this.waypoint11 = Node.createWaypoint(21L,"name",img,1L);
 
         //Hinzugefügte Waypoints
-        this.waypoint1 = Node.createWaypoint(1L,"Eingang",img);
-        Node waypoint2 = Node.createWaypoint(2L,"Flur1",img);
-        Node waypoint3 = Node.createWaypoint(3L,"Flur2",img);
-        Node waypoint4 = Node.createWaypoint(4L,"Raum4",img);
-        Node waypoint5 = Node.createWaypoint(5L,"Raum9",img);
+        this.waypoint1 = Node.createWaypoint(1L,"Eingang",img,1L);
+        Node waypoint2 = Node.createWaypoint(2L,"Flur1",img,1L);
+        Node waypoint3 = Node.createWaypoint(3L,"Flur2",img,1L);
+        Node waypoint4 = Node.createWaypoint(4L,"Raum4",img,1L);
+        Node waypoint5 = Node.createWaypoint(5L,"Raum9",img,1L);
         this.maintenanceObject1 = Node.createMaintenanceObject(6L,"Feuerlöscher123",img, "hallo",date,1L);
         Node maintenanceObject2 = Node.createMaintenanceObject(7L,"Feuerlöscher234",img, "hallo",date,1L);
         Node maintenanceObject3 = Node.createMaintenanceObject(8L,"Feuerlöscher567",img, "hallo",date,1L);

@@ -1,6 +1,7 @@
 package com.example.android_navinside;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.room.Room;
 import androidx.test.core.app.ApplicationProvider;
@@ -22,6 +23,7 @@ import java.io.IOException;
 import java.util.Date;
 
 import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Single;
 
 public class DatenbankInsertTests {
 
@@ -44,7 +46,7 @@ public class DatenbankInsertTests {
 
         this.location = new Location(1L, "Lms8,24106,Kiel", "Cau");
 
-        this.waypoint = Node.createWaypoint(2L, "name", img);
+        this.waypoint = Node.createWaypoint(2L, "name", img, 1L);
         this.maintenanceObject = Node.createMaintenanceObject(1L, "name", img, "url ", date, 1L);
 
         this.job = new Job(1L, date, 1L);
@@ -70,10 +72,18 @@ public class DatenbankInsertTests {
 
         c.subscribe(
                 () -> {
+                    Single<Location> locSingle = database.getLocationDao().findOneLocationById(this.location.getId());
+                    locSingle.subscribe(loc2 -> {if(this.location.equals(loc2)){
+                        // success
+                    }else{
+                                Assert.fail("Location objects not equals");
+                    }
+                            },
+                            throwable -> {Assert.fail("Error while trying to find a location: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Location: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a location: " + throwable.getMessage());
                 }
         );
     }
@@ -82,15 +92,25 @@ public class DatenbankInsertTests {
     public void  insertWaypoint() throws IOException {
         Completable c1 = database.getLocationDao().insertLocation(this.location);
         Completable c2 = database.getNodeDao().insertNode(this.waypoint);
+        Log.d("Test123", ""+ this.waypoint.getId());
 
-        Completable c = Completable.mergeArray(c1,c1);
+        Completable c = Completable.mergeArray(c1,c2);
 
         c.subscribe(
-                () -> {
+                () -> { // Only check if the waypoint is in the database
+                    Single<Node> nodeSingle = database.getNodeDao().findOneNodeById(this.waypoint.getId());
+                    nodeSingle.subscribe(waypoint2->{if(this.waypoint.equalsWaypoint(waypoint2)){
+                                // success
+                            }else{
+                                Assert.fail("Waypoint was not equals");
+                            }},
+                            throwable -> {
+                                // the operation failed
+                                Assert.fail("Error while trying to find a Node: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Location: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a location and a node: " + throwable.getMessage());
                 }
         );
 

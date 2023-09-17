@@ -16,7 +16,7 @@ import io.reactivex.rxjava3.core.Single;
 public interface NodeDao {
     // Database operations for Node
 
-    @Query("SELECT * FROM Node WHERE id=:id LIMIT 1 ")
+    @Query("SELECT * FROM node WHERE id=:id LIMIT 1 ")
     Single<Node> findOneNodeById(Long id);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

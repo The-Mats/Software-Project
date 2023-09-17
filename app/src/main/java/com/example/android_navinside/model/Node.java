@@ -43,19 +43,21 @@ public class Node implements Serializable {
 
     // Constructor for a Waypoint that already exists in the database
     @Ignore
-    private Node(Long id, String name, byte[] image){
+    private Node(Long id, String name, byte[] image, Long locationId){
         this.id = id;
         this.name = name;
         this.image = image;
+        this.locationId = locationId;
         this.isMaintenanceObject = false;
-        this.isNewNode = true;
+        this.isNewNode = false;
     }
 
     // Constructor for a Waypoint that doesn't already exists in the database
     @Ignore
-    private Node(String name, byte[] image){
+    private Node(String name, byte[] image, Long locationId){
         this.name = name;
         this.image = image;
+        this.locationId = locationId;
         this.isMaintenanceObject = false;
         this.isNewNode = true;
     }
@@ -70,7 +72,7 @@ public class Node implements Serializable {
         this.lastCompleted = lastCompleted;
         this.locationId = locationId;
         this.isMaintenanceObject = true;
-        this.isNewNode = true;
+        this.isNewNode = false;
     }
 
     // Constructor for a MaintenanceObject that doesn't already exists in the database
@@ -85,13 +87,23 @@ public class Node implements Serializable {
         this.isNewNode = true;
     }
 
-
-    public static Node createWaypoint(Long id, String name, byte[] image){
-        return new Node(id,name,image);
+    public boolean equalsWaypoint(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        Node waypoint = (Node) obj;
+        return this.id == waypoint.getId() && this.name.equals(waypoint.getName()) && this.locationId == waypoint.getLocationId();
     }
 
-    public static Node createNewWaypoint(String name, byte[] image){
-        return  new Node(name, image);
+    public static Node createWaypoint(Long id, String name, byte[] image, Long locationId){
+        return new Node(id,name,image, locationId);
+    }
+
+    public static Node createNewWaypoint(String name, byte[] image, Long locationId){
+        return  new Node(name, image, locationId);
     }
 
     public static Node createMaintenanceObject(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
