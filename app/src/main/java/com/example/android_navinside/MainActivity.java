@@ -109,12 +109,12 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        ExecutorService executor = Executors.newSingleThreadExecutor();
+/*        ExecutorService executor = Executors.newSingleThreadExecutor();
         executor.execute(()-> {
                    JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
                });
-        executor.shutdown();
+        executor.shutdown();*/
 
         /*
         Node node = Node.createNewWaypoint("TestWay3",null);

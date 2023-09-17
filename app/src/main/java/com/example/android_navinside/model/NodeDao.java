@@ -37,9 +37,6 @@ public interface NodeDao {
     Completable deleteAllNodes(List<Node> nodes);
 
     @Update
-    Completable updateNode(Node node);
-
-    @Update
     int updateNodeReturnInt(Node node);
 
     // Database operations for MantenanceObjects

@@ -116,7 +116,6 @@ public class NavigationViewModel extends ViewModel {
             prevEdge.setValue(null);
             nextEdge.setValue(null);
             currentStep.setValue(edgeAsCurrent.getId());
-            Log.d("NavViewModel", currentStep.getValue().toString());
         } else {
             nextEdge.setValue(edgeAsCurrent);
             Long id  = edgeAsCurrent.getFromNodeId();
@@ -136,7 +135,6 @@ public class NavigationViewModel extends ViewModel {
                 subscribeOn(Schedulers.io()).
                 subscribe((task) -> Log.d("NavViewModel", "Retrieved task from database."),
                         throwable -> Log.e("NavViewModel", "Could not retrieve task from database.", throwable));
-            Log.d("NavViewModel", currentStep.getValue().toString());
         }
     }
 
@@ -148,7 +146,6 @@ public class NavigationViewModel extends ViewModel {
             prevEdge.setValue(null);
             nextEdge.setValue(null);
             currentStep.setValue(edgeAsCurrent.getId());
-            Log.d("NavViewModel", currentStep.getValue().toString());
 
         } else {
             prevEdge.setValue(edgeAsCurrent);

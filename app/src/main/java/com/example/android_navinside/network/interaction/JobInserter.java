@@ -89,7 +89,7 @@ public class JobInserter {
         executor.shutdown();
     }
 
-    public JobWrapper getJobWrapperForJobId(Long id){
+/*    public JobWrapper getJobWrapperForJobId(Long id){
         Log.d("TestWrap", "Begin of wrapping" );
         Job job = database.getJobDao().findOneJobById(id).blockingGet();
         Task task = database.getTaskDao().findOneTaskById(job.getTaskId()).blockingGet();
@@ -100,5 +100,5 @@ public class JobInserter {
         List<TaskNodeCrossRef> taskNodeCrossRefs = database.getTaskNodeCrossRefDao().findAllTaskNodeCrossrefsByTaskId(task.getId()).blockingGet();
         Log.d("TestWrap", "End of wrapping");
         return new JobWrapper(job,task,location,nodes,jobLogs,edges,taskNodeCrossRefs);
-    }
+    }*/
 }
