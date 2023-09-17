@@ -23,6 +23,9 @@ public interface JobDao {
     @Query("SELECT * FROM job")
     Single<List<Job>> findAllJobs();
 
+    @Query("SELECT id FROM job WHERE needsSyncUpdate")
+    Single<List<Long>> findAllJobsThatNeedsSync();
+
     @Query("SELECT COUNT(*) FROM job")
     int getJobCount();
 

@@ -19,13 +19,16 @@ import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
 
+import io.reactivex.rxjava3.annotations.NonNull;
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Single;
+import io.reactivex.rxjava3.core.SingleObserver;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public class JobInserter {
     MobileDatabase database;
 
+    @Inject
     public JobInserter(MobileDatabase database) {
         this.database = database;
     }
@@ -89,16 +92,17 @@ public class JobInserter {
         executor.shutdown();
     }
 
-/*    public JobWrapper getJobWrapperForJobId(Long id){
-        Log.d("TestWrap", "Begin of wrapping" );
-        Job job = database.getJobDao().findOneJobById(id).blockingGet();
-        Task task = database.getTaskDao().findOneTaskById(job.getTaskId()).blockingGet();
-        Location location = database.getLocationDao().findOneLocationById(task.getLocationId()).blockingGet();
-        List<Node> nodes = database.getTaskNodeCrossRefDao().findAllNodesByTaskId(task.getId()).blockingGet();
-        List<JobLog> jobLogs = database.getJobLogDao().findAllJobLogsByJobId(job.getId()).blockingGet();
-        List<Edge> edges = database.getEdgeDao().findAllEdgesFromTaskId(task.getId()).blockingGet();
-        List<TaskNodeCrossRef> taskNodeCrossRefs = database.getTaskNodeCrossRefDao().findAllTaskNodeCrossrefsByTaskId(task.getId()).blockingGet();
-        Log.d("TestWrap", "End of wrapping");
-        return new JobWrapper(job,task,location,nodes,jobLogs,edges,taskNodeCrossRefs);
-    }*/
+   public JobWrapper getJobWrapperForJobId(Long id) {
+       Log.d("TestWrap", "Begin of wrapping");
+       Job job = database.getJobDao().findOneJobById(id).blockingGet();
+       Task task = database.getTaskDao().findOneTaskById(job.getTaskId()).blockingGet();
+       Location location = database.getLocationDao().findOneLocationById(task.getLocationId()).blockingGet();
+       List<Node> nodes = database.getTaskNodeCrossRefDao().findAllNodesByTaskId(task.getId()).blockingGet();
+       List<JobLog> jobLogs = database.getJobLogDao().findAllJobLogsByJobId(job.getId()).blockingGet();
+       List<Edge> edges = database.getEdgeDao().findAllEdgesFromTaskId(task.getId()).blockingGet();
+       List<TaskNodeCrossRef> taskNodeCrossRefs = database.getTaskNodeCrossRefDao().findAllTaskNodeCrossrefsByTaskId(task.getId()).blockingGet();
+       Log.d("TestWrap", "End of wrapping");
+       return new JobWrapper(job, task, location, nodes, jobLogs, edges, taskNodeCrossRefs);
+   }
+
 }

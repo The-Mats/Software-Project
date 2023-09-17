@@ -34,7 +34,8 @@ public class JobRepository {
     //network
     public Call<List<Job>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
     public Call<JobWrapper> getJobById(long id) { return jobService.getJobById(id); }
-    public Call<JobWrapper> updateJob(long id, JobWrapper jobwrapper) { return jobService.updateJob(id, jobwrapper);}
+    public Call<JobWrapper> updateJob(long id, JobWrapper jobwrapper) { return jobService.updateJob(id, jobwrapper); }
+    public Call<List<JobWrapper>> updateJobs(List<JobWrapper> jobs) { return jobService.updateJobs(jobs); }
 
     //Database operations
     // For locations
@@ -132,5 +133,9 @@ public class JobRepository {
     public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
         //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
         return (long)0;
+    }
+
+    public Single<List<Long>> findAllJobsThatNeedsSyncFromDatabase(){
+        return this.mobileDatabase.getJobDao().findAllJobsThatNeedsSync();
     }
 }

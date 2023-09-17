@@ -109,20 +109,20 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-/*        ExecutorService executor = Executors.newSingleThreadExecutor();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
         executor.execute(()-> {
                    JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
                });
-        executor.shutdown();*/
+        executor.shutdown();
 
-        /*
-        Node node = Node.createNewWaypoint("TestWay3",null);
-        Node node2 = Node.createWaypoint(5L,"TestWay4",null);
+
+        Node node = Node.createNewWaypoint("TestWay3",null, 2l);
+        Node node2 = Node.createWaypoint(5L,"TestWay4",null, 2l);
         Location loc = new Location(2L, "hallo", "world");
         Location loc2 = new Location(2L, "hello", "world");
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(()->{
+        ExecutorService executor1 = Executors.newSingleThreadExecutor();
+        executor1.execute(()->{
             Runnable trans1 = new Runnable() {
                 @Override
                 public void run() {
@@ -136,8 +136,8 @@ public class MainActivity extends AppCompatActivity {
             };
             database.runInTransaction(trans1);
         });
-        executor.shutdown();
-        */
+        executor1.shutdown();
+
        /*
         // Test code
         try {

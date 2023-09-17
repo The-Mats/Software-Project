@@ -1,6 +1,5 @@
 package com.example.android_navinside.ui.setting;
 
-import android.content.DialogInterface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -10,13 +9,13 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
+import com.example.android_navinside.ui.sync.SyncJob;
+import com.example.android_navinside.network.interaction.JobWrapper;
 
 import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentSettingBinding;
@@ -29,6 +28,8 @@ public class SettingFragment extends Fragment {
     private FragmentSettingBinding binding;
 
     private SettingViewModel settingViewModel;
+
+    private SyncJob syncJob;
 
     public SettingViewModel getSettingViewModel() {
         return settingViewModel;
@@ -49,6 +50,7 @@ public class SettingFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         settingViewModel = new ViewModelProvider(this).get(SettingViewModel.class);
+        syncJob = settingViewModel.getSyncJob();
 
         //Willkommenstext zu Usernamen ändern
         UserData userData = new UserData(settingViewModel.getName());
@@ -119,13 +121,30 @@ public class SettingFragment extends Fragment {
 
             }
         });
+        
+        settingViewModel.getSyncJob().getWrapperLive().observe(getViewLifecycleOwner(), new Observer<JobWrapper>() {
+                    @Override
+                    public void onChanged(@Nullable JobWrapper jobWrapperLive) {
+                        Toast.makeText(
+                            getContext().getApplicationContext(),
+                            "sync successful",
+                            Toast.LENGTH_LONG).show();
+                            Log.d("SettingFrag", syncJob.getWrapperLive().getValue().getJob().getId().toString());
+                    }
+        });
 
-        binding.buttonLogout.setOnClickListener(new View.OnClickListener() {
+                binding.buttonLogout.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        settingViewModel.logout();
+                    }
+                });
+        binding.buttonSync.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                settingViewModel.logout();
+                settingViewModel.getSyncJob().syncOnClick(1L);
             }
-        });
+        });        
     }
 
 }
