@@ -17,8 +17,8 @@
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
 stages:          # List of stages for jobs, and their order of execution
-  - test
-  - build-gradle
+  - assemble-gradle
+  - check-gradle
   - build-docker
 
 cache:
@@ -26,35 +26,36 @@ cache:
     - .gradle/wrapper
     - .gradle/caches
 
-test:
-  stage: test
-  image: openjdk:17-alpine
-  script:
-    - chmod +x gradlew
-    - ./gradlew check
-
-build-gradle:
-    stage: build-gradle
+assemble-gradle:
+    stage: assemble-gradle
     image: openjdk:17-alpine
     script:
         - chmod +x gradlew
         - ./gradlew assemble
         - mkdir -p target
         - mv build/libs/NavInside-0.0.1-SNAPSHOT.jar target/app.jar
-    dependencies:
-      - test
 
     artifacts:
         paths:
             - target/app.jar
+
+check-gradle:
+  stage: check-gradle
+  image: openjdk:17-alpine
+  script:
+    - chmod +x gradlew
+    - ./gradlew check
+
+  dependencies:
+    - build-gradle
 
 build-docker:
     stage: build-docker
     image: docker:24-dind
 
     dependencies:
-        - test
-        - build-gradle
+        - assemble-gradle
+        - test-gradle
     script:
         - docker compose down || true
         - docker compose build
