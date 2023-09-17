@@ -44,9 +44,11 @@ public class Node {
     @JsonIgnore
     private List<Edge> endEdges;
 
+
     // Waypoints and MaintenanceObjects both can have multiple tasks
+    @JsonIgnore
+
     @ManyToMany(mappedBy = "nodes")
-    @JsonIgnore // Andere Aufträge interessieren uns nicht
     private List<Task> tasks = new ArrayList<>();
 
 

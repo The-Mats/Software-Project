@@ -30,9 +30,10 @@ public class Location {
     @JsonIgnore
     private List<Node> maintenanceObjects;
 
-    @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
     @JsonIgnore
+    @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
     private List<Task> tasks = new ArrayList<>();
+
     protected Location() {}
 
     public Location(String name, String address) {

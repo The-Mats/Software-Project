@@ -27,9 +27,9 @@ public class Task {
     private String name;
 
     @NotNull
-    @ManyToOne @JoinColumn(name = "location_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "locationId")
+    @ManyToOne @JoinColumn(name = "location_id")
     private Location location;
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
@@ -49,7 +49,6 @@ public class Task {
             inverseJoinColumns = @JoinColumn(name = "node_id")
     )
     private List<Node> nodes = new ArrayList<>();
-
 
     // This is the starting waypoint! The edges can then be user for further navigation
     // Realtion is UNI-Directional
