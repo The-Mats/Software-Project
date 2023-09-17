@@ -68,7 +68,6 @@ public class LoginViewModel extends ViewModel {
                     loginResult.setValue(0);
 
                 }else {
-
                     loginResult.setValue(1);
                 }
             }
