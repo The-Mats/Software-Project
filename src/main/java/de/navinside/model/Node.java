@@ -68,9 +68,10 @@ public class Node {
 
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     // Constructor logic
-    private Node(String name){
+    private Node(String name, Task task){
         this.name = name;
         this.isMaintenanceObject = false;
+        tasks.add(task);
     }
 
     private Node(String name, Location location){
@@ -83,7 +84,7 @@ public class Node {
     protected Node() {}
 
     public static Node createWaypoint(String name, Task task){
-        return new Node(name);
+        return new Node(name, task);
     }
 
     public static Node createMaintenanceObject(String name, Location location){

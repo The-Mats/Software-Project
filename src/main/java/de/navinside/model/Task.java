@@ -43,7 +43,7 @@ public class Task {
     // Maintenance Objects und Wegpunkte sind relevant
     @NotNull
     @JsonIgnore
-    @ManyToMany @JoinTable(
+    @ManyToMany(cascade = CascadeType.PERSIST) @JoinTable(
             name = "node_task",
             joinColumns = @JoinColumn(name = "task_id"),
             inverseJoinColumns = @JoinColumn(name = "node_id")
