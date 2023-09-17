@@ -44,7 +44,7 @@
                 android:textStyle="bold" />
         </androidx.appcompat.widget.Toolbar>
 
-        <!-- LinearLayout für das rechteckige Layout unterhalb der Toolbar -->
+        <!-- LinearLayout f端r das rechteckige Layout unterhalb der Toolbar -->
         <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
             android:id="@+id/cardView2"
             android:layout_width="match_parent"
@@ -60,9 +60,9 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- TextView für die Beschreibung -->
+                <!-- TextView f端r die Beschreibung -->
                 <TextView
-                    android:id="@+id/description_waypoint"
+                    android:id="@+id/descriptionEdge"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="16dp"
@@ -72,7 +72,7 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Hier kannst du weitere UI-Komponenten hinzufügen oder den Inhalt anpassen -->
+        <!-- Hier kannst du weitere UI-Komponenten hinzuf端gen oder den Inhalt anpassen -->
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardView"
@@ -83,7 +83,7 @@
             app:cardElevation="8dp">
 
             <ImageView
-                android:id="@+id/picture_waypoint"
+                android:id="@+id/picture_edge"
                 android:layout_width="350dp"
                 android:layout_height="299dp"
                 android:layout_gravity="center"
@@ -118,17 +118,17 @@
 
 
             <Button
-                android:id="@+id/Button_previousObject"
+                android:id="@+id/Button_previouse"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_margin="10dp"
-                android:text="Zurück" />
+                android:text="Zur端ck" />
 
 
 
             <Button
-                android:id="@+id/Button_nextObject"
+                android:id="@+id/Button_nexte"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

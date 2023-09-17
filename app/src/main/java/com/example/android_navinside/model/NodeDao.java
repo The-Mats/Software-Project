@@ -19,6 +19,8 @@ public interface NodeDao {
     @Query("SELECT * FROM node WHERE id=:id LIMIT 1 ")
     Single<Node> findOneNodeById(Long id);
 
+    @Query("SELECT node.* FROM job JOIN task ON job.taskId = task.id JOIN node ON task.firstNodeId = node.id WHERE job.id =:id")
+    Single<Node> findStartNodeByJobId(long id);
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertNode(Node node);
 
@@ -28,11 +30,11 @@ public interface NodeDao {
     @Delete
     Completable deleteOneNode(Node node);
 
-    @Delete
-    Completable deleteAllNodes(List<Node> nodes);
-
     @Update
     Completable updateNode(Node node);
+
+    @Delete
+    Completable deleteAllNodes(List<Node> nodes);
 
     @Update
     int updateNodeReturnInt(Node node);

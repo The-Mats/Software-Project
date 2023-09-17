@@ -66,11 +66,24 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
+    public Single<Task> findOneTaskByJobIdFromDatabase(long id){
+        return this.mobileDatabase.getTaskDao().findOneTaskByJobId(id);
+    }
+
     // For Joblog
     public Completable insertJobLogIntoDatabase(JobLog joblog){
         Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByJobLogId(joblog.getId(), true);
         Completable c2 = this.mobileDatabase.getJobLogDao().insertJobLog(joblog);
         return Completable.mergeArray(c1,c2);
+    }
+
+    public Completable updateJobLogInDatabase(JobLog joblog){
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByJobLogId(joblog.getId(), true);
+        Completable c2 = this.mobileDatabase.getJobLogDao().updateJobLog(joblog);
+        return Completable.mergeArray(c1,c2);
+    }
+    public Single<JobLog> findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(long maintenanceObjectId, long jobId){
+        return this.mobileDatabase.getJobLogDao().findOneJobLogByMaintenanceObjectIdAndJobId(maintenanceObjectId, jobId);
     }
 
     public Single<List<JobLog>> findAllJobLogsByJobIdFromDatabase(long id){
@@ -82,8 +95,15 @@ public class JobRepository {
     }
 
     // For edges
-    public Single<List<Edge>> findAllEdgesFromNodeIdFromDatabase(Long fromNodeId){
-        return this.mobileDatabase.getEdgeDao().findAllEdgesFromNodeId(fromNodeId);
+    public Single<Edge> findEdgeByFromNodeIdFromDatabase(Long fromNodeId, Long taskId){
+        return this.mobileDatabase.getEdgeDao().findEdgeByFromNodeId(fromNodeId, taskId);
+    }
+    public Single<Edge> findStartEdgeByJobIdFromDatabase(Long jobId){
+        return this.mobileDatabase.getEdgeDao().findStartEdgeByJobId(jobId);
+    }
+
+    public Single<Edge> findEdgeByToNodeIdFromDatabase(Long toNodeId, Long taskId){
+        return this.mobileDatabase.getEdgeDao().findEdgeByToNodeId(toNodeId, taskId);
     }
 
     public Single<List<Edge>> findAllEdgesFromTaskIdFromDatabase(Long taskId){
@@ -101,6 +121,7 @@ public class JobRepository {
         Completable c2 = this.mobileDatabase.getEdgeDao().updateEdge(edge);
         return Completable.mergeArray(c1,c2);
     }
+
 
     public Completable deleteEdgeInDatabase(Edge edge){
         Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(edge.getTaskId(), true);

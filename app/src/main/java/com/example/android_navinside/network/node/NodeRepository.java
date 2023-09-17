@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.node;
 
+import android.util.Log;
+
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
@@ -52,7 +54,6 @@ public class NodeRepository {
         return Completable.mergeArray(c1,c2,c3);
     }
 
-
     public Completable UpdateNodeInDatabase(Node node, Long id){
         Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(id,true);
         Completable c2 = this.mobileDatabase.getNodeDao().updateNode(node);
@@ -62,6 +63,10 @@ public class NodeRepository {
     // Database operations for Waypoints
     public Single<Node> findOneWaypointByIdFromDatabase(Long id){
         return this.mobileDatabase.getNodeDao().findOneWaypointById(id);
+    }
+
+    public Single<Node> findStartNodeByJobIdFromDatabase(Long id){
+        return this.mobileDatabase.getNodeDao().findStartNodeByJobId(id);
     }
 
 
