@@ -2,8 +2,8 @@ input.btn-primary {
     background-color: var(--green);
     border-color: var(--green);
     width: 100px;
-    display: flex;
     margin: 0 auto 0 auto;
+    display: block;
 }
 
 

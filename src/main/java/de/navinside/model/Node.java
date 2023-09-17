@@ -66,6 +66,7 @@ public class Node {
     private List<JobLog> jobLogs;
 
 
+
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     // Constructor logic
     private Node(String name, Task task){

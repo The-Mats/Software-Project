@@ -42,10 +42,11 @@ public class LocationController {
                 if (!object.isMaintenanceObject()) {
                     continue;
                 }
-                if (!groupedObjects.containsKey(object.getName())) {
-                    groupedObjects.put(object.getName(), new ArrayList<>());
+                String identifier = object.getName().split(" ")[0];
+                if (!groupedObjects.containsKey(identifier)) {
+                    groupedObjects.put(identifier, new ArrayList<>());
                 }
-                groupedObjects.get(object.getName()).add(object);
+                groupedObjects.get(identifier).add(object);
             }
             groupedLocations.put(loc, groupedObjects);
         }

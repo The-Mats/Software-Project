@@ -17,7 +17,6 @@ for (let location of locations) {
             let group = underlying_groups.item(i)
             group.hidden = !location.classList.contains("unfolded")
 
-
             if (!location.classList.contains("unfolded")) {
                 let underlying_objects = document.querySelectorAll('#c_' + loc_id + "_" + i);
                 group.classList.remove("unfolded")
@@ -26,9 +25,7 @@ for (let location of locations) {
                     object.hidden = true
                 }
             }
-
         }
-
     })
 
     for (let i = 0; i < underlying_groups.length; i++) {
