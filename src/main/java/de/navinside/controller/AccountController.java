@@ -70,7 +70,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/edit_account/{accountId}", method = RequestMethod.POST)
-    public String createAccount(@PathVariable("accountId") String accountId, @Valid Account account,
+    public String editAccount(@PathVariable("accountId") String accountId, @Valid Account account,
             final BindingResult bindingResult, Model model) {
         System.out.println("AccountEdit: " + account.getPassword());
         Account actualAccount = accountRepository.findById(Long.parseLong(accountId)).get();

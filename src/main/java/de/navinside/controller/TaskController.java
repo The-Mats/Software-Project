@@ -150,7 +150,7 @@ public class TaskController {
     }
 
     @RequestMapping(value = "/assignment", method = RequestMethod.POST)
-    public String jobSubmit(final Job job, final BindingResult bindingResult, final ModelMap model) {
+    public String createJob(final Job job, final BindingResult bindingResult, final ModelMap model) {
 
         if (bindingResult.hasErrors()) {
             return "tasks-assignment";
