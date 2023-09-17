@@ -25,3 +25,19 @@ tr.maintenanceObject {
 th.location-column {
     width: 50%;
 }
+
+th.create-column, td.create-column {
+    width: 175px;
+    text-align: center;
+}
+
+.create-column button {
+    display: flex;
+    height: 35px;
+    width: 35px;
+    margin: 0 auto;
+}
+
+.create-column button {
+    text-align: center;
+}

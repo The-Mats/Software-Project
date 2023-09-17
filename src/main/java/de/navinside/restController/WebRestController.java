@@ -15,7 +15,7 @@ public class WebRestController {
     @Autowired
     NodeRepository nodeRepository;
 
-    @GetMapping("/maintenanceObjects/byLocationId/{id}/grouped")
+    @GetMapping("/maintenance-objects/by-location-id/{id}/grouped")
     public Map<String, List<Node>> getMaintenceObjectsByLocationIdGrouped(@PathVariable long id) {
         List<Node> maintenanceObjects = nodeRepository.findByLocationIdAndIsMaintenanceObjectTrue(id);
         Map<String, List<Node>> groupedMaintenanceObjects = new LinkedHashMap<>();

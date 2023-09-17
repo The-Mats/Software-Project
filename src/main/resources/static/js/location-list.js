@@ -50,3 +50,9 @@ for (let row of document.querySelectorAll('.clickable-href-row')) {
         window.location.href = row.getAttribute('href')
     })
 }
+
+for (let plus_button of document.querySelectorAll('.create-column button')) {
+    plus_button.addEventListener('click', (e) => {
+        e.stopPropagation()
+    })
+}

@@ -56,7 +56,7 @@ function load_objects() {
         return
     }
 
-    fetch('/webapi/maintenanceObjects/byLocationId/' + selected_option.value + '/grouped')
+    fetch('/webapi/maintenance-objects/by-location-id/' + selected_option.value + '/grouped')
         .then(response => {
             if (!response.ok) {
                 throw new Error('Anfrage fehlgeschlagen.')
