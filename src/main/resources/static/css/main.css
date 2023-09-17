@@ -10,3 +10,7 @@
 a {
     text-decoration: none;
 }
+
+table tr {
+    height: 45px;
+}

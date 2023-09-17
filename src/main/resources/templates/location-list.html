@@ -16,6 +16,7 @@
         <th class="arrow-column"></th>
         <th class="location-column">Standort</th>
         <th class="address-column">Adresse</th>
+        <th class="create-column">Objekte hinzufügen</th>
         </thead>
         <tbody>
         <th:block th:each="location : ${groupedLocations.keySet()}">
@@ -23,18 +24,25 @@
                 <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
                 <td class="location" th:text="${location.name}"></td>
                 <td th:text="${location.address}"></td>
+                <td class="create-column">
+                    <a th:href="${'/maintenance-objects/new?locationId=' + location.id}">
+                    <button class="btn btn-light"></button>
+                    </a>
+                </td>
             </tr>
                 <th:block th:each="groupedObject, iterStat : ${groupedLocations.get(location).keySet()}">
                     <tr th:id="${'b_' + location.id}" class="grouped-maintenanceObject" hidden>
                         <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
                         <td th:text="${groupedObject + ' - ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
                         <td></td>
+                        <td class="create-column"></td>
                     </tr>
                     <tr th:id="${'c_' + location.id + '_' + iterStat.index}" class="maintenanceObject clickable-href-row"
                         th:href="${'/maintenance-objects/' + object.id}" th:each="object : ${groupedLocations.get(location).get(groupedObject)}" hidden>
                         <td></td>
                         <td th:text="${object.name}"></td>
                         <td></td>
+                        <td class="create-column"></td>
                     </tr>
                 </th:block>
         </th:block>

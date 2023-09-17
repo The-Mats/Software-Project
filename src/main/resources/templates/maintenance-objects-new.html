@@ -13,8 +13,11 @@
         <form th:action="@{/maintenance-objects/new}"  method="POST">
             <label>
             <select th:object="${location}" name="location" class="form-label form-select">
+                <option th:if="${selected_location != null}" th:value="${selected_location.id}" th:text="${selected_location.name}"></option>
                 <option value="" class="placeholder" hidden>Standort auswählen</option>
-                <option th:value="${location.id}" th:text="${location.name}" th:each="location : ${locations}"></option>
+                <th:block th:each="location : ${locations}">
+                    <option th:if="${selected_location != location}" th:value="${location.id}" th:text="${location.name}"></option>
+                </th:block>
             </select>
             </label>
             <p>Wartungsobjekte hinzufügen</p>
