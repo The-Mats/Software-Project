@@ -21,7 +21,7 @@ public class Task {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
-    private Date lastComplete;
+    private Date lastCompleted;
 
     @NotNull
     private String name;

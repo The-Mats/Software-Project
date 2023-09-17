@@ -1,25 +1,15 @@
-tr.location td {
-    background-color: #b7b7b7;
-}
 
-th.arrow-column, tr.arrow-column {
+th.arrow-column, td.arrow-column {
     width: 35px;
 }
 
-tr.grouped-maintenanceObject td {
-    background-color: lightgray;
-}
 
-table th:hover, table tr:hover {
+table tr:hover {
     cursor: pointer;
 }
 
 tr img {
     margin: auto;
-}
-
-tr.maintenanceObject {
-    background-color: white;
 }
 
 th.location-column {
@@ -33,9 +23,13 @@ th.create-column, td.create-column {
 
 .create-column button {
     display: flex;
-    height: 35px;
-    width: 35px;
+    height: 30px;
+    width: 30px;
     margin: 0 auto;
+    background-image: url("/webjars/bootstrap-icons/1.10.5/icons/plus.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
 .create-column button {

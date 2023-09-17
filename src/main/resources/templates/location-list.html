@@ -16,7 +16,7 @@
         <th class="arrow-column"></th>
         <th class="location-column">Standort</th>
         <th class="address-column">Adresse</th>
-        <th class="create-column">Objekt hinzufügen</th>
+        <th class="create-column">Objekte hinzufügen</th>
         </thead>
         <tbody>
         <th:block th:each="location : ${groupedLocations.keySet()}">
@@ -26,7 +26,7 @@
                 <td th:text="${location.address}"></td>
                 <td class="create-column">
                     <a th:href="${'/maintenance-objects/new?locationId=' + location.id}">
-                    <button  class="btn btn-success">+</button>
+                    <button class="btn btn-light"></button>
                     </a>
                 </td>
             </tr>

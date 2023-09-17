@@ -1,6 +1,7 @@
 package de.navinside.controller;
 
 import de.navinside.model.Job;
+import de.navinside.model.Location;
 import de.navinside.model.Node;
 import de.navinside.model.Task;
 import de.navinside.repository.*;
@@ -18,10 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
 import java.sql.Array;
-import java.util.ArrayList;
-import java.util.Enumeration;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Controller
 @RequestMapping("/tasks")
@@ -46,7 +44,29 @@ public class TaskController {
 
     @GetMapping("")
     public String showTasks(Model model) {
+        List<Task> taskList = taskRepository.findAll();
+
+        // Create LinkedHashMap, to keep the sequence and sort it by the Location Name
+        Map<Task, Map<String, List<Node>>> groupedTasks = new LinkedHashMap<>();
+        taskList.sort(Comparator.comparing(Task::getName));
+
+        // Create the LinkedHashMap for each different MaintenanceObject of the Location and store them in one list
+        for (Task task : taskList) {
+            Map<String, List<Node>> groupedObjects = new LinkedHashMap<>();
+            for (Node object : task.getMaintenanceObjects()) {
+                if (!object.isMaintenanceObject()) {
+                    continue;
+                }
+                String identifier = object.getName().split(" ")[0];
+                if (!groupedObjects.containsKey(identifier)) {
+                    groupedObjects.put(identifier, new ArrayList<>());
+                }
+                groupedObjects.get(identifier).add(object);
+            }
+            groupedTasks.put(task, groupedObjects);
+        }
         model.addAttribute("tasks", taskRepository.findAll());
+        model.addAttribute("groupedTasks", groupedTasks);
         return "task-list";
     }
 

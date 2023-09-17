@@ -8,30 +8,59 @@
 <body>
     <th:block th:fragment="content">
         <link rel="stylesheet" th:href="@{/css/create-button.css}">
+        <link rel="stylesheet" th:href="@{/css/task-list.css}">
         <div class="container">
             <h2>Aufträge</h2>
-            <table class="table table-striped table-hover">
-            <thead>
-                <th>Auftrag</th>
-                <th>Standort</th>
-                <th>Zuletzt</th>
-                <th>Historie</th>
-            </thead>
-            <tbody>
-            <tr th:each="task : ${tasks}">
-                <td th:text="${task.name}"></td>
-                <td th:text="${task.location.name}"></td>
-                <td th:text="${#dates.format(task.lastComplete, 'dd.MM.yyyy')}"></td>
-                <td><a th:href="@{/tasks}">
-                    <img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/clock-history.svg}" alt="History"/>
-                </a></td>
-            </tr>
-            </tbody>
+            <table class="table table-hover">
+                <thead>
+                <th class="arrow-column"></th>
+                <th class="task-column">Auftrag</th>
+                <th class="location-column">Standort</th>
+                <th class="last-column">Zuletzt</th>
+                <th class="history-column">Historie</th>
+                </thead>
+                <tbody>
+                <th:block th:each="task : ${groupedTasks.keySet()}">
+                    <tr th:id="${'a_' + task.id}" class="task">
+                        <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+                        <td class="task-column" th:text="${task.name}"></td>
+                        <td class="location-column" th:text="${task.location.name}"></td>
+                        <td th:if="${task.lastCompleted != null}" class="last-column" th:text="${#dates.format(task.lastCompleted, 'dd.MM.yyyy')}"></td>
+                        <td th:if="${task.lastCompleted == null}" class="last-column">Nie</td>
+                        <td class="history-column">
+                            <a th:href="@{/tasks}"><button class="btn btn-light"></button></a>
+                        </td>
+                    </tr>
+                    <th:block th:each="groupedObject, iterStat : ${groupedTasks.get(task).keySet()}">
+                        <tr th:id="${'b_' + task.id}" class="grouped-maintenanceObject" hidden>
+                            <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
+                            <td class="task-column" th:text="${groupedObject + ' - ' + groupedTasks.get(task).get(groupedObject).size()}"></td>
+                            <td class="location-column" th:text="${task.location.name}"></td>
+                            <td class="last-column"></td>
+                            <td class="history-column"></td>
+                        </tr>
+                        <tr th:id="${'c_' + task.id + '_' + iterStat.index}" class="maintenanceObject clickable-href-row"
+                            th:href="${'/maintenance-objects/' + object.id}" th:each="object : ${groupedTasks.get(task).get(groupedObject)}" hidden>
+                            <td></td>
+                            <td class="task-column" th:text="${object.name}"></td>
+                            <td class="location-column" th:text="${task.location.name}"></td>
+                            <td th:if="${object.lastCompleted != null}" class="last-column" th:text="${#dates.format(object.lastCompleted, 'dd.MM.yyyy')}"></td>
+                            <td th:if="${object.lastCompleted == null}" class="last-column">Nie</td>
+                            <td class="history-column">
+                                <a th:href="@{/tasks}"><button class="btn btn-light"></button></a>
+                            </td>
+                        </tr>
+                    </th:block>
+                </th:block>
+                </tbody>
             </table>
             <a th:href="@{/tasks/new}">
                 <input class="btn btn-primary" value="Erstellen"/>
             </a>
+
+
         </div>
+        <script th:src="@{/js/task-list.js}"></script>
     </th:block>
 </body>
 
