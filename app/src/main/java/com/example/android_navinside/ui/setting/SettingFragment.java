@@ -1,5 +1,6 @@
 package com.example.android_navinside.ui.setting;
 
+import android.content.res.AssetManager;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -14,11 +15,19 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
+
+import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
+import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.example.android_navinside.ui.sync.SyncJob;
 import com.example.android_navinside.network.interaction.JobWrapper;
 
 import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentSettingBinding;
+import com.squareup.moshi.JsonAdapter;
+import com.squareup.moshi.Moshi;
+
+import java.io.IOException;
+import java.io.InputStream;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -52,6 +61,26 @@ public class SettingFragment extends Fragment {
         settingViewModel = new ViewModelProvider(this).get(SettingViewModel.class);
         syncJob = settingViewModel.getSyncJob();
 
+        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
+        JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
+        AssetManager assetManager = getContext().getAssets();
+        String json;
+        try {
+            InputStream inputStream = assetManager.open("bspJson2.json");
+            int size = inputStream.available();
+            byte[] buffer = new byte[size];
+            inputStream.read(buffer);
+            json = new String(buffer, "UTF-8");
+            this.syncJob.setJobWrapper(jobWrapperAdapter.fromJson(json));
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+
+
+
+
         //Willkommenstext zu Usernamen ändern
         UserData userData = new UserData(settingViewModel.getName());
         if (userData.getName() == null) {
@@ -73,11 +102,14 @@ public class SettingFragment extends Fragment {
 
                 if (logoutResult == 0) {
                     // TODO: Drop DB
-                    settingViewModel.erasePreferences();
+                    LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
+                    Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
+                    Log.d("logout", "Howwww");
                     Toast.makeText(
                             getContext().getApplicationContext(),
                             "logout successful",
                             Toast.LENGTH_LONG).show();
+
                     navController.navigate(R.id.action_navigation_setting_to_navigation_home);
                 }
                 if (logoutResult == 2) {
@@ -106,11 +138,12 @@ public class SettingFragment extends Fragment {
 
                 if (LOADResult) {
                     // TODO: Drop DB
-                    settingViewModel.erasePreferences();
+                    LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
                     Toast.makeText(
                             getContext().getApplicationContext(),
                             "logout successful",
                             Toast.LENGTH_LONG).show();
+                    Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
                     navController.navigate(R.id.action_navigation_setting_to_navigation_home);
                 } else {
                     Toast.makeText(
@@ -122,29 +155,49 @@ public class SettingFragment extends Fragment {
             }
         });
         
-        settingViewModel.getSyncJob().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+        settingViewModel.getSyncJob().getWrapperLive().observe(getViewLifecycleOwner(), new Observer<JobWrapper>() {
                     @Override
-                    public void onChanged(@Nullable Boolean wrapped) {
+                    public void onChanged(@Nullable JobWrapper jobWrapper) {
+
                         Toast.makeText(
                             getContext().getApplicationContext(),
-                            "sync successful",
+                            "retrieved Job From Database",
                             Toast.LENGTH_LONG).show();
-                                    Log.d("SettingFrag", syncJob.getWrapped().toString());
+                                    Log.d("SettingFrag", syncJob.getWrapper().getJob().getId().toString());
                     }
         });
 
-                binding.buttonLogout.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        settingViewModel.logout();
-                    }
-                });
+        syncJob.getJobInserter().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                syncJob.deleteEdgesAndNodes();
+            }
+        });
+        syncJob.getDeletedNodesAndEdges().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                Toast.makeText(
+                        getContext().getApplicationContext(),
+                        "deleted",
+                        Toast.LENGTH_LONG).show();
+                Log.d("SettingFrag", syncJob.getWrapper().getJob().getId().toString());
+            }
+        });
+
+         binding.buttonLogout.setOnClickListener(new View.OnClickListener() {
+             @Override
+             public void onClick(View view) {
+                 settingViewModel.logout();
+             }
+         });
         binding.buttonSync.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
                 settingViewModel.getSyncJob().syncOnClick(1L);
             }
-        });        
+        });
+
     }
 
 }

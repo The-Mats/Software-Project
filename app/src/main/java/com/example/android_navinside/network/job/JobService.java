@@ -24,14 +24,14 @@ public interface JobService {
 
     @Streaming
     @GET("/api/jobs/user/{id}")
-    Call<List<Job>> getJobsByUser(@Query("assignedToUserId") long assignedToUserId);
+    Call<List<JobWrapper>> getJobsByUser(@Query("assignedToUserId") long assignedToUserId);
     @Streaming
     @GET("/api/jobs/{id}")
     Call<JobWrapper> getJobById(@Path("id") long id);
 
     //@Multipart
-    @PUT("/api/jobs/{id}")
-    Call<JobWrapper> updateJob(@Path("id") long id, @Body JobWrapper jobWrapper);
+    @PUT("/api/job/")
+    Call<JobWrapper> updateJob(@Body JobWrapper jobWrapper);
 
     @PUT("/api/jobs/")
     Call<List<JobWrapper>> updateJobs(@Body List<JobWrapper> jobs);

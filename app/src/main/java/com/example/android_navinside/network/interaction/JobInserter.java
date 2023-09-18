@@ -2,6 +2,8 @@ package com.example.android_navinside.network.interaction;
 
 import android.util.Log;
 
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 import androidx.room.Transaction;
 
 import com.example.android_navinside.model.Edge;
@@ -28,6 +30,8 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 public class JobInserter {
     MobileDatabase database;
 
+    MutableLiveData<Boolean> wrapped = new MutableLiveData<Boolean>();
+
     @Inject
     public JobInserter(MobileDatabase database) {
         this.database = database;
@@ -48,6 +52,7 @@ public class JobInserter {
                     Completable cJob = Completable.complete();
                     Completable cJobLog = Completable.complete();
                     Completable cTNCR = Completable.complete();
+                    Completable cNeedUpdate = Completable.complete();
 
                     int locUpd = database.getLocationDao().updateLocationReturnInt(jobWrapper.getLocation());
                     if (locUpd == 0){
@@ -83,13 +88,18 @@ public class JobInserter {
                     // TaskNodeCrossRefs can always be inserted because its not the foreignkey of another entity
                     cTNCR = database.getTaskNodeCrossRefDao().insertTaskNodeCrossRefs(jobWrapper.getTaskNodeCrossRefs());
 
-                    Completable.mergeArray(cLoc,cNode,cTask,cEdge,cJob,cJobLog,cTNCR).subscribe(()-> Log.d("JobInserter","Overall succ"),
+                    cNeedUpdate = database.getJobDao().updateNeedsSyncUpdate(jobWrapper.getJob().getId(), false);
+
+                    Completable.mergeArray(cLoc,cNode,cTask,cEdge,cJob,cJobLog,cTNCR, cNeedUpdate).subscribe(()-> Log.d("JobInserter","Overall succ"),
                                                                                                 throwable ->Log.e("JobInserter","Overall failure", throwable));
                 }
             };
             database.runInTransaction(trans);
+
+            wrapped.postValue(true);
         });
         executor.shutdown();
+
     }
 
    public JobWrapper getJobWrapperForJobId(Long id) {
@@ -105,12 +115,16 @@ public class JobInserter {
        return new JobWrapper(job, task, location, nodes, jobLogs, edges, taskNodeCrossRefs);
    }
 
-    public Single<JobWrapper> getJobWrapperForJobIdAsObs(Long id) {
-        Observable obs = Observable.<JobWrapper>create(send -> {
+    public Single<JobWrapper> getJobWrapperForJobIdAsSingle(Long id) {
+        Observable obs = Observable.<JobWrapper>create(emitter -> {
             JobWrapper jobWrapper = getJobWrapperForJobId(id);
-            send.onNext(jobWrapper);
-            send.onComplete();
+            emitter.onNext(jobWrapper);
+            emitter.onComplete();
         }).subscribeOn(Schedulers.io());
         return obs.firstOrError();
+    }
+
+    public MutableLiveData<Boolean> getWrapped() {
+        return wrapped;
     }
 }

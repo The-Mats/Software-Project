@@ -63,6 +63,8 @@ public class MainActivity extends AppCompatActivity {
 
     private NavController navController;
 
+    public JobWrapper jobWrapper2;
+
     ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
 
     @Inject
@@ -109,12 +111,17 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        ExecutorService executor = Executors.newSingleThreadExecutor();
+/*        ExecutorService executor = Executors.newSingleThreadExecutor();
         executor.execute(()-> {
-                   JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
-                   Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
-               });
-        executor.shutdown();
+            JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
+            Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
+        });
+        executor.shutdown();*/
+
+
+ 
+
+
 
 
         Node node = Node.createNewWaypoint("TestWay3",null, 2l);
@@ -251,4 +258,6 @@ public class MainActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         return navController.navigateUp() || super.onSupportNavigateUp();
     }
+
+
 }
