@@ -65,7 +65,6 @@ public class TaskController {
             }
             groupedTasks.put(task, groupedObjects);
         }
-        model.addAttribute("tasks", taskRepository.findAll());
         model.addAttribute("groupedTasks", groupedTasks);
         return "task-list";
     }
