@@ -106,12 +106,10 @@ public class JobInserter {
    }
 
     public Single<JobWrapper> getJobWrapperForJobIdAsObs(Long id) {
-        Observable obs = Observable.<JobWrapper>create(emitter -> {
-
+        Observable obs = Observable.<JobWrapper>create(send -> {
             JobWrapper jobWrapper = getJobWrapperForJobId(id);
-            emitter.onNext(jobWrapper);
-            emitter.onComplete();
-
+            send.onNext(jobWrapper);
+            send.onComplete();
         }).subscribeOn(Schedulers.io());
         return obs.firstOrError();
     }
