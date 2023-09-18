@@ -10,7 +10,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
-import org.springframework.stereotype.Component;
 import java.io.IOException;
 
 
@@ -33,10 +32,19 @@ public class JwtAuthFilter extends AbstractAuthenticationProcessingFilter {
 
         String token = authService.extractToken(request);
         if (token == null) {
+            logger.warn("JWT token is missing");
             throw new BadCredentialsException("No JWT token found in the request.");
         }
-        return authService.authenticate(token);
 
+        Authentication authentication = null;
+        try {
+            authentication = authService.authenticate(token);
+        } catch (Exception e){
+            logger.warn("JWT token is wrong");
+            throw new BadCredentialsException("JWT token is wrong.");
+        }
+
+        return authentication;
     }
 
     @Override
@@ -45,10 +53,11 @@ public class JwtAuthFilter extends AbstractAuthenticationProcessingFilter {
         chain.doFilter(request, response);
     }
 
+    @Override
+    protected void unsuccessfulAuthentication(HttpServletRequest request, HttpServletResponse response, AuthenticationException failed) throws IOException, ServletException {
+        response.setStatus(401);
 
-
-
-
+    }
 
 
 }

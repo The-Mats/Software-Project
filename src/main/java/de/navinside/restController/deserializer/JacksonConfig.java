@@ -14,3 +14,6 @@ public class JacksonConfig {
                 jacksonObjectMapperBuilder.deserializerByType(JobWrapper.class, new JobWrapperDeserializer());
     }
 }
+
+
+

@@ -17,7 +17,7 @@ import java.util.Map;
 @Service
 public class AuthService {
 
-    private static final String SECRET_KEY = "your-secret-key"; // Replace with your secret key
+    private static final String SECRET_KEY = "to-do";
     private static final String TOKEN_PREFIX = "Bearer ";
     private static final String HEADER_STRING = "Authorization";
 
