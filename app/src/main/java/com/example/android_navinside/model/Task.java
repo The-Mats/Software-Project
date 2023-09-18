@@ -45,6 +45,18 @@ public class Task implements Serializable{
         this.firstNodeId = firstNodeId;
     }
 
+    @Override
+    public boolean equals(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        Task task = (Task) obj;
+        return this.id == task.getId() && this.lastComplete.equals(task.getLastComplete()) && this.name.equals(task.getName()) && this.locationId == task.getLocationId() && this.firstNodeId == task.getFirstNodeId();
+    }
+
     public Date getLastComplete() {
         return lastComplete;
     }
