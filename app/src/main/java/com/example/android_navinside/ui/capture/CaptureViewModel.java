@@ -11,7 +11,7 @@ import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeRepository;
-
+import com.example.android_navinside.model.Location;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -80,21 +80,67 @@ public class CaptureViewModel extends ViewModel {
         this.jobRepository = jobRepository;
 
     }
-
+    public String getLocationName(Location location) {
+        return location.getName();
+    }
     public void setSpinnerSelectWaypointSelection(int selection) {
         this.spinnerSelectWaypointSelection.setValue(selection);
     }
     public void setWaypointItems(List waypointItems){
         this.waypointItems.setValue(waypointItems);
     }
-    public void updateNodeDesciption(String description){
+    //@todo inplement taskId instead of hardcode
+    public void updateNodeDescription(String description) {
         currentNode.getValue().setDescription(description);
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(()-> {
-            nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1l);
-        });
-        executor.shutdown();
+
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+                        .subscribeOn(Schedulers.io())
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribe(
+                                () -> {
+                                    // Update successful
+                                    Log.d(CaptureViewModelTAG, "Node descr update successful");
+                                },
+                                throwable -> {
+                                    // Handle the error
+                                    Log.e(CaptureViewModelTAG, "Node descr update failed", throwable);
+                                }
+                        );
+        }
+    public void updateNodeName(String name) {
+        currentNode.getValue().setName(name);
+
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                        () -> {
+                            // Update successful
+                            Log.d(CaptureViewModelTAG, "Node name update successful");
+                        },
+                        throwable -> {
+                            // Handle the error
+                            Log.e(CaptureViewModelTAG, "Node name update failed", throwable);
+                        }
+                );
     }
+    /*public void updateEdgeName(String name) {
+        currentEdge.getValue().setName(name);
+
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                        () -> {
+                            // Update successful
+                            Log.d(CaptureViewModelTAG, "Node name update successful");
+                        },
+                        throwable -> {
+                            // Handle the error
+                            Log.e(CaptureViewModelTAG, "Node name update failed", throwable);
+                        }
+                );
+    }*/
     public void buildMaintenanceObj(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
         //@Todo connect path start and end
       //  Node node = new Node(id,name,image,qrURL,lastCompleted,locationId);

@@ -35,6 +35,7 @@ import android.widget.TextView;
 
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Job;
+import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentCaptureBinding;
@@ -68,11 +69,13 @@ public class CaptureFragment extends Fragment {
  //   private View cameraView;
     private TextInputEditText textInputObjName;
     private TextInputLayout nameInputLayout;
+    private TextView textBuilding;
     private FragmentCaptureBinding binding;
     private int positionStart;
     private int positionMaintenanceObj;
     private int positionWaypoint;
     private int positionEdge;
+    // private Location location;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
@@ -105,6 +108,7 @@ public class CaptureFragment extends Fragment {
         nameInputLayout = binding.nameInputLayout;
         TextView textAddPicture = binding.textAddPicture;
         TextView textAddQr = binding.textAddQr;
+        textBuilding = binding.textBuilding;
         /*
         might not need that anymore.
         // Camera
@@ -112,10 +116,11 @@ public class CaptureFragment extends Fragment {
         ImageView photoImageView = binding.photoImageView;
         */
 
+       //textBuilding.setText(captureViewModel.getLocationName(location));
         // OnClickListener to open the camera for Qr-Code
         imageAddQrButton.setOnClickListener(new View.OnClickListener(){
             public void onClick(View v){
-                captureViewModel.updateNodeDesciption(String.valueOf(textInputDescription.getText()));
+                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
                 Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
                 Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
             }
@@ -123,7 +128,7 @@ public class CaptureFragment extends Fragment {
         // OnClickListener to open the camera for Photos
         imageAddPicture.setOnClickListener(new View.OnClickListener(){
             public void onClick(View v) {
-                captureViewModel.updateNodeDesciption(String.valueOf(textInputDescription.getText()));
+                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
                 Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
                 Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
             }
@@ -294,7 +299,6 @@ public class CaptureFragment extends Fragment {
             }
         });
 
-
         // TextWatcher to overwrite the text hint for the Object Name
         textInputObjName.addTextChangedListener(new TextWatcher() {
             @Override
@@ -318,7 +322,6 @@ public class CaptureFragment extends Fragment {
             }
         });
 
-
         return binding.getRoot();
     }
 
@@ -330,28 +333,5 @@ public class CaptureFragment extends Fragment {
         qrCodeTextView.setText(qrCodeData);
 
     }
-    /* Use to destroy view, needs to be implemented in a method else text wont get saved when taking pictures
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
-    }
-    */
- /*   // Method to update the list of items (e.g., when adding a new item)
-    private void updateWaypointList(String newItem) {
-        List<Node> currentList = captureViewModel.waypointItems.getValue();
-        if (currentList == null) {
-            currentList = new ArrayList<>();
-        }
-        currentList.add(newItem);
-        captureViewModel.waypointItems.setValue(currentList); // Update LiveData
-    }
-    // Method to remove an item from the list
-    private void removeWaypointItem(int position) {
-        List<String> currentList = captureViewModel.waypointItems.getValue();
-        if (currentList != null && position >= 0 && position < currentList.size()) {
-            currentList.remove(position);
-            captureViewModel.waypointItems.setValue(currentList); // Update LiveData
-        }
-    }*/
+
 }

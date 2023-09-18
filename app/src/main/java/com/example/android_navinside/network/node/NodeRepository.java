@@ -55,8 +55,8 @@ public class NodeRepository {
         return Completable.mergeArray(c1,c2,c3);
     }
 
-    public Completable UpdateNodeInDatabase(Node node, Long id){
-        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(id,true);
+    public Completable UpdateNodeInDatabase(Node node, Long taskId){
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(taskId,true);
         Completable c2 = this.mobileDatabase.getNodeDao().updateNode(node);
         return Completable.mergeArray(c1,c2);
     }
@@ -91,7 +91,7 @@ public class NodeRepository {
         return this.mobileDatabase.getTaskNodeCrossRefDao().findAllMaintenanceObjectsByTaskId(taskId);
     }
     public Single<List<Node>> findAllNodesByTaskIdFromDatabase(Long taskId){
-        return this.mobileDatabase.getTaskNodeCrossRefDao().fidnAllNodesByTaskId(taskId);
+        return this.mobileDatabase.getTaskNodeCrossRefDao().findAllNodesByTaskId(taskId);
     }
 
 }
