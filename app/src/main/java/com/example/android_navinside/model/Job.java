@@ -63,7 +63,7 @@ public class Job implements Serializable{
             return false;
         }
         Job job = (Job) obj;
-        return completed.equals(job.completed) && taskId == job.taskId;
+        return this.id == job.getId() && this.completed.equals(job.completed) && this.taskId == job.taskId && this.needsSyncUpdate == job.needsSyncUpdate;
     }
 
     public void setId(Long id) {

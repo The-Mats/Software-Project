@@ -175,11 +175,19 @@ public class DatenbankInsertTests {
         Completable c = Completable.mergeArray(c1,c2,c3,c4);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the Job is in the database
+                    Single<Job> jobSingle = database.getJobDao().findOneJobById(this.job.getId());
+                    jobSingle.subscribe(job2 -> {
+                        if (this.job.equals(job2)) {
+                            // success
+                        }else{
+                            Assert.fail("Job was not equals");
+                        }
+                    },throwable -> {Assert.fail("Error while trying to find a Job: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen eines Jobs: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Task and Job: " + throwable.getMessage());
                 }
         );
 
