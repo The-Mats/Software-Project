@@ -20,7 +20,8 @@
         <action
             android:id="@+id/action_navigation_home_to_auftragsuebersicht"
             app:destination="@id/auftragsuebersicht" />
-    </fragment>
+
+    </fragment>              
 
     <fragment
         android:id="@+id/navigation_login"
@@ -76,26 +77,36 @@
         android:id="@+id/navigation_camera"
         android:name="com.example.android_navinside.ui.capture.CameraFragment"
         android:label="Camera"
-        tools:layout="@layout/preview">
-        <action
-            android:id="@+id/action_navigation_camera_to_navigation_capture"
-            app:destination="@id/navigation_capture" />
-    </fragment>
-
-
+        tools:layout="@layout/preview"></fragment>
 
     <fragment
         android:id="@+id/auftragsuebersicht"
         android:name="com.example.android_navinside.ui.home.AuftragsuebersichtFragment"
         android:label="Auftragsübersicht"
-        tools:layout="@layout/auftrags_uebersicht" />
+        tools:layout="@layout/auftrags_uebersicht" >
+        <action
+            android:id="@+id/action_auftragsuebersicht_to_navigation_capture"
+            app:destination="@id/navigation_capture"
+            app:launchSingleTop="true"
+            app:popUpTo="@+id/navigation_home"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_auftragsuebersicht_to_qrCodeFragment"
+            app:destination="@id/qrCodeFragment" />
+        <action
+            android:id="@+id/action_auftragsuebersicht_to_currentStepFragment"
+            app:destination="@id/currentStepFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/qrCodeFragment"
         android:name="com.example.android_navinside.ui.capture.QrCodeFragment"
-        android:label="QrCodeFragment" >
-        <action
-            android:id="@+id/action_qrCodeFragment_to_navigation_capture"
-            app:destination="@id/navigation_capture" />
-    </fragment>
+        android:label="QrCodeFragment" />
+    <fragment
+        android:id="@+id/currentStepFragment"
+        android:name="com.example.android_navinside.ui.navigation.CurrentStepFragment"
+        android:label="fragment_currentstep"
+        tools:layout="@layout/fragment_currentstep" />
+
+
 </navigation>
