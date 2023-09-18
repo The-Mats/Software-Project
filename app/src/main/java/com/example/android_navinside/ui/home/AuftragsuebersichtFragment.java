@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.android_navinside.databinding.AuftragsUebersichtBinding;
@@ -28,7 +29,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 
 @AndroidEntryPoint
-public class AuftragsuebersichtFragment extends Fragment implements ListItemClickListener{
+public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
     ArrayList<Jobtestmodel> Jobtestmodels = new ArrayList<>();
@@ -40,6 +41,8 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
 
     private Button NavigationStartenButton;
 
+    NavController navController;
+
     private HomeAdapter homeAdapter;
     private HomeViewModel homeViewModel;
 
@@ -49,7 +52,10 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
 
         binding = AuftragsUebersichtBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
-
+        NavHostFragment navHostFragment =
+                (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_activity_main);
+        assert navHostFragment != null;
+        this.navController = navHostFragment.getNavController();
         captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
         NavigationStartenButton = root.findViewById(R.id.redirect_to_add_start_navigation);
 
@@ -72,21 +78,25 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
             public void onClick(View v) {
                 // Handle the click event here
                 // You can access the position of the clicked item via the 'position' variable
-                    Navigation.findNavController(v).navigate((R.id.action_auftragsuebersicht_to_navigation_capture));
+                startCaptureClicked();
 
             }
         });
-       /* NavigationStartenButton.setOnClickListener(new View.OnClickListener() {
+        NavigationStartenButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 // Handle the click event here
+                startNavigationClicked();
                 // You can access the position of the clicked item via the 'position' variable
-                Navigation.findNavController(v).navigate((R.id.));
+                //Navigation.findNavController(v).navigate((R.id.action_auftragsuebersicht_to_currentStepFragment));
 
             }
-        });*/
+        });
         return root;
     }
+
+
+
     //Testing
     private void setUpJobModel () {
         String [] jobs = getResources().getStringArray(R.array.testjobtxt);
@@ -110,7 +120,11 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
 
     public void startNavigationClicked() {
         Bundle payload = new Bundle();
-
+        payload.putLong("jobId", homeViewModel.getCurrentJobData().getValue().getJobWrapper().getJob().getId());
+        this.navController.navigate(R.id.action_auftragsuebersicht_to_currentStepFragment, payload);
+    }
+    private void startCaptureClicked() {
+        this.navController.navigate(R.id.action_auftragsuebersicht_to_navigation_capture);
     }
 
 }

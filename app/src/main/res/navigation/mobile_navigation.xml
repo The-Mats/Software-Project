@@ -86,16 +86,27 @@
         tools:layout="@layout/auftrags_uebersicht" >
         <action
             android:id="@+id/action_auftragsuebersicht_to_navigation_capture"
-            app:destination="@id/navigation_capture" />
+            app:destination="@id/navigation_capture"
+            app:launchSingleTop="true"
+            app:popUpTo="@+id/navigation_home"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_auftragsuebersicht_to_qrCodeFragment"
             app:destination="@id/qrCodeFragment" />
+        <action
+            android:id="@+id/action_auftragsuebersicht_to_currentStepFragment"
+            app:destination="@id/currentStepFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/qrCodeFragment"
         android:name="com.example.android_navinside.ui.capture.QrCodeFragment"
         android:label="QrCodeFragment" />
+    <fragment
+        android:id="@+id/currentStepFragment"
+        android:name="com.example.android_navinside.ui.navigation.CurrentStepFragment"
+        android:label="fragment_currentstep"
+        tools:layout="@layout/fragment_currentstep" />
 
 
 </navigation>
