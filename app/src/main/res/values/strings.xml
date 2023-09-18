@@ -3,6 +3,12 @@
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
+
+    <!-- Strings related to job -->
+    <string name="default_job_name">Job Name</string>
+    <!-- Strings related to camera -->
+    <string name="take_photo">Take Photo</string>
+
     <!-- Strings related to login -->
     <string name="prompt_email">Email</string>
     <string name="prompt_password">Password</string>
@@ -26,4 +32,14 @@
     <string name="attachment_summary_on">Automatically download attachments for incoming emails
     </string>
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
+
+
+    <string-array name="testusertxt">testeruser
+        <item>LMS8</item>
+        <item>CAP2</item>
+        <item>CAP3</item>
+        <item>Mensa</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

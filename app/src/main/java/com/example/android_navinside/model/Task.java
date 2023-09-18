@@ -17,17 +17,32 @@ import java.util.Date;
 @Entity(tableName = "task", foreignKeys = {@ForeignKey(entity = Location.class,
         parentColumns = "id",
         childColumns = "locationId",
-        onDelete = ForeignKey.CASCADE)})
-public class Task {
+        onDelete = ForeignKey.CASCADE),
+        @ForeignKey(entity = Node.class,
+                parentColumns = "id",
+                childColumns = "firstNodeId",
+                onDelete = ForeignKey.CASCADE)})
+public class Task implements Serializable{
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private Date lastComplete;
     private String name;
-    private long createdById;
-    private long locationId;
+    //private Long createdById;
+    private Long locationId;
+    @Nullable
+    private Long firstNodeId;
 
     public Task() {
+    }
+    @Ignore
+    public Task(Long id, Date lastComplete, String name, Long locationId, Long firstNodeId){
+        this.id = id;
+        this.lastComplete = lastComplete;
+        this.name = name;
+        //this.createdById = createdById;
+        this.locationId = locationId;
+        this.firstNodeId = firstNodeId;
     }
 
     public Date getLastComplete() {
@@ -37,12 +52,16 @@ public class Task {
     public String getName() {
         return name;
     }
-
-    public long getCreatedById() {
+    /*
+    public Long getCreatedById() {
         return createdById;
-    }
 
-    public long getLocationId() {
+    public void setCreatedById(Long createdById) {
+        this.createdById = createdById;
+    }
+    }*/
+
+    public Long getLocationId() {
         return locationId;
     }
 
@@ -54,20 +73,23 @@ public class Task {
         this.name = name;
     }
 
-    public void setCreatedById(long createdById) {
-        this.createdById = createdById;
-    }
-
-    public void setLocationId(long locationId) {
+    public void setLocationId(Long locationId) {
         this.locationId = locationId;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
+    public Long getFirstNodeId() {
+        return firstNodeId;
+    }
+
+    public void setFirstNodeId(Long firstNodeId) {
+        this.firstNodeId = firstNodeId;
+    }
 }

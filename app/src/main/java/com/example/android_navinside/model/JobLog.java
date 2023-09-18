@@ -8,26 +8,39 @@ import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 
+import java.io.Serializable;
 import java.util.Date;
 
 
-@Entity(tableName = "joblog", foreignKeys = {@ForeignKey(entity = MaintenanceObject.class,
+@Entity(tableName = "joblog", foreignKeys = {@ForeignKey(entity = Node.class,
         parentColumns = "id",
         childColumns = "maintenanceObjectId",
         onDelete = ForeignKey.CASCADE),
-                @ForeignKey(entity = Job.class,
-                            parentColumns = "id",
-                            childColumns = "jobId")})
-public class JobLog {
+        @ForeignKey(entity = Job.class,
+                parentColumns = "id",
+                childColumns = "jobId")})
+public class JobLog implements Serializable {
 
     @PrimaryKey
-    private long id;
+    private Long id;
+
     private Date completed;
-    private long maintenanceObjectId;
 
-    private long jobId;
+    private Long maintenanceObjectId;
 
-    public long getId() {
+    private Long jobId;
+
+    public JobLog(){}
+
+    @Ignore
+    public JobLog(Long id, Date completed, Long maintenanceObjectId, Long jobId){
+        this.id = id;
+        this.completed = completed;
+        this.maintenanceObjectId = maintenanceObjectId;
+        this.jobId = jobId;
+    }
+
+    public Long getId() {
         return id;
     }
 
@@ -35,11 +48,11 @@ public class JobLog {
         return completed;
     }
 
-    public long getMaintenanceObjectId() {
+    public Long getMaintenanceObjectId() {
         return maintenanceObjectId;
     }
 
-    public long getJobId() {
+    public Long getJobId() {
         return jobId;
     }
 
@@ -47,15 +60,15 @@ public class JobLog {
         this.completed = completed;
     }
 
-    public void setMaintenanceObjectId(long maintenanceObjectId) {
+    public void setMaintenanceObjectId(Long maintenanceObjectId) {
         this.maintenanceObjectId = maintenanceObjectId;
     }
 
-    public void setJobId(long jobId) {
+    public void setJobId(Long jobId) {
         this.jobId = jobId;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 }

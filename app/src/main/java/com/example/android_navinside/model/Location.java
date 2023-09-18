@@ -8,16 +8,47 @@ import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 
+import java.io.Serializable;
+
 @Entity(tableName = "location")
-public class Location {
+public class Location implements Serializable {
 
     @PrimaryKey
-    private long id;
+    private Long id;
     private String address;
-    private String name;
-    private long createdById;
 
-    public long getId() {
+    private String name;
+    //private Long createdById;
+
+    public Location(){
+    }
+
+    @Ignore
+    public Location(Long id, String address, String name){
+        this.id = id;
+        this.address = address;
+        this.name = name;
+        //this.createdById = createdById;
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        Location loc = (Location) obj;
+        return this.id == loc.getId() && this.address.equals(loc.getAddress()) && this.name.equals(loc.getName());
+    }
+
+    public String toString(){
+        //todo
+        return name;
+    }
+
+    public Long getId() {
         return id;
     }
 
@@ -28,10 +59,10 @@ public class Location {
     public String getName() {
         return name;
     }
-
-    public long getCreatedById() {
+    /*
+    public Long getCreatedById() {
         return createdById;
-    }
+    }*/
 
     public void setAddress(String address) {
         this.address = address;
@@ -40,12 +71,12 @@ public class Location {
     public void setName(String name) {
         this.name = name;
     }
-
-    public void setCreatedById(long createdById) {
+    /*
+    public void setCreatedById(Long createdById) {
         this.createdById = createdById;
-    }
+    }*/
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

@@ -1,0 +1,34 @@
+package com.example.android_navinside.network.auth;
+
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+
+import java.io.IOException;
+
+import okhttp3.Interceptor;
+import okhttp3.Request;
+import okhttp3.Response;
+
+public class AuthInterceptor implements Interceptor{
+
+    @NonNull
+    @Override
+    public Response intercept(@NonNull Chain chain) throws IOException {
+
+        Request request = chain.request();
+
+        String token = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getToken();
+
+        if (token != null) {
+            Request newRequest = request.
+                    newBuilder().
+                    header("Authorization", "Bearer " + token).
+                    build();
+            return chain.proceed(newRequest);
+        } else {
+            return chain.proceed(request);
+        }
+
+    }
+}

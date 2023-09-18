@@ -4,9 +4,26 @@
         <item>Reply</item>
         <item>Reply to all</item>
     </string-array>
-
+    <!-- Spinner Values -->
     <string-array name="reply_values">
         <item>reply</item>
         <item>reply_all</item>
+    </string-array>
+
+    <string-array name="direction_icons">
+        <item>placeholderforicon</item>
+        <item>placeholder</item>
+    </string-array>
+
+    <string-array name="spinner_select_waypoint">
+        <item>placeholderforwaypointlist</item>
+        <item>placeholder</item>
+    </string-array>
+
+    <string-array name="spinner_items">
+        <item>Start</item>
+        <item>Wegpunkt</item>
+        <item>Wartungsobjekt</item>
+        <item>Ende</item>
     </string-array>
 </resources>

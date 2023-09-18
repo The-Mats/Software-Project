@@ -6,10 +6,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.ActionOnlyNavDirections;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,12 +28,19 @@ import android.widget.Toast;
 
 import com.example.android_navinside.databinding.FragmentLoginBinding;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
 import com.example.android_navinside.R;
 
+@AndroidEntryPoint
 public class LoginFragment extends Fragment {
 
-    private LoginViewModel loginViewModel;
+
     private FragmentLoginBinding binding;
+
+    private LoginViewModel loginViewModel;
+
+    private NavController navController;
 
     @Nullable
     @Override
@@ -36,53 +48,70 @@ public class LoginFragment extends Fragment {
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
+        loginViewModel = new ViewModelProvider(this).get(LoginViewModel.class);
         binding = FragmentLoginBinding.inflate(inflater, container, false);
-        return binding.getRoot();
-
-    }
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        loginViewModel = new ViewModelProvider(this, new LoginViewModelFactory())
-                .get(LoginViewModel.class);
 
         final EditText usernameEditText = binding.username;
         final EditText passwordEditText = binding.password;
         final Button loginButton = binding.login;
         final ProgressBar loadingProgressBar = binding.loading;
 
-        loginViewModel.getLoginFormState().observe(getViewLifecycleOwner(), new Observer<LoginFormState>() {
+        loginViewModel.getLoginFormState().observe(getViewLifecycleOwner(), new Observer<Integer>() {
             @Override
-            public void onChanged(@Nullable LoginFormState loginFormState) {
+            public void onChanged(@Nullable Integer loginFormState) {
                 if (loginFormState == null) {
                     return;
                 }
-                loginButton.setEnabled(loginFormState.isDataValid());
-                if (loginFormState.getUsernameError() != null) {
-                    usernameEditText.setError(getString(loginFormState.getUsernameError()));
+                loginButton.setEnabled(loginFormState == 2);
+                if (loginFormState == 0) {
+
+                    usernameEditText.setError(getString(R.string.invalid_username));
                 }
-                if (loginFormState.getPasswordError() != null) {
-                    passwordEditText.setError(getString(loginFormState.getPasswordError()));
+                if (loginFormState == 1) {
+                    passwordEditText.setError(getString(R.string.invalid_password));
                 }
             }
         });
 
-        loginViewModel.getLoginResult().observe(getViewLifecycleOwner(), new Observer<LoginResult>() {
+
+        // TODO Könnte man bestimmt hübscher platzieren
+
+        NavHostFragment navHostFragment =
+                (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_activity_main);
+        assert navHostFragment != null;
+        this.navController = navHostFragment.getNavController();
+
+        loginViewModel.getLoginResult().observe(getViewLifecycleOwner(), new Observer<Integer>() {
             @Override
-            public void onChanged(@Nullable LoginResult loginResult) {
+            public void onChanged(@Nullable Integer loginResult) {
                 if (loginResult == null) {
                     return;
                 }
                 loadingProgressBar.setVisibility(View.GONE);
-                if (loginResult.getError() != null) {
-                    showLoginFailed(loginResult.getError());
-                }
-                if (loginResult.getSuccess() != null) {
-                    updateUiWithUser(loginResult.getSuccess());
+
+                switch (loginResult) {
+                    case 0:
+                        navHostFragment.getNavController().navigate(R.id.action_navigation_login_to_navigation_home);
+                        break;
+                    case 1:
+                        Toast.makeText(
+                                getContext().getApplicationContext(),
+                                "Credentials invalid. Please try again with a different password or username.",
+                                Toast.LENGTH_LONG).show();
+                        break;
+                    case 2:
+                        Toast.makeText(
+                                getContext().getApplicationContext(),
+                                "Whoops, no connection to server",
+                                Toast.LENGTH_LONG).show();
+                        Log.d("LoginFragment", "Ich bin hier");
+                        onLoginClicked();
+                        break;
                 }
             }
+
         });
+
 
         TextWatcher afterTextChangedListener = new TextWatcher() {
             @Override
@@ -123,24 +152,30 @@ public class LoginFragment extends Fragment {
                         passwordEditText.getText().toString());
             }
         });
+
+
+        return binding.getRoot();
     }
 
-    private void updateUiWithUser(LoggedInUserView model) {
-        String welcome = getString(R.string.welcome) + model.getDisplayName();
-        // TODO : initiate successful logged in experience
-        if (getContext() != null && getContext().getApplicationContext() != null) {
-            Toast.makeText(getContext().getApplicationContext(), welcome, Toast.LENGTH_LONG).show();
-        }
+
+    //@Override
+    //public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    //    super.onViewCreated(view, savedInstanceState);
+//
+    //    loginViewModel = new ViewModelProvider(this).get(LoginViewModel.class);
+//
+//
+    //    super.onCreate(savedInstanceState);
+//
+    //    Log.d("Error", "bis hier kommt er noch");
+//
+//
+    //
+    //}
+    private void onLoginClicked() {
+        this.navController.navigate(R.id.action_navigation_login_to_navigation_setting);
     }
 
-    private void showLoginFailed(@StringRes Integer errorString) {
-        if (getContext() != null && getContext().getApplicationContext() != null) {
-            Toast.makeText(
-                    getContext().getApplicationContext(),
-                    errorString,
-                    Toast.LENGTH_LONG).show();
-        }
-    }
 
     @Override
     public void onDestroyView() {
