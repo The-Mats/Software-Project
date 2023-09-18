@@ -44,8 +44,12 @@ public class DatenbankTests {
 
     private Node maintenanceObject1;
     private Node maintenanceObjectUpdate;
+
+    private Edge edgeupdate;
     private Location locationupdate;
 
+    private Job jobUpdate;
+    private Task taskUpdate;
 
     @Before
     public void createDb() throws IOException{
@@ -92,6 +96,11 @@ public class DatenbankTests {
         Task task = new Task(1L,date,"FeuerLöscher und FeuerMelder Warten",1L,1L);
         Job job = new Job(1L,date,1L);
 
+        this.jobUpdate = new Job(3L,date,1L);
+        this.taskUpdate = new Task(1L,date,"heute frei ,acem",1L,2L);
+
+
+        this.edgeupdate = new Edge(1L,"gehe auf los",img,1L,2L,5L);
         Edge edge1 = new Edge(1L,"gehe zum Feuerlöscher gerade aus",img,1L,1L,5L);
         Edge edge2 = new Edge(2L,"gehe zum flur1 gerade aus",img,1L,5L,2L);
         Edge edge3 = new Edge(3L,"gehe zum Feuerlöscher gerade aus",img,1L,2L,6L);
@@ -212,7 +221,7 @@ public class DatenbankTests {
 
         singleMaintenanceObject.subscribe(
                 retMaintenanceObject -> { // Only check if the waypoint is in the database
-                    if (this.maintenanceObjectUpdate.equalsMa(retMaintenanceObject)) {
+                    if (this.maintenanceObjectUpdate.equalsMaintenanceObject(retMaintenanceObject)) {
 
                         // success
                     } else {
@@ -226,7 +235,91 @@ public class DatenbankTests {
 
     }
 
+    @Test
+    public void  updatEdge() throws IOException {
 
+        Completable c = database.getEdgeDao().updateEdge(this.edgeupdate);
+        Single<Edge> singleEdge = database.getEdgeDao().findOneEdgeById(this.edgeupdate.getId());
+
+
+        c.subscribe(
+                () -> {
+                    singleEdge.subscribe(
+                            retEdge -> { // Only check if the waypoint is in the database
+                                if (this.edgeupdate.equals(retEdge)) {
+                                    // success
+                                } else {
+                                    Assert.fail("Updating Edge failed ");
+                                }
+                            },
+                            throwable -> {
+                                // the operation failed
+                                Assert.fail("Error while trying to find a Edge: " + throwable.getMessage());
+                            });
+
+                },
+                throwable -> {
+                    // Die Operation ist fehlgeschlagen
+                    Assert.fail("Fehler beim Hinzufügen einer Edge: " + throwable.getMessage());
+                }
+        );
+
+    }
+
+    @Test
+    public void  updateJob() throws IOException {
+
+        Completable c = database.getJobDao().updateJob(this.jobUpdate);
+        Single<Job> singleJob = database.getJobDao().findOneJobById(this.jobUpdate.getId());
+
+        c.subscribe(
+                ()-> {
+                    singleJob.subscribe(
+                            retJob -> { // Only check if the waypoint is in the database
+                                if (this.jobUpdate.equals(retJob)) {
+
+                                    // success
+                                } else {
+                                    Assert.fail("Updating Job failed ");
+                                }
+                            },
+                            throwable -> {
+                                // the operation failed
+                                Assert.fail("Error while trying to find a Job: " + throwable.getMessage());
+                            });
+                    },throwable -> {
+                    Assert.fail("Fehler beim Updaten des Jobs " + throwable.getMessage());
+                }
+        );
+
+    }
+
+    @Test
+    public void updateTask() throws IOException {
+
+        Completable c = database.getTaskDao().updateTask(this.taskUpdate);
+        Single<Task> singleTask = database.getTaskDao().findOneTaskById(this.taskUpdate.getId());
+
+        c.subscribe(
+                ()-> {
+                    singleTask.subscribe(
+                            retTask -> { // Only check if the waypoint is in the database
+                                if (this.taskUpdate.equals(retTask)) {
+
+                                    // success
+                                } else {
+                                    Assert.fail("Updating Task failed ");
+                                }
+                            },
+                            throwable -> {
+                                // the operation failed
+                                Assert.fail("Error while trying to find a Task: " + throwable.getMessage());
+                            });
+                },throwable -> {
+                    Assert.fail("Fehler beim Updaten des Task " + throwable.getMessage());
+                }
+        );
+    }
 
 
     //Schlägt noch nicht fehl ...

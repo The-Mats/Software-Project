@@ -59,6 +59,8 @@ public class Edge implements Serializable {
         this.toNodeId = toNodeId;
     }
 
+
+
     public Long getId() {
         return id;
     }
