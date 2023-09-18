@@ -57,6 +57,19 @@
             android:layout_marginLeft="15dp"
             android:layout_marginRight="15dp"
             android:layout_weight="1"
+            app:cardCornerRadius="5dp">
+
+            <TextView
+                android:id="@+id/nameOfObject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="TextView"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="18dp"
+                android:textStyle="bold" />
+        </androidx.cardview.widget.CardView>
             app:cardCornerRadius="5dp"/>
 
     </LinearLayout>
@@ -86,7 +99,7 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- TextView für die Beschreibung -->
+                <!-- TextView f端r die Beschreibung -->
                 <TextView
                     android:id="@+id/description_maintenanceobject"
                     android:layout_width="match_parent"
@@ -127,19 +140,19 @@
 
 
         <Button
-            android:id="@+id/Button_previousObject"
+            android:id="@+id/Button_previousm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="10dp"
             android:layout_weight="1"
             android:backgroundTint="#FFFFFF"
-            android:text="Zurück"
+            android:text="Zur端ck"
             android:textColor="@color/black"
             android:textStyle="bold" />
 
 
         <Button
-            android:id="@+id/Button_nextObject"
+            android:id="@+id/Button_nextm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="10dp"

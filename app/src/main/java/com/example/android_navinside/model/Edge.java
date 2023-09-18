@@ -1,12 +1,10 @@
 package com.example.android_navinside.model;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
-import androidx.room.ForeignKey;
 
 import java.io.Serializable;
 
@@ -14,37 +12,51 @@ import java.io.Serializable;
         parentColumns = "id",
         childColumns = "taskId",
         onDelete = ForeignKey.CASCADE),
-        @ForeignKey(entity = Waypoint.class,
-        parentColumns = "id",
-        childColumns =  "fromWaypointId",
-        onDelete = ForeignKey.CASCADE),
-        @ForeignKey(entity = Waypoint.class,
+        @ForeignKey(entity = Node.class,
                 parentColumns = "id",
-                childColumns =  "toWaypointId",
+                childColumns =  "fromNodeId",
+                onDelete = ForeignKey.CASCADE),
+        @ForeignKey(entity = Node.class,
+                parentColumns = "id",
+                childColumns =  "toNodeId",
                 onDelete = ForeignKey.CASCADE)
-        })
+})
 public class Edge implements Serializable {
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     private Long id;
+
     private String description;
     private byte[] image;
+
     private Long taskId;
-    private Long fromWaypointId;
-    private Long toWaypointId;
+
+    private Long fromNodeId;
+
+    private Long toNodeId;
 
     public Edge(){
 
     }
 
+    // Constructor for Edge that exists in the database
     @Ignore
-    public Edge(Long id, String description, byte[] image, Long taskId, Long fromWaypointId, Long toWaypointId){
+    public Edge(Long id, String description, byte[] image, Long taskId, Long fromNodeId, Long toNodeId){
         this.id = id;
         this.description = description;
         this.image = image;
         this.taskId = taskId;
-        this.fromWaypointId = fromWaypointId;
-        this.toWaypointId = toWaypointId;
+        this.fromNodeId = fromNodeId;
+        this.toNodeId = toNodeId;
+    }
+    // Constructor for new Edge that doesn't exist in the database
+    @Ignore
+    public Edge(String description, byte[] image, Long taskId, Long fromNodeId, Long toNodeId){
+        this.description = description;
+        this.image = image;
+        this.taskId = taskId;
+        this.fromNodeId = fromNodeId;
+        this.toNodeId = toNodeId;
     }
 
     public Long getId() {
@@ -63,12 +75,12 @@ public class Edge implements Serializable {
         return taskId;
     }
 
-    public Long getToWaypointId() {
-        return toWaypointId;
+    public Long getToNodeId() {
+        return toNodeId;
     }
 
-    public Long getFromWaypointId() {
-        return fromWaypointId;
+    public Long getFromNodeId() {
+        return fromNodeId;
     }
 
     public void setDescription(String description) {
@@ -79,12 +91,12 @@ public class Edge implements Serializable {
         this.taskId = taskId;
     }
 
-    public void setFromWaypointId(Long fromWaypointId) {
-        this.fromWaypointId = fromWaypointId;
+    public void setFromNodeId(Long fromNodeId) {
+        this.fromNodeId = fromNodeId;
     }
 
-    public void setToWaypointId(Long toWaypointId) {
-        this.toWaypointId = toWaypointId;
+    public void setToNodeId(Long toNodeId) {
+        this.toNodeId = toNodeId;
     }
 
     public void setId(Long id) {

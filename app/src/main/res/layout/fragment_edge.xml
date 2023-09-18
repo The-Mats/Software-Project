@@ -50,19 +50,14 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.053" />
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        app:cardCornerRadius="30dp"
-        app:cardElevation="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.13">
+        <!-- LinearLayout für das rechteckige Layout unterhalb der Toolbar -->
+        <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/cardView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            card_view:cardCornerRadius="4dp"
+            card_view:cardElevation="8dp">
 
         <LinearLayout
             android:id="@+id/cardContentLayout2"
@@ -71,17 +66,19 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- TextView für die Beschreibung -->
-            <TextView
-                android:id="@+id/description_waypoint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:text="Beschreibung Strecke"
-                android:textColor="#000000"
-                android:textSize="18sp" />
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+                <!-- TextView für die Beschreibung -->
+                <TextView
+                    android:id="@+id/description_waypoint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:text="Beschreibung Strecke"
+                    android:textColor="#000000"
+                    android:textSize="18sp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Hier kannst du weitere UI-Komponenten hinzufügen oder den Inhalt anpassen -->
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardView"
@@ -95,12 +92,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/picture_waypoint"
-            android:layout_width="350dp"
-            android:layout_height="299dp"
-            android:layout_gravity="center"
-            tools:srcCompat="@tools:sample/backgrounds/scenic" />
+            <ImageView
+                android:id="@+id/picture_edge"
+                android:layout_width="350dp"
+                android:layout_height="299dp"
+                android:layout_gravity="center"
+                tools:srcCompat="@tools:sample/backgrounds/scenic" />
 
     </androidx.cardview.widget.CardView>
 
@@ -152,6 +149,34 @@
         app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.787" />
+        app:layout_constraintVertical_bias="0.787" /> 
+
+        
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+
+
+            <Button
+                android:id="@+id/Button_previousObject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="10dp"
+                android:text="Zurück" />
+
+
+
+            <Button
+                android:id="@+id/Button_nextObject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Weiter"
+                android:layout_margin="10dp" />
+        </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

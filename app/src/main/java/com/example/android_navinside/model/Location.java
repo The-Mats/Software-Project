@@ -16,6 +16,7 @@ public class Location implements Serializable {
     @PrimaryKey
     private Long id;
     private String address;
+
     private String name;
     //private Long createdById;
 
@@ -29,12 +30,24 @@ public class Location implements Serializable {
         this.name = name;
         //this.createdById = createdById;
     }
-    
+
+    @Override
+    public boolean equals(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        Location loc = (Location) obj;
+        return this.id == loc.getId() && this.address.equals(loc.getAddress()) && this.name.equals(loc.getName());
+    }
+
     public String toString(){
         //todo
         return name;
     }
-    
+
     public Long getId() {
         return id;
     }
