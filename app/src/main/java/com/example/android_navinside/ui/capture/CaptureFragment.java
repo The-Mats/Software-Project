@@ -57,7 +57,7 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 
 @AndroidEntryPoint
 public class CaptureFragment extends Fragment {
-
+    //@todo change title from address to address of the job
     private Spinner spinnerPointType ;
     private Spinner spinnerDirectionIcon;
     private Spinner spinnerSelectWaypoint;
