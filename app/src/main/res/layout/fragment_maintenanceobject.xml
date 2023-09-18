@@ -15,7 +15,7 @@
 
     <!-- Text "Verbleibende Objekte: TODO add variabel for amount of objects" -->
     <TextView
-        android:id="@+id/nameOfJob"
+        android:id="@+id/nameOfObject"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Reinigung Lms8"
@@ -45,44 +45,20 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.053" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginLeft="15dp"
-            android:layout_marginRight="15dp"
-            android:layout_weight="1"
-            app:cardCornerRadius="5dp">
-
-            <TextView
-                android:id="@+id/nameOfObject"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="TextView"
-                android:textAlignment="center"
-                android:textColor="@color/black"
-                android:textSize="18dp"
-                android:textStyle="bold" />
-        </androidx.cardview.widget.CardView>
-            app:cardCornerRadius="5dp"/>
-
-    </LinearLayout>
-
     <!-- Hier kannst du weitere UI-Komponenten hinzufügen oder den Inhalt anpassen -->
 
 
     <LinearLayout
+        android:id="@+id/linearLayout4"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="116dp">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.143">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardView2"
@@ -117,11 +93,14 @@
         android:layout_width="match_parent"
         android:layout_height="274dp"
         android:layout_margin="20dp"
-        android:layout_marginEnd="4dp"
         app:cardCornerRadius="4dp"
         app:cardElevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        tools:layout_editor_absoluteY="266dp">
+        app:layout_constraintHorizontal_bias="0.487"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.402">
 
         <ImageView
             android:id="@+id/picture_maintenanceobject"
@@ -132,11 +111,16 @@
     </androidx.cardview.widget.CardView>
 
     <LinearLayout
+        android:id="@+id/linearLayout3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="583dp">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.656">
 
 
         <Button
@@ -146,7 +130,7 @@
             android:layout_margin="10dp"
             android:layout_weight="1"
             android:backgroundTint="#FFFFFF"
-            android:text="Zur端ck"
+            android:text="Zurueck"
             android:textColor="@color/black"
             android:textStyle="bold" />
 
@@ -173,8 +157,12 @@
         android:text="Wartungsobjekt bearbeiten"
         android:textColor="@color/black"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="145dp"
-        tools:layout_editor_absoluteY="822dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.914" />
 
     <Button
         android:id="@+id/button_scan_qr_code"
@@ -186,8 +174,12 @@
         android:text="QR-Code scannen"
         android:textColor="@color/black"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="145dp"
-        tools:layout_editor_absoluteY="750dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.832" />
 
     <Button
         android:id="@+id/button_confirm_maintenance"
@@ -200,7 +192,11 @@
         android:text="Wartung wurde durchgeführt"
         android:textColor="@color/black"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="145dp"
-        tools:layout_editor_absoluteY="681dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.747" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

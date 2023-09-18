@@ -16,22 +16,23 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.android_navinside.R;
 import com.example.android_navinside.model.Job;
+import com.example.android_navinside.network.interaction.JobWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class AuftragsuebersichtAdapter extends RecyclerView.Adapter<AuftragsuebersichtAdapter.DetailedJobHolder> {
-    private List<Job> detailedjobs = new ArrayList<>();
+
 
     private ListItemClickListener onClickListener;
 
+    private List<ObjectData> objectData = new ArrayList<>();
+
     Context context;
-    ArrayList<Jobtestmodel> jobtestmodels;
 
 
-    public AuftragsuebersichtAdapter(Context context, ArrayList<Jobtestmodel> jobtestmodels, ListItemClickListener listener) {
+    public AuftragsuebersichtAdapter(Context context, ListItemClickListener listener) {
         this.context = context;
-        this.jobtestmodels = jobtestmodels;
         this.onClickListener = listener;
     }
 
@@ -39,67 +40,64 @@ public class AuftragsuebersichtAdapter extends RecyclerView.Adapter<Auftragsuebe
     @Override
     public DetailedJobHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         //Inflate the layout (Giving a look to the rows)
-        LayoutInflater inflater = LayoutInflater.from(context);
-        View view = inflater.inflate(R.layout.job_item_with_description, parent, false);
-        return new AuftragsuebersichtAdapter.DetailedJobHolder(view);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.job_item_with_description, parent, false);
+        return new DetailedJobHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull DetailedJobHolder holder, @SuppressLint("RecyclerView") int position) {
         //assing values to the views we created in the layout file based on the position of the recycler view
         //Job currentJob = jobs.get(position);
-        Jobtestmodel item = jobtestmodels.get(position);
+
         //Testing Object getter call TODO: Delete when not needed anymore.
-        if (item != null) {
+/*         if (item != null) {
             Log.d("AdapterDebug", "Job: " + item.getJob() + ", Beschreibung: " + item.getBeschreibung());
         } else {
             Log.e("AdapterDebug", "Item at position " + position + " is null.");
-        }
-        holder.textViewDetailedJobName.setText(jobtestmodels.get(position).getJob());
-        holder.textViewJobDescription.setText(jobtestmodels.get(position).getBeschreibung());
+        } */
+        holder.textViewDetailedJobName.setText(objectData.get(position).getName());
+        holder.textViewJobDescription.setText(objectData.get(position).getDescription());
     }
 
 
     @Override
     public int getItemCount() {
         //how many items do you want to display on the recycler view
-        return jobtestmodels.size();
+        return this.objectData.size();
+    }
+    public void setObjectData(List<ObjectData> objectData) {
+        this.objectData = objectData;
     }
 
-    public Job getJobById(int position) {
-        return this.detailedjobs.get(position);
+    public ObjectData getJobById(int position) {
+
+        return this.objectData.get(position);
+    }
+
+    public interface ListItemClickListener {
+        void onListItemClick(int position);
     }
 
 
     // @todo Add remaining xml files to JobHolder
     class DetailedJobHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
-        TextView textViewDetailedJobName;
-        TextView textViewJobDescription;
-        Button addWaypoint;
+        private final TextView textViewDetailedJobName;
+        private final TextView textViewJobDescription;
+
 
         // grabbing the views from the job_item layout (the row design)
         public DetailedJobHolder(@NonNull View itemView) {
             super(itemView);
             this.textViewDetailedJobName = itemView.findViewById(R.id.Name_of_DetailedJob);
             this.textViewJobDescription = itemView.findViewById(R.id.Job_Description);
-            this.addWaypoint = itemView.findViewById(R.id.redirect_to_add_waypoint);
-            itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    if (onClickListener != null) {
-                        int position = getAdapterPosition();
-
-                        if (position != RecyclerView.NO_POSITION) {
-                            onClickListener.onListItemClick(position);
-                        }
-                    }
-                }
-            });
+            itemView.setOnClickListener(this);
         }
 
+        
         @Override
         public void onClick(View view) {
-
+            int position = getAdapterPosition();
+            onClickListener.onListItemClick(position);
         }
     }
 }

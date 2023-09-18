@@ -70,7 +70,7 @@
         </androidx.cardview.widget.CardView>
 
         <ImageButton
-            android:id="@+id/imageButton"
+            android:id="@+id/synchronisation_button"
             android:layout_width="79dp"
             android:layout_height="67dp"
             android:background="#00000000"

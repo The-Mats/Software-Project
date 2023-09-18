@@ -19,9 +19,10 @@
             android:layout_width="400dp"
             android:layout_height="match_parent"
             android:background="#FFFFFF"
+            android:clickable="true"
             android:padding="4dp">
 
-            <ImageButton
+            <!--<ImageButton
                 android:id="@+id/submit_job_redirect_next_view"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -34,7 +35,7 @@
                 android:rotation="180"
                 app:srcCompat="?attr/actionModeCloseDrawable"
                 tools:layout_editor_absoluteX="30dp"
-                tools:layout_editor_absoluteY="118dp" />
+                tools:layout_editor_absoluteY="118dp" />-->
 
             <TextView
                 android:id="@+id/nameOfTask"
@@ -42,7 +43,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="3dp"
-                android:layout_toRightOf="@id/submit_job_redirect_next_view"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/default_job_name"
@@ -71,6 +71,7 @@
                 android:layout_toRightOf="@id/textView2"
                 android:text="5 Objekte"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+
             <!-- android:text="@{String.valueOf(total_maintenance_objects) + 'Objekte'}" -->
 
         </RelativeLayout>

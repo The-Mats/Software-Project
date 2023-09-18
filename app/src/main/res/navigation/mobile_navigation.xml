@@ -21,7 +21,7 @@
             android:id="@+id/action_navigation_home_to_auftragsuebersicht"
             app:destination="@id/auftragsuebersicht" />
 
-    </fragment>
+    </fragment>              
 
     <fragment
         android:id="@+id/navigation_login"

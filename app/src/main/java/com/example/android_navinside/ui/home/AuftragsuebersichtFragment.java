@@ -20,6 +20,7 @@ import com.example.android_navinside.databinding.ActivityMainBinding;
 import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
+import com.example.android_navinside.network.interaction.JobWrapper;
 
 import java.util.ArrayList;
 
@@ -37,7 +38,10 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
 
     private Button captureButton;
 
+    private Button NavigationStartenButton;
+
     private HomeAdapter homeAdapter;
+    private HomeViewModel homeViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -47,10 +51,21 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
         View root = binding.getRoot();
 
         captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
+        NavigationStartenButton = root.findViewById(R.id.redirect_to_add_start_navigation);
 
         RecyclerView recyclerView = binding.auftragsuebersichtRecyclerView;
 
-        setUpJobModel();
+
+
+
+        AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), this::onListItemClick);
+
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
+
+        homeViewModel = new ViewModelProvider(getActivity()).get(HomeViewModel.class);
+
+        adapter.setObjectData(homeViewModel.createObjectData(homeViewModel.getCurrentJobData().getValue()));
 
         captureButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -61,14 +76,15 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
 
             }
         });
+       /* NavigationStartenButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Handle the click event here
+                // You can access the position of the clicked item via the 'position' variable
+                Navigation.findNavController(v).navigate((R.id.));
 
-        AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), Jobtestmodels, this);
-
-        recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
-
-
-
+            }
+        });*/
         return root;
     }
     //Testing
@@ -92,5 +108,9 @@ public class AuftragsuebersichtFragment extends Fragment implements ListItemClic
 
     }
 
+    public void startNavigationClicked() {
+        Bundle payload = new Bundle();
+
+    }
 
 }
