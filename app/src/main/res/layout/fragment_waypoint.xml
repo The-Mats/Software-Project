@@ -116,24 +116,22 @@
             android:orientation="horizontal">
 
 
-
             <Button
                 android:id="@+id/Button_previousObject"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_margin="10dp"
+                android:layout_weight="1"
                 android:text="Zurück" />
-
 
 
             <Button
                 android:id="@+id/Button_nextObject"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="10dp"
                 android:layout_weight="1"
-                android:text="Weiter"
-                android:layout_margin="10dp" />
+                android:text="Weiter" />
         </LinearLayout>
 
     </LinearLayout>
