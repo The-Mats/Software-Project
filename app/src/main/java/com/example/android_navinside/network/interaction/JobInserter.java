@@ -4,15 +4,23 @@ import android.util.Log;
 
 import androidx.room.Transaction;
 
+import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.Job;
+import com.example.android_navinside.model.JobLog;
+import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Node;
+import com.example.android_navinside.model.Task;
+import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
 
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
 
 import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public class JobInserter {
@@ -72,43 +80,25 @@ public class JobInserter {
                     // TaskNodeCrossRefs can always be inserted because its not the foreignkey of another entity
                     cTNCR = database.getTaskNodeCrossRefDao().insertTaskNodeCrossRefs(jobWrapper.getTaskNodeCrossRefs());
 
-                    Completable.mergeArray(cLoc,cTask,cNode,cEdge,cJob,cJobLog,cTNCR).subscribe(()-> Log.d("JobInserter","Overall succ"),
-                            throwable ->Log.e("JobInserter","Overall failure", throwable));
+                    Completable.mergeArray(cLoc,cNode,cTask,cEdge,cJob,cJobLog,cTNCR).subscribe(()-> Log.d("JobInserter","Overall succ"),
+                                                                                                throwable ->Log.e("JobInserter","Overall failure", throwable));
                 }
             };
             database.runInTransaction(trans);
         });
+        executor.shutdown();
+    }
 
-        /*
-        database.getLocationDao().insertLocation(jobWrapper.getLocation()).subscribeOn(Schedulers.io())
-                .subscribe(() -> Log.d("Database", "Updated database."),
-                        throwable -> Log.e("Database", "Could not update database.", throwable));
-
-        database.getTaskDao().insertTask(jobWrapper.getTask()).subscribeOn(Schedulers.io())
-                .subscribe(() -> Log.d("Database", "Updated database."),
-                        throwable -> Log.e("Database", "Could not update database.", throwable));
-
-        database.getNodeDao().insertNodes(jobWrapper.getNodes()).subscribeOn(Schedulers.io())
-                .subscribe(() -> Log.d("Database", "Updated database."),
-                        throwable -> Log.e("Database", "Could not update database.", throwable));
-
-
-        database.getEdgeDao().insertEdges(jobWrapper.getEdges()).subscribeOn(Schedulers.io())
-                .subscribe(() -> Log.d("Database", "Updated database."),
-                        throwable -> Log.e("Database", "Could not update database.", throwable));
-
-        database.getJobDao().insertJob(jobWrapper.getJob()).subscribeOn(Schedulers.io())
-                .subscribe(() -> Log.d("Database", "Updated database."),
-                        throwable -> Log.e("Database", "Could not update database.", throwable));
-
-        database.getJobLogDao().insertJobLogs(jobWrapper.getJobLogs()).subscribeOn(Schedulers.io())
-                .subscribe(() -> Log.d("Database", "Updated database."),
-                        throwable -> Log.e("Database", "Could not update database.", throwable));
-
-        database.getTaskNodeCrossRefDao().insertTaskNodeCrossRefs(jobWrapper.getTaskNodeCrossRefs()).subscribeOn(Schedulers.io())
-                .subscribe(() -> Log.d("Database", "Updated database."),
-                        throwable -> Log.e("Database", "Could not update database.", throwable));
-         */
-
+    public JobWrapper getJobWrapperForJobId(Long id){
+        Log.d("TestWrap", "Begin of wrapping" );
+        Job job = database.getJobDao().findOneJobById(id).blockingGet();
+        Task task = database.getTaskDao().findOneTaskById(job.getTaskId()).blockingGet();
+        Location location = database.getLocationDao().findOneLocationById(task.getLocationId()).blockingGet();
+        List<Node> nodes = database.getTaskNodeCrossRefDao().findAllNodesByTaskId(task.getId()).blockingGet();
+        List<JobLog> jobLogs = database.getJobLogDao().findAllJobLogsByJobId(job.getId()).blockingGet();
+        List<Edge> edges = database.getEdgeDao().findAllEdgesFromTaskId(task.getId()).blockingGet();
+        List<TaskNodeCrossRef> taskNodeCrossRefs = database.getTaskNodeCrossRefDao().findAllTaskNodeCrossrefsByTaskId(task.getId()).blockingGet();
+        Log.d("TestWrap", "End of wrapping");
+        return new JobWrapper(job,task,location,nodes,jobLogs,edges,taskNodeCrossRefs);
     }
 }

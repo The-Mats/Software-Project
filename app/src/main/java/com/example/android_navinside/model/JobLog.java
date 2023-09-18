@@ -40,6 +40,18 @@ public class JobLog implements Serializable {
         this.jobId = jobId;
     }
 
+    @Override
+    public boolean equals(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        JobLog jobLog = (JobLog) obj;
+        return this.id == jobLog.getId() && this.completed.equals(jobLog.getCompleted()) && this.maintenanceObjectId == jobLog.getMaintenanceObjectId() && this.jobId == jobLog.getJobId();
+    }
+
     public Long getId() {
         return id;
     }

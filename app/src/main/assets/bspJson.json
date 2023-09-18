@@ -1,1 +1,635 @@
-{"job":{"id":1,"completed":null,"taskId":1},"task":{"id":1,"lastComplete":"2023-09-14T18:04:25.766+00:00","name":"LMS8 Reinigen","locationId":1,"firstWaypointId":null},"location":{"id":1,"address":"Ludewig-Meyn-Str. 8, 24118 Kiel","name":"LMS8"},"nodes":[{"id":1,"name":"Toilette","image":null,"description":"Die Toilette ist hinten links","lastCompleted":null,"qrURL":1,"isMaintenanceObject":true,"locationId":1},{"id":4,"name":"Feuerlöscher","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":7,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":13,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":15,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":16,"name":"Feuerlöscher","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":17,"name":"Feuerlöscher","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":19,"name":"Toilette","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":23,"name":"Feuerlöscher","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":24,"name":"Toilette","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":26,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":27,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":30,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":31,"name":"Seifenspender","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":35,"name":"Waschbecken","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":37,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":41,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":42,"name":"Fenster","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":43,"name":"Feuerlöscher","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":45,"name":"Seifenspender","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":46,"name":"Toilette","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1},{"id":47,"name":"Seifenspender","image":null,"description":null,"lastCompleted":null,"qrURL":null,"isMaintenanceObject":true,"locationId":1}],"jobLogs":[{"id":1,"completed":null,"jobId":1,"maintenanceObjectId":1},{"id":2,"completed":null,"jobId":1,"maintenanceObjectId":4},{"id":3,"completed":null,"jobId":1,"maintenanceObjectId":7},{"id":4,"completed":null,"jobId":1,"maintenanceObjectId":13},{"id":5,"completed":null,"jobId":1,"maintenanceObjectId":15},{"id":6,"completed":null,"jobId":1,"maintenanceObjectId":16},{"id":7,"completed":null,"jobId":1,"maintenanceObjectId":17},{"id":8,"completed":null,"jobId":1,"maintenanceObjectId":19},{"id":9,"completed":null,"jobId":1,"maintenanceObjectId":23},{"id":10,"completed":null,"jobId":1,"maintenanceObjectId":24},{"id":11,"completed":null,"jobId":1,"maintenanceObjectId":26},{"id":12,"completed":null,"jobId":1,"maintenanceObjectId":27},{"id":13,"completed":null,"jobId":1,"maintenanceObjectId":30},{"id":14,"completed":null,"jobId":1,"maintenanceObjectId":31},{"id":15,"completed":null,"jobId":1,"maintenanceObjectId":35},{"id":16,"completed":null,"jobId":1,"maintenanceObjectId":37},{"id":17,"completed":null,"jobId":1,"maintenanceObjectId":41},{"id":18,"completed":null,"jobId":1,"maintenanceObjectId":42},{"id":19,"completed":null,"jobId":1,"maintenanceObjectId":43},{"id":20,"completed":null,"jobId":1,"maintenanceObjectId":45},{"id":21,"completed":null,"jobId":1,"maintenanceObjectId":46},{"id":22,"completed":null,"jobId":1,"maintenanceObjectId":47}],"edges":[{"id":1,"description":"Runter.","image":null,"fromWaypointId":81,"toWaypointId":76,"taskId":1},{"id":2,"description":"Hoch.","image":null,"fromWaypointId":46,"toWaypointId":80,"taskId":1},{"id":3,"description":"Runter.","image":null,"fromWaypointId":7,"toWaypointId":35,"taskId":1},{"id":4,"description":"Rechts.","image":null,"fromWaypointId":46,"toWaypointId":91,"taskId":1},{"id":5,"description":"Geradeaus.","image":null,"fromWaypointId":26,"toWaypointId":93,"taskId":1},{"id":6,"description":"Hoch.","image":null,"fromWaypointId":77,"toWaypointId":7,"taskId":1},{"id":7,"description":"Runter.","image":null,"fromWaypointId":30,"toWaypointId":26,"taskId":1},{"id":8,"description":"Runter.","image":null,"fromWaypointId":37,"toWaypointId":89,"taskId":1},{"id":9,"description":"Links.","image":null,"fromWaypointId":93,"toWaypointId":37,"taskId":1},{"id":10,"description":"Geradeaus.","image":null,"fromWaypointId":85,"toWaypointId":76,"taskId":1},{"id":11,"description":"Runter.","image":null,"fromWaypointId":26,"toWaypointId":43,"taskId":1},{"id":12,"description":"Rechts.","image":null,"fromWaypointId":42,"toWaypointId":27,"taskId":1},{"id":13,"description":"Geradeaus.","image":null,"fromWaypointId":94,"toWaypointId":1,"taskId":1},{"id":14,"description":"Hoch.","image":null,"fromWaypointId":16,"toWaypointId":23,"taskId":1},{"id":15,"description":"Links.","image":null,"fromWaypointId":78,"toWaypointId":13,"taskId":1},{"id":16,"description":"Geradeaus.","image":null,"fromWaypointId":31,"toWaypointId":31,"taskId":1},{"id":17,"description":"Rechts.","image":null,"fromWaypointId":41,"toWaypointId":35,"taskId":1},{"id":18,"description":"Hoch.","image":null,"fromWaypointId":1,"toWaypointId":89,"taskId":1},{"id":19,"description":"Hoch.","image":null,"fromWaypointId":46,"toWaypointId":79,"taskId":1},{"id":20,"description":"Rechts.","image":null,"fromWaypointId":30,"toWaypointId":16,"taskId":1},{"id":21,"description":"Runter.","image":null,"fromWaypointId":7,"toWaypointId":85,"taskId":1},{"id":22,"description":"Runter.","image":null,"fromWaypointId":79,"toWaypointId":30,"taskId":1},{"id":23,"description":"Rechts.","image":null,"fromWaypointId":94,"toWaypointId":90,"taskId":1},{"id":24,"description":"Geradeaus.","image":null,"fromWaypointId":83,"toWaypointId":27,"taskId":1},{"id":25,"description":"Geradeaus.","image":null,"fromWaypointId":81,"toWaypointId":27,"taskId":1},{"id":26,"description":"Links.","image":null,"fromWaypointId":24,"toWaypointId":78,"taskId":1},{"id":27,"description":"Runter.","image":null,"fromWaypointId":23,"toWaypointId":92,"taskId":1},{"id":28,"description":"Geradeaus.","image":null,"fromWaypointId":24,"toWaypointId":89,"taskId":1},{"id":29,"description":"Hoch.","image":null,"fromWaypointId":89,"toWaypointId":88,"taskId":1},{"id":30,"description":"Geradeaus.","image":null,"fromWaypointId":84,"toWaypointId":43,"taskId":1}],"taskNodeCrossRefs":[{"taskId":1,"nodeId":1},{"taskId":1,"nodeId":4},{"taskId":1,"nodeId":7},{"taskId":1,"nodeId":13},{"taskId":1,"nodeId":15},{"taskId":1,"nodeId":16},{"taskId":1,"nodeId":17},{"taskId":1,"nodeId":19},{"taskId":1,"nodeId":23},{"taskId":1,"nodeId":24},{"taskId":1,"nodeId":26},{"taskId":1,"nodeId":27},{"taskId":1,"nodeId":30},{"taskId":1,"nodeId":31},{"taskId":1,"nodeId":35},{"taskId":1,"nodeId":37},{"taskId":1,"nodeId":41},{"taskId":1,"nodeId":42},{"taskId":1,"nodeId":43},{"taskId":1,"nodeId":45},{"taskId":1,"nodeId":46},{"taskId":1,"nodeId":47}]}
+{
+  "job": {
+    "id": 1,
+    "completed": null,
+    "taskId": 1
+  },
+  "task": {
+    "id": 1,
+    "lastComplete": "2023-09-14T18:04:25.766+00:00",
+    "name": "LMS8 Reinigen",
+    "locationId": 1,
+    "firstNodeId": 1
+  },
+  "location": {
+    "id": 1,
+    "address": "Ludewig-Meyn-Str. 8, 24118 Kiel",
+    "name": "LMS8"
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Toilette",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 4,
+      "name": "Feuerlöscher",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 7,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 13,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 15,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 16,
+      "name": "Feuerlöscher",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 17,
+      "name": "Feuerlöscher",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 19,
+      "name": "Toilette",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 23,
+      "name": "Feuerlöscher",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 24,
+      "name": "Toilette",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 26,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 27,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 30,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 31,
+      "name": "Seifenspender",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 35,
+      "name": "Waschbecken",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 37,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 41,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 42,
+      "name": "Fenster",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 43,
+      "name": "Feuerlöscher",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 45,
+      "name": "Seifenspender",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 46,
+      "name": "Toilette",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    },
+    {
+      "id": 47,
+      "name": "Seifenspender",
+      "image": null,
+      "description": null,
+      "lastCompleted": null,
+      "qrURL": null,
+      "isMaintenanceObject": true,
+      "locationId": 1
+    }
+  ],
+  "jobLogs": [
+    {
+      "id": 1,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 1
+    },
+    {
+      "id": 2,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 4
+    },
+    {
+      "id": 3,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 7
+    },
+    {
+      "id": 4,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 13
+    },
+    {
+      "id": 5,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 15
+    },
+    {
+      "id": 6,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 16
+    },
+    {
+      "id": 7,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 17
+    },
+    {
+      "id": 8,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 19
+    },
+    {
+      "id": 9,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 23
+    },
+    {
+      "id": 10,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 24
+    },
+    {
+      "id": 11,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 26
+    },
+    {
+      "id": 12,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 27
+    },
+    {
+      "id": 13,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 30
+    },
+    {
+      "id": 14,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 31
+    },
+    {
+      "id": 15,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 35
+    },
+    {
+      "id": 16,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 37
+    },
+    {
+      "id": 17,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 41
+    },
+    {
+      "id": 18,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 42
+    },
+    {
+      "id": 19,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 43
+    },
+    {
+      "id": 20,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 45
+    },
+    {
+      "id": 21,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 46
+    },
+    {
+      "id": 22,
+      "completed": null,
+      "jobId": 1,
+      "maintenanceObjectId": 47
+    }
+  ],
+  "edges": [
+    {
+      "id": 1,
+      "description": "Runter.",
+      "image": null,
+      "fromNodeId": 1,
+      "toNodeId": 4,
+      "taskId": 1
+    },
+    {
+      "id": 2,
+      "description": "Hoch.",
+      "image": null,
+      "fromNodeId": 4,
+      "toNodeId": 7,
+      "taskId": 1
+    },
+    {
+      "id": 3,
+      "description": "Runter.",
+      "image": null,
+      "fromNodeId": 7,
+      "toNodeId": 13,
+      "taskId": 1
+    },
+    {
+      "id": 4,
+      "description": "Rechts.",
+      "image": null,
+      "fromNodeId": 13,
+      "toNodeId": 15,
+      "taskId": 1
+    },
+    {
+      "id": 5,
+      "description": "Geradeaus.",
+      "image": null,
+      "fromNodeId": 15,
+      "toNodeId": 16,
+      "taskId": 1
+    },
+    {
+      "id": 6,
+      "description": "Hoch.",
+      "image": null,
+      "fromNodeId": 16,
+      "toNodeId": 17,
+      "taskId": 1
+    },
+    {
+      "id": 7,
+      "description": "Runter.",
+      "image": null,
+      "fromNodeId": 17,
+      "toNodeId": 19,
+      "taskId": 1
+    },
+    {
+      "id": 8,
+      "description": "Runter.",
+      "image": null,
+      "fromNodeId": 19,
+      "toNodeId": 23,
+      "taskId": 1
+    },
+    {
+      "id": 9,
+      "description": "Links.",
+      "image": null,
+      "fromNodeId": 23,
+      "toNodeId": 24,
+      "taskId": 1
+    },
+    {
+      "id": 10,
+      "description": "Geradeaus.",
+      "image": null,
+      "fromNodeId": 24,
+      "toNodeId": 26,
+      "taskId": 1
+    },
+    {
+      "id": 11,
+      "description": "Runter.",
+      "image": null,
+      "fromNodeId": 26,
+      "toNodeId": 27,
+      "taskId": 1
+    },
+    {
+      "id": 12,
+      "description": "Rechts.",
+      "image": null,
+      "fromNodeId": 27,
+      "toNodeId": 30,
+      "taskId": 1
+    },
+    {
+      "id": 13,
+      "description": "Geradeaus.",
+      "image": null,
+      "fromNodeId": 30,
+      "toNodeId": 31,
+      "taskId": 1
+    },
+    {
+      "id": 14,
+      "description": "Hoch.",
+      "image": null,
+      "fromNodeId": 31,
+      "toNodeId": 35,
+      "taskId": 1
+    },
+    {
+      "id": 15,
+      "description": "Links.",
+      "image": null,
+      "fromNodeId": 35,
+      "toNodeId": 37,
+      "taskId": 1
+    },
+    {
+      "id": 16,
+      "description": "Geradeaus.",
+      "image": null,
+      "fromNodeId": 37,
+      "toNodeId": 41,
+      "taskId": 1
+    },
+    {
+      "id": 17,
+      "description": "Rechts.",
+      "image": null,
+      "fromNodeId": 41,
+      "toNodeId": 42,
+      "taskId": 1
+    },
+    {
+      "id": 18,
+      "description": "Hoch.",
+      "image": null,
+      "fromNodeId": 42,
+      "toNodeId": 43,
+      "taskId": 1
+    },
+    {
+      "id": 19,
+      "description": "Hoch.",
+      "image": null,
+      "fromNodeId": 43,
+      "toNodeId": 45,
+      "taskId": 1
+    },
+    {
+      "id": 20,
+      "description": "Rechts.",
+      "image": null,
+      "fromNodeId": 45,
+      "toNodeId": 46,
+      "taskId": 1
+    },
+    {
+      "id": 21,
+      "description": "Runter.",
+      "image": null,
+      "fromNodeId": 46,
+      "toNodeId": 47,
+      "taskId": 1
+    }
+  ],
+  "taskNodeCrossRefs": [
+    {
+      "taskId": 1,
+      "nodeId": 1
+    },
+    {
+      "taskId": 1,
+      "nodeId": 4
+    },
+    {
+      "taskId": 1,
+      "nodeId": 7
+    },
+    {
+      "taskId": 1,
+      "nodeId": 13
+    },
+    {
+      "taskId": 1,
+      "nodeId": 15
+    },
+    {
+      "taskId": 1,
+      "nodeId": 16
+    },
+    {
+      "taskId": 1,
+      "nodeId": 17
+    },
+    {
+      "taskId": 1,
+      "nodeId": 19
+    },
+    {
+      "taskId": 1,
+      "nodeId": 23
+    },
+    {
+      "taskId": 1,
+      "nodeId": 24
+    },
+    {
+      "taskId": 1,
+      "nodeId": 26
+    },
+    {
+      "taskId": 1,
+      "nodeId": 27
+    },
+    {
+      "taskId": 1,
+      "nodeId": 30
+    },
+    {
+      "taskId": 1,
+      "nodeId": 31
+    },
+    {
+      "taskId": 1,
+      "nodeId": 35
+    },
+    {
+      "taskId": 1,
+      "nodeId": 37
+    },
+    {
+      "taskId": 1,
+      "nodeId": 41
+    },
+    {
+      "taskId": 1,
+      "nodeId": 42
+    },
+    {
+      "taskId": 1,
+      "nodeId": 43
+    },
+    {
+      "taskId": 1,
+      "nodeId": 45
+    },
+    {
+      "taskId": 1,
+      "nodeId": 46
+    },
+    {
+      "taskId": 1,
+      "nodeId": 47
+    }
+  ]
+}

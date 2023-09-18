@@ -1,6 +1,7 @@
 package com.example.android_navinside;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.room.Room;
 import androidx.test.core.app.ApplicationProvider;
@@ -22,6 +23,7 @@ import java.io.IOException;
 import java.util.Date;
 
 import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Single;
 
 public class DatenbankInsertTests {
 
@@ -44,7 +46,7 @@ public class DatenbankInsertTests {
 
         this.location = new Location(1L, "Lms8,24106,Kiel", "Cau");
 
-        this.waypoint = Node.createWaypoint(2L, "name", img);
+        this.waypoint = Node.createWaypoint(2L, "name", img, 1L);
         this.maintenanceObject = Node.createMaintenanceObject(1L, "name", img, "url ", date, 1L);
 
         this.job = new Job(1L, date, 1L);
@@ -70,10 +72,18 @@ public class DatenbankInsertTests {
 
         c.subscribe(
                 () -> {
+                    Single<Location> locSingle = database.getLocationDao().findOneLocationById(this.location.getId());
+                    locSingle.subscribe(loc2 -> {if(this.location.equals(loc2)){
+                        // success
+                    }else{
+                                Assert.fail("Location objects not equals");
+                    }
+                            },
+                            throwable -> {Assert.fail("Error while trying to find a location: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Location: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a location: " + throwable.getMessage());
                 }
         );
     }
@@ -82,15 +92,24 @@ public class DatenbankInsertTests {
     public void  insertWaypoint() throws IOException {
         Completable c1 = database.getLocationDao().insertLocation(this.location);
         Completable c2 = database.getNodeDao().insertNode(this.waypoint);
+        Log.d("Test123", ""+ this.waypoint.getId());
 
-        Completable c = Completable.mergeArray(c1,c1);
+        Completable c = Completable.mergeArray(c1,c2);
 
         c.subscribe(
-                () -> {
+                () -> { // Only check if the waypoint is in the database
+                    Single<Node> nodeSingle = database.getNodeDao().findOneNodeById(this.waypoint.getId());
+                    nodeSingle.subscribe(waypoint2->{if(this.waypoint.equalsWaypoint(waypoint2)){
+                                // success
+                            }else{
+                                Assert.fail("Waypoint was not equals");
+                            }},
+                            throwable -> {
+                                Assert.fail("Error while trying to find a Waypoint: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Location: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and Waypoint: " + throwable.getMessage());
                 }
         );
 
@@ -103,11 +122,19 @@ public class DatenbankInsertTests {
         Completable c = Completable.mergeArray(c1,c2);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the maintenance object is in the database
+                    Single<Node> nodeSingle = database.getNodeDao().findOneNodeById(this.maintenanceObject.getId());
+                    nodeSingle.subscribe(maintenanceObject2->{if(this.maintenanceObject.equalsMaintenanceObject(maintenanceObject2)){
+                                // success
+                            }else{
+                                Assert.fail("MaintenanceObject was not equals");
+                            }
+                            },
+                            throwable -> {Assert.fail("Error while trying to find a MaintenanceObject: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen eines MaintenanceObjects: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject: " + throwable.getMessage());
                 }
         );
 
@@ -117,15 +144,22 @@ public class DatenbankInsertTests {
         Completable c1 = database.getLocationDao().insertLocation(this.location);
         Completable c2 = database.getNodeDao().insertNode(this.maintenanceObject);
         Completable c3 = database.getTaskDao().insertTask(this.task);
-
         Completable c = Completable.mergeArray(c1,c2,c3);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the task is in the database
+                    Single<Task> taskSingle = database.getTaskDao().findOneTaskById(this.task.getId());
+                    taskSingle.subscribe(task2 -> {if(this.task.equals(task2)){
+                                // success
+                            }else{
+                                Assert.fail("Task was not equals");
+                            }
+                        },
+                            throwable -> {Assert.fail("Error while trying to find a task: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Task: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Task : " + throwable.getMessage());
                 }
         );
 
@@ -141,11 +175,19 @@ public class DatenbankInsertTests {
         Completable c = Completable.mergeArray(c1,c2,c3,c4);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the Job is in the database
+                    Single<Job> jobSingle = database.getJobDao().findOneJobById(this.job.getId());
+                    jobSingle.subscribe(job2 -> {
+                        if (this.job.equals(job2)) {
+                            // success
+                        }else{
+                            Assert.fail("Job was not equals");
+                        }
+                    },throwable -> {Assert.fail("Error while trying to find a Job: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen eines Jobs: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Task and Job: " + throwable.getMessage());
                 }
         );
 
@@ -163,11 +205,20 @@ public class DatenbankInsertTests {
         Completable c = Completable.mergeArray(c1,c2,c3,c4,c5);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the Edge is in the database
+                    Single<Edge> edgeSingle = database.getEdgeDao().findOneEdgeById(this.edge.getId());
+                    edgeSingle.subscribe(edge2 -> {if(this.edge.equals(edge2)){
+                                // success
+                            }else{
+                                Assert.fail("Edge was not equals");
+                            }
+                            },
+                    throwable -> {Assert.fail("Error while trying to find a Edge: " + throwable.getMessage());}
+                    );
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Edge: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Waypoint and Task and Edge: " + throwable.getMessage());
                 }
         );
 
@@ -183,20 +234,20 @@ public class DatenbankInsertTests {
         Completable c = Completable.mergeArray(c1,c2,c3,c4,c5);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the JobLog is in the database
+                    Single<JobLog> jobLogSingle = database.getJobLogDao().findOneJobLogById(this.jobLog.getId());
+                    jobLogSingle.subscribe(jobLog2 -> {if(this.jobLog.equals(jobLog2)){
+                                // Success
+                            }else{
+                                Assert.fail("JobLog was not equals");
+                            }
+                            },
+                            throwable -> {Assert.fail("Error while trying to find a JobLog: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Task: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Task and Job and JobLog: " + throwable.getMessage());
                 }
         );
-
     }
-
-
-
-
-
-
-
 }

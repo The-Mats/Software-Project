@@ -89,24 +89,24 @@ public class LoginFragment extends Fragment {
                 }
                 loadingProgressBar.setVisibility(View.GONE);
 
-                if (loginResult == 0) {
-                    // TODO:gültigen Navigation-Pfad zur Homeview eintragen
-                    // this.navController.navigate(R.id.action_navigation_database_to_navigation_book, payload);
-                }
-                if (loginResult == 1) {
-                    Toast.makeText(
-                            getContext().getApplicationContext(),
-                            "Credentials invalid. Please try again with a different password or username.",
-                            Toast.LENGTH_LONG).show();
-                }
-                if (loginResult == 2) {
-                    Toast.makeText(
-                            getContext().getApplicationContext(),
-                            "Whoops, no connection to server",
-                            Toast.LENGTH_LONG).show();
-                    Log.d("LoginFragment", "Ich bin hier");
-                    onLoginClicked();
-
+                switch (loginResult) {
+                    case 0:
+                        navHostFragment.getNavController().navigate(R.id.action_navigation_login_to_navigation_home);
+                        break;
+                    case 1:
+                        Toast.makeText(
+                                getContext().getApplicationContext(),
+                                "Credentials invalid. Please try again with a different password or username.",
+                                Toast.LENGTH_LONG).show();
+                        break;
+                    case 2:
+                        Toast.makeText(
+                                getContext().getApplicationContext(),
+                                "Whoops, no connection to server",
+                                Toast.LENGTH_LONG).show();
+                        Log.d("LoginFragment", "Ich bin hier");
+                        onLoginClicked();
+                        break;
                 }
             }
 

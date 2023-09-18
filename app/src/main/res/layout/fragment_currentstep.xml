@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.android_navinside.ui.navigation.CurrentStepFragment">
+
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <include
+        layout="@layout/fragment_waypoint"
+        android:id="@+id/waypointView"
+        android:visibility="gone" />
+
+
+    <include
+        android:id="@+id/maintenanceObjectView"
+        layout="@layout/fragment_maintenanceobject"
+         />
+
+
+    <include
+        android:id="@+id/edgeView"
+        layout="@layout/fragment_edge"
+        android:visibility="gone" />
+
+
+</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

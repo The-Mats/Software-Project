@@ -31,6 +31,18 @@ public class Location implements Serializable {
         //this.createdById = createdById;
     }
 
+    @Override
+    public boolean equals(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        Location loc = (Location) obj;
+        return this.id == loc.getId() && this.address.equals(loc.getAddress()) && this.name.equals(loc.getName());
+    }
+
     public String toString(){
         //todo
         return name;

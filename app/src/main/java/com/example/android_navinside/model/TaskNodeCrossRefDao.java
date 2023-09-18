@@ -28,13 +28,17 @@ public interface TaskNodeCrossRefDao {
     @Query("SELECT B.* FROM tasknodecrossref A , node B WHERE A.nodeId = B.id AND A.taskId=:taskId ")
     Single<List<Node>> fidnAllNodesByTaskId(Long taskId);
 
+    @Query("SELECT * FROM tasknodecrossref WHERE taskId =:taskId")
+    Single<List<TaskNodeCrossRef>> findAllTaskNodeCrossrefsByTaskId(Long taskId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTaskNodeCrossRef(TaskNodeCrossRef tNCR);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTaskNodeCrossRefs(List<TaskNodeCrossRef> tNCRs);
 
-
+    @Query("DELETE FROM tasknodecrossref WHERE nodeId =:nodeId AND taskId =:taskId")
+    Completable deleteNodeForTask(Long taskId, Long nodeId);
 
     @Delete
     Completable deleteOneTaskNodeCrossRef(TaskNodeCrossRef tNCR);

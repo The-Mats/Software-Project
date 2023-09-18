@@ -57,6 +57,7 @@ public class LoginViewModel extends ViewModel {
         Call<LoggedInUser> result = loginRepository.login(username, password);
 
         result.enqueue(new Callback<LoggedInUser>() {
+
             @Override
             public void onResponse(Call<LoggedInUser> call, Response<LoggedInUser> response) {
                 if (response.isSuccessful()) {
@@ -67,13 +68,14 @@ public class LoginViewModel extends ViewModel {
                     loginResult.setValue(0);
 
                 }else {
-
                     loginResult.setValue(1);
                 }
             }
             @Override
             public void onFailure(Call<LoggedInUser> call, Throwable t) {
                 loginResult.setValue(2);
+
+                Log.d("login", t.getMessage());
             }
         });
     }
