@@ -4,6 +4,8 @@ import de.navinside.model.*;
 import de.navinside.repository.*;
 import de.navinside.restController.pojo.JobWrapper;
 import de.navinside.restController.pojo.TaskNodeCrossRef;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -13,8 +15,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 @RestController
-@RequestMapping("/api/jobs")
+@RequestMapping("/api")
 public class JobRestController {
+    private static final Logger logger = LoggerFactory.getLogger(JobRestController.class);
+
     @Autowired
     JobRepository jobRepository;
 
@@ -42,7 +46,7 @@ public class JobRestController {
     }
 
     // Get for all the Jobs as well as one
-    @GetMapping("/user/{userId}")
+    @GetMapping("jobs/user/{userId}")
     public ResponseEntity<List<JobWrapper>> getJobsByUser(@PathVariable long userId) {
         List<JobWrapper> jobWrappers = new ArrayList<>();
         for (Job job : jobRepository.findByAssignedId(userId)) {
@@ -51,7 +55,7 @@ public class JobRestController {
         return new ResponseEntity<>(jobWrappers, new HttpHeaders(), HttpStatus.OK);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/job/{id}")
     public ResponseEntity<JobWrapper> getJobById(@PathVariable long id) {
         Optional<Job> oJob = jobRepository.findById(id);
         if (oJob.isPresent()) {
@@ -62,8 +66,8 @@ public class JobRestController {
 
     // Put only for single Jobs (should be sufficient
     //)
-    @PutMapping("/{id}")
-    public ResponseEntity<JobWrapper> updateJob(@PathVariable long id, @RequestBody JobWrapper jobWrapper) {
+    @PutMapping("/job")
+    public ResponseEntity<JobWrapper> updateJob(@RequestBody JobWrapper jobWrapper) {
 
         // Step 1: Get the Job and get the current job representation to check for conflicting ids
         Job jobFromApp = jobWrapper.getJob();
@@ -78,7 +82,7 @@ public class JobRestController {
         List<Long> nodeIdsToDelete = new ArrayList<>();
         for (Node node : jobWrapper.getNodes()) {
             if (node.isNew()) {
-                System.out.println("We have a new Node");
+                logger.info("We have a new Node");
                 if (nodeRepository.existsById(node.getId())) {
                     nodeIdsToDelete.add(node.getId());
                     node.setId(0); // Reset id
@@ -107,7 +111,7 @@ public class JobRestController {
         // 1.3 Now we still have to check if a Maintenance Object was not used (deleted for that task):
 
         if (jobWrapper.getTaskNodeCrossRefs().size() != jobWrapper.getNodes().size()) {
-            System.out.println("Node is removed from Task");
+            logger.info("Node is removed from Task");
             Map<Long, Node> idToNode = new HashMap<>();
             for (Node node : jobWrapper.getNodes()) {
                 idToNode.put(node.getId(), node);
