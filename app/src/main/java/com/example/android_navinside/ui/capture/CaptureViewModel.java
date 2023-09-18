@@ -1,29 +1,45 @@
 package com.example.android_navinside.ui.capture;
 
+import android.annotation.SuppressLint;
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeRepository;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.core.Scheduler;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 
-
+@HiltViewModel
 public class CaptureViewModel extends ViewModel {
-   // public final NodeRepository nodeRepository;
+    public final String CaptureViewModelTAG = "CaptureViewModelTAG";
+    public final NodeRepository nodeRepository;
+    public final JobRepository jobRepository;
     private MutableLiveData<String> objName = new MutableLiveData<>();
     private MutableLiveData<Integer> qrUrl = new MutableLiveData<>();
-    public MutableLiveData<List> waypointItems = new MutableLiveData<>();
+    public MutableLiveData<List<Node>> waypointItems = new MutableLiveData<List<Node>>();
+    public MutableLiveData<List<Node>> maintenanceObjItems = new MutableLiveData<List<Node>>();
+    public MutableLiveData<List<Edge>> edgeItems = new MutableLiveData<List<Edge>>();
     private Byte[] picture;
-
+    private MutableLiveData<Node> currentNode = new MutableLiveData<Node>();
+    private MutableLiveData<Edge> currentEdge= new MutableLiveData<Edge>();
     private MutableLiveData<String> description = new MutableLiveData<>();
+    private Long taskId = 1L;
 
     private MutableLiveData<Integer> spinnerSelectWaypointSelection = new MutableLiveData<>();
 
@@ -37,10 +53,12 @@ public class CaptureViewModel extends ViewModel {
     public LiveData<Integer> getQrUrlLiveData() {
         return qrUrl;
     }
-    public LiveData<List> waypointItems() {
+    public LiveData<List<Node>> waypointItems() {
         return waypointItems;
     }
-
+    public LiveData<Node> currentNode(){
+        return currentNode;
+    }
     public LiveData<Integer> getSpinnerSelectWaypointSelectionLiveData() {
         return spinnerSelectWaypointSelection;
     }
@@ -55,11 +73,13 @@ public class CaptureViewModel extends ViewModel {
     public void setQrUrl(Integer qrUrl) {
         this.qrUrl.setValue(qrUrl);
     }
-    /*@Inject
-    public CaptureViewModel(NodeRepository nodeRepository){
+    @Inject
+    public CaptureViewModel(NodeRepository nodeRepository, JobRepository jobRepository){
         this.nodeRepository = nodeRepository;
-        waypointItems.postValue(new ArrayList<>());
-    }*/
+       // waypointItems.postValue(new ArrayList<>());
+        this.jobRepository = jobRepository;
+
+    }
 
     public void setSpinnerSelectWaypointSelection(int selection) {
         this.spinnerSelectWaypointSelection.setValue(selection);
@@ -67,26 +87,68 @@ public class CaptureViewModel extends ViewModel {
     public void setWaypointItems(List waypointItems){
         this.waypointItems.setValue(waypointItems);
     }
-    public void updateWaypoints(){
-        // update the Waypoints on edit
+    public void updateNodeDesciption(String description){
+        currentNode.getValue().setDescription(description);
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        executor.execute(()-> {
+            nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1l);
+        });
+        executor.shutdown();
     }
-    public void buildNode(){
+    public void buildMaintenanceObj(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
+        //@Todo connect path start and end
+      //  Node node = new Node(id,name,image,qrURL,lastCompleted,locationId);
+    }
+    public void buildWaypoint(String name, byte[] image){
+        //@Todo connect path start and end
+    //    Node node = new Node(name, image);
+     //   nodeRepository.insertNodeIntoDatabase(node, taskId);
 
     }
     public void updateAllWaypoints(){
         // on deletion update the entire list
     }
+    @SuppressLint("CheckResult")
     public void requestAllWaypoints(){
-
+        nodeRepository.findAllNodesByTaskIdFromDatabase(taskId)
+                .observeOn(AndroidSchedulers.mainThread())
+                .doAfterSuccess(waypointItems::postValue)
+                .subscribeOn(Schedulers.io())
+                .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Node List request successful"),
+                        throwable -> Log.e(CaptureViewModelTAG, "Node List request not successful",throwable));
     }
-    public void requestWaypoint(){
-
+    @SuppressLint("CheckResult")
+    public void requestAllMaintenanceObj(){
+        nodeRepository.findAllNodesByTaskIdFromDatabase(taskId)
+                .observeOn(AndroidSchedulers.mainThread())
+                .doAfterSuccess(maintenanceObjItems::postValue)
+                .subscribeOn(Schedulers.io())
+                .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Node List request successful"),
+                        throwable -> Log.e(CaptureViewModelTAG, "Node List request not successful",throwable));
     }
+    @SuppressLint("CheckResult")
+    public void requestAllEdges(){
+        jobRepository.findAllEdgesByTaskIdFromDatabase(taskId)
+                .observeOn(AndroidSchedulers.mainThread())
+                .doAfterSuccess(edgeItems::postValue)
+                .subscribeOn(Schedulers.io())
+                .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Node List request successful"),
+                        throwable -> Log.e(CaptureViewModelTAG, "Node List request not successful",throwable));
+    }
+    @SuppressLint("CheckResult")
+    public void setCurrentNode(Node node){
+        currentNode.setValue(node);
+    }
+
+
+    @SuppressLint("CheckResult")
+    public void setCurrentEdge(Edge edge){
+        currentEdge.setValue(edge);
+    }
+
     public void onSpinnerItemSelected(int spinnerId, String selectedItem) {
 
-        if ("Start".equals(selectedItem)) {
-
-        } else if ("Wegpunkt".equals(selectedItem)) {
+         if ("Wegpunkt".equals(selectedItem)) {
 
         } else if ("Wartungsobjekt".equals(selectedItem)) {
 

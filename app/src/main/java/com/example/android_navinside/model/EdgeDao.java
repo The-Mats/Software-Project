@@ -25,7 +25,7 @@ public interface EdgeDao {
     Single<List<Edge>> findAllEdgesFromNodeId(Long fromNodeId);
 
     @Query("SELECT * FROM edge WHERE taskId=:taskId")
-    Single<List<Edge>> findAllEdgesFromTaskId(Long taskId);
+    Single<List<Edge>> findAllEdgesByTaskId(Long taskId);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertEdge(Edge edge);

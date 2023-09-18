@@ -141,7 +141,7 @@
                                 android:layout_height="80dp"
                                 android:background="@color/white"
                                 android:hint="Füge eine Beschreibung hinzu:"
-                                android:text="@{viewModel.descriptionLiveData}"
+                                android:text=""
                                 android:inputType="text"/>
                         </com.google.android.material.textfield.TextInputLayout>
 

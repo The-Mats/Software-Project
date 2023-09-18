@@ -25,6 +25,9 @@ public interface TaskNodeCrossRefDao {
     @Query("SELECT B.* FROM tasknodecrossref A , node B WHERE A.nodeId = B.id AND A.taskId=:taskId AND NOT B.isMaintenanceObject")
     Single<List<Node>> findAllWaypointsByTaskId(Long taskId);
 
+    @Query("SELECT B.* FROM tasknodecrossref A , node B WHERE A.nodeId = B.id AND A.taskId=:taskId ")
+    Single<List<Node>> fidnAllNodesByTaskId(Long taskId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTaskNodeCrossRef(TaskNodeCrossRef tNCR);
 

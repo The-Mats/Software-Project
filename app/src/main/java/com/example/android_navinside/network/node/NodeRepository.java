@@ -5,6 +5,7 @@ import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
 
 import java.util.Date;
+import java.util.List;
 
 import javax.inject.Inject;
 
@@ -109,6 +110,17 @@ public class NodeRepository {
     public String findNameFromNodeById(Long value) {
         //TODO
         return "";
+    }
+
+    public Single<List<Node>> findAllWaypointsByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().findAllWaypointsByTaskId(taskId);
+    }
+
+    public Single<List<Node>> findAllMaintenanceObjectsByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().findAllMaintenanceObjectsByTaskId(taskId);
+    }
+    public Single<List<Node>> findAllNodesByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().fidnAllNodesByTaskId(taskId);
     }
 
 }
