@@ -60,7 +60,7 @@ public class MobileDatabaseModule {
     @Provides
     public TaskNodeCrossRefDao provideTaskNodeCrossRefDao(MobileDatabase database) { return database.getTaskNodeCrossRefDao();}
 
-   /* @Singleton
+    @Singleton
     @Provides
     public NodeDao provideNodeDao(MobileDatabase database) { return database.getNodeDao(); }
 }

@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
-
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fragment_capture_view">
+    <data>
+        <variable
+            name="viewModel"
+            type="com.example.android_navinside.ui.capture.CaptureViewModel" />
+    </data>
+
+    <LinearLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="0dp"
     android:background="#4CAF50"
     android:orientation="vertical"
     android:padding="16dp"
-    android:id="@+id/fragment_capture_view"
     tools:context="com.example.android_navinside.ui.capture.CaptureFragment">
+
+
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -119,6 +124,7 @@
                                 android:layout_height="66dp"
                                 android:background="@color/white"
                                 android:hint="Objektbezeichnung"
+                                android:text="@{viewModel.objNameLiveData}"
                                 android:textAlignment="center"
                                 android:textSize="18sp"
                                 android:inputType="text"/>
@@ -130,10 +136,13 @@
                             android:layout_height="wrap_content">
 
                             <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/textInput_Description"
                                 android:layout_width="match_parent"
                                 android:layout_height="80dp"
                                 android:background="@color/white"
-                                android:hint="Füge eine Beschreibung hinzu:" />
+                                android:hint="Füge eine Beschreibung hinzu:"
+                                android:text="@{viewModel.descriptionLiveData}"
+                                android:inputType="text"/>
                         </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
@@ -295,7 +304,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginLeft="45dp"
                             android:layout_marginTop="10dp"
-                            android:layout_marginRight="45dp" />
+                            android:layout_marginRight="45dp"
+                            app:selection="@{viewModel.spinnerSelectWaypointSelectionLiveData}"/>
 
                         <Button
                             android:id="@+id/button3"
@@ -321,4 +331,5 @@
         </include>
 
     </FrameLayout>
-</LinearLayout>
+    </LinearLayout>
+</layout>

@@ -25,6 +25,8 @@ import androidx.camera.view.PreviewView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.navigation.Navigation;
 
 import com.example.android_navinside.R;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -121,6 +123,7 @@ public class QrCodeFragment extends Fragment {
                         String qrCodeData = result.getText();
                         handleQRCodeData(qrCodeData);
                         Log.d("QRCodeFragment", "QR Code detected: " + qrCodeData);
+
                     } catch (Exception e) {
                         // No QR code detected by ZXing
                         Log.d("QRCodeFragment", "No QR Code detected");
@@ -143,12 +146,19 @@ public class QrCodeFragment extends Fragment {
         }, ContextCompat.getMainExecutor(requireContext()));
     }
     private void handleQRCodeData(String qrCodeData) {
-
+        CaptureFragment captureFragment = (CaptureFragment) getParentFragmentManager().findFragmentById(R.id.fragment_capture_view);
+        if (captureFragment != null) {
+            captureFragment.setQrCodeData(qrCodeData);
+        }
 
         TextView qrCodeTextView = requireView().findViewById(R.id.qrCodeTextView);
+        Log.d("QRCodeFragment", "Code detected" + qrCodeData);
         qrCodeTextView.setText("QR Code: " + qrCodeData);
-
+        // Navigate back to the previous fragment (CaptureFragment)
+        int previousDestinationId = R.id.fragment_capture_view;
+        Navigation.findNavController(requireView()).popBackStack(previousDestinationId, false);
         Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
+
 
     }
 

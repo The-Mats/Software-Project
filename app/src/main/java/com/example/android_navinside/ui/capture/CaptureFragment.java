@@ -10,6 +10,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
@@ -20,6 +21,8 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import androidx.databinding.DataBindingUtil;
+import androidx.databinding.ViewDataBinding;
 
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
@@ -27,64 +30,84 @@ import android.widget.ImageView;
 import android.widget.Spinner;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.widget.TextView;
 
+import com.example.android_navinside.model.Job;
+import com.example.android_navinside.model.Node;
 import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentCaptureBinding;
+import com.example.android_navinside.model.Task;
+import com.example.android_navinside.network.node.NodeRepository;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.inject.Inject;
+
 import dagger.hilt.android.AndroidEntryPoint;
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.core.CompletableObserver;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 
 @AndroidEntryPoint
 public class CaptureFragment extends Fragment {
-
+    @Inject
+    NodeRepository nodeRepository;
     private Spinner spinnerPointType ;
     private Spinner spinnerDirectionIcon;
     private Spinner spinnerSelectWaypoint;
     private ImageButton imageAddQrButton;
     private ImageButton imageAddPicture;
-    private CaptureViewModel viewModel;
-    private View cameraView;
+    private  Button addPointButton;
+    private CaptureViewModel captureViewModel;
+ //   private View cameraView;
     private TextInputEditText textInputObjName;
     private TextInputLayout nameInputLayout;
+    private FragmentCaptureBinding binding;
 
-
-
+    @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
-
-        View root = inflater.inflate(R.layout.fragment_capture, container, false);
-
+        captureViewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_capture, container, false);
+    //    binding.setViewModel(captureViewModel);
+     //   binding.setLifecycleOwner(this);
         // Spinner
-        spinnerPointType = root.findViewById(R.id.spinner_point_type);
-        spinnerDirectionIcon = root.findViewById(R.id.spinner_direction_icon);
-        spinnerSelectWaypoint = root.findViewById(R.id.spinner_select_waypoint);
+        spinnerPointType = binding.spinnerPointType;
+        spinnerDirectionIcon = binding.spinnerDirectionIcon;
+        spinnerSelectWaypoint = binding.spinnerSelectWaypoint;
 
         // Buttons
-        Button addPointButton = root.findViewById(R.id.add_point_button);
-        imageAddQrButton = root.findViewById(R.id.image_add_qr);
-        imageAddPicture = root.findViewById(R.id.image_add_picture);
+        addPointButton = binding.addPointButton;
+        imageAddQrButton = binding.imageAddQr;
+        imageAddPicture = binding.imageAddPicture;
 
         // CardView
-        CardView cardViewQrCode = root.findViewById(R.id.cardView_QrCode);
+        CardView cardViewQrCode = binding.cardViewQrCode;
 
         // Text
-        EditText editTextNumber = root.findViewById(R.id.editTextNumber);
-        textInputObjName = root.findViewById(R.id.textInput_ObjName);
-        nameInputLayout = root.findViewById(R.id.nameInputLayout);
+        EditText editTextNumber = binding.editTextNumber;
 
+        textInputObjName = binding.textInputObjName;
+        nameInputLayout = binding.nameInputLayout;
+
+        /*
+        might not need that anymore.
         // Camera
-        cameraView = root.findViewById(R.id.cameraView);
-        ImageView photoImageView = root.findViewById(R.id.photoImageView);
+        cameraView = binding.cameraView;
+        ImageView photoImageView = binding.photoImageView;
+        */
 
-
-        // OnClickListener to open the camera
+        // OnClickListener to open the camera for Qr-Code
         imageAddQrButton.setOnClickListener(new View.OnClickListener(){
             public void onClick(View v){
                 Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
             }
         });
-
+        // OnClickListener to open the camera for Photos
         imageAddPicture.setOnClickListener(new View.OnClickListener(){
             public void onClick(View v) {
                 Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
@@ -113,16 +136,18 @@ public class CaptureFragment extends Fragment {
         spinnerDirectionIcon.setAdapter(directionIconAdapter);
 
         // ArrayAdapter for spinnerSelectWaypoint
-        ArrayAdapter<CharSequence> selectWaypointAdapter = ArrayAdapter.createFromResource(
-                requireContext(),
-                R.array.spinner_select_waypoint, // Use the correct array resource for select waypoint
-                android.R.layout.simple_spinner_item
-        );
+        ArrayAdapter<String> selectWaypointAdapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, new ArrayList<>());
         selectWaypointAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerSelectWaypoint.setAdapter(selectWaypointAdapter);
-
-        viewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
-
+        captureViewModel.waypointItems.observe(getViewLifecycleOwner(), new Observer<List>() {
+            @Override
+            public void onChanged(List items) {
+            // Update the Spinner adapter with the new data
+            selectWaypointAdapter.clear();
+            selectWaypointAdapter.addAll(items);
+            selectWaypointAdapter.notifyDataSetChanged();
+        }
+         });
         spinnerPointType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
@@ -152,7 +177,7 @@ public class CaptureFragment extends Fragment {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
-                viewModel.onSpinnerItemSelected(R.id.spinner_direction_icon,selectedItem);
+                captureViewModel.onSpinnerItemSelected(R.id.spinner_direction_icon,selectedItem);
             }
 
             @Override
@@ -164,7 +189,7 @@ public class CaptureFragment extends Fragment {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
-                viewModel.onSpinnerItemSelected(R.id.spinner_select_waypoint, selectedItem);
+                captureViewModel.onSpinnerItemSelected(R.id.spinner_select_waypoint, selectedItem);
             }
 
             @Override
@@ -172,6 +197,7 @@ public class CaptureFragment extends Fragment {
 
             }
         });
+
 
         // TextWatcher to overwrite the text hint for the Object Name
         textInputObjName.addTextChangedListener(new TextWatcher() {
@@ -186,7 +212,7 @@ public class CaptureFragment extends Fragment {
                 if (s.length() > 0) {
                     nameInputLayout.setHint(null); // Hide the hint
                 } else {
-                    nameInputLayout.setHint("hint"); // Show the hint
+                    nameInputLayout.setHint("Objektbezeichnung"); // Show the hint
                 }
             }
 
@@ -195,7 +221,41 @@ public class CaptureFragment extends Fragment {
                 // Not needed, but you can implement it if required
             }
         });
-        return root;
+
+
+        return binding.getRoot();
     }
 
+    // Custom method to set QR code data
+    public void setQrCodeData(String qrCodeData) {
+
+        // For example, you can update a TextView with the QR code data
+        TextView qrCodeTextView = binding.textAddQr;
+        qrCodeTextView.setText(qrCodeData);
+
+    }
+    /* Use to destroy view, needs to be implemented in a method else text wont get saved when taking pictures
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+    */
+    // Method to update the list of items (e.g., when adding a new item)
+    private void updateWaypointList(String newItem) {
+        List<String> currentList = captureViewModel.waypointItems.getValue();
+        if (currentList == null) {
+            currentList = new ArrayList<>();
+        }
+        currentList.add(newItem);
+        captureViewModel.waypointItems.setValue(currentList); // Update LiveData
+    }
+    // Method to remove an item from the list
+    private void removeWaypointItem(int position) {
+        List<String> currentList = captureViewModel.waypointItems.getValue();
+        if (currentList != null && position >= 0 && position < currentList.size()) {
+            currentList.remove(position);
+            captureViewModel.waypointItems.setValue(currentList); // Update LiveData
+        }
+    }
 }
