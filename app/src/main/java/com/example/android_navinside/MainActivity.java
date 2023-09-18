@@ -1,6 +1,7 @@
 package com.example.android_navinside;
 
 import android.os.Bundle;
+import android.util.Log;
 
 
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
@@ -25,6 +26,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.GeneralSecurityException;
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 //Database test imports
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.JobLog;
@@ -222,14 +225,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void setUpUserModel() {
+    /*private void setUpUserModel() {
         String [] usernames = getResources().getStringArray(R.array.testusertxt);
 
         for (int i = 0; i<usernames.length; i++) {
             usertestmodels.add(new Usertestmodel(usernames[i]));
 
         }
-    }
+    }*/
 
     @Override
     public boolean onSupportNavigateUp() {

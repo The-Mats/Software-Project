@@ -168,12 +168,12 @@ public class CaptureFragment extends Fragment {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
 
                 if ("Wartungsobjekt".equals(selectedItem)) {
-                    binding.textInputDescription.setText(null);
-                    binding.textInputObjName.setText(null);
+                    //binding.textInputDescription.setText(null);
+                   // binding.textInputObjName.setText(null);
 
                     //needs to be changed once I figure out how to deal with images
                     // binding.textAddPicture.setText("Photo has been set" + node.getImage());
-                    binding.textAddQr.setText("Qr-Code hinzufügen:");
+                   // binding.textAddQr.setText("Qr-Code hinzufügen:");
                     cardViewQrCode.setVisibility(View.VISIBLE);
                     editTextNumber.setVisibility(View.GONE);
                     textInputObjName.setEnabled(false);
@@ -224,10 +224,9 @@ public class CaptureFragment extends Fragment {
                     });
 
                 } else if ("Weg".equals(selectedItem)) {
-                    binding.textInputDescription.setText(null);
-                    binding.textInputObjName.setText(null);
+                    //binding.textInputDescription.setText(null);
+                    //binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
-                    editTextNumber.setVisibility(View.VISIBLE);
                     textInputObjName.setEnabled(true);
                     captureViewModel.requestAllWaypoints();
                     captureViewModel.edgeItems.observe(getViewLifecycleOwner(), new Observer<List<Edge>>() {
@@ -245,8 +244,8 @@ public class CaptureFragment extends Fragment {
                     });
 
                 } else if("Wegpunkt".equals(selectedItem)){
-                    binding.textInputDescription.setText(null);
-                    binding.textInputObjName.setText(null);
+                   // binding.textInputDescription.setText(null);
+                  //  binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
                     editTextNumber.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
