@@ -25,7 +25,7 @@ import retrofit2.Response;
 
 @HiltViewModel
 public class HomeViewModel extends ViewModel {
-    private MutableLiveData<List<JobRepository>> jobs = new MutableLiveData();
+    private MutableLiveData<List<Job>> jobs = new MutableLiveData();
     private JobRepository jobRepository;
 
     private final String TAG = "NavIns";
@@ -53,7 +53,7 @@ public class HomeViewModel extends ViewModel {
         //TODO: synchronize jobs here
 
 
-    /*
+
     jobRepository.getAllJobsFromDatabase().enqueue(new JobRepository.Callback() {
             //@Override
             public void onResponse(@NonNull Call<List<Job>> call, @NonNull Response<List<Job>> response) {
@@ -69,15 +69,15 @@ public class HomeViewModel extends ViewModel {
     }
 
 
-    public void loadAllBooksFromDb() {
-        JobRepository.getAllBooksFromDatabase()
+    public void loadAllJobsFromDb() {
+        jobRepository.
                 .observeOn(AndroidSchedulers.mainThread())
                 .doAfterSuccess(jobs::postValue)
                 .subscribeOn(Schedulers.io())
                 .subscribe((books) -> Log.d(TAG, "Retrieved books from database."),
                         throwable -> Log.e(TAG, "Could not retrieve books from database.", throwable));
     }
-     */
+
     }
 
 }
