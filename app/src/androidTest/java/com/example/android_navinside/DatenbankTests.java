@@ -37,11 +37,14 @@ public class DatenbankTests {
 
     private MobileDatabase database;
     private Node waypoint1;
+    private Node waypointupdate;
     private Node waypoint10;
 
     private Node waypoint11;
 
     private Node maintenanceObject1;
+    private Node maintenanceObjectUpdate;
+    private Location locationupdate;
 
 
     @Before
@@ -58,16 +61,19 @@ public class DatenbankTests {
         Date date = new Date();
 
         Location location = new Location(1L,"Lms8,24106,Kiel","Cau");
+        this.locationupdate = new Location(1L, "Lms12,sadk,kiel", "CAUU");
         // Nicht hinzugefügte waypoints
         this.waypoint10 = Node.createWaypoint(20L,"name",img,1L);
         this.waypoint11 = Node.createWaypoint(21L,"name",img,1L);
 
         //Hinzugefügte Waypoints
         this.waypoint1 = Node.createWaypoint(1L,"Eingang",img,1L);
+        this.waypointupdate = Node.createWaypoint(1L,"Ausgang",img,1L);
         Node waypoint2 = Node.createWaypoint(2L,"Flur1",img,1L);
         Node waypoint3 = Node.createWaypoint(3L,"Flur2",img,1L);
         Node waypoint4 = Node.createWaypoint(4L,"Raum4",img,1L);
         Node waypoint5 = Node.createWaypoint(5L,"Raum9",img,1L);
+        this.maintenanceObjectUpdate = Node.createMaintenanceObject(6L,"Feuermelder",img, "tschüss",date,1L);
         this.maintenanceObject1 = Node.createMaintenanceObject(6L,"Feuerlöscher123",img, "hallo",date,1L);
         Node maintenanceObject2 = Node.createMaintenanceObject(7L,"Feuerlöscher234",img, "hallo",date,1L);
         Node maintenanceObject3 = Node.createMaintenanceObject(8L,"Feuerlöscher567",img, "hallo",date,1L);
@@ -149,6 +155,75 @@ public class DatenbankTests {
                     Assert.fail("Fehler beim Abrufen des Node-Objekts"+ throwable.getMessage());
                 }
         );
+    }
+
+    @Test
+    public void  updateLocation() throws IOException {
+        int retId = database.getLocationDao().updateLocationReturnInt(this.locationupdate);
+
+        Single<Location> singlelocation = database.getLocationDao().getLocationById(this.locationupdate.getId());
+
+
+        singlelocation.subscribe(
+                locationret -> { // Only check if the waypoint is in the database
+                    if (this.locationupdate.equals(locationret)) {
+
+                        // success
+                    } else {
+                        Assert.fail("Updating location failed ");
+                    }
+                },
+                throwable -> {
+                    // the operation failed
+                    Assert.fail("Error while trying to find a location: " + throwable.getMessage());
+                });
+
+    }
+
+    @Test
+    public void  updateWaypoint() throws IOException {
+
+        int retId = database.getNodeDao().updateNodeReturnInt(this.waypointupdate);
+        Single<Node> singleWaypoint = database.getNodeDao().findOneWaypointById(this.waypointupdate.getId());
+
+
+        singleWaypoint.subscribe(
+                waypointret -> { // Only check if the waypoint is in the database
+                    if (this.waypointupdate.equalsWaypoint(waypointret)) {
+
+                        // success
+                    } else {
+                        Assert.fail("Updating Waypoint failed ");
+                    }
+                },
+                throwable -> {
+                    // the operation failed
+                    Assert.fail("Error while trying to find a waypoint: " + throwable.getMessage());
+                });
+
+    }
+
+    @Test
+    public void  updateMaintenanceObject() throws IOException {
+
+        int retId = database.getNodeDao().updateNodeReturnInt(this.maintenanceObjectUpdate);
+        Single<Node> singleMaintenanceObject = database.getNodeDao().findOneMaintenanceObjectById(this.maintenanceObjectUpdate.getId());
+
+
+        singleMaintenanceObject.subscribe(
+                retMaintenanceObject -> { // Only check if the waypoint is in the database
+                    if (this.maintenanceObjectUpdate.equalsMa(retMaintenanceObject)) {
+
+                        // success
+                    } else {
+                        Assert.fail("Updating MaintenanceObject failed ");
+                    }
+                },
+                throwable -> {
+                    // the operation failed
+                    Assert.fail("Error while trying to find a MaintenanceObject: " + throwable.getMessage());
+                });
+
     }
 
 
