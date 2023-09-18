@@ -21,9 +21,8 @@
     </string-array>
 
     <string-array name="spinner_items">
-        <item>Start</item>
         <item>Wegpunkt</item>
         <item>Wartungsobjekt</item>
-        <item>Ende</item>
+        <item>Weg</item>
     </string-array>
 </resources>

@@ -1,6 +1,7 @@
 package com.example.android_navinside;
 
 import android.os.Bundle;
+import android.util.Log;
 
 
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
@@ -9,6 +10,7 @@ import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.example.android_navinside.ui.home.JobData;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
+import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -24,7 +26,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.GeneralSecurityException;
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 //Database test imports
+import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.JobLog;
+import com.example.android_navinside.model.Task;
+import com.example.android_navinside.model.Job;
 import com.squareup.moshi.JsonAdapter;
 import com.squareup.moshi.Moshi;
 
@@ -216,6 +224,15 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
+    /*private void setUpUserModel() {
+        String [] usernames = getResources().getStringArray(R.array.testusertxt);
+
+        for (int i = 0; i<usernames.length; i++) {
+            usertestmodels.add(new Usertestmodel(usernames[i]));
+
+        }
+    }*/
 
     @Override
     public boolean onSupportNavigateUp() {

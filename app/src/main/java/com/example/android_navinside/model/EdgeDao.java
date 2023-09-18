@@ -50,4 +50,9 @@ public interface EdgeDao {
 
     @Delete
     Completable deleteAllEdges(List<Edge> edges);
+
+    @Query("SELECT * FROM edge WHERE fromNodeId=:fromNodeId")
+    Single<List<Edge>> findAllEdgesFromNodeId(Long fromNodeId);
+    @Query("SELECT * FROM edge WHERE taskId=:taskId")
+    Single<List<Edge>> findAllEdgesByTaskId(Long taskId);
 }

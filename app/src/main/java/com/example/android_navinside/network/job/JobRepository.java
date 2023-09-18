@@ -7,6 +7,7 @@ import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Task;
+import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.persistence.MobileDatabase;
 
@@ -106,10 +107,6 @@ public class JobRepository {
         return this.mobileDatabase.getEdgeDao().findEdgeByToNodeId(toNodeId, taskId);
     }
 
-    public Single<List<Edge>> findAllEdgesFromTaskIdFromDatabase(Long taskId){
-        return this.mobileDatabase.getEdgeDao().findAllEdgesFromTaskId(taskId);
-    }
-
     public Completable insertEdgeIntoDatabase(Edge edge){
         Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(edge.getTaskId(), true);
         Completable c2 = this.mobileDatabase.getEdgeDao().insertEdge(edge);
@@ -133,4 +130,9 @@ public class JobRepository {
         //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
         return (long)0;
     }
+
+   public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+   }
+
 }
