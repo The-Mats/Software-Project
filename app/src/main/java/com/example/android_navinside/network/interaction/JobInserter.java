@@ -19,10 +19,10 @@ import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
 
-import io.reactivex.rxjava3.annotations.NonNull;
+
 import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Single;
-import io.reactivex.rxjava3.core.SingleObserver;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public class JobInserter {
@@ -105,4 +105,14 @@ public class JobInserter {
        return new JobWrapper(job, task, location, nodes, jobLogs, edges, taskNodeCrossRefs);
    }
 
+    public Single<JobWrapper> getJobWrapperForJobIdAsObs(Long id) {
+        Observable obs = Observable.<JobWrapper>create(emitter -> {
+
+            JobWrapper jobWrapper = getJobWrapperForJobId(id);
+            emitter.onNext(jobWrapper);
+            emitter.onComplete();
+
+        }).subscribeOn(Schedulers.io());
+        return obs.firstOrError();
+    }
 }

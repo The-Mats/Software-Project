@@ -12,11 +12,16 @@ import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.job.JobService;
 import com.example.android_navinside.persistence.MobileDatabase;
 
+
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
 
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Single;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 import retrofit2.Call;
 
 public class SyncJob {
@@ -56,7 +61,13 @@ public class SyncJob {
         });
         executor.shutdown(); */
 
-        wrapperLive.setValue(jobInserter.getJobWrapperForJobId(jobId));
+        // wrapperLive.setValue(jobInserter.getJobWrapperForJobId(jobId));
+        jobInserter.getJobWrapperForJobIdAsObs(jobId).observeOn(AndroidSchedulers.mainThread()).
+                doAfterSuccess(wrapper -> this.wrapped.setValue(true)).
+                subscribeOn(Schedulers.io()).
+                subscribe((edge) -> Log.d("NavViewModel", "Retrieved edge from database."),
+                        throwable -> Log.e("NavViewModel", "Could not retrieve edge from database.", throwable));
+
     }
 
     private Call<JobWrapper> sendData() {

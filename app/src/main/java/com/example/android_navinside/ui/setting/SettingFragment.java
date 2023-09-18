@@ -122,14 +122,14 @@ public class SettingFragment extends Fragment {
             }
         });
         
-        settingViewModel.getSyncJob().getWrapperLive().observe(getViewLifecycleOwner(), new Observer<JobWrapper>() {
+        settingViewModel.getSyncJob().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
                     @Override
-                    public void onChanged(@Nullable JobWrapper jobWrapperLive) {
+                    public void onChanged(@Nullable Boolean wrapped) {
                         Toast.makeText(
                             getContext().getApplicationContext(),
                             "sync successful",
                             Toast.LENGTH_LONG).show();
-                            Log.d("SettingFrag", syncJob.getWrapperLive().getValue().getJob().getId().toString());
+                                    Log.d("SettingFrag", syncJob.getWrapped().toString());
                     }
         });
 
