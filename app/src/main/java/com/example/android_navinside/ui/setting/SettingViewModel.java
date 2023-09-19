@@ -12,6 +12,7 @@ import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
+import com.example.android_navinside.ui.sync.SyncJob;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -22,6 +23,8 @@ public class SettingViewModel extends ViewModel {
     private LoggedInUserManager loggedInUserManager;
 
     private AuthRepository logoutRepository;
+
+    private SyncJob syncJob;
 
 
     /*  Used for reacting to login attempts in the view
@@ -35,10 +38,13 @@ public class SettingViewModel extends ViewModel {
 
 
     @Inject
-    public SettingViewModel(AuthRepository logoutRepository) {
+    public SettingViewModel(AuthRepository logoutRepository, SyncJob syncJob) {
         this.logoutRepository = logoutRepository;
         loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
+        this.syncJob = syncJob;
+
     }
+    public SyncJob getSyncJob() {return this.syncJob;}
 
 
     public LoggedInUserManager getLoggedInUserManager() { return loggedInUserManager; }

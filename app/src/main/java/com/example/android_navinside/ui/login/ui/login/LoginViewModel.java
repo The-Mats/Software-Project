@@ -65,6 +65,7 @@ public class LoginViewModel extends ViewModel {
                     loggedInUserManager.getLoggedInUserManager().saveName(response.body().getDisplayName());
                     loggedInUserManager.getLoggedInUserManager().saveToken(response.body().getToken());
                     loggedInUserManager.getLoggedInUserManager().saveUserId(response.body().getUserId());
+                    //downloadJobs();
                     loginResult.setValue(0);
 
                 }else {
