@@ -28,10 +28,11 @@
         android:id="@+id/card_Login_username"
         android:layout_width="321dp"
         android:layout_height="64dp"
-        android:layout_marginBottom="500dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.265">
 
         <EditText
             android:id="@+id/username"
@@ -51,10 +52,11 @@
         android:id="@+id/cardView3"
         android:layout_width="321dp"
         android:layout_height="64dp"
-        android:layout_marginBottom="360dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.451">
 
         <EditText
             android:id="@+id/password"
@@ -62,10 +64,10 @@
             android:layout_height="match_parent"
             android:layout_margin="12dp"
             android:autofillHints="@string/prompt_password"
+            android:background="@android:color/transparent"
             android:hint="@string/prompt_password"
             android:imeActionLabel="@string/action_sign_in_short"
             android:imeOptions="actionDone"
-            android:background="@android:color/transparent"
             android:inputType="textPassword"
             android:selectAllOnFocus="true" />
 

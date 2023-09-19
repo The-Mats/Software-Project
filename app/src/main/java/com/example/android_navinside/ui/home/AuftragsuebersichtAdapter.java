@@ -59,6 +59,7 @@ public class AuftragsuebersichtAdapter extends RecyclerView.Adapter<Auftragsuebe
         } */
         holder.textViewDetailedJobName.setText(objectData.get(position).getName());
         holder.textViewJobDescription.setText(objectData.get(position).getDescription());
+        //Insert for Location Name
         //holder.textViewLocation.setText(location.getName());
     }
 

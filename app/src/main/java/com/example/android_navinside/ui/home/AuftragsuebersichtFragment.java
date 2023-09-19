@@ -22,6 +22,7 @@ import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.example.android_navinside.network.interaction.JobWrapper;
+import com.example.android_navinside.ui.setting.UserData;
 
 import java.util.ArrayList;
 
@@ -42,6 +43,7 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
     private Button NavigationStartenButton;
 
     NavController navController;
+    private UserData userData;
 
     private HomeAdapter homeAdapter;
     private HomeViewModel homeViewModel;
@@ -58,6 +60,10 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
         this.navController = navHostFragment.getNavController();
         captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
         NavigationStartenButton = root.findViewById(R.id.redirect_to_add_start_navigation);
+
+        //TODO: Set the Username to welcome_text
+        TextView userName = root.findViewById(R.id.welcome_text);
+        //userName.setText("Hallo " + userData.getName());
 
         RecyclerView recyclerView = binding.auftragsuebersichtRecyclerView;
 

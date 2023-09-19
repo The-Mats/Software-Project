@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,6 +25,7 @@ import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.example.android_navinside.network.job.JobRepository;
+import com.example.android_navinside.ui.setting.UserData;
 import com.squareup.moshi.JsonAdapter;
 import com.squareup.moshi.Moshi;
 
@@ -50,7 +52,7 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
     private JobRepository jobRepository;
 
     private HomeAdapter homeAdapter;
-
+    private UserData userData;
     private HomeViewModel homeViewModel;
     private NavController navController;
     private JobWrapper jobWrapper;
@@ -111,6 +113,9 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
        super.onViewCreated(view, savedInstanceState);
 
+       // TODO: Set the username to welcome_text
+       TextView userName = view.findViewById(R.id.welcome_text);
+       //userName.setText("Hallo " + userData.getName());
        ImageButton syncbutton = view.findViewById(R.id.synchronisation_button);
        syncbutton.setOnClickListener(new View.OnClickListener() {
            @Override
