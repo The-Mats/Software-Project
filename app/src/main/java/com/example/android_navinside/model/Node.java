@@ -150,7 +150,7 @@ public class Node implements Serializable {
         this.image = image;
     }
 
-    // GET und SET for maintananceObject
+    // GET und SET for maintenanceObject
 
     public String getQrURL() {
         return qrURL;

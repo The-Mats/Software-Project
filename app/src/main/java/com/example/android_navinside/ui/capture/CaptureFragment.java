@@ -224,8 +224,8 @@ public class CaptureFragment extends Fragment {
                     });
 
                 } else if ("Weg".equals(selectedItem)) {
-                    //binding.textInputDescription.setText(null);
-                    //binding.textInputObjName.setText(null);
+                    binding.textInputDescription.setText(null);
+                    binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
                     captureViewModel.requestAllWaypoints();
@@ -244,8 +244,8 @@ public class CaptureFragment extends Fragment {
                     });
 
                 } else if("Wegpunkt".equals(selectedItem)){
-                   // binding.textInputDescription.setText(null);
-                  //  binding.textInputObjName.setText(null);
+                    binding.textInputDescription.setText(null);
+                    binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
                     editTextNumber.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
@@ -298,7 +298,7 @@ public class CaptureFragment extends Fragment {
             }
         });
 
-        // TextWatcher to overwrite the text hint for the Object Name
+     /*   // TextWatcher to overwrite the text hint for the Object Name
         textInputObjName.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -319,7 +319,7 @@ public class CaptureFragment extends Fragment {
             public void afterTextChanged(Editable s) {
 
             }
-        });
+        });*/
 
         return binding.getRoot();
     }

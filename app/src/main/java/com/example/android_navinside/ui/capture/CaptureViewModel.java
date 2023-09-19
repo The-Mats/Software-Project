@@ -90,6 +90,7 @@ public class CaptureViewModel extends ViewModel {
         this.waypointItems.setValue(waypointItems);
     }
     //@todo inplement taskId instead of hardcode
+    @SuppressLint("CheckResult")
     public void updateNodeDescription(String description) {
         currentNode.getValue().setDescription(description);
 
@@ -107,7 +108,8 @@ public class CaptureViewModel extends ViewModel {
                                 }
                         );
         }
-    public void updateNodeName(String name) {
+    @SuppressLint("CheckResult")
+        public void updateNodeName(String name) {
         currentNode.getValue().setName(name);
 
         nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
@@ -124,8 +126,9 @@ public class CaptureViewModel extends ViewModel {
                         }
                 );
     }
-    /*public void updateEdgeName(String name) {
-        currentEdge.getValue().setName(name);
+    @SuppressLint("CheckResult")
+    public void updateNodeImage(byte[] image) {
+        currentNode.getValue().setImage(image);
 
         nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
                 .subscribeOn(Schedulers.io())
@@ -133,27 +136,105 @@ public class CaptureViewModel extends ViewModel {
                 .subscribe(
                         () -> {
                             // Update successful
-                            Log.d(CaptureViewModelTAG, "Node name update successful");
+                            Log.d(CaptureViewModelTAG, "Node image update successful");
                         },
                         throwable -> {
                             // Handle the error
-                            Log.e(CaptureViewModelTAG, "Node name update failed", throwable);
+                            Log.e(CaptureViewModelTAG, "Node image update failed", throwable);
+                        }
+                );
+    }
+    @SuppressLint("CheckResult")
+    public void updateNodeQrCode(String qrURL) {
+        currentNode.getValue().setQrURL(qrURL);
+
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                        () -> {
+                            // Update successful
+                            Log.d(CaptureViewModelTAG, "Node qrURL update successful");
+                        },
+                        throwable -> {
+                            // Handle the error
+                            Log.e(CaptureViewModelTAG, "Node qrURL update failed", throwable);
+                        }
+                );
+    }
+   /* @SuppressLint("CheckResult")
+    public void updateEdgeDescription(String description) {
+        currentEdge.getValue().setDescription(description);
+
+       jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                        () -> {
+                            // Update successful
+                            Log.d(CaptureViewModelTAG, "Edge description update successful");
+                        },
+                        throwable -> {
+                            // Handle the error
+                            Log.e(CaptureViewModelTAG, "Edge description update failed", throwable);
+                        }
+                );
+    }
+    @SuppressLint("CheckResult")
+    public void updateEdgeImage(String description) {
+        currentEdge.getValue().setDescription(description);
+
+        jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                        () -> {
+                            // Update successful
+                            Log.d(CaptureViewModelTAG, "Edge description update successful");
+                        },
+                        throwable -> {
+                            // Handle the error
+                            Log.e(CaptureViewModelTAG, "Edge description update failed", throwable);
+                        }
+                );
+    }
+
+    @SuppressLint("CheckResult")
+    public void updateEdgeToNodeId(String description) {
+        currentEdge.getValue().setDescription(description);
+
+        jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                        () -> {
+                            // Update successful
+                            Log.d(CaptureViewModelTAG, "Edge description update successful");
+                        },
+                        throwable -> {
+                            // Handle the error
+                            Log.e(CaptureViewModelTAG, "Edge description update failed", throwable);
+                        }
+                );
+    }
+    @SuppressLint("CheckResult")
+    public void updateEdgeFromNodeId(String description) {
+        currentEdge.getValue().setDescription(description);
+
+        jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                        () -> {
+                            // Update successful
+                            Log.d(CaptureViewModelTAG, "Edge description update successful");
+                        },
+                        throwable -> {
+                            // Handle the error
+                            Log.e(CaptureViewModelTAG, "Edge description update failed", throwable);
                         }
                 );
     }*/
-    public void buildMaintenanceObj(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
-        //@Todo connect path start and end
-      //  Node node = new Node(id,name,image,qrURL,lastCompleted,locationId);
-    }
-    public void buildWaypoint(String name, byte[] image){
-        //@Todo connect path start and end
-    //    Node node = new Node(name, image);
-     //   nodeRepository.insertNodeIntoDatabase(node, taskId);
-
-    }
-    public void updateAllWaypoints(){
-        // on deletion update the entire list
-    }
     @SuppressLint("CheckResult")
     public void requestAllWaypoints(){
         nodeRepository.findAllNodesByTaskIdFromDatabase(taskId)
