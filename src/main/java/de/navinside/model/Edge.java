@@ -53,10 +53,12 @@ public class Edge {
      * @param description Wegbeschreibung für die Kante
      */
     public Edge(Task task, Node start, Node end, String description) {
-        this.task = task;
-        this.start = start;
-        this.end = end;
-        this.description = description;
+        if (task.getNodes().contains(start) && task.getNodes().contains(end)) {
+            this.task = task;
+            this.start = start;
+            this.end = end;
+            this.description = description;
+        } else throw new IllegalArgumentException("Start or End are not in the given Task.");
     }
 
 }

@@ -81,4 +81,11 @@ public class Task {
         return maintenanceObjects;
     }
 
+
+    public void setStart(Node node) {
+        if (node.isMaintenanceObject() && nodes.contains(node)) {
+            start = node;
+        } else throw new IllegalArgumentException("This Node is not a Maintenance Object or not in the task.");
+    }
+
 }

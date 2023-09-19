@@ -33,9 +33,11 @@ public class SecurityConfiguration {
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/webjars/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/images/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/console/**")).permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers(AntPathRequestMatcher.antMatcher("/")).hasAnyAuthority("service", "manager")
+                        .anyRequest().hasAuthority("manager")//.authenticated()
 
                 )
+                .exceptionHandling(exceptionHandling -> exceptionHandling.accessDeniedPage("/login"))
                 .headers(t -> t.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable))
                 .addFilterBefore(new JwtAuthFilter(authService), UsernamePasswordAuthenticationFilter.class);
 

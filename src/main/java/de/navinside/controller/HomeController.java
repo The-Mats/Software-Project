@@ -12,7 +12,6 @@ public class HomeController {
     @Value("${home.welcome}")
     private String message;
 
-
     @GetMapping("/")
     public String showHome(Model model) {
         model.addAttribute("message", message);

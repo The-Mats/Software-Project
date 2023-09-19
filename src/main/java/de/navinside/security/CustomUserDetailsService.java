@@ -28,11 +28,11 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         Account account = accountRepository.findByUsernameIgnoreCase(username);
 
-        if (account == null) {
+        if (account == null ) { //|| account.getRole().equals("service")
             throw new UsernameNotFoundException(String.format("User '%s' not found.", username));
         }
 
-        return User.withUsername(account.getUsername()).password(account.getPassword()).roles(account.getRole()).build();
+        return User.withUsername(account.getUsername()).password(account.getPassword()).roles(account.getRole()).authorities(account.getRole()).build();
     }
 
 }
