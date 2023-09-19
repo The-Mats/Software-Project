@@ -16,6 +16,8 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.network.job.JobRepository;
+import com.example.android_navinside.ui.sync.SyncJob;
+import com.example.android_navinside.ui.sync.SyncJobs;
 
 import javax.inject.Inject;
 
@@ -30,62 +32,26 @@ public class HomeViewModel extends ViewModel {
     private MutableLiveData<List<Job>> jobs = new MutableLiveData();
     private JobRepository jobRepository;
 
+    private SyncJobs syncJobs;
 
     private final String TAG = "NavIns";
 
     private MutableLiveData<List<JobWrapper>> jobWrapperList = new MutableLiveData<List<JobWrapper>>();
 
-
-
     private MutableLiveData<JobData> currentJobData = new MutableLiveData<JobData>();
+    
+    private MutableLiveData<ArrayList<JobData>> jobDataList = new MutableLiveData<ArrayList<JobData>>();
+
+    @Inject
+    public HomeViewModel(JobRepository jobRepository, SyncJobs syncJobs) {
+        this.jobRepository = jobRepository;
+        this.syncJobs = syncJobs;
+    }
 
     public MutableLiveData<ArrayList<JobData>> getJobDataList() {
         return jobDataList;
     }
-
-    public void setJobDataList(MutableLiveData<ArrayList<JobData>> jobDataList) {
-        this.jobDataList = jobDataList;
-    }
-
-    private MutableLiveData<ArrayList<JobData>> jobDataList = new MutableLiveData<ArrayList<JobData>>();
-
-    @Inject
-    public HomeViewModel(JobRepository jobRepository) {
-        this.jobRepository = jobRepository;
-    }
-
-    //public LiveData<List<Job>> getJobs() {
-    //    return jobs;
-    //}
-
-    public void synchronizeAllJobs() {
-        //TODO: synchronize jobs here
-
-
-/*
-    jobRepository.getAllJobsFromDatabase().enqueue(new JobRepository.Callback() {
-            //@Override
-            public void onResponse(@NonNull Call<List<Job>> call, @NonNull Response<List<Job>> response) {
-                assert response.body() != null;
-                jobs.postValue(response.body()); // Update the LiveData with fetched dat
-                }
-            //@Override
-            public void onFailure(@NonNull Call<Job> call, @NonNull Throwable t) {
-                Log.e("NavIns", "Could not reach Backend.", t);
-                }
-        });
-*/
-    }
-
-
-    public void loadAllJobsFromDb() {
-        jobRepository.findAllJobsFromDatabase()
-                .observeOn(AndroidSchedulers.mainThread())
-                .doAfterSuccess(jobs::postValue)
-                .subscribeOn(Schedulers.io())
-                .subscribe((books) -> Log.d(TAG, "Retrieved jobs from database."),
-                        throwable -> Log.e(TAG, "Could not retrieve jobs from database.", throwable));
-    }
+    
     public void setJobWrapperList(List<JobWrapper> jobWrapperList) {
         this.jobWrapperList.setValue(jobWrapperList);
     }
@@ -138,6 +104,19 @@ public class HomeViewModel extends ViewModel {
         currentJobData.setValue(jobData);
     }
 
-    
+
+    public void sync() {
+        List<JobWrapper> syncList = new ArrayList<JobWrapper>();
+        if(jobWrapperList.getValue() == null) {
+            jobWrapperList.setValue(new ArrayList<JobWrapper>());
+
+        }
+        syncJobs.syncOnClick();
+    }
+
+
+    public SyncJobs getSyncJobs() {
+        return syncJobs;
+    }
 }
 

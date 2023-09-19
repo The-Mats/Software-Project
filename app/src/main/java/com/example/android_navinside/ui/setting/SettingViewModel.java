@@ -16,6 +16,8 @@ import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
 import com.example.android_navinside.ui.sync.SyncJob;
+import com.example.android_navinside.ui.sync.SyncJobs;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -23,6 +25,7 @@ import retrofit2.Response;
 @HiltViewModel
 public class SettingViewModel extends ViewModel {
 
+    private SyncJobs syncJobs;
     private LoggedInUserManager loggedInUserManager;
 
     private AuthRepository logoutRepository;
@@ -47,17 +50,19 @@ public class SettingViewModel extends ViewModel {
 
 
     @Inject
-    public SettingViewModel(AuthRepository logoutRepository, SyncJob syncJob, JobModule jobModule, NodeModule nodeModule, AuthModule authModule) {
+    public SettingViewModel(AuthRepository logoutRepository, SyncJob syncJob, JobModule jobModule, NodeModule nodeModule, AuthModule authModule, SyncJobs syncJobs) {
         this.jobModule = jobModule;
         this.nodeModule = nodeModule;
         this.authModule = authModule;
         this.logoutRepository = logoutRepository;
         loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
         this.syncJob = syncJob;
+        this.syncJobs = syncJobs;
 
     }
     public SyncJob getSyncJob() {return this.syncJob;}
 
+    public SyncJobs getSyncJobs() { return syncJobs; }
 
     public LoggedInUserManager getLoggedInUserManager() { return loggedInUserManager; }
 

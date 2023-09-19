@@ -83,7 +83,10 @@ public class MainActivity extends AppCompatActivity {
         //           database.clearAllTables();
         //       });
         //executor.shutdown();
-        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
+
+
+
+/*        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
         JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
         JobInserter inserter = new JobInserter(database);
         String json;
@@ -104,13 +107,12 @@ public class MainActivity extends AppCompatActivity {
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
                    database.getJobDao().updateNeedsSyncUpdate(1L,true).subscribe(()-> Log.d("Sync","sync updated"),throwable -> Log.e("Sync","failure",throwable));
                });
-        executor.shutdown();
+        executor.shutdown();*/
 
 
 
 
 
-         */
        /*
         // Test code
         try {

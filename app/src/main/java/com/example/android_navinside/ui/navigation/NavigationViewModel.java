@@ -98,6 +98,8 @@ public class NavigationViewModel extends ViewModel {
 
     @SuppressLint("CheckResult")
     public void initCurrentStepWithJobId(Long jobId) {
+        prevEdge.setValue(null);
+        nextEdge.setValue(null);
         jobRepository.findJobByIdFromDatabase(jobId).
                 observeOn(AndroidSchedulers.mainThread()).
                 doAfterSuccess(job -> this.currentJobObj = job).

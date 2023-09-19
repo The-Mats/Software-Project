@@ -32,9 +32,6 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
-    ArrayList<Jobtestmodel> Jobtestmodels = new ArrayList<>();
-
-
     private AuftragsUebersichtBinding binding;
 
     private Button captureButton;
@@ -43,7 +40,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
     NavController navController;
 
-    private HomeAdapter homeAdapter;
     private HomeViewModel homeViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -92,19 +88,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
             }
         });
         return root;
-    }
-
-
-
-    //Testing
-    private void setUpJobModel () {
-        String [] jobs = getResources().getStringArray(R.array.testjobtxt);
-        String [] beschreibungen = getResources().getStringArray(R.array.testbeschreibungtxt);
-
-        for (int i = 0; i<jobs.length; i++) {
-            Jobtestmodels.add(new Jobtestmodel(jobs[i],beschreibungen[i]));
-
-        }
     }
 
     @Override
