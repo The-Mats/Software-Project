@@ -1,6 +1,7 @@
 package com.example.android_navinside.model;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
@@ -30,6 +31,18 @@ public class TaskNodeCrossRef implements Serializable{
     public TaskNodeCrossRef(Long taskId, Long nodeId) {
         this.taskId = taskId;
         this.nodeId = nodeId;
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        TaskNodeCrossRef tNCR = (TaskNodeCrossRef) obj;
+        return this.nodeId == tNCR.getNodeId() && this.taskId == tNCR.getTaskId();
     }
 
     public Long getTaskId() {
