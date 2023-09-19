@@ -19,7 +19,6 @@ import java.util.Date;
         childColumns = "taskId",
         onDelete = ForeignKey.CASCADE)})
 public class Job implements Serializable{
-
     @PrimaryKey
     private Long id;
     private Date completed;

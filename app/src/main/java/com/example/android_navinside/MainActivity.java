@@ -5,6 +5,8 @@ import android.util.Log;
 
 
 import com.example.android_navinside.model.EncPrefManager;
+
+import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.interaction.JobInserter;
 import com.example.android_navinside.network.interaction.JobWrapper;
@@ -42,6 +44,7 @@ import javax.inject.Inject;
 import com.example.android_navinside.databinding.PlainActivityBinding;
 */
 import dagger.hilt.android.AndroidEntryPoint;
+import io.reactivex.rxjava3.core.Completable;
 
 
 @AndroidEntryPoint
@@ -113,38 +116,15 @@ public class MainActivity extends AppCompatActivity {
         executor.execute(()-> {
                    JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
+                   database.getJobDao().updateNeedsSyncUpdate(1L,true).subscribe(()-> Log.d("Sync","sync updated"),throwable -> Log.e("Sync","failure",throwable));
                });
         executor.shutdown();
 
 
- 
 
 
 
-        /*
-        Node node = Node.createNewWaypoint("TestWay3",null, 2l);
-        Node node2 = Node.createWaypoint(5L,"TestWay4",null, 2l);
-        Location loc = new Location(2L, "hallo", "world");
-        Location loc2 = new Location(2L, "hello", "world");
-        ExecutorService executor1 = Executors.newSingleThreadExecutor();
-        executor1.execute(()->{
-            Runnable trans1 = new Runnable() {
-                @Override
-                public void run() {
-                    Log.d("Test","before "+node.getId());
-                    Completable c1 = database.getLocationDao().insertLocation(loc);
-                    Completable c3 = Completable.complete();
-                    Completable.mergeArray(c1,c3).subscribe(()-> Log.d("Test","succ"),throwable -> Log.e("Test","failure",throwable));
-                    int test = database.getLocationDao().updateLocationReturnInt(loc2);
-                    Log.d("Test","after "+ test);
-                }
-            };
-            database.runInTransaction(trans1);
-        });
-        executor1.shutdown();
 
-
-         */
        /*
         // Test code
         try {
@@ -244,15 +224,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-
-    /*private void setUpUserModel() {
-        String [] usernames = getResources().getStringArray(R.array.testusertxt);
-
-        for (int i = 0; i<usernames.length; i++) {
-            usertestmodels.add(new Usertestmodel(usernames[i]));
-
-        }
-    }*/
 
     @Override
     public boolean onSupportNavigateUp() {
