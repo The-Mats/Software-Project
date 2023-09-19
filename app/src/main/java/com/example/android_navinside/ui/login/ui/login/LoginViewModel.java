@@ -65,7 +65,7 @@ public class LoginViewModel extends ViewModel {
                     loggedInUserManager.getLoggedInUserManager().saveName(response.body().getDisplayName());
                     loggedInUserManager.getLoggedInUserManager().saveToken(response.body().getToken());
                     loggedInUserManager.getLoggedInUserManager().saveUserId(response.body().getUserId());
-                    //downloadJobs();
+                    Log.d("Login", loggedInUserManager.getLoggedInUserManager().getToken());
                     loginResult.setValue(0);
 
                 }else {
@@ -102,7 +102,7 @@ public class LoginViewModel extends ViewModel {
 
     // TODO: sinnvolle validation
     private boolean isPasswordValid(String password) {
-        return password != null && password.trim().length() > 5;
+        return true;//password != null && password.trim().length() > 5;
     }
 
     public void resetLoginResult() {
