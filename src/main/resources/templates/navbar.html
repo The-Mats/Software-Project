@@ -13,13 +13,11 @@
             <img th:src="@{/images/logo.svg}" alt="LOGO"/>
         </a>
         <div class="navbar-nav">
-
+            <a class="nav-item nav-link" th:href="@{/jobs}"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/file-text.svg}" alt="Jobs">Jobs</a>
             <a class="nav-item nav-link" th:href="@{/tasks}"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/list-task.svg}" alt="Aufträge">Aufträge</a>
             <a class="nav-item nav-link" th:href="@{/locations}"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/geo-alt.svg}" alt="Standorte">Standorte</a>
-            <a class="nav-item nav-link" th:href="@{/jobs}"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/file-text.svg}" alt="Standorte">Jobs</a>
             <a class="nav-item nav-link" th:href="@{/accounts}"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/person.svg}" alt="Accounts">Accounts</a>
             <a class="nav-item nav-link" href="#" id="logout_button"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/door-closed.svg}" alt="Logout">Logout</a>
-
         </div>
     </nav>
     <script th:src="@{/js/logout.js}"></script>

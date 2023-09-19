@@ -10,17 +10,18 @@
     <div class="main_container">
         <h1>Auträge Zuweisen</h1>
         <p class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></p>
-        <form class="form_container" action="#" th:action="@{/jobs/new}" th:object="${job}" method="post">
+        <p class="alert alert-info" th:if="${tasks.size() == 0}">Im Moment gibt es keinen offenen Auftrag.</p>
+        <form th:if="${tasks.size() != 0}" class="form_container" action="#" th:action="@{/jobs/new}" th:object="${job}" method="post">
 
             <p class="form_item">
                 <span class="label">Auftrag: </span>
                 <span>
                 <select class="option" th:field="*{task}">
-                    <option value=""  th:text="${'Auftrag auswählen'}" selected hidden/>
+                    <option th:if="${tasks.size() != 0}" value="" th:text="${'Auftrag auswählen'}" selected hidden/>
                     <option th:each="task : ${tasks}" th:value="${task.id}" th:text="${task.name}" />
                 </select>
                 <div class="form_error" th:if="${#fields.hasErrors('task')}" th:errorclass="error"
-                        th:errors="*{task}" />
+                     th:errors="*{task}" > </div>
             </span>
             </p>
             <p class="form_item">
@@ -28,12 +29,11 @@
                 <span class="label">Mitarbeiter:</span>
                 <span>
                 <select class="option" th:field="*{assigned}">
-                    
                     <option class="placeholder" value=""  th:text="${'Mitarbeiter auswhälen'}" selected hidden/>
                     <option th:each="account : ${accounts}" th:value="${account.id}" th:text="${account.name}" />
                 </select>
                 <div class="form_error" th:if="${#fields.hasErrors('assigned')}" th:errorclass="error"
-                        th:errors="*{assigned}" />
+                        th:errors="*{assigned}" > </div>
             </span>
             </p>
             <p><input type="submit" value="Submit" class="btn btn-success submit"/> 
