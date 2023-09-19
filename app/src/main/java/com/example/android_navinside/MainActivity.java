@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 
+import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.interaction.JobInserter;
 import com.example.android_navinside.network.interaction.JobWrapper;
@@ -41,6 +42,7 @@ import javax.inject.Inject;
 import com.example.android_navinside.databinding.PlainActivityBinding;
 */
 import dagger.hilt.android.AndroidEntryPoint;
+import io.reactivex.rxjava3.core.Completable;
 
 
 @AndroidEntryPoint
@@ -100,6 +102,7 @@ public class MainActivity extends AppCompatActivity {
         executor.execute(()-> {
                    JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
+                   database.getJobDao().updateNeedsSyncUpdate(1L,true).subscribe(()-> Log.d("Sync","sync updated"),throwable -> Log.e("Sync","failure",throwable));
                });
         executor.shutdown();
 

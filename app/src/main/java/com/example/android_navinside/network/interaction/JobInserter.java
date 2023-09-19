@@ -72,7 +72,7 @@ public class JobInserter {
                             temp = database.getNodeDao().insertNode(node);
                             cNode = Completable.mergeArray(cNode,temp);
                         }else{
-                            Log.d("JobInserter","Node was in Database needs Insert");
+                            Log.d("JobInserter","Node was in Database");
                         }
                     }
                     // Edges can always be inserted because its not the foreignkey of another entity

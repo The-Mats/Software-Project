@@ -31,6 +31,9 @@ public interface TaskNodeCrossRefDao {
     @Query("SELECT * FROM tasknodecrossref WHERE taskId =:taskId")
     Single<List<TaskNodeCrossRef>> findAllTaskNodeCrossrefsByTaskId(Long taskId);
 
+    @Query("SELECT * FROM tasknodecrossref WHERE taskId =:taskId AND nodeID =:nodeId")
+    Single<TaskNodeCrossRef> findOneTaskNodeCrossRefByTaskIdAndNodeId(Long taskId, Long nodeId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTaskNodeCrossRef(TaskNodeCrossRef tNCR);
 

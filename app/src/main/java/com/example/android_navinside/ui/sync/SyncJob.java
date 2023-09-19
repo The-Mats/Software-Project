@@ -99,6 +99,7 @@ public class SyncJob {
         result.enqueue(new Callback<JobWrapper>() {
             @Override
             public void onResponse(Call<JobWrapper> call, Response<JobWrapper> response) {
+                Log.d("Sync", "Success");
                 taskId = response.body().getTask().getId();
                 Long[] edgesToDelete = stringToLong(response.headers().get("edgesToDelete"));
                 Long[] nodesToDelete = stringToLong(response.headers().get("nodesToDelete"));
@@ -110,6 +111,7 @@ public class SyncJob {
             @Override
             public void onFailure(Call<JobWrapper> call, Throwable t) {
                 //sended.setValue(false);
+                Log.d("Sync", "Failure");
                 edgesToDelete = stringToLong("20");
                 nodesToDelete = stringToLong("47");
                 jobInserter.insertWrapper(testWrapper);
