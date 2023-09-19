@@ -126,6 +126,7 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
 
            @Override
            public void onChanged(List<JobWrapper> jobWrappers) {
+               //captureButton = view.findViewById(R.id.submit_job_redirect_next_view);
 
 
                homeViewModel.createJobData();
