@@ -232,15 +232,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    /*private void setUpUserModel() {
-        String [] usernames = getResources().getStringArray(R.array.testusertxt);
-
-        for (int i = 0; i<usernames.length; i++) {
-            usertestmodels.add(new Usertestmodel(usernames[i]));
-
-        }
-    }*/
-
     @Override
     public boolean onSupportNavigateUp() {
         
