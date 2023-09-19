@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Accounts Management</title>
+</head>
+
+<body th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/acounts_management.css}">
+    <div class="main_container">
+
+        <th:block>
+            <div class="col-lg-10 mt-5 mb-5">
+                <a class="btn btn-primary new_btn" th:href="@{/accounts/new}">
+                    New Konto
+                </a>
+                
+                <br/>
+                <br/>
+                <h1>Konto</h1>
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <th>Name</th>
+                        <th>Benutzername</th>
+                        <th>Rolle</th>
+                        <th>Password</th>
+                    </thead>
+                    <tbody>
+                        <tr th:each="currentAccount : ${accounts}">
+                            <td th:text="${currentAccount.name}"></td>
+                            <td th:text="${currentAccount.username}"></td>
+                            <td th:text="${currentAccount.role}"></td>
+                            <td  th:text=".........."></td>
+                            <td>
+                                <a th:href="@{'/accounts/edit/' + ${currentAccount.id}}" class="btn btn-primary">Edit</a>
+                                <a th:href="@{/accounts/delete(accountId=${currentAccount.id})}" class="btn btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </th:block>
+    </div>
+</body>
+
+</html>

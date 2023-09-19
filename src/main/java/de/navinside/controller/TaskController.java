@@ -135,29 +135,4 @@ public class TaskController {
         return "redirect:/tasks";
     }
 
-
-
-
-    @RequestMapping(value = "/assignment", method = RequestMethod.GET)
-    public String showTasksAndAccounts(final Job job, Model model) {
-        model.addAttribute("tasks", taskRepository.findAll());
-        model.addAttribute("accounts", accountRepository.findAll());
-        model.addAttribute("jobs", jobRepository.findAll());
-
-        return "tasks-assignment";
-    }
-
-    @RequestMapping(value = "/assignment", method = RequestMethod.POST)
-    public String createJob(final Job job, final BindingResult bindingResult, final ModelMap model) {
-
-        if (bindingResult.hasErrors()) {
-            return "tasks-assignment";
-        }
-
-        jobRepository.save(job);
-        //System.out.println("job: " + job.getTask().getName() + " " + job.getAssigned().getPassword());
-        model.clear();
-        return "redirect:/tasks/assignment";
-    }
-
 }

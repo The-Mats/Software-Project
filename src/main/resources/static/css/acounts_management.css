@@ -26,7 +26,7 @@
     display: flex ;
     flex-direction: row;
     padding-top: 1%;
-    margin-bottom: 10px;
+    margin-bottom: 40px;
 }
 .form_error{
     color: red;
@@ -70,4 +70,12 @@
     background-color: red;
     color: white;
     font-size: 20px;
+}
+
+.new_btn{
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    font-size: 25px;
+    font-weight: bold !important;
 }

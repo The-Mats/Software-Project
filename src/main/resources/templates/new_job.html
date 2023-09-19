@@ -2,36 +2,43 @@
 <html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
 <head>
     <meta charset="UTF-8">
-    <title>Tasks Assignment</title>
+    <title>Task Assignment</title>
 </head>
 
 <body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/auftrag_zuweisung.css}">
     <div class="main_container">
         <h1>Auträge Zuweisen</h1>
-        <form class="form_container" action="#" th:action="@{/tasks/assignment}" th:object="${job}" method="post">
+        <form class="form_container" action="#" th:action="@{/jobs/new}" th:object="${job}" method="post">
 
             <p class="form_item">
                 <span class="label">Auftrag: </span>
+                <span>
                 <select class="option" th:field="*{task}">
                     <option value=""  th:text="${'Auftrag auswählen'}" selected hidden/>
                     <option th:each="task : ${tasks}" th:value="${task.id}" th:text="${task.name}" />
                 </select>
+                <div class="form_error" th:if="${#fields.hasErrors('task')}" th:errorclass="error"
+                        th:errors="*{task}" />
+            </span>
             </p>
             <p class="form_item">
 
                 <span class="label">Mitarbeiter:</span>
+                <span>
                 <select class="option" th:field="*{assigned}">
                     
                     <option class="placeholder" value=""  th:text="${'Mitarbeiter auswhälen'}" selected hidden/>
                     <option th:each="account : ${accounts}" th:value="${account.id}" th:text="${account.name}" />
                 </select>
+                <div class="form_error" th:if="${#fields.hasErrors('assigned')}" th:errorclass="error"
+                        th:errors="*{assigned}" />
+            </span>
             </p>
-            <p><input type="submit" value="Submit" class="btn btn-success submit"/> <input class="btn btn-danger reset" type="reset" value="Cancel" /></p>
+            <p><input type="submit" value="Submit" class="btn btn-success submit"/> 
+                <a th:href="@{/jobs}" class="btn btn-danger reset" type="reset">Cancel</a>
+            </p>
         </form>
-
-        <br />
-        <br />
 
         <th:block>
             <div class="col-lg-10 mt-5 mb-5">
@@ -44,11 +51,11 @@
                         <th>Abgeschlossen</th>
                     </thead>
                     <tbody>
-                        <tr th:each="job : ${jobs}">
-                            <td th:text="${job.task.name}"></td>
-                            <td th:text="${job.task.location.name}"></td>
-                            <td th:text="${job.assigned.name}"></td>
-                            <td th:text="${#dates.format(job.completed, 'dd.MM.yyyy')}"></td>
+                        <tr th:each="currentJob : ${jobs}">
+                            <td th:text="${currentJob.task.name}"></td>
+                            <td th:text="${currentJob.task.location.name}"></td>
+                            <td th:text="${currentJob.assigned.name}"></td>
+                            <td th:text="${#dates.format(currentJob.completed, 'dd.MM.yyyy')}"></td>
                         </tr>
                     </tbody>
                 </table>
