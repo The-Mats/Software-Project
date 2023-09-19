@@ -7,6 +7,7 @@ import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Task;
+import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.persistence.MobileDatabase;
 
@@ -32,9 +33,10 @@ public class JobRepository {
         this.mobileDatabase = mobileDatabase;
     }
     //network
-    public Call<List<Job>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
+    public Call<List<JobWrapper>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
     public Call<JobWrapper> getJobById(long id) { return jobService.getJobById(id); }
-    public Call<JobWrapper> updateJob(long id, JobWrapper jobwrapper) { return jobService.updateJob(id, jobwrapper);}
+    public Call<JobWrapper> updateJob(JobWrapper jobwrapper) { return jobService.updateJob(jobwrapper); }
+    public Call<List<JobWrapper>> updateJobs(List<JobWrapper> jobs) { return jobService.updateJobs(jobs); }
 
     //Database operations
     // For locations
@@ -68,6 +70,10 @@ public class JobRepository {
 
     public Single<Task> findOneTaskByJobIdFromDatabase(long id){
         return this.mobileDatabase.getTaskDao().findOneTaskByJobId(id);
+    }
+
+    public Completable updateNeedsSyncUpdateByTaskIdInDatabase(Long id, boolean val){
+        return this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(id,val);
     }
 
     // For Joblog
@@ -106,10 +112,6 @@ public class JobRepository {
         return this.mobileDatabase.getEdgeDao().findEdgeByToNodeId(toNodeId, taskId);
     }
 
-    public Single<List<Edge>> findAllEdgesFromTaskIdFromDatabase(Long taskId){
-        return this.mobileDatabase.getEdgeDao().findAllEdgesFromTaskId(taskId);
-    }
-
     public Completable insertEdgeIntoDatabase(Edge edge){
         Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(edge.getTaskId(), true);
         Completable c2 = this.mobileDatabase.getEdgeDao().insertEdge(edge);
@@ -129,8 +131,18 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
-    public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
-        //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
-        return (long)0;
+    public Completable deleteEdgeByIdInDatabase(Long edgeId, Long jobId){
+            Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdate(jobId, true);
+            Completable c2 = this.mobileDatabase.getEdgeDao().deleteEdgeById(edgeId);
+            return Completable.mergeArray(c1,c2);
     }
+
+    public Single<List<Long>> findAllJobsThatNeedsSyncFromDatabase(){
+        return this.mobileDatabase.getJobDao().findAllJobsThatNeedsSync();
+    }
+
+   public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+   }
+
 }

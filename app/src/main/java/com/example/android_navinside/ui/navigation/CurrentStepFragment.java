@@ -42,9 +42,10 @@ public class CurrentStepFragment extends Fragment{
         View root = binding.getRoot();
 
         navigationViewModel = new ViewModelProvider(getActivity()).get(NavigationViewModel.class);
-        //assert getArguments() != null;
-        //navigationViewModel.initCurrentStepWithJobId((Long) getArguments().get("jobId"));
-        navigationViewModel.initCurrentStepWithJobId(1l);
+        assert getArguments() != null;
+        navigationViewModel.setJobId((Long) getArguments().get("jobId"));
+        navigationViewModel.initCurrentStepWithJobId((Long) getArguments().get("jobId"));
+        //navigationViewModel.initCurrentStepWithJobId(1l);
         return root;
     }
 
@@ -142,7 +143,7 @@ public class CurrentStepFragment extends Fragment{
         binding.maintenanceObjectView.buttonConfirmMaintenance.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //navigationViewModel.;
+                navigationViewModel.setMaintenanceObjectDate();
             }
         });
 

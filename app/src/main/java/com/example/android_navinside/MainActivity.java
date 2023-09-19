@@ -5,19 +5,16 @@ import android.util.Log;
 
 
 import com.example.android_navinside.model.Node;
-import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.interaction.JobInserter;
 import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.network.interaction.SpringDateAdapter;
-import com.example.android_navinside.network.job.JobRepository;
-import com.example.android_navinside.ui.home.Usertestmodel;
+import com.example.android_navinside.ui.home.JobData;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
-import com.example.android_navinside.model.JobDao;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import androidx.databinding.DataBindingUtil;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -26,17 +23,13 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.example.android_navinside.databinding.ActivityMainBinding;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 //Database test imports
-import com.example.android_navinside.persistence.MobileDatabase;
-import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Task;
@@ -49,11 +42,7 @@ import javax.inject.Inject;
 import com.example.android_navinside.databinding.PlainActivityBinding;
 */
 import dagger.hilt.android.AndroidEntryPoint;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import io.reactivex.rxjava3.core.Completable;
-import io.reactivex.rxjava3.core.Scheduler;
 
 
 @AndroidEntryPoint
@@ -63,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
 
     private NavController navController;
 
-    ArrayList<Usertestmodel> usertestmodels = new ArrayList<>();
+    
 
     @Inject
     MobileDatabase database;
@@ -71,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        getSupportActionBar().hide();
+        //getSupportActionBar().hide();
 
         String jobName = "Hello";
 
@@ -82,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.navigation_home, R.id.navigation_capture, R.id.navigationFragment, R.id.navigation_login)
+                R.id.navigation_home, R.id.navigation_capture, R.id.navigation_login)
                 .build();
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
@@ -113,31 +102,15 @@ public class MainActivity extends AppCompatActivity {
         executor.execute(()-> {
                    JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
+                   database.getJobDao().updateNeedsSyncUpdate(1L,true).subscribe(()-> Log.d("Sync","sync updated"),throwable -> Log.e("Sync","failure",throwable));
                });
         executor.shutdown();
 
-        /*
-        Node node = Node.createNewWaypoint("TestWay3",null);
-        Node node2 = Node.createWaypoint(5L,"TestWay4",null);
-        Location loc = new Location(2L, "hallo", "world");
-        Location loc2 = new Location(2L, "hello", "world");
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(()->{
-            Runnable trans1 = new Runnable() {
-                @Override
-                public void run() {
-                    Log.d("Test","before "+node.getId());
-                    Completable c1 = database.getLocationDao().insertLocation(loc);
-                    Completable c3 = Completable.complete();
-                    Completable.mergeArray(c1,c3).subscribe(()-> Log.d("Test","succ"),throwable -> Log.e("Test","failure",throwable));
-                    int test = database.getLocationDao().updateLocationReturnInt(loc2);
-                    Log.d("Test","after "+ test);
-                }
-            };
-            database.runInTransaction(trans1);
-        });
-        executor.shutdown();
-        */
+
+
+
+
+
        /*
         // Test code
         try {
@@ -238,17 +211,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void setUpUserModel () {
-        String [] usernames = getResources().getStringArray(R.array.testusertxt);
-
-        for (int i = 0; i<usernames.length; i++) {
-            usertestmodels.add(new Usertestmodel(usernames[i]));
-
-        }
-    }
-
     @Override
     public boolean onSupportNavigateUp() {
+        
         return navController.navigateUp() || super.onSupportNavigateUp();
     }
+
+
 }

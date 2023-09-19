@@ -1,6 +1,8 @@
 package com.example.android_navinside.network.interaction;
 
 import com.example.android_navinside.model.*;
+
+import java.io.Serializable;
 import java.util.List;
 
 

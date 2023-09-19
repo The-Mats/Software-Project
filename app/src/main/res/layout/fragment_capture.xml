@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
-
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fragment_capture_view">
+    <data>
+        <variable
+            name="viewModel"
+            type="com.example.android_navinside.ui.capture.CaptureViewModel" />
+    </data>
+
+    <LinearLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_margin="0dp"
-    android:background="#4CAF50"
+    android:background="@drawable/background"
     android:orientation="vertical"
     android:padding="16dp"
-    android:id="@+id/fragment_capture_view"
     tools:context="com.example.android_navinside.ui.capture.CaptureFragment">
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,7 +32,8 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="5dp">
+                    android:layout_marginBottom="5dp"
+                    app:cardCornerRadius="15dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -62,58 +64,84 @@
 
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="8dp"
                     tools:cardCornerRadius="10dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="187dp"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
-                        <Spinner
-                            android:id="@+id/spinner_point_type"
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <Spinner
+                                android:id="@+id/spinner_point_type"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="5dp"
+                                android:layout_weight="2"
+                                android:textAlignment="center" />
+
+
+                            <EditText
+                                android:id="@+id/editTextNumber"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:hint="Meter"
+                                android:inputType="number"
+                                android:textAlignment="center"
+                                android:visibility="gone"/>
+
+                            <Spinner
+                                android:id="@+id/spinner_direction_icon"
+                                android:layout_width="22dp"
+                                android:layout_height="36dp"
+                                android:layout_marginRight="5dp"
+                                android:layout_weight="0.5"
+                                android:visibility="gone"/>
+
+
+                        </LinearLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/nameInputLayout"
                             android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="5dp"
-                            android:layout_weight="2"
-                            android:textAlignment="center" />
-
-
-                        <EditText
-                            android:id="@+id/editTextNumber"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
                             android:layout_weight="1"
-                            android:hint="Meter"
-                            android:inputType="number"
-                            android:textAlignment="center" />
+                            android:background="@color/white">
 
-                        <Spinner
-                            android:id="@+id/spinner_direction_icon"
-                            android:layout_width="22dp"
-                            android:layout_height="36dp"
-                            android:layout_marginRight="5dp"
-                            android:layout_weight="0.5" />
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/textInput_ObjName"
+                                android:layout_width="214dp"
+                                android:layout_height="66dp"
+                                android:background="@color/white"
+                                android:hint="Objektbezeichnung"
+                                android:text="@{viewModel.objNameLiveData}"
+                                android:textAlignment="center"
+                                android:textSize="18sp"
+                                android:inputType="text"/>
+                        </com.google.android.material.textfield.TextInputLayout>
 
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/description_field"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/textInput_Description"
+                                android:layout_width="match_parent"
+                                android:layout_height="80dp"
+                                android:background="@color/white"
+                                android:hint="Füge eine Beschreibung hinzu:"
+                                android:text=""
+                                android:inputType="text"/>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:layout_width="match_parent"
-                        android:layout_height="111dp"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginTop="50dp"
-                        android:layout_marginRight="10dp"
-                        android:hint="Füge eine Beschreibung hinzu:" />
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/description_field"
-                        android:layout_width="match_parent"
-                        android:layout_height="163dp">
-
-                    </com.google.android.material.textfield.TextInputLayout>
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -128,7 +156,7 @@
                             app:layout_constraintHorizontal_bias="0.0"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:layout_constraintVertical_bias="0.62">
+                            app:layout_constraintVertical_bias="0.666">
 
                             <androidx.cardview.widget.CardView
                                 android:layout_width="150dp"
@@ -156,7 +184,7 @@
                                             android:layout_width="40dp"
                                             android:layout_height="40dp"
                                             android:layout_weight="1"
-                                            android:background="#4CAF50"
+                                            android:background="#7ED957"
                                             android:clickable="true"
                                             android:src="@android:drawable/ic_menu_add"
                                             app:layout_constraintBottom_toBottomOf="parent"
@@ -206,7 +234,7 @@
                                             android:layout_width="40dp"
                                             android:layout_height="40dp"
                                             android:layout_weight="1"
-                                            android:background="#4CAF50"
+                                            android:background="#7ED957"
                                             android:clickable="true"
                                             android:src="@android:drawable/ic_menu_add"
                                             app:layout_constraintBottom_toBottomOf="parent"
@@ -231,15 +259,20 @@
 
                         <Button
                             android:id="@+id/add_point_button"
-                            android:layout_width="match_parent"
-                            android:layout_height="100dp"
+                            android:layout_width="284dp"
+                            android:layout_height="75dp"
                             android:layout_marginLeft="45dp"
                             android:layout_marginRight="45dp"
-                            android:backgroundTint="#4CAF50"
+                            android:layout_marginBottom="16dp"
+                            android:backgroundTint="#7ED957"
                             android:clickable="true"
-                            android:text="Obkekt hinzufügen"
+
+                            android:text="Objekt hinzufügen"
+                            android:textColor="@color/black"
+                            app:cornerRadius="23dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.494"
                             app:layout_constraintStart_toStartOf="parent" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -257,22 +290,23 @@
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
-                    android:layout_height="165dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="35dp"
                     app:cardCornerRadius="10dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="77dp"
                         android:orientation="vertical">
 
                         <Spinner
                             android:id="@+id/spinner_select_waypoint"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="53dp"
                             android:layout_marginLeft="45dp"
                             android:layout_marginTop="10dp"
-                            android:layout_marginRight="45dp" />
+                            android:layout_marginRight="45dp"
+                            app:selection="@{viewModel.spinnerSelectWaypointSelectionLiveData}" />
 
                         <Button
                             android:id="@+id/button3"
@@ -281,8 +315,11 @@
                             android:layout_marginLeft="45dp"
                             android:layout_marginTop="30dp"
                             android:layout_marginRight="45dp"
-                            android:backgroundTint="#D81A1A"
-                            android:text="Objekt Löschen" />
+                            android:backgroundTint="#FF3131"
+                            android:text="Objekt Löschen"
+                            android:textColor="@color/black"
+                            android:visibility="gone"
+                            app:cornerRadius="23dp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -297,5 +334,5 @@
 
         </include>
 
-    </FrameLayout>
-</LinearLayout>
+    </LinearLayout>
+</layout>

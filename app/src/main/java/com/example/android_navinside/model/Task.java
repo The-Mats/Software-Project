@@ -30,6 +30,8 @@ public class Task implements Serializable{
     private String name;
     //private Long createdById;
     private Long locationId;
+
+    private String description;
     @Nullable
     private Long firstNodeId;
 
@@ -43,6 +45,17 @@ public class Task implements Serializable{
         //this.createdById = createdById;
         this.locationId = locationId;
         this.firstNodeId = firstNodeId;
+    }
+
+    @Ignore
+    public Task(Long id, Date lastComplete, String name, Long locationId, Long firstNodeId, String description){
+        this.id = id;
+        this.lastComplete = lastComplete;
+        this.name = name;
+        //this.createdById = createdById;
+        this.locationId = locationId;
+        this.firstNodeId = firstNodeId;
+        this.description = description;
     }
 
     @Override

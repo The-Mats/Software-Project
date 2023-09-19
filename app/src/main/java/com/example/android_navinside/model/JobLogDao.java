@@ -21,11 +21,10 @@ public interface JobLogDao{
     @Query("SELECT * FROM joblog")
     Single<List<JobLog>> findAllJobLogs();
 
-        @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId")
-        Single<List<JobLog>> findAllJobLogsByMaintenanceObjectId(Long maintenanceObjectId);
-
-        @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId AND jobId =:jobId")
-        Single<JobLog> findOneJobLogByMaintenanceObjectIdAndJobId(Long maintenanceObjectId, Long jobId);
+    @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId")
+    Single<List<JobLog>> findAllJobLogsByMaintenanceObjectId(Long maintenanceObjectId);
+    @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId AND jobId =:jobId")
+    Single<JobLog> findOneJobLogByMaintenanceObjectIdAndJobId(Long maintenanceObjectId, Long jobId);
 
     @Query("SELECT * FROM joblog WHERE jobId =:jobId")
     Single<List<JobLog>> findAllJobLogsByJobId(Long jobId);

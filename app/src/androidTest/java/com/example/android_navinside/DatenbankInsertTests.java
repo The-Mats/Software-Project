@@ -12,6 +12,7 @@ import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.Task;
+import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
 
 import org.junit.After;
@@ -205,11 +206,20 @@ public class DatenbankInsertTests {
         Completable c = Completable.mergeArray(c1,c2,c3,c4,c5);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the Edge is in the database
+                    Single<Edge> edgeSingle = database.getEdgeDao().findOneEdgeById(this.edge.getId());
+                    edgeSingle.subscribe(edge2 -> {if(this.edge.equals(edge2)){
+                                // success
+                            }else{
+                                Assert.fail("Edge was not equals");
+                            }
+                            },
+                    throwable -> {Assert.fail("Error while trying to find a Edge: " + throwable.getMessage());}
+                    );
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Edge: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Waypoint and Task and Edge: " + throwable.getMessage());
                 }
         );
 
@@ -225,20 +235,46 @@ public class DatenbankInsertTests {
         Completable c = Completable.mergeArray(c1,c2,c3,c4,c5);
 
         c.subscribe(
-                () -> {
+                () -> {// Only check if the JobLog is in the database
+                    Single<JobLog> jobLogSingle = database.getJobLogDao().findOneJobLogById(this.jobLog.getId());
+                    jobLogSingle.subscribe(jobLog2 -> {if(this.jobLog.equals(jobLog2)){
+                                // Success
+                            }else{
+                                Assert.fail("JobLog was not equals");
+                            }
+                            },
+                            throwable -> {Assert.fail("Error while trying to find a JobLog: " + throwable.getMessage());});
                 },
                 throwable -> {
-                    // Die Operation ist fehlgeschlagen
-                    Assert.fail("Fehler beim Hinzufügen einer Task: " + throwable.getMessage());
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Task and Job and JobLog: " + throwable.getMessage());
                 }
         );
-
     }
 
+    public void insertTaskNodeCrossRef() throws IOException {
+        TaskNodeCrossRef tNCR = new TaskNodeCrossRef(this.task.getId(), this.maintenanceObject.getId());
+        Completable c1 = database.getLocationDao().insertLocation(this.location);
+        Completable c2 = database.getNodeDao().insertNode(this.maintenanceObject);
+        Completable c3 = database.getTaskDao().insertTask(this.task);
+        Completable c4 = database.getTaskNodeCrossRefDao().insertTaskNodeCrossRef(tNCR);
+        Completable c = Completable.mergeArray(c1,c2,c3,c4);
 
-
-
-
-
-
+        c.subscribe(
+                () -> {// Only check if the TaskNodeCrossRef is in the database
+                    Single<TaskNodeCrossRef> taskNodeCrossRefSingle = database.getTaskNodeCrossRefDao().findOneTaskNodeCrossRefByTaskIdAndNodeId(this.task.getId(), this.maintenanceObject.getId());
+                    taskNodeCrossRefSingle.subscribe(tNCR2 -> {if(tNCR.equals(tNCR2)){
+                                // Success
+                            }else{
+                                Assert.fail("TaskNodeCrossRef was not equals");
+                            }
+                            },
+                            throwable -> {Assert.fail("Error while trying to find a TaskNodeCrossRef: " + throwable.getMessage());});
+                },
+                throwable -> {
+                    // the operation failed
+                    Assert.fail("Error while trying to insert a Location and MaintenanceObject and Task and TaskNodeCrossRef: " + throwable.getMessage());
+                }
+        );
+    }
 }

@@ -2,13 +2,13 @@ package com.example.android_navinside.ui.home;
 
 
 import androidx.annotation.NonNull;
-import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Context;
+import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,94 +18,88 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.android_navinside.ui.home.HomeViewModel;
 import com.example.android_navinside.R;
 import com.example.android_navinside.model.Job;
 
 
 public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
 
-    private List<Job> jobs = new ArrayList<>();
+
+
+    ArrayList<JobData> joblist = new ArrayList();
 
     private ListItemClickListener onClickListener;
 
-    Context context;
-    ArrayList<Usertestmodel> usertestmodels;
+
+    ArrayList<JobData> usertestmodels;
 
 
-    public HomeAdapter(Context context, ArrayList<Usertestmodel> usertestmodels, ListItemClickListener listener) {
-        this.context = context;
-        this.usertestmodels = usertestmodels;
+    public HomeAdapter(ListItemClickListener listener) {
+        
         this.onClickListener = listener;
     }
 
+    public void setJobList(ArrayList<JobData> joblist) {
+        Log.d("HomeAdapSetJobList", joblist.get(0).getName().toString());
+        this.joblist = joblist;
+        notifyDataSetChanged();
+    }
     @NonNull
     @Override
     public JobHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         //Inflate the layout (Giving a look to the rows)
-        LayoutInflater inflater = LayoutInflater.from(context);
-        View view = inflater.inflate(R.layout.job_item, parent, false);
-        return new HomeAdapter.JobHolder(view);
+        //LayoutInflater inflater = LayoutInflater.from(context);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.job_item, parent, false);
+        return new JobHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull JobHolder holder, @SuppressLint("RecyclerView") int position) {
         //assing values to the views we created in the layout file based on the position of the recycler view
         //Job currentJob = jobs.get(position);
-        holder.textViewJobName.setText(usertestmodels.get(position).getArea());
-        holder.submitJobRedirectNextView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Handle the click event here
-                // You can access the position of the clicked item via the 'position' variable
-                int clickedPosition = holder.getAdapterPosition();
-                if (clickedPosition != RecyclerView.NO_POSITION) {
-
-                    Navigation.findNavController(v).navigate((R.id.action_navigation_home_to_auftragsuebersicht));
-
-                }
-            }
-        });
+        Log.d("Wrapper", joblist.get(position).getName());
+        holder.textViewJobName.setText(joblist.get(position).getName());
+        holder.textViewAmountObjects.setText(joblist.get(position).getObjectamount() + " Objekte");
+        // TODO: connect Objectamount
+        //holder.textViewJobName.setText(joblist.get(position).getName());
+        
     }
 
 
     @Override
     public int getItemCount() {
         //how many items do you want to display on the recycler view
-        return usertestmodels.size();
+        return joblist.size();
     }
 
-    public Job getJobById(int position) {
-        return this.jobs.get(position);
+    public JobData getJobById(int position) {
+        return this.joblist.get(position);
     }
 
+    public interface ListItemClickListener {
+        void onListItemClick(int position);
+    }
 
     // @todo Add remaining xml files to JobHolder
     class JobHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
-        TextView textViewJobName;
-        ImageButton submitJobRedirectNextView;
+        private final TextView textViewJobName;
+
+        private final TextView textViewAmountObjects;
+        //private final ImageButton submitJobRedirectNextView;
 
         // grabbing the views from the job_item layout (the row design)
         public JobHolder(@NonNull View itemView) {
             super(itemView);
             this.textViewJobName = itemView.findViewById(R.id.nameOfTask);
-            this.submitJobRedirectNextView = itemView.findViewById(R.id.submit_job_redirect_next_view);
-            itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    if (onClickListener != null) {
-                        int position = getAdapterPosition();
-
-                        if (position != RecyclerView.NO_POSITION) {
-                            onClickListener.onListItemClick(position);
-                        }
-                    }
-                }
-            });
+            this.textViewAmountObjects = itemView.findViewById(R.id.total_amount_maintenanceobjects);
+            itemView.setOnClickListener(this);
         }
 
         @Override
         public void onClick(View view) {
-
+            int position = getAdapterPosition();
+            onClickListener.onListItemClick(position);
         }
     }
 }
