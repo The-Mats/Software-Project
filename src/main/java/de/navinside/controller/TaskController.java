@@ -104,7 +104,6 @@ public class TaskController {
     public String saveTask(Task task, Model model, HttpServletRequest request) {
         Task existing_task = taskRepository.findByNameIgnoreCase(task.getName());
 
-
         // check if task with given name already exists
         // if so, load the same page with an error message
         if (existing_task != null) {

@@ -88,4 +88,9 @@ public class Task {
         } else throw new IllegalArgumentException("This Node is not a Maintenance Object or not in the task.");
     }
 
+    // checks if job is editable, to prevent erros with database synchronization between app and web
+    public boolean isEditable() {
+        return this.jobs.stream().noneMatch(job -> job.getCompleted() == null);
+    }
+
 }

@@ -36,13 +36,9 @@ public class InitTestDatabaseService {
 
 
     String[] maintenanceObjectNames = {"Seifenspender", "Feuerlöscher", "Fenster", "Waschbecken", "Toilette"};
-
     String[] maintenanceObjectAdditionals = {"1.OG", "2.OG", "EG", "Keller"};
-
     String[] edgeDescriptions = {"Geradeaus.", "Links.", "Rechts.", "Hoch.", "Runter."};
-
     String[] taskNames = {"Reinigen", "Putzen", "Warten"};
-
     String[] waypointNames = {"Treppe", "Flur", "Kreuzung", "Tür"};
 
     @Autowired

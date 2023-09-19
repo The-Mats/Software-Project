@@ -94,5 +94,8 @@ public class Node {
         return new Node(name,location);
     }
 
+    public boolean isEditable() {
+        return tasks.stream().allMatch(Task::isEditable);
+    }
 
 }

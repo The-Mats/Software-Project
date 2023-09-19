@@ -22,7 +22,6 @@ public class JobLog {
 
     private Date completed;
 
-
     @ManyToOne @JoinColumn(name = "job_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "jobId")

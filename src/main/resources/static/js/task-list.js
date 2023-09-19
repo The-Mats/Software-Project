@@ -57,3 +57,11 @@ for (let history_button of document.querySelectorAll('td.history-column button')
     })
 }
 
+for (let edit_button of document.querySelectorAll('td.edit-column button')) {
+    edit_button.addEventListener('click', (e) => {
+        e.stopPropagation()
+    })
+}
+
+
+

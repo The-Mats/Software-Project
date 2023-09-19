@@ -24,7 +24,8 @@ public class SecurityConfiguration {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         http
-                .csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/console/**"), AntPathRequestMatcher.antMatcher("/api/**"), AntPathRequestMatcher.antMatcher("/api-login")))
+                .csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/console/**"), AntPathRequestMatcher.antMatcher("/api/**"),
+                        AntPathRequestMatcher.antMatcher("/api-login"), AntPathRequestMatcher.antMatcher("/webapi/**")))
                 .formLogin(form -> form.loginPage("/login").permitAll())
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/api-login")).permitAll()
@@ -34,7 +35,7 @@ public class SecurityConfiguration {
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/images/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/console/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/")).hasAnyAuthority("service", "manager")
-                        .anyRequest().hasAuthority("manager")//.authenticated()
+                        .anyRequest().hasAuthority("manager")
 
                 )
                 .exceptionHandling(exceptionHandling -> exceptionHandling.accessDeniedPage("/login"))
