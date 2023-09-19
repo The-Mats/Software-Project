@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import jakarta.persistence.Entity;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -36,7 +38,7 @@ public class Account {
 
     // Please don't edit this
     @OneToMany(mappedBy = "assigned", cascade = CascadeType.ALL)
-    private List<Job> jobs;
+    private List<Job> jobs = new ArrayList<>();
 
     protected Account() {}
 

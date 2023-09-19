@@ -1,22 +1,23 @@
 package de.navinside.repository;
 
-import de.navinside.model.Location;
-import de.navinside.model.Node;
-import de.navinside.model.Task;
+
+import de.navinside.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+
 
 import java.util.ArrayList;
 
-@SpringBootTest
-@Transactional
-public class TaskRepositoryTest {
 
+@Transactional
+@SpringBootTest
+@ActiveProfiles({"test","default"})
+public class TaskRepositoryTest {
 
     @Autowired
     TaskRepository taskRepository;
@@ -27,38 +28,86 @@ public class TaskRepositoryTest {
     @Autowired
     LocationRepository locationRepository;
 
-    private Location location;
+    @Autowired
+    AccountRepository accountRepository;
 
+    @Autowired
+    JobRepository jobRepository;
+
+    @Autowired
+    JobLogRepository jobLogRepository;
+
+    @Autowired
+    EdgeRepository edgeRepository;
+
+    private Location location;
+    private Account account;
+
+
+    // This is a big Test, but we need to see if Cascading works correctly
     @BeforeEach
     public void addTaskAndLocationAndNodes() {
+        for (Node n : nodeRepository.findAll()) {
+            System.out.println(n.getName());
+        }
+
+
         location = new Location("CAU", "Olshausenstraße");
 
         Task task = new Task("OHP reinigen", location, new ArrayList<>());
         location.getTasks().add(task);
 
+
         Node maintenanceObject = Node.createMaintenanceObject("Toilette OG", location);
         location.getMaintenanceObjects().add(maintenanceObject); // Add MaintenanceO to Location
 
+        Node maintenanceObject2 = Node.createMaintenanceObject("Tür", location);
+        location.getMaintenanceObjects().add(maintenanceObject2);
+
+        task.addNode(maintenanceObject2);
+        task.setStart(maintenanceObject2);
 
         Node waypoint = Node.createWaypoint("Treppe A", task);
         task.getNodes().add(waypoint); // Add Waypoint to Task
 
 
+        // Account hast to be saved on its own
+        account = new Account("Mats", "Mats", "12345678", "manager");
+
+        Job job = new Job(task, account);
+        account.getJobs().add(job); // Need to add to account so that it can be persisted with it
+        // Adding to task not necessary
+
+        // JobLogs are created automatically
+
+        Edge edge = new Edge(task, maintenanceObject2, waypoint, "Go up the stairs");
+        task.getEdges().add(edge);
 
         location = locationRepository.save(location);
+        account = accountRepository.save(account);
     }
 
     @Test
     public void testPersistence() throws Exception {
-        assertTrue(locationRepository.existsById(location.getId()));
-        Task task = location.getTasks().get(0);
-        assertTrue(taskRepository.existsById(task.getId()));
-        for (Node node : task.getNodes()) {
+        assertTrue(locationRepository.existsById(location.getId()), "Location was persisted"); // Check if location was persisted
+        Task task = location.getTasks().get(0); // Check if task was persisted
+        assertTrue(taskRepository.existsById(task.getId()), "Task was persisted");
+        for (Node node : task.getNodes()) { // Check if all nodes were persisted
             System.out.println(node.getName());
-            assertTrue(nodeRepository.existsById(node.getId()));
+            assertTrue(nodeRepository.existsById(node.getId()), "Node"+node.getId()+" was persisted");
+        }
+        for (Node node : location.getMaintenanceObjects()) {    // Check if all maintenance objects were persisted (Might not be in a task)
+            assertTrue(nodeRepository.existsById(node.getId()), "Maintenance Object"+node.getId()+" was persisted");
+        }
+        assertTrue(accountRepository.existsById(account.getId()), "Account was persisted"); // Check if account was persisted
+        Job job = account.getJobs().get(0); // Check if Job was persisted
+        assertTrue(jobRepository.existsById(job.getId()), "Job was persisted"); // Check if Job Logs were persisted
+        for (JobLog jobLog : job.getJobLogs()) {
+            assertTrue(jobLogRepository.existsById(jobLog.getId()), "Job Log"+jobLog.getId()+" was persisted");
+        }
+        for (Edge edge : task.getEdges()) {
+            assertTrue(edgeRepository.existsById(edge.getId()), "Edge"+edge.getId()+" was persisted");
         }
     }
-
-
 
 }

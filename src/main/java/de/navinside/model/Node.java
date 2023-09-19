@@ -37,12 +37,12 @@ public class Node {
     @OneToMany(mappedBy = "start", cascade = CascadeType.ALL)
     //@JsonIgnoreProperties("start")
     @JsonIgnore
-    private List<Edge> startEdges;
+    private List<Edge> startEdges = new ArrayList<>();
 
     @OneToMany(mappedBy = "end", cascade = CascadeType.ALL)
     //@JsonIgnoreProperties("end")
     @JsonIgnore
-    private List<Edge> endEdges;
+    private List<Edge> endEdges = new ArrayList<>();
 
 
     // Waypoints and MaintenanceObjects both can have multiple tasks
@@ -65,7 +65,7 @@ public class Node {
 
     @OneToMany(mappedBy = "maintenanceObject", cascade = CascadeType.ALL)
     @JsonIgnore // Joblogs über Tasks erhalten
-    private List<JobLog> jobLogs;
+    private List<JobLog> jobLogs = new ArrayList<>();
 
 
 

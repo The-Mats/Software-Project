@@ -34,11 +34,11 @@ public class Task {
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
     @JsonIgnore
-    private List<Edge> edges;
+    private List<Edge> edges = new ArrayList<>();
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
     @JsonIgnore // Die anderen Jobs interessieren uns auch nicht
-    private List<Job> jobs;
+    private List<Job> jobs = new ArrayList<>();
 
     // Maintenance Objects und Wegpunkte sind relevant
     @NotNull

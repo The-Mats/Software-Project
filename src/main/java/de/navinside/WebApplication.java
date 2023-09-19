@@ -12,17 +12,13 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 public class WebApplication implements CommandLineRunner {
 
-	@Autowired
-	InitTestDatabaseService initTestDatabaseService;
+
 
 	public static void main(String[] args) {
 		SpringApplication.run(WebApplication.class, args);
 	}
 
 	public void run(String... arg0) throws Exception {
-		System.out.println("DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
-		initTestDatabaseService.init();
-
 
 	}
 
