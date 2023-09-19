@@ -156,6 +156,7 @@ public class CaptureFragment extends Fragment {
         spinnerSelectWaypoint.setAdapter(selectWaypointAdapter);
 
 
+
         // Restore Spinner positions
         if (savedInstanceState != null) {
             spinnerWaypointPosition = savedInstanceState.getInt("spinnerSelectWaypointPosition", -1);

@@ -20,6 +20,10 @@ import java.io.Serializable;
         @ForeignKey(entity = Node.class,
                 parentColumns = "id",
                 childColumns =  "toNodeId",
+                onDelete = ForeignKey.CASCADE),
+        @ForeignKey(entity = Image.class,
+                parentColumns = "id",
+                childColumns = "imageId",
                 onDelete = ForeignKey.CASCADE)
 })
 public class Edge implements Serializable {
@@ -28,7 +32,8 @@ public class Edge implements Serializable {
     private Long id;
 
     private String description;
-    private byte[] image;
+    @Nullable
+    private Long imageId;
 
     private Long taskId;
 
@@ -42,19 +47,19 @@ public class Edge implements Serializable {
 
     // Constructor for Edge that exists in the database
     @Ignore
-    public Edge(Long id, String description, byte[] image, Long taskId, Long fromNodeId, Long toNodeId){
+    public Edge(Long id, String description, Long imageId, Long taskId, Long fromNodeId, Long toNodeId){
         this.id = id;
         this.description = description;
-        this.image = image;
+        this.imageId = imageId;
         this.taskId = taskId;
         this.fromNodeId = fromNodeId;
         this.toNodeId = toNodeId;
     }
     // Constructor for new Edge that doesn't exist in the database
     @Ignore
-    public Edge(String description, byte[] image, Long taskId, Long fromNodeId, Long toNodeId){
+    public Edge(String description, Long imageId, Long taskId, Long fromNodeId, Long toNodeId){
         this.description = description;
-        this.image = image;
+        this.imageId = imageId;
         this.taskId = taskId;
         this.fromNodeId = fromNodeId;
         this.toNodeId = toNodeId;
@@ -80,8 +85,8 @@ public class Edge implements Serializable {
         return description;
     }
 
-    public byte[] getImage() {
-        return image;
+    public Long getImageId() {
+        return imageId;
     }
 
     public Long getTaskId() {
@@ -116,7 +121,7 @@ public class Edge implements Serializable {
         this.id = id;
     }
 
-    public void setImage(byte[] image) {
-        this.image = image;
+    public void setImageId(Long imageId) {
+        this.imageId = imageId;
     }
 }

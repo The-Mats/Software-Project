@@ -170,7 +170,8 @@ public class NavigationViewModel extends ViewModel {
             Log.d("NavViewModel", currentStep.getValue().toString());
         }
     }
-
+// @todo fix the byte array
+    /*
     public Bitmap getPicture() {
         if(nodeFlag) {
             byte [] image = nodeAsCurrent.getImage();
@@ -179,7 +180,7 @@ public class NavigationViewModel extends ViewModel {
             byte [] image = edgeAsCurrent.getImage();
             return BitmapFactory.decodeByteArray(image, 0, image.length);
         }
-    }
+    }*/
 
     public String getDescription() {
         if(nodeFlag) {

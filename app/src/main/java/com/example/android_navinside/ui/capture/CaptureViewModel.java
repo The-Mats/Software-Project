@@ -8,6 +8,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.Image;
 import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.Task;
@@ -45,6 +46,7 @@ public class CaptureViewModel extends ViewModel {
     private Long taskId = 1L;
 
     public MutableLiveData<Task> currentTask = new MutableLiveData<Task>();
+    public MutableLiveData<Image> currentImage = new MutableLiveData<Image>();
     private Long jobId;
 
     private MutableLiveData<Integer> spinnerSelectWaypointSelection = new MutableLiveData<>();
@@ -123,7 +125,6 @@ public class CaptureViewModel extends ViewModel {
     @SuppressLint("CheckResult")
         public void updateNodeName(String name) {
         currentNode.getValue().setName(name);
-
         nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -138,10 +139,11 @@ public class CaptureViewModel extends ViewModel {
                         }
                 );
     }
+/*
     @SuppressLint("CheckResult")
-    public void updateNodeImage(byte[] image) {
-        currentNode.getValue().setImage(image);
-
+    public void updateNodeImage(Long imageId) {
+        currentNode.getValue().setImageId(imageId);
+        nodeRepository.findImageByIdFromDatabase(imageId);
         nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -155,11 +157,10 @@ public class CaptureViewModel extends ViewModel {
                             Log.e(CaptureViewModelTAG, "Node image update failed", throwable);
                         }
                 );
-    }
+    }*/
     @SuppressLint("CheckResult")
     public void updateNodeQrCode(String qrURL) {
         currentNode.getValue().setQrURL(qrURL);
-
         nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

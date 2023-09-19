@@ -15,15 +15,20 @@ import java.util.Date;
         @ForeignKey(entity = Location.class,
                 parentColumns = "id",
                 childColumns = "locationId",
-                onDelete = ForeignKey.CASCADE) })
+                onDelete = ForeignKey.CASCADE),
+                @ForeignKey(entity = Image.class,
+                      parentColumns = "id",
+                      childColumns = "imageId",
+                     onDelete = ForeignKey.CASCADE)
+                 })
 public class Node implements Serializable {
 
     @PrimaryKey(autoGenerate = true)
     private Long id;
     @NonNull
     private String name;
-
-    private byte[] image;
+    @Nullable
+    private Long imageId;
 
     private boolean isMaintenanceObject = false;
 
@@ -43,10 +48,10 @@ public class Node implements Serializable {
 
     // Constructor for a Waypoint that already exists in the database
     @Ignore
-    private Node(Long id, String name, byte[] image, Long locationId){
+    private Node(Long id, String name, Long imageId, Long locationId){
         this.id = id;
         this.name = name;
-        this.image = image;
+        this.imageId = imageId;
         this.locationId = locationId;
         this.isMaintenanceObject = false;
         this.isNewNode = false;
@@ -54,9 +59,9 @@ public class Node implements Serializable {
 
     // Constructor for a Waypoint that doesn't already exists in the database
     @Ignore
-    private Node(String name, byte[] image, Long locationId){
+    private Node(String name, Long imageId, Long locationId){
         this.name = name;
-        this.image = image;
+        this.imageId = imageId;
         this.locationId = locationId;
         this.isMaintenanceObject = false;
         this.isNewNode = true;
@@ -64,10 +69,10 @@ public class Node implements Serializable {
 
     // Constructor for a MaintenanceObject that already exists in the database
     @Ignore
-    private Node(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
+    private Node(Long id, String name, Long imageId, String qrURL, Date lastCompleted, Long locationId){
         this.id = id;
         this.name = name;
-        this.image = image;
+        this.imageId = imageId;
         this.qrURL = qrURL;
         this.lastCompleted = lastCompleted;
         this.locationId = locationId;
@@ -77,9 +82,9 @@ public class Node implements Serializable {
 
     // Constructor for a MaintenanceObject that doesn't already exists in the database
     @Ignore
-    private Node(String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
+    private Node(String name, Long imageId, String qrURL, Date lastCompleted, Long locationId){
         this.name = name;
-        this.image = image;
+        this.imageId = imageId;
         this.qrURL = qrURL;
         this.lastCompleted = lastCompleted;
         this.locationId = locationId;
@@ -109,20 +114,20 @@ public class Node implements Serializable {
         return this.id == mO.getId() && this.name.equals(mO.getName()) && this.locationId == mO.getLocationId() && this.qrURL.equals(mO.getQrURL()) && this.lastCompleted.equals(mO.getLastCompleted()) && this.locationId == mO.getLocationId();
     }
 
-    public static Node createWaypoint(Long id, String name, byte[] image, Long locationId){
-        return new Node(id,name,image, locationId);
+    public static Node createWaypoint(Long id, String name, Long imageId, Long locationId){
+        return new Node(id,name,imageId, locationId);
     }
 
-    public static Node createNewWaypoint(String name, byte[] image, Long locationId){
-        return  new Node(name, image, locationId);
+    public static Node createNewWaypoint(String name, Long imageId, Long locationId){
+        return  new Node(name, imageId, locationId);
     }
 
-    public static Node createMaintenanceObject(Long id, String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
-        return new Node(id,name,image,qrURL,lastCompleted,locationId);
+    public static Node createMaintenanceObject(Long id, String name, Long imageId, String qrURL, Date lastCompleted, Long locationId){
+        return new Node(id,name,imageId,qrURL,lastCompleted,locationId);
     }
 
-    public static Node createNewMaintenanceObject(String name, byte[] image, String qrURL, Date lastCompleted, Long locationId){
-        return new Node(name,image,qrURL,lastCompleted,locationId);
+    public static Node createNewMaintenanceObject(String name, Long imageId, String qrURL, Date lastCompleted, Long locationId){
+        return new Node(name,imageId,qrURL,lastCompleted,locationId);
     }
 
     public Long getId() {
@@ -133,8 +138,8 @@ public class Node implements Serializable {
         return name;
     }
 
-    public byte[] getImage() {
-        return image;
+    public Long getImageId() {
+        return imageId;
     }
 
 
@@ -146,8 +151,8 @@ public class Node implements Serializable {
         this.name = name;
     }
 
-    public void setImage(byte[] image) {
-        this.image = image;
+    public void setImageId(Long imageId) {
+        this.imageId = imageId;
     }
 
     // GET und SET for maintenanceObject

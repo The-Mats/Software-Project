@@ -2,6 +2,7 @@ package com.example.android_navinside.network.node;
 
 import android.util.Log;
 
+import com.example.android_navinside.model.Image;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
@@ -92,6 +93,12 @@ public class NodeRepository {
     }
     public Single<List<Node>> findAllNodesByTaskIdFromDatabase(Long taskId){
         return this.mobileDatabase.getTaskNodeCrossRefDao().findAllNodesByTaskId(taskId);
+    }
+
+    //Database operations for Images
+
+    public Single<Image> findOneImageByIdFromDatabase(Long imageId){
+        return this.mobileDatabase.getImageDao().findOneImageById(imageId);
     }
 
 }

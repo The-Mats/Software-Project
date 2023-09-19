@@ -1,5 +1,6 @@
 package com.example.android_navinside.ui.capture;
 
+import java.io.ByteArrayOutputStream;
 import java.text.SimpleDateFormat;
 
 import android.content.pm.PackageManager;
@@ -8,6 +9,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -163,6 +165,12 @@ public class CameraFragment extends Fragment {
 
                                 photoImageView.setImageBitmap(rotatedBitmap);
 
+                                // Convert the Bitmap to a byte array
+                                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                                rotatedBitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
+                                byte[] byteArray = byteArrayOutputStream.toByteArray();
+
+                                Log.d("ByteArrayCheck",byteArray.toString());
                                 // Show the addToObjButton
                                 Button addToObjButton = requireView().findViewById(R.id.addToObjButton);
                                 addToObjButton.setVisibility(View.VISIBLE);
