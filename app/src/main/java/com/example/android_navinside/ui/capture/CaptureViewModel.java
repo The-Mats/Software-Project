@@ -166,7 +166,7 @@ public class CaptureViewModel extends ViewModel {
                 .subscribe(
                         () -> {
                             // Update successful
-                            Log.d(CaptureViewModelTAG, "Node qrURL update successful");
+                            Log.d(CaptureViewModelTAG, "Node qrURL update successful"+qrURL+"Test");
                         },
                         throwable -> {
                             // Handle the error

@@ -10,6 +10,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 
+import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -24,7 +25,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
-
+import androidx.fragment.app.FragmentManager;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -77,12 +78,15 @@ public class CaptureFragment extends Fragment {
     private int spinnerWaypointPosition = -1; // Initialize with an invalid position
     private int spinnerPointTypePosition = -1; // Initialize with an invalid position
 
-
+    public Bundle qrBundle;
+    public Bundle modifiedQrBundle;
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
         Log.d("onCreateView", "onCreateView aufgerufen" );
         captureViewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_capture, container, false);
+
+
     //    binding.setViewModel(captureViewModel);
      //   binding.setLifecycleOwner(this);
         // Spinner
@@ -102,13 +106,13 @@ public class CaptureFragment extends Fragment {
         CardView cardViewQrCode = binding.cardViewQrCode;
 
         // Text
-        EditText editTextNumber = binding.editTextNumber;
         EditText textInputDescription = binding.textInputDescription;
         textInputObjName = binding.textInputObjName;
         nameInputLayout = binding.nameInputLayout;
         TextView textAddPicture = binding.textAddPicture;
         TextView textAddQr = binding.textAddQr;
         textBuilding = binding.textBuilding;
+        TextView textQrScanned = binding.textQrScanned;
         /*
         might not need that anymore.
         // Camera
@@ -124,16 +128,7 @@ public class CaptureFragment extends Fragment {
             }
         });
 
-                    // OnClickListener to open the camera for Qr-Code
-        imageAddQrButton.setOnClickListener(new View.OnClickListener(){
-            public void onClick(View v){
-                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
 
-                Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
-
-                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
-            }
-        });
         // OnClickListener to open the camera for Photos
         imageAddPicture.setOnClickListener(new View.OnClickListener(){
             public void onClick(View v) {
@@ -184,9 +179,7 @@ public class CaptureFragment extends Fragment {
                    // binding.textInputObjName.setText(null);
                     //needs to be changed once I figure out how to deal with images
                     // binding.textAddPicture.setText("Photo has been set" + node.getImage());
-                   // binding.textAddQr.setText("Qr-Code hinzufügen:");
                     cardViewQrCode.setVisibility(View.VISIBLE);
-                    editTextNumber.setVisibility(View.GONE);
                     textInputObjName.setEnabled(false);
                     captureViewModel.requestAllMaintenanceObj();
                     captureViewModel.maintenanceObjItems.observe(getViewLifecycleOwner(), new Observer<List<Node>>() {
@@ -216,23 +209,49 @@ public class CaptureFragment extends Fragment {
                     captureViewModel.currentNode().observe(getViewLifecycleOwner(), new Observer<Node>() {
                         @Override
                         public void onChanged(Node node) {
+                            if (node != null){
                             if(node.getMaintenanceObject()){
                                 spinnerPointType.setSelection(positionMaintenanceObj);
                                 binding.textInputDescription.setText(node.getDescription());
                                 binding.textInputObjName.setText(node.getName());
                                 //needs to be changed once I figure out how to deal with images
                                 // binding.textAddPicture.setText("Photo has been set" + node.getImage());
-                                binding.textAddQr.setText(node.getQrURL());
-                            }else{
-                                spinnerPointType.setSelection(positionWaypoint);
-                                binding.textInputDescription.setText(node.getDescription());
-                                binding.textInputObjName.setText(node.getName());
-                                //needs to be changed once I figure out how to deal with images
-                                // binding.textAddPicture.setText("Photo has been set" + node.getImage());
+                                if (captureViewModel.currentNode().getValue() != null) {
+                                qrBundle = new Bundle();
+                                qrBundle.putLong("nodeId", captureViewModel.currentNode().getValue().getId());
+                                qrBundle.putString("QrURL", captureViewModel.currentNode().getValue().getQrURL());
+                                Log.d("BundleContent","the bundle content is"+ qrBundle.getString("QrUrl")+qrBundle.getLong("nodeId"));
+                                }  else {
+                                    qrBundle = null;
+                                   }
+                                modifiedQrBundle = getArguments();
+                                if (modifiedQrBundle != null){
+                                    Bundle modifiedBundle = modifiedQrBundle.getBundle("modifiedBundle");
+                                if(modifiedQrBundle.getLong("nodeId") == qrBundle.getLong("nodeId")){
+                                    Log.d("modifiedBundleQrURL",(modifiedQrBundle.getString("QrURL")));
+                                    captureViewModel.updateNodeQrCode((modifiedQrBundle.getString("QrURL")));
+                                    binding.textQrScanned.setText(captureViewModel.currentNode().getValue().getQrURL());
+                                    Log.d("currentNodeURl",captureViewModel.currentNode().getValue().getQrURL());
+                                    textAddQr.setVisibility(View.GONE);
+                                    textQrScanned.setVisibility(View.VISIBLE);
+                                    }
+                                }
+
                             }
                         }
+                        }
                     });
+                    // OnClickListener to open the camera for Qr-Code
+                    imageAddQrButton.setOnClickListener(new View.OnClickListener(){
+                        public void onClick(View v){
+                            // QrURL can be null at this point
 
+                            captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
+                            Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
+
+                            Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment, qrBundle);
+                        }
+                    });
                 } else if ("Weg".equals(selectedItem)) {
                     binding.textInputDescription.setText(null);
                     binding.textInputObjName.setText(null);
@@ -257,7 +276,6 @@ public class CaptureFragment extends Fragment {
                     binding.textInputDescription.setText(null);
                     binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
-                    editTextNumber.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
                     captureViewModel.requestAllWaypoints();
 

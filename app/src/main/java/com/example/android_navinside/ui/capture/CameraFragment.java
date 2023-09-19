@@ -56,7 +56,7 @@ public class CameraFragment extends Fragment {
     private Executor cameraExecutor = Executors.newSingleThreadExecutor();
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.preview, container, false);
-
+        Bundle bundle = getArguments();
         previewView = root.findViewById(R.id.previewView);
         outputDirectory = getOutputDirectory();
         photoImageView = root.findViewById(R.id.photoImageView);
