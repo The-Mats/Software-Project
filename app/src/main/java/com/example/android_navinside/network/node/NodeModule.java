@@ -1,5 +1,6 @@
 package com.example.android_navinside.network.node;
 
+import com.example.android_navinside.network.HttpClient;
 import com.example.android_navinside.network.HttpClientSingleton;
 
 import javax.inject.Inject;
@@ -24,7 +25,7 @@ public class NodeModule {
     /**
      * Set the currently used URL.
      */
-    private String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
+    private String USED_URL = BASE_URL_LOCALHOST;
 
     @Inject
     public NodeModule() {
@@ -34,23 +35,13 @@ public class NodeModule {
         this.USED_URL = url;
     }
 
-    public boolean switchUrl() {
-        if (USED_URL.equals(BASE_URL_LOOPBACK_FOR_EMULATOR)) {
-            USED_URL = BASE_URL_SERVER;
-            return true;
-        } else {
-            USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
-            return false;
-        }
-    }
-
 
     @Singleton
     @Provides
-    public NodeService provideWaypointService() {
+    public NodeService provideWaypointService(HttpClient httpClient) {
 
         return new Retrofit.Builder().baseUrl(USED_URL)
-                .client(HttpClientSingleton.getOkHttpClient())
+                .client(httpClient.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
                 .addConverterFactory(MoshiConverterFactory.create()).build()
                 .create(NodeService.class);

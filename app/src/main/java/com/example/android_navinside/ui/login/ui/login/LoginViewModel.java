@@ -7,7 +7,9 @@ import androidx.lifecycle.ViewModel;
 import android.util.Log;
 import android.util.Patterns;
 
+import com.example.android_navinside.model.EncPrefManager;
 import com.example.android_navinside.network.auth.AuthRepository;
+import com.example.android_navinside.network.auth.AuthService;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 
@@ -36,11 +38,14 @@ public class LoginViewModel extends ViewModel {
      */
     private MutableLiveData<Integer> loginFormState = new MutableLiveData<>();
     private AuthRepository loginRepository;
+
+    private EncPrefManager encPrefManager;
     private LoggedInUserManagerSingleton loggedInUserManager;
 
     @Inject
-    public LoginViewModel(AuthRepository loginRepository) {
+    public LoginViewModel(AuthRepository loginRepository, EncPrefManager encPrefManager) {
         this.loginRepository = loginRepository;
+        this.encPrefManager = encPrefManager;
         loggedInUserManager = LoggedInUserManagerSingleton.getInstance();
     }
 
@@ -62,10 +67,14 @@ public class LoginViewModel extends ViewModel {
             public void onResponse(Call<LoggedInUser> call, Response<LoggedInUser> response) {
                 if (response.isSuccessful()) {
 
-                    loggedInUserManager.getLoggedInUserManager().saveName(response.body().getDisplayName());
-                    loggedInUserManager.getLoggedInUserManager().saveToken(response.body().getToken());
-                    loggedInUserManager.getLoggedInUserManager().saveUserId(response.body().getUserId());
-                    Log.d("Login", loggedInUserManager.getLoggedInUserManager().getToken());
+                    //loggedInUserManager.getLoggedInUserManager().saveName(response.body().getDisplayName());
+                    //loggedInUserManager.getLoggedInUserManager().saveToken(response.body().getToken());
+                    //loggedInUserManager.getLoggedInUserManager().saveUserId(response.body().getUserId());
+                    encPrefManager.saveName(response.body().getDisplayName());
+                    encPrefManager.saveToken(response.body().getToken());
+                    encPrefManager.saveUserId(response.body().getUserId());
+
+                    //downloadJobs();
                     loginResult.setValue(0);
 
                 }else {
@@ -75,8 +84,7 @@ public class LoginViewModel extends ViewModel {
             @Override
             public void onFailure(Call<LoggedInUser> call, Throwable t) {
                 loginResult.setValue(2);
-
-                Log.d("login", t.getMessage());
+                Log.d("login", t.getMessage() + t.getStackTrace());
             }
         });
     }

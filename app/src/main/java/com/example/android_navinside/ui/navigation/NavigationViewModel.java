@@ -81,7 +81,7 @@ public class NavigationViewModel extends ViewModel {
 
     public String getCurrentType() {
         if (nodeFlag) {
-            if(nodeAsCurrent.getMaintenanceObject()) {
+            if (nodeAsCurrent.getMaintenanceObject()) {
                 return "Maintenance";
             } else {
                 return "Waypoint";
