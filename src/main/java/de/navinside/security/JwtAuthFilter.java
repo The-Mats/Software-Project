@@ -10,6 +10,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+
 import java.io.IOException;
 
 
@@ -30,7 +31,7 @@ public class JwtAuthFilter extends AbstractAuthenticationProcessingFilter {
             return null;
         }
 
-        String token = authService.extractToken(request);
+        String token = AuthService.extractToken(request);
         if (token == null) {
             logger.warn("JWT token is missing");
             throw new BadCredentialsException("No JWT token found in the request.");

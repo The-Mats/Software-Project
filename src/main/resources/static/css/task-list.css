@@ -1,3 +1,12 @@
+.container {
+    align-content: center;
+    text-align: center;
+}
+
+table {
+    text-align: left;
+}
+
 th.arrow-column, td.arrow-column {
     width: 35px;
 }
@@ -26,14 +35,14 @@ th.last-column {
     width: 150px;
 }
 
-th.history-column, th.edit-column, th.delete-column {
+th.history-column {
     width: 100px;
     justify-content: center;
     text-align: center;
 
 }
 
-td.history-column, td.edit-column, td.delete-column {
+td.history-column {
     width: 100px;
     justify-content: center;
     text-align: center;

@@ -1,8 +1,8 @@
 package de.navinside.model;
 
 import com.fasterxml.jackson.annotation.*;
-
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,10 +23,12 @@ public class Task {
 
     private Date lastComplete;
 
-    @NotNull
+    @NotEmpty(message="Der Name darf nicht leer sein")
     private String name;
 
-    @NotNull
+    private String description;
+
+    @NotNull(message = "Der Auftrag muss einen Standort haben")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "locationId")
     @ManyToOne @JoinColumn(name = "location_id")
@@ -41,7 +43,6 @@ public class Task {
     private List<Job> jobs = new ArrayList<>();
 
     // Maintenance Objects und Wegpunkte sind relevant
-    @NotNull
     @JsonIgnore
     @ManyToMany(cascade = CascadeType.PERSIST) @JoinTable(
             name = "node_task",

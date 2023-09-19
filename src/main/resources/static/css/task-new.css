@@ -37,4 +37,13 @@ tr {
     height: 35px
 }
 
+.form-group label input[type=text] {
+    width: 30vw;
+}
+
+.form-group label textarea {
+    resize: none;
+    height: 20vh;
+    width: 30vw;
+}
 

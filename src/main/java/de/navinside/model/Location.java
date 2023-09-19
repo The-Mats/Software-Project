@@ -1,10 +1,10 @@
 package de.navinside.model;
 
-import com.fasterxml.jackson.annotation.*;
-
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-
 import lombok.Getter;
 import lombok.Setter;
 
@@ -40,5 +40,9 @@ public class Location {
         this.name = name;
         this.address = address;
         this.maintenanceObjects = new ArrayList<>();
+    }
+
+    public boolean isDeletable() {
+        return this.tasks.stream().allMatch(Task::isEditable);
     }
 }

@@ -23,12 +23,14 @@ for (let delete_column of document.querySelectorAll('td.delete-column')) {
         fetch('/webapi' + path, {method: 'DELETE'})
             .then(response => {
                 if (!response.ok) {
+                    error_text.style.display = 'unset'
+                    confirm_button.style.display = 'none'
+                    cancel_button.style.display = 'none'
                     throw new Error('Anfrage fehlgeschlagen.')
                 }
                 return response.json()
             })
             .then(data => {
-                console.log(data)
                 if (data.status === 403) {
                     error_not_deletable.style.display = 'unset'
                     confirm_button.style.display = 'none'
@@ -53,3 +55,24 @@ for (let delete_column of document.querySelectorAll('td.delete-column')) {
         cancel_button.style.display = 'none'
     })
 }
+
+/*for (let edit_column of document.querySelectorAll('td.edit-column')) {
+    if (edit_column.innerHTML === '') continue
+    let edit_button = edit_column.querySelector('button')
+
+
+    edit_button.addEventListener('click', (e) => {
+        e.stopPropagation()
+
+        fetch('/tasks').then(response => {
+            if (!response.ok) {
+                throw new Error("Request failed")
+            }
+            return response.text()
+        }).then(data => {
+            document.querySelector('.popup-window').innerHTML = data
+        })
+
+        open_popup()
+    })
+}*/

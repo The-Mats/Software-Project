@@ -1,3 +1,17 @@
+th.history-column, th.edit-column, th.delete-column {
+    width: 100px;
+    justify-content: center;
+    text-align: center;
+
+}
+
+td.history-column, td.edit-column, td.delete-column {
+    width: 100px;
+    justify-content: center;
+    text-align: center;
+    height: 47px;
+}
+
 td.edit-column button, td.delete-column button {
     height: 30px;
     width: 30px;

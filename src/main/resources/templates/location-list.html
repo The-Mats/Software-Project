@@ -9,14 +9,18 @@
     <th:block th:fragment="content">
         <link rel="stylesheet" th:href="@{/css/location-list.css}">
         <link rel="stylesheet" th:href="@{/css/create-button.css}">
+        <link rel="stylesheet" th:href="@{/css/edit-delete.css}">
+
         <div class="container">
     <h2>Standorte</h2>
     <table class="table table-hover">
         <thead>
-        <th class="arrow-column"></th>
-        <th class="location-column">Standort</th>
-        <th class="address-column">Adresse</th>
-        <th class="create-column">Objekte hinzufügen</th>
+            <th class="arrow-column"></th>
+            <th class="location-column">Standort</th>
+            <th class="address-column">Adresse</th>
+            <th class="create-column">Objekte hinzufügen</th>
+            <th class="edit-column">Bearbeiten</th>
+            <th class="delete-column">Löschen</th>
         </thead>
         <tbody>
         <th:block th:each="location : ${groupedLocations.keySet()}">
@@ -29,6 +33,16 @@
                     <button class="btn btn-light"></button>
                     </a>
                 </td>
+                <td class="edit-column">
+                    <button th:href="${'/locations/edit/' + location.id}" class="btn btn-light"></button>
+                </td>
+                <td class="delete-column">
+                    <button class="btn btn-light btn-delete"></button>
+                    <button th:href="${'/locations/delete/' + location.id}" class="btn btn-light btn-confirm"></button>
+                    <button class="btn btn-light btn-cancel"></button>
+                    <p>Auftrag aktiv</p>
+                    <p>Error</p>
+                </td>
             </tr>
                 <th:block th:each="groupedObject, iterStat : ${groupedLocations.get(location).keySet()}">
                     <tr th:id="${'b_' + location.id}" class="grouped-maintenanceObject" hidden>
@@ -36,6 +50,8 @@
                         <td th:text="${groupedObject + ' - ' + groupedLocations.get(location).get(groupedObject).size()}"></td>
                         <td></td>
                         <td class="create-column"></td>
+                        <td></td>
+                        <td></td>
                     </tr>
                     <tr th:id="${'c_' + location.id + '_' + iterStat.index}" class="maintenanceObject clickable-href-row"
                         th:href="${'/maintenance-objects/' + object.id}" th:each="object : ${groupedLocations.get(location).get(groupedObject)}" hidden>
@@ -43,16 +59,27 @@
                         <td th:text="${object.name}"></td>
                         <td></td>
                         <td class="create-column"></td>
+                        <td class="edit-column">
+                            <button th:href="${'/maintenance-objects/edit/' + location.id}" class="btn btn-light"></button>
+                        </td>
+                        <td class="delete-column">
+                            <button class="btn btn-light btn-delete"></button>
+                            <button th:href="${'/maintenance-objects/delete/' + object.id}" class="btn btn-light btn-confirm"></button>
+                            <button class="btn btn-light btn-cancel"></button>
+                            <p>Auftrag aktiv</p>
+                            <p>Error</p>
+                        </td>
                     </tr>
                 </th:block>
         </th:block>
         </tbody>
         </table>
-        <a th:href="@{/locations/new}">
+        <a id="create-href" th:href="@{/locations/new}">
             <input class="btn btn-primary" value="Erstellen"/>
         </a>
         </div>
         <script th:src="@{/js/location-list.js}"></script>
+        <script th:src="@{/js/edit-delete.js}"></script>
         </th:block>
 </body>
 </html>
