@@ -19,14 +19,14 @@ import retrofit2.converter.moshi.MoshiConverterFactory;
 @InstallIn(SingletonComponent.class)
 public class JobModule {
 
-    private final String BASE_URL_LOCALHOST = "http://localhost:8080";
-    private final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
-    private final String BASE_URL_SERVER = "http://134.245.1.240:1500";
+    private static final String BASE_URL_LOCALHOST = "http://localhost:8080";
+    private static final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
+    private static final String BASE_URL_SERVER = "http://134.245.1.240:1500";
     // Necessary for the mocking:
     /**
      * Set the currently used URL.
      */
-    private String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
+    private static String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
 
     @Inject
     public JobModule() {
@@ -36,7 +36,7 @@ public class JobModule {
         this.USED_URL = url;
     }
 
-    public boolean switchUrl() {
+    public static boolean switchUrl() {
         if (USED_URL.equals(BASE_URL_LOOPBACK_FOR_EMULATOR)) {
             USED_URL = BASE_URL_SERVER;
             return true;

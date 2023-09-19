@@ -8,6 +8,7 @@ import android.util.Log;
 import android.util.Patterns;
 
 import com.example.android_navinside.network.auth.AuthRepository;
+import com.example.android_navinside.network.auth.AuthService;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 
@@ -75,8 +76,7 @@ public class LoginViewModel extends ViewModel {
             @Override
             public void onFailure(Call<LoggedInUser> call, Throwable t) {
                 loginResult.setValue(2);
-
-                Log.d("login", t.getMessage());
+                Log.d("login", t.getMessage() + t.getStackTrace());
             }
         });
     }

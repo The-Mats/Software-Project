@@ -1,11 +1,14 @@
 package com.example.android_navinside.ui.setting;
 
+import android.app.Application;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.android_navinside.network.auth.AuthModule;
 import com.example.android_navinside.network.auth.AuthRepository;
+import com.example.android_navinside.network.auth.AuthService;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.job.JobModule;
 import com.example.android_navinside.network.node.NodeModule;
@@ -13,9 +16,13 @@ import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
+import dagger.Module;
 import dagger.hilt.android.lifecycle.HiltViewModel;
 import com.example.android_navinside.ui.sync.SyncJob;
+
+import dagger.hilt.components.SingletonComponent;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -93,6 +100,8 @@ public class SettingViewModel extends ViewModel {
     }
 
     public boolean switchUrl() {
+
+        authModule.provideAuthService().
         nodeModule.switchUrl();
         authModule.switchUrl();
         return jobModule.switchUrl();
