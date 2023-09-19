@@ -1,6 +1,7 @@
 package com.example.android_navinside.network.job;
 
 
+import com.example.android_navinside.network.HttpClient;
 import com.example.android_navinside.network.HttpClientSingleton;
 import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.squareup.moshi.Moshi;
@@ -19,14 +20,14 @@ import retrofit2.converter.moshi.MoshiConverterFactory;
 @InstallIn(SingletonComponent.class)
 public class JobModule {
 
-    private static final String BASE_URL_LOCALHOST = "http://localhost:8080";
-    private static final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
-    private static final String BASE_URL_SERVER = "http://134.245.1.240:1500";
+    private final String BASE_URL_LOCALHOST = "http://localhost:8080";
+    private final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
+    private final String BASE_URL_SERVER = "http://134.245.1.240:1500";
     // Necessary for the mocking:
     /**
      * Set the currently used URL.
      */
-    private static String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
+    private String USED_URL = BASE_URL_LOCALHOST;
 
     @Inject
     public JobModule() {
@@ -36,22 +37,13 @@ public class JobModule {
         this.USED_URL = url;
     }
 
-    public static boolean switchUrl() {
-        if (USED_URL.equals(BASE_URL_LOOPBACK_FOR_EMULATOR)) {
-            USED_URL = BASE_URL_SERVER;
-            return true;
-        } else {
-            USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
-            return false;
-        }
-    }
 
     @Singleton
     @Provides
-    public JobService provideJobService() {
+    public JobService provideJobService(HttpClient httpClient) {
 
         return new Retrofit.Builder().baseUrl(USED_URL)
-                .client(HttpClientSingleton.getOkHttpClient())
+                .client(httpClient.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
                 .addConverterFactory(MoshiConverterFactory.create(new Moshi.Builder().add(new SpringDateAdapter()).build())).build()
                 .create(JobService.class);

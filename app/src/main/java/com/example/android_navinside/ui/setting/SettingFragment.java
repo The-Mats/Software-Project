@@ -102,8 +102,10 @@ public class SettingFragment extends Fragment {
 
                 if (logoutResult == 0) {
                     // TODO: Drop DB
-                    LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
-                    Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
+                    //LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
+                    settingViewModel.getEncPrefManager().deleteAll();
+                    //Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
+                    Log.d("logout", settingViewModel.getEncPrefManager().getName());
                     Log.d("logout", "Howwww");
                     Toast.makeText(
                             getContext().getApplicationContext(),
@@ -138,12 +140,14 @@ public class SettingFragment extends Fragment {
 
                 if (LOADResult) {
                     // TODO: Drop DB
-                    LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
+                    //LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
+                    settingViewModel.getEncPrefManager().deleteAll();
                     Toast.makeText(
                             getContext().getApplicationContext(),
                             "logout successful",
                             Toast.LENGTH_LONG).show();
-                    Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
+                    //Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
+                    Log.d("logout", settingViewModel.getEncPrefManager().getName());
                     navController.navigate(R.id.action_navigation_setting_to_navigation_home);
                 } else {
                     Toast.makeText(

@@ -47,8 +47,7 @@ public class NavigationViewModel extends ViewModel {
     //------------------Flags-----------------------------------------------------------------------
     //true if currentStep is a node, false for edge
     private boolean nodeFlag;
-    private long startFlag;
-    private long endFlag;
+
 
 
     @Inject
@@ -65,7 +64,7 @@ public class NavigationViewModel extends ViewModel {
 
     public String getCurrentType() {
         if (nodeFlag) {
-            if(nodeAsCurrent.getMaintenanceObject()) {
+            if (nodeAsCurrent.getMaintenanceObject()) {
                 return "Maintenance";
             } else {
                 return "Waypoint";

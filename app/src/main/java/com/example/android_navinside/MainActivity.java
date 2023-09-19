@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 
+import com.example.android_navinside.model.EncPrefManager;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.interaction.JobInserter;
 import com.example.android_navinside.network.interaction.JobWrapper;
@@ -54,6 +55,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Inject
     MobileDatabase database;
+    @Inject
+    EncPrefManager encPrefManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -61,6 +65,15 @@ public class MainActivity extends AppCompatActivity {
         //getSupportActionBar().hide();
 
         String jobName = "Hello";
+
+        // Hier soll im Managersingleton encrypted shared pref intialisiert werden
+        try {
+            encPrefManager.setContextFromMainActivity(this);
+        } catch (GeneralSecurityException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

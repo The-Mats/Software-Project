@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.android_navinside.model.EncPrefManager;
 import com.example.android_navinside.network.auth.AuthModule;
 import com.example.android_navinside.network.auth.AuthRepository;
 import com.example.android_navinside.network.auth.AuthService;
@@ -42,6 +43,8 @@ public class SettingViewModel extends ViewModel {
 
     private SyncJob syncJob;
 
+    private EncPrefManager encPrefManager;
+
 
     /*  Used for reacting to login attempts in the view
     0 -> succesful logout
@@ -54,27 +57,33 @@ public class SettingViewModel extends ViewModel {
 
 
     @Inject
-    public SettingViewModel(AuthRepository logoutRepository, SyncJob syncJob, JobModule jobModule, NodeModule nodeModule, AuthModule authModule) {
+    public SettingViewModel(AuthRepository logoutRepository, SyncJob syncJob, JobModule jobModule, NodeModule nodeModule, AuthModule authModule,EncPrefManager encPrefManager) {
         this.jobModule = jobModule;
         this.nodeModule = nodeModule;
         this.authModule = authModule;
         this.logoutRepository = logoutRepository;
-        loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
+        //loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
         this.syncJob = syncJob;
+        this.encPrefManager = encPrefManager;
 
     }
     public SyncJob getSyncJob() {return this.syncJob;}
 
 
-    public LoggedInUserManager getLoggedInUserManager() { return loggedInUserManager; }
+    //public LoggedInUserManager getLoggedInUserManager() { return loggedInUserManager; }
 
     public LiveData<Integer> getLogoutResult() { return logoutResult; }
     
     public LiveData<Boolean> getLOADResult() { return LOADResult; }
         
-    public String getName() { return loggedInUserManager.getName(); }
+    //public String getName() { return loggedInUserManager.getName(); }
+    public String getName() { return encPrefManager.getName(); }
     
     public void setLOADResult(Boolean res) { LOADResult.setValue(res); }
+
+    public EncPrefManager getEncPrefManager() {
+        return encPrefManager;
+    }
 
 
     public void logout() {
@@ -100,14 +109,11 @@ public class SettingViewModel extends ViewModel {
     }
 
     public boolean switchUrl() {
-
-        authModule.provideAuthService().
-        nodeModule.switchUrl();
-        authModule.switchUrl();
-        return jobModule.switchUrl();
+        return encPrefManager.switchUrl();
     }
 
     public void erasePreferences() {
         loggedInUserManager.deleteAll();
     }
+
 }
