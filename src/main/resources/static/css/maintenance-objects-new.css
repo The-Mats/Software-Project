@@ -21,3 +21,25 @@ button.btn-primary:hover {
     background-color: var(--aqua);
     border-color: var(--aqua);
 }
+
+.form-control {
+    width: 30vw;
+}
+
+.maintenance-group .form-control {
+    width: 26vw;
+}
+
+.maintenance-group button {
+    margin: auto;
+}
+
+.maintenance-group {
+    width: 30vw;
+    display: flex;
+    margin: 2px auto 0 auto;
+}
+
+.maintenance-group button {
+    display: flex;
+}

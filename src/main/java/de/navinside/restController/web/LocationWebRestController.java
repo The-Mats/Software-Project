@@ -40,11 +40,11 @@ public class LocationWebRestController {
         if (optionalLocation.isEmpty()) {
             return response(404, "Location not found");
         }
-        if (!optionalLocation.get().isDeletable()) {
+        Location location = optionalLocation.get();
+        if (!location.isDeletable()) {
             return response(403, "Location not deletable");
         }
-
-        locationRepository.delete(optionalLocation.get());
+        locationRepository.delete(location);
         return response(200, "Location deleted");
     }
 

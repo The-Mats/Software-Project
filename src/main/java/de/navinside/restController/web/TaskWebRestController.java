@@ -66,6 +66,7 @@ public class TaskWebRestController {
     }
 
 
+    @Transactional
     @DeleteMapping("/delete/{id}")
     public Object deleteTaskById(@PathVariable long id) {
         logger.info("Trying to delete task (" + id + ")");
@@ -74,12 +75,12 @@ public class TaskWebRestController {
         if (optionalTask.isEmpty()) {
             return response(404, "Task not found");
         }
-
-        if (!optionalTask.get().isEditable()) {
+        Task task = optionalTask.get();
+        if (!task.isEditable()) {
             return response(403, "Task not deletable");
         }
 
-        taskRepository.delete(optionalTask.get());
+        taskRepository.delete(task);
         return response(200, "Task deleted");
     }
 

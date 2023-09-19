@@ -65,14 +65,18 @@ public class LocationController {
 
     @Transactional
     @PostMapping("/new")
-    public String saveLocation(Location location, BindingResult bindingResult, Model model, HttpServletRequest request) {
-        List<Location> existingLocations = locationRepository.findByName(location.getName());
-        for (Location existingLocation : existingLocations) {
-            if (existingLocation.getAddress().equals(location.getAddress())) {
-                model.addAttribute("location", location);
-                model.addAttribute("location_exists", true);
-                return "location-new";
-            }
+    public String saveLocation(Location location, Model model, HttpServletRequest request) {
+        Location existingLocation = locationRepository.findByNameIgnoreCase(location.getName());
+        Set<String> errors = new HashSet<String>();
+
+        // check if location with same name exists
+        if (existingLocation != null) {
+            errors.add("Ein Standort mit diesem Namen existiert bereits.");
+        }
+
+        // check if address field is empty
+        if (location.getAddress().isEmpty()) {
+            errors.add("Die Adresse darf nicht leer sein.");
         }
 
         Enumeration<String> parameterNames = request.getParameterNames();
@@ -81,7 +85,18 @@ public class LocationController {
         while (parameterNames.hasMoreElements()) {
             String parameterName = parameterNames.nextElement();
             if (!parameterName.startsWith("object")) continue;
+            String objectName = request.getParameter(parameterName);
+            if (objectName.isEmpty()) {
+                errors.add("Ein Wartungsobjekt hatte einen leeren Namen.");
+            }
             maintenanceObjects.add(Node.createMaintenanceObject(request.getParameter(parameterName), location));
+        }
+
+        if (!errors.isEmpty()) {
+            model.addAttribute("errors", errors);
+            model.addAttribute("location", location);
+            model.addAttribute("maintenanceObjects", maintenanceObjects);
+            return "location-new";
         }
 
         locationRepository.save(location);

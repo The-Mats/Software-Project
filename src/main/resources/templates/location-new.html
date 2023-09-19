@@ -10,7 +10,7 @@
     <link rel="stylesheet" th:href="@{/css/location-new.css}">
     <div class="container">
         <h2>Standort erstellen</h2>
-        <p class="alert alert-danger" th:if="${location_exists}">Ein Standort mit diesen Angaben existiert bereits.</p>
+        <p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
         <form th:action="@{/locations/new}" th:object="${location}" method="POST">
             <div class="form-group">
                 <label>
@@ -24,7 +24,14 @@
             </div>
             <p></p>
             <p>Wartungsobjekte hinzufügen</p>
-            <div class="maintenanceObjects"></div>
+            <div class="maintenanceObjects">
+                <th:block th:if="${maintenanceObjects}" th:each="object, iterStat : ${maintenanceObjects}">
+                    <div class="maintenance-group" th:id="${'g' + iterStat.index}">
+                        <input type="text" th:name="${'object' + iterStat.index}" class="form-text form-control" placeholder="Bezeichnung" th:value="${object.name}" required>
+                        <button type="button" class="btn btn-close"></button>
+                    </div>
+                    </th:block>
+            </div>
             <p></p>
             <button type="button" class="btn btn-primary new-maintenance">+</button>
             <div class="form-group">
@@ -33,6 +40,21 @@
         </form>
     </div>
     <script th:src="@{/js/add-maintenance-objects.js}"></script>
+    <script th:if="${maintenanceObjects}" th:inline="javascript">
+        /*<![CDATA[*/
+        let maintenanceObjects = /*[[${maintenanceObjects}]]*/ []
+        count = maintenanceObjects.length
+
+        console.log(maintenanceObjects)
+
+        for (let i = 0; i < count; i++) {
+            let div = document.querySelector('#g' + i)
+            div.querySelector('button').addEventListener('click', () => {
+                div.remove()
+            })
+        }
+        /*]]>*/
+    </script>
 </th:block>
 </body>
 </html>

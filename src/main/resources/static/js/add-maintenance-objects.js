@@ -13,15 +13,14 @@ function get_maintenance_group(i) {
     input.type = "text"
     input.name = `object${i}`
     input.classList.add("form-text")
+    input.classList.add("form-control")
     input.placeholder = "Bezeichnung"
     input.required = true
 
     const button = document.createElement('button')
     button.type = "button"
     button.onclick = () => {
-        let group_div = document.querySelector("#g" + i);
-        group_div.innerHTML = ""
-        group_div.remove();
+        div.remove()
     }
     button.classList.add("btn")
     button.classList.add("btn-close")
@@ -37,3 +36,7 @@ button.addEventListener('click', (ev) => {
     count += 1
 })
 
+function delete_group(i) {
+    let group_div = document.querySelector('#g' + i)
+    group_div.remove()
+}
