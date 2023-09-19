@@ -36,13 +36,9 @@ public class InitTestDatabaseService {
 
 
     String[] maintenanceObjectNames = {"Seifenspender", "Feuerlöscher", "Fenster", "Waschbecken", "Toilette"};
-
     String[] maintenanceObjectAdditionals = {"1.OG", "2.OG", "EG", "Keller"};
-
     String[] edgeDescriptions = {"Geradeaus.", "Links.", "Rechts.", "Hoch.", "Runter."};
-
     String[] taskNames = {"Reinigen", "Putzen", "Warten"};
-
     String[] waypointNames = {"Treppe", "Flur", "Kreuzung", "Tür"};
 
     @Autowired
@@ -112,7 +108,7 @@ public class InitTestDatabaseService {
     private List<JobLog> genJobLogs(Job job) {
         List<JobLog> jobLogs = new ArrayList<>();
         for (Node maintenanceObject : job.getTask().getMaintenanceObjects()) {
-            jobLogs.add(new JobLog(job, maintenanceObject));
+            //jobLogs.add(new JobLog(job, maintenanceObject));
         }
         return jobLogs;
     }
@@ -137,20 +133,20 @@ public class InitTestDatabaseService {
         Task task1 = genTask(loc1, maintenanceObjects);
         Task task2 = genTask(loc2, maintenanceObjects);
 
-        task1.setLastCompleted(Date.from(Instant.now()));
+        task1.setLastComplete(Date.from(Instant.now()));
 
         List<Node> waypoints1 = genWaypoints(task1, 20);
         List<Node> waypoints2 = genWaypoints(task2, 10);
 
-        List<Edge> edges1 = genEdges(task1, waypoints1, 30);
-        List<Edge> edges2 = genEdges(task2, waypoints2, 50);
+        //List<Edge> edges1 = genEdges(task1, waypoints1, 30);
+        //List<Edge> edges2 = genEdges(task2, waypoints2, 50);
 
         List<Node> maintenanceObjects2 = genObjects(loc1, loc2, 25);
 
         Job job1 = new Job(task1, account);
         Job job2 = new Job(task2, account);
 
-        List<JobLog> jobLogs = genJobLogs(job1);
+        //List<JobLog> jobLogs = genJobLogs(job1);
 
         locationRepository.save(loc1);
         locationRepository.save(loc2);
@@ -165,8 +161,8 @@ public class InitTestDatabaseService {
         taskRepository.save(task1);
         taskRepository.save(task2);
 
-        edgeRepository.saveAll(edges1);
-        edgeRepository.saveAll(edges2);
+        //edgeRepository.saveAll(edges1);
+        //edgeRepository.saveAll(edges2);
 
         accountRepository.save(account);
         accountRepository.save(manager);
@@ -174,7 +170,7 @@ public class InitTestDatabaseService {
         jobRepository.save(job1);
         jobRepository.save(job2);
 
-        jobLogRepository.saveAll(jobLogs);
+        //jobLogRepository.saveAll(jobLogs);
     }
 }
 

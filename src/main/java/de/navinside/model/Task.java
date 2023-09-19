@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -21,7 +20,8 @@ public class Task {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
-    private Date lastCompleted;
+
+    private Date lastComplete;
 
     @NotNull
     private String name;
@@ -79,6 +79,20 @@ public class Task {
             }
         }
         return maintenanceObjects;
+    }
+
+
+    public void setStart(Node node) {
+        if (node.isMaintenanceObject() && nodes.contains(node)) {
+            start = node;
+        } else throw new IllegalArgumentException("This Node is not a Maintenance Object or not in the task.");
+    }
+
+
+    // checks if job is editable, to prevent erros with database synchronization between app and web
+    @JsonIgnore
+    public boolean isEditable() {
+        return this.jobs.stream().noneMatch(job -> job.getCompleted() == null);
     }
 
 }

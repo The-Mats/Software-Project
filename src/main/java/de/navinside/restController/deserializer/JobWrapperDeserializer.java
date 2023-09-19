@@ -81,6 +81,7 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
         }
         jobWrapper.setNodes(new ArrayList<>(idToNode.values()));
 
+        task.getNodes().add(idToNode.get(startNodeId));
         // Set Task startNode
         task.setStart(idToNode.get(startNodeId));
 

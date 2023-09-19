@@ -46,10 +46,20 @@ public class AuthService {
         return null;
     }
 
+    public static long getAccountId(String token) {
+        Claims claims = Jwts.parser()
+                .setSigningKey(SECRET_KEY.getBytes())
+                .parseClaimsJws(token.replace(TOKEN_PREFIX, ""))
+                .getBody();
+        return Long.parseLong(claims.get("userId").toString());
+
+
+    }
+
     // Generate a token with username and id, IssuedAt and Expiration might be added later as well as more Claims
     public static String generateToken(String username, Long id) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("id", id);
+        claims.put("userId", id);
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(username)
@@ -57,7 +67,7 @@ public class AuthService {
                 .compact();
     }
 
-     public String extractToken(HttpServletRequest request) {
+     public static String extractToken(HttpServletRequest request) {
         String header = request.getHeader(HEADER_STRING);
         if (header != null && header.startsWith(TOKEN_PREFIX)) {
             return header.substring(TOKEN_PREFIX.length());

@@ -22,7 +22,6 @@ public class JobLog {
 
     private Date completed;
 
-
     @ManyToOne @JoinColumn(name = "job_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "jobId")
@@ -33,7 +32,7 @@ public class JobLog {
     @JsonProperty(value = "maintenanceObjectId")
     private Node maintenanceObject;
 
-    public JobLog(Job job, Node maintenanceObject) throws IllegalArgumentException {
+    protected JobLog(Job job, Node maintenanceObject) throws IllegalArgumentException {
         if (maintenanceObject.isMaintenanceObject()) {
             this.job = job;
             this.maintenanceObject = maintenanceObject;

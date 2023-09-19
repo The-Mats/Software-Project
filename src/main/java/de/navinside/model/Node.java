@@ -31,8 +31,8 @@ public class Node {
 
     private String description;
 
-    @JsonProperty("isNew")
-    private boolean isNew;
+
+    private boolean isNewNode;
 
     @OneToMany(mappedBy = "start", cascade = CascadeType.ALL)
     //@JsonIgnoreProperties("start")
@@ -94,5 +94,9 @@ public class Node {
         return new Node(name,location);
     }
 
+    @JsonIgnore
+    public boolean isEditable() {
+        return tasks.stream().allMatch(Task::isEditable);
+    }
 
 }

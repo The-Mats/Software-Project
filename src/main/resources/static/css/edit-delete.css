@@ -1,0 +1,42 @@
+td.edit-column button, td.delete-column button {
+    height: 30px;
+    width: 30px;
+    display: flex;
+    margin: 0 auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+td.edit-column button {
+    background-image: url("/webjars/bootstrap-icons/1.10.5/icons/pencil-square.svg");
+}
+
+td.delete-column button.btn-delete, td.delete-column button.btn-cancel {
+    background-image: url("/webjars/bootstrap-icons/1.10.5/icons/x-square.svg");
+}
+
+td.delete-column button.btn-confirm {
+    display: none;
+    background-color: var(--bs-green);
+    background-image: url("/webjars/bootstrap-icons/1.10.5/icons/check-square.svg");
+}
+
+td.delete-column button.btn-cancel {
+    display: none;
+    background-color: var(--bs-red);
+}
+
+td.delete-column button.btn-confirm:hover {
+    background-color: #1aaf4e;
+}
+
+td.delete-column button.btn-cancel:hover {
+    background-color: #e55560;
+}
+
+td.delete-column p {
+    display: none;
+    color: var(--bs-red);
+    font-size: 13px;
+}
