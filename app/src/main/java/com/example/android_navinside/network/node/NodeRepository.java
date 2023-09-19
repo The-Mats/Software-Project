@@ -7,6 +7,7 @@ import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
 
 import java.util.Date;
+import java.util.List;
 
 import javax.inject.Inject;
 
@@ -54,8 +55,8 @@ public class NodeRepository {
         return Completable.mergeArray(c1,c2,c3);
     }
 
-    public Completable UpdateNodeInDatabase(Node node, Long id){
-        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(id,true);
+    public Completable UpdateNodeInDatabase(Node node, Long taskId){
+        Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(taskId,true);
         Completable c2 = this.mobileDatabase.getNodeDao().updateNode(node);
         return Completable.mergeArray(c1,c2);
     }
@@ -82,5 +83,15 @@ public class NodeRepository {
         return Completable.mergeArray(c1,c2);
     }
 
+    public Single<List<Node>> findAllWaypointsByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().findAllWaypointsByTaskId(taskId);
+    }
+
+    public Single<List<Node>> findAllMaintenanceObjectsByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().findAllMaintenanceObjectsByTaskId(taskId);
+    }
+    public Single<List<Node>> findAllNodesByTaskIdFromDatabase(Long taskId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().findAllNodesByTaskId(taskId);
+    }
 
 }

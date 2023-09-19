@@ -33,13 +33,26 @@
     </string>
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
 
-
+    <!-- THIS IS ONLY FOR TESTING!! TODO: Remove this when not needed. -->
     <string-array name="testusertxt">testeruser
         <item>LMS8</item>
         <item>CAP2</item>
         <item>CAP3</item>
         <item>Mensa</item>
     </string-array>
+    <string-array name="testjobtxt">testerjob
+        <item>Klimaanlage</item>
+        <item>Aufzug</item>
+        <item>Serverraum</item>
+        <item>Feuerschutzsystem</item>
+    </string-array>
+    <string-array name="testbeschreibungtxt">testerbeschreibung
+        <item>Bitte überprüfen Sie die Klimaanlage regelmäßig auf Filterverschmutzung und reinigen oder ersetzen Sie die Filter, wenn notwendig. Halten Sie die Abluftöffnungen frei von Hindernissen und stellen Sie sicher, dass die Klimaanlage ordnungsgemäß abtropft, um Wasserschäden zu vermeiden.</item>
+        <item>Vor jeder Inspektion oder Wartung des Aufzugs überprüfen Sie, ob alle Sicherheitseinrichtungen wie Notbremsen und Notrufsysteme ordnungsgemäß funktionieren. Protokollieren Sie alle Wartungsarbeiten und Inspektionen gemäß den geltenden Vorschriften.</item>
+        <item>Der Serverraum erfordert eine konstante Temperatur- und Feuchtigkeitsüberwachung. Stellen Sie sicher, dass alle Server und Netzwerkgeräte ordnungsgemäß belüftet und vor Überhitzung geschützt sind. Führen Sie regelmäßige Backups und Sicherheitsüberprüfungen durch.</item>
+        <item>Das Feuerschutzsystem muss regelmäßig auf Funktionsfähigkeit und Aktualität überprüft werden. Testen Sie alle Rauchmelder, Feueralarme und Löscheinrichtungen gemäß dem Wartungsplan. Stellen Sie sicher, dass alle Fluchtwege frei von Hindernissen sind und alle Mitarbeiter mit den Notfallverfahren vertraut sind.</item>
+    </string-array>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.example.android_navinside.model;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
@@ -57,6 +58,18 @@ public class Edge implements Serializable {
         this.taskId = taskId;
         this.fromNodeId = fromNodeId;
         this.toNodeId = toNodeId;
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        Edge edge = (Edge) obj;
+        return this.id == edge.getId() && this.description.equals(edge.getDescription()) && this.taskId == edge.getTaskId() && this.fromNodeId == edge.getFromNodeId() && this.toNodeId == edge.getToNodeId();
     }
 
     public Long getId() {

@@ -22,6 +22,10 @@ public interface LocationDao {
     @Query("SELECT COUNT(*) FROM location")
     int getLocationCount();
 
+    @Query("SELECT * FROM location WHERE location.id =:locationId")
+    Single<Location> getLocationById(Long locationId);
+
+
     @Update
     int updateLocationReturnInt(Location location);
 

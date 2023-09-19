@@ -98,6 +98,17 @@ public class Node implements Serializable {
         return this.id == waypoint.getId() && this.name.equals(waypoint.getName()) && this.locationId == waypoint.getLocationId();
     }
 
+    public boolean equalsMaintenanceObject(@Nullable Object obj){
+        if (this == obj){
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()){
+            return false;
+        }
+        Node mO = (Node) obj;
+        return this.id == mO.getId() && this.name.equals(mO.getName()) && this.locationId == mO.getLocationId() && this.qrURL.equals(mO.getQrURL()) && this.lastCompleted.equals(mO.getLastCompleted()) && this.locationId == mO.getLocationId();
+    }
+
     public static Node createWaypoint(Long id, String name, byte[] image, Long locationId){
         return new Node(id,name,image, locationId);
     }
