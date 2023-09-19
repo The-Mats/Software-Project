@@ -133,7 +133,7 @@ public class InitTestDatabaseService {
         Task task1 = genTask(loc1, maintenanceObjects);
         Task task2 = genTask(loc2, maintenanceObjects);
 
-        task1.setLastCompleted(Date.from(Instant.now()));
+        task1.setLastComplete(Date.from(Instant.now()));
 
         List<Node> waypoints1 = genWaypoints(task1, 20);
         List<Node> waypoints2 = genWaypoints(task2, 10);
