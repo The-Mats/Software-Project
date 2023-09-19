@@ -108,7 +108,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-
+        /*
         Node node = Node.createNewWaypoint("TestWay3",null, 2l);
         Node node2 = Node.createWaypoint(5L,"TestWay4",null, 2l);
         Location loc = new Location(2L, "hallo", "world");
@@ -130,6 +130,8 @@ public class MainActivity extends AppCompatActivity {
         });
         executor1.shutdown();
 
+
+         */
        /*
         // Test code
         try {

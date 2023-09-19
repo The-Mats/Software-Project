@@ -198,6 +198,23 @@ public class SettingFragment extends Fragment {
             }
         });
 
+        binding.buttonSwitchurl.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (settingViewModel.switchUrl()) {
+                    Toast.makeText(
+                            getContext().getApplicationContext(),
+                            "URL switched to Server",
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(
+                            getContext().getApplicationContext(),
+                            "URL switched to Local(Emulator)",
+                            Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
     }
 
 }

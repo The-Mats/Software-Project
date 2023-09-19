@@ -2,6 +2,7 @@ package com.example.android_navinside.network.auth;
 
 import com.example.android_navinside.network.HttpClientSingleton;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import dagger.Module;
@@ -23,19 +24,28 @@ public class AuthModule {
 
     private final String BASE_URL_LOCALHOST = "http://localhost:8080";
     private final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
-
-    private final String SERVER_URL = "http://134.245.1.240:1500";
+    private final String BASE_URL_SERVER = "http://134.245.1.240:1500";
     // Necessary for the mocking:
     /**
      * Set the currently used URL.
      */
     private String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR ;
-
+    @Inject
     public AuthModule() {
     }
 
     public AuthModule(String url) {
         this.USED_URL = url;
+    }
+
+    public boolean switchUrl() {
+        if (USED_URL.equals(BASE_URL_LOOPBACK_FOR_EMULATOR)) {
+            USED_URL = BASE_URL_SERVER;
+            return true;
+        } else {
+            USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
+            return false;
+        }
     }
 
     @Singleton
