@@ -150,13 +150,14 @@ public class QrCodeFragment extends Fragment {
         if (captureFragment != null) {
             captureFragment.setQrCodeData(qrCodeData);
         }
-
+        Bundle args = new Bundle();
+        args.putString("qrCodeData",qrCodeData);
         TextView qrCodeTextView = requireView().findViewById(R.id.qrCodeTextView);
+        Navigation.findNavController(requireView()).navigateUp();
         Log.d("QRCodeFragment", "Code detected" + qrCodeData);
         qrCodeTextView.setText("QR Code: " + qrCodeData);
         // Navigate back to the previous fragment (CaptureFragment)
-        int previousDestinationId = R.id.fragment_capture_view;
-        Navigation.findNavController(requireView()).popBackStack(previousDestinationId, false);
+
         Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
 
 

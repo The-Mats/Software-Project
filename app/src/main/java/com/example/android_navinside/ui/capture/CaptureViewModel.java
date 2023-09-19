@@ -8,7 +8,9 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.Node;
+import com.example.android_navinside.model.Task;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeRepository;
 import com.example.android_navinside.model.Location;
@@ -39,7 +41,11 @@ public class CaptureViewModel extends ViewModel {
     private MutableLiveData<Node> currentNode = new MutableLiveData<Node>();
     private MutableLiveData<Edge> currentEdge= new MutableLiveData<Edge>();
     private MutableLiveData<String> description = new MutableLiveData<>();
+    //@todo Use bundle to get taskId without hardcoding
     private Long taskId = 1L;
+
+    public MutableLiveData<Task> currentTask = new MutableLiveData<Task>();
+    private Long jobId;
 
     private MutableLiveData<Integer> spinnerSelectWaypointSelection = new MutableLiveData<>();
 
@@ -76,13 +82,19 @@ public class CaptureViewModel extends ViewModel {
     @Inject
     public CaptureViewModel(NodeRepository nodeRepository, JobRepository jobRepository){
         this.nodeRepository = nodeRepository;
-       // waypointItems.postValue(new ArrayList<>());
         this.jobRepository = jobRepository;
 
     }
-    public String getLocationName(Location location) {
-        return location.getName();
+    @SuppressLint("CheckResult")
+    public void getTask(){
+        jobRepository.findOneTaskByIdFromDatabase(taskId)
+                .observeOn(AndroidSchedulers.mainThread())
+                .doAfterSuccess(currentTask::postValue)
+                .subscribeOn(Schedulers.io())
+                .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Task request successful"),
+                        throwable -> Log.e(CaptureViewModelTAG, "Task request not successful",throwable));
     }
+
     public void setSpinnerSelectWaypointSelection(int selection) {
         this.spinnerSelectWaypointSelection.setValue(selection);
     }
@@ -162,11 +174,11 @@ public class CaptureViewModel extends ViewModel {
                         }
                 );
     }
-   /* @SuppressLint("CheckResult")
+    @SuppressLint("CheckResult")
     public void updateEdgeDescription(String description) {
         currentEdge.getValue().setDescription(description);
 
-       jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+       jobRepository.updateEdgeInDatabase(currentEdge.getValue())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -184,7 +196,7 @@ public class CaptureViewModel extends ViewModel {
     public void updateEdgeImage(String description) {
         currentEdge.getValue().setDescription(description);
 
-        jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+        jobRepository.updateEdgeInDatabase(currentEdge.getValue())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -199,11 +211,11 @@ public class CaptureViewModel extends ViewModel {
                 );
     }
 
-    @SuppressLint("CheckResult")
+   /* @SuppressLint("CheckResult")
     public void updateEdgeToNodeId(String description) {
         currentEdge.getValue().setDescription(description);
 
-        jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+        jobRepository.updateEdgeInDatabase(currentEdge.getValue())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -221,7 +233,7 @@ public class CaptureViewModel extends ViewModel {
     public void updateEdgeFromNodeId(String description) {
         currentEdge.getValue().setDescription(description);
 
-        jobRepository.UpdateEdgeInDatabase(currentEdge.getValue(), 1L)
+        jobRepository.updateEdgeInDatabase(currentEdge.getValue())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
