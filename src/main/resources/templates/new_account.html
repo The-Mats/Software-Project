@@ -46,8 +46,11 @@
 
             <p class="form_item">
                 <span class="label">Rolle: </span>
-                <input type="text" th:field="*{role}" class="input" th:placeholder="${actualAccount.role}"
-                    th:value="${account.role}" />
+                <select name="role" th:field="*{role}" class="option form-label">
+                    <option class="placeholder" value="" hidden>Rolle auswählen</option>
+                    <option value="manager">Verwaltung</option>
+                    <option value="service">Service</option>
+                </select>
             </p>
 
 

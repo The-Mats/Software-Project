@@ -15,3 +15,7 @@ input.btn-primary:hover {
 a {
     text-decoration: none;
 }
+
+#create-href {
+    display: inline-block;
+}

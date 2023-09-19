@@ -5,13 +5,13 @@ import de.navinside.model.Node;
 import de.navinside.repository.LocationRepository;
 import de.navinside.repository.NodeRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.*;
@@ -63,6 +63,7 @@ public class LocationController {
         return "location-new";
     }
 
+    @Transactional
     @PostMapping("/new")
     public String saveLocation(Location location, BindingResult bindingResult, Model model, HttpServletRequest request) {
         List<Location> existingLocations = locationRepository.findByName(location.getName());

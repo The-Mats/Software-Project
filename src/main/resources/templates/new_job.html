@@ -9,6 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/auftrag_zuweisung.css}">
     <div class="main_container">
         <h1>Auträge Zuweisen</h1>
+        <p class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></p>
         <form class="form_container" action="#" th:action="@{/jobs/new}" th:object="${job}" method="post">
 
             <p class="form_item">

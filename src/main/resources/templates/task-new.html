@@ -12,7 +12,7 @@
     <link rel="stylesheet" th:href="@{/css/task-new.css}">
     <div class="container">
         <h2>Auftrag erstellen</h2>
-        <p th:if="${nameTaken}" class="alert alert-danger">Ein Auftrag mit diesem Namen existiert bereits.</p>
+        <p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
         <form th:action="@{/tasks/new}" th:object="${task}" method="POST">
             <div class="form-group">
                 <label>
@@ -20,13 +20,20 @@
                 </label>
             </div>
             <div class="form-group">
+                <label>
+                    <textarea class="form-control" name="description" th:field="*{description}" placeholder="Beschreibung"></textarea>
+                </label>
+            </div>
+
+            <div class="form-group">
             <label>
-                <select name="location" th:field="*{location}" class="form-label form-select">
+                <select name="location" th:field="*{location}" class="form-label form-select" required>
                     <option value="" class="placeholder" hidden>Standort auswählen</option>
                     <option th:field="*{location}" th:value="${location.id}" th:text="${location.name}" th:each="location : ${locations}"></option>
                 </select>
             </label>
             </div>
+
             <table class="table maintenanceObjects-table" hidden>
                 <thead>
                     <th class="arrow-column"></th>
@@ -36,6 +43,7 @@
                 <tbody id="maintenanceObjects">
                 </tbody>
             </table>
+
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" value="Erstellen"/>
             </div>

@@ -1,8 +1,18 @@
 
+
+
 th.arrow-column, td.arrow-column {
     width: 35px;
 }
 
+.container {
+    align-content: center;
+    text-align: center;
+}
+
+table {
+    text-align: left;
+}
 
 table tr:hover {
     cursor: pointer;
@@ -17,11 +27,12 @@ tr img {
 }
 
 th.location-column {
-    width: 50%;
+    width: 40%;
+    overflow: hidden;
 }
 
 th.create-column, td.create-column {
-    width: 175px;
+    width: 100px;
     text-align: center;
 }
 

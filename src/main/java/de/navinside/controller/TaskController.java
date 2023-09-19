@@ -1,24 +1,20 @@
 package de.navinside.controller;
 
-import de.navinside.model.Job;
-import de.navinside.model.Location;
 import de.navinside.model.Node;
 import de.navinside.model.Task;
 import de.navinside.repository.*;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 
-import java.sql.Array;
 import java.util.*;
 
 @Controller
@@ -70,7 +66,8 @@ public class TaskController {
     }
 
     @GetMapping("/new")
-    public String showNewTask(Model model, Task task) {
+    public String showNewTask(Model model) {
+        model.addAttribute("task", new Task("",null, new ArrayList<>()));
         model.addAttribute("locations", locationRepository.findAll());
         return "task-new";
     }
@@ -91,7 +88,7 @@ public class TaskController {
                 Optional<Node> optionalNode = nodeRepository.findById(id);
 
                 // If Object wasn't found throw Exception
-                if (optionalNode.isEmpty()) throw new NullPointerException("Object wasn't found in Database");
+                if (optionalNode.isEmpty()) throw new NullPointerException("Ein Wartungsobjekt wurde nicht in der Datenbank gefunden.");
 
                 maintenanceObjects.add(optionalNode.get());
             }
@@ -102,31 +99,51 @@ public class TaskController {
 
     @PostMapping("/new")
     public String saveTask(Task task, Model model, HttpServletRequest request) {
-        Task existing_task = taskRepository.findByNameIgnoreCase(task.getName());
+        Task existingTask = taskRepository.findByNameIgnoreCase(task.getName());
+        List<String> errors = new ArrayList<>();
 
-        // check if task with given name already exists
-        // if so, load the same page with an error message
-        if (existing_task != null) {
-            model.addAttribute("task", task);
-            model.addAttribute("nameTaken", true);
-            model.addAttribute("locations", locationRepository.findAll());
-            model.addAttribute("maintenanceObjects", getMaintenanceObjectsFromRequest(request));
-            return "task-new";
+
+        // Check if name is taken
+        if (existingTask != null) {
+            errors.add("Ein Auftrag mit diesem Namen existiert bereits.");
         }
 
-        // check if objects are in the correct location
-        // redirect to the error page if there's any error
-        List<Node> maintenanceObjects;
+        // Check if name is empty
+        if (task.getName().isEmpty()) {
+            errors.add("Der Name darf nicht leer sein.");
+        }
+
+        // Check if Location is present
+        if (task.getLocation() == null) {
+            errors.add("Ein Auftrag muss einen Standort haben.");
+        }
+
+        // Read MaintenanceObjects and check if they're all valid and in
+        // the correct location of the task
+        List<Node> maintenanceObjects = new ArrayList<>();
         try {
             maintenanceObjects = getMaintenanceObjectsFromRequest(request);
             for (Node maintenanceObject : maintenanceObjects) {
                 if (!maintenanceObject.getLocation().equals(task.getLocation())) {
-                    throw new IllegalArgumentException("Maintenance Object is not in the same location as the task");
+                    throw new IllegalArgumentException("Ein Wartungsobjekt war nicht am richtigen Standort.");
                 }
             }
         } catch (Exception e) {
-            logger.error(e.getMessage());
-            return "redirect:/error";
+            errors.add(e.getMessage());
+        }
+
+        if (maintenanceObjects.isEmpty()) {
+            errors.add("Es muss mindestens ein Wartungsobjekt gewählt werden.");
+        }
+
+        // if there's no error, continue, otherwise
+        // render the site with the errors
+        if (!errors.isEmpty()) {
+            model.addAttribute("errors", errors);
+            model.addAttribute("task", task);
+            model.addAttribute("locations", locationRepository.findAll());
+            model.addAttribute("maintenanceObjects", maintenanceObjects);
+            return "task-new";
         }
 
         task.setNodes(maintenanceObjects);
