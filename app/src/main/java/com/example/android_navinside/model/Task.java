@@ -31,6 +31,10 @@ public class Task implements Serializable{
     //private Long createdById;
     private Long locationId;
 
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     private String description;
     @Nullable
     private Long firstNodeId;
@@ -116,5 +120,9 @@ public class Task implements Serializable{
 
     public void setFirstNodeId(Long firstNodeId) {
         this.firstNodeId = firstNodeId;
+    }
+
+    public String getDescription() {
+        return description;
     }
 }

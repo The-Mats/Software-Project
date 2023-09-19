@@ -1,7 +1,6 @@
 package com.example.android_navinside.network.node;
 
 import com.example.android_navinside.network.HttpClient;
-import com.example.android_navinside.network.HttpClientSingleton;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;

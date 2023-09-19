@@ -3,7 +3,6 @@ package com.example.android_navinside.network.auth;
 import android.util.Log;
 
 import com.example.android_navinside.network.HttpClient;
-import com.example.android_navinside.network.HttpClientSingleton;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;

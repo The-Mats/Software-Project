@@ -2,7 +2,6 @@ package com.example.android_navinside.network.job;
 
 
 import com.example.android_navinside.network.HttpClient;
-import com.example.android_navinside.network.HttpClientSingleton;
 import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.squareup.moshi.Moshi;
 
