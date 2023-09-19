@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
+@RequestMapping("/accounts")
 public class AccountController {
 
     @Autowired
@@ -26,42 +27,49 @@ public class AccountController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @RequestMapping(value = "/accounts-management", method = RequestMethod.GET)
+    @RequestMapping(value = "", method = RequestMethod.GET)
     public String showAccounts(final Account account, Model model) {
         model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
         model.addAttribute("accounts", accountRepository.findAll());
-        return "accounts-management";
+        return "list_accounts";
     }
 
-    @RequestMapping(value = "/accounts-management", method = RequestMethod.POST)
+    @RequestMapping(value = "/new", method = RequestMethod.GET)
+    public String showAccountsNew(final Account account, Model model) {
+        model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
+        model.addAttribute("accounts", accountRepository.findAll());
+        return "new_account";
+    }
+
+    @RequestMapping(value = "/new", method = RequestMethod.POST)
     public String createAccount(@Valid Account account, final BindingResult bindingResult, Model model) {
         
         if (bindingResult.hasErrors()) {
             model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
             model.addAttribute("accounts", accountRepository.findAll());
-            return "accounts-management";
+            return "new_account";
         }
 
         if (accountRepository.findByUsernameIgnoreCase(account.getUsername()) != null) {
             model.addAttribute("actualAccount", account);
             model.addAttribute("accounts", accountRepository.findAll());
-            return "accounts-management";
+            return "new_account";
         }
 
         String pw = passwordEncoder.encode(account.getPassword());
         account.setPassword(pw);
         accountRepository.save(account);
-        return "redirect:/accounts-management";
+        return "redirect:/accounts";
     }
 
-    @RequestMapping(value = "/accounts-management/delete", method = RequestMethod.GET)
+    @RequestMapping(value = "/delete", method = RequestMethod.GET)
     public String deleteAccount(@RequestParam(name = "accountId") String accountId, Model model) {
         Account account = accountRepository.findById(Long.parseLong(accountId)).get();
         accountRepository.delete(account);
-        return "redirect:/accounts-management";
+        return "redirect:/accounts";
     }
 
-    @RequestMapping(value = "/edit_account/{accountId}", method = RequestMethod.GET)
+    @RequestMapping(value = "/edit/{accountId}", method = RequestMethod.GET)
     public String getAccounts(@PathVariable("accountId") String accountId, final Account account, Model model) {
         Account actualAccount = accountRepository.findById(Long.parseLong(accountId)).get();
         model.addAttribute("actualAccount", actualAccount);
@@ -69,7 +77,7 @@ public class AccountController {
         return "edit_account";
     }
 
-    @RequestMapping(value = "/edit_account/{accountId}", method = RequestMethod.POST)
+    @RequestMapping(value = "/edit/{accountId}", method = RequestMethod.POST)
     public String editAccount(@PathVariable("accountId") String accountId, @Valid Account account,
             final BindingResult bindingResult, Model model) {
         System.out.println("AccountEdit: " + account.getPassword());
@@ -92,11 +100,11 @@ public class AccountController {
         account.setPassword(pw);
         accountRepository.save(account);
         accountRepository.delete(actualAccount);
-        return "redirect:/accounts-management";
+        return "redirect:/accounts";
     }
 
     @GetMapping("/accounts/new")
-    public String showCreateAccount(Model model, Account account) {
+    public String showCreateAccsount(Model model, Account account) {
         return "account-new";
     }
 

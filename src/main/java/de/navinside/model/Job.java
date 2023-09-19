@@ -22,13 +22,13 @@ public class Job {
 
     private Date completed;
 
-    @NotNull
+    @NotNull(message = "Ein Auftrag muss gewählt werden")
     @ManyToOne @JoinColumn(name = "task_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "taskId")
     private Task task;
 
-
+    @NotNull(message = "Ein Konto muss gewählt werden")
     @ManyToOne @JoinColumn(name = "assigned_id")
     @JsonIgnore // Account is not needed in Android-Model
     private Account assigned;

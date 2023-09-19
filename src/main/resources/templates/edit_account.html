@@ -3,15 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Accounts Management</title>
+    <title>Edit Account</title>
 </head>
 
 <body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/acounts_management.css}">
     <div class="main_container">
-        <h1>Neues Konto erstellen</h1>
+        <h1>Kontodaten ändern</h1>
 
-        <form class="form_container" action="#" th:action="@{'/edit_account/' + ${actualAccount.id}}" th:object="${account}"
+        <form class="form_container" action="#" th:action="@{'/accounts/edit/' + ${actualAccount.id}}" th:object="${account}"
             method="post">
 
             <p class="form_item">
@@ -51,7 +51,7 @@
 
             <p>
                 <input type="submit" value="Submit" class="btn btn-success submit" /> 
-                <a th:href="@{/accounts-management}" class="btn btn-danger reset">Cancel</a>
+                <a th:href="@{/accounts}" class="btn btn-danger reset">Cancel</a>
             </p>
         </form>
 
@@ -74,10 +74,6 @@
                             <td th:text="${currentAccount.username}"></td>
                             <td th:text="${currentAccount.role}"></td>
                             <td  th:text=".........."></td>
-                            <td>
-                                <a th:href="@{'/edit_account/' + ${currentAccount.id}}" class="btn btn-primary">Edit</a>
-                                <a th:href="@{/accounts-management/delete(accountId=${currentAccount.id})}" class="btn btn-danger">Delete</a>
-                            </td>
                         </tr>
                     </tbody>
                 </table>

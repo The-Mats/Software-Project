@@ -29,6 +29,16 @@
     margin-bottom: 40px;
 }
 
+.form_error{
+    color: red;
+    font-size: 15px;
+    height: 15px;
+    margin-bottom: 0px;
+    margin-top: 0px;
+    width: 300px;
+    text-align: end;
+}
+
 .label{
     font-size: 20px;
     color: darkblue;
@@ -55,4 +65,12 @@
     background-color: red;
     color: white;
     font-size: 20px;
+}
+
+.new_btn{
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    font-size: 25px;
+    font-weight: bold !important;
 }

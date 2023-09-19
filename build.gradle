@@ -12,6 +12,8 @@ java {
 	sourceCompatibility = '17'
 }
 
+mainClassName = 'de.navinside.WebApplication'
+
 repositories {
 	mavenCentral()
 }
@@ -52,3 +54,5 @@ configurations {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+
