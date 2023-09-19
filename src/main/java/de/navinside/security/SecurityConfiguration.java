@@ -34,7 +34,8 @@ public class SecurityConfiguration {
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/webjars/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/images/**")).permitAll()
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/console/**")).permitAll()
-                        .requestMatchers(AntPathRequestMatcher.antMatcher("/")).hasAnyAuthority("service", "manager")
+                        .requestMatchers(AntPathRequestMatcher.antMatcher("/api/**")).authenticated()
+                        .requestMatchers(AntPathRequestMatcher.antMatcher("/")).authenticated()//.hasAnyAuthority("service", "manager")
                         .anyRequest().hasAuthority("manager")
 
                 )

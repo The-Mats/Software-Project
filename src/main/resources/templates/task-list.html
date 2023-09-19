@@ -28,8 +28,8 @@
                         <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
                         <td class="task-column" th:text="${task.name}"></td>
                         <td class="location-column" th:text="${task.location.name}"></td>
-                        <td th:if="${task.lastCompleted != null}" class="last-column" th:text="${#dates.format(task.lastCompleted, 'dd.MM.yyyy')}"></td>
-                        <td th:if="${task.lastCompleted == null}" class="last-column">Nie</td>
+                        <td th:if="${task.getLastComplete != null}" class="last-column" th:text="${#dates.format(task.getLastComplete, 'dd.MM.yyyy')}"></td>
+                        <td th:if="${task.getLastComplete == null}" class="last-column">Nie</td>
                         <td class="history-column">
                             <a th:href="@{/tasks}"><button class="btn btn-light"></button></a>
                         </td>

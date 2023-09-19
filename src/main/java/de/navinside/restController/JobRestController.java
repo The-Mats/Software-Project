@@ -71,12 +71,12 @@ public class JobRestController {
 
         // 1.1 Check for new Nodes
         for (Node node : jobWrapper.getNodes()) {
-            if (node.isNew()) {
+            if (node.isNewNode()) {
                 logger.info("We have a new Node");
                 if (nodeRepository.existsById(node.getId())) {
                     nodeIdsToDelete.add(node.getId());
                     node.setId(0); // Reset id
-                    node.setNew(false);
+                    node.setNewNode(false);
                 }
             }
         }
