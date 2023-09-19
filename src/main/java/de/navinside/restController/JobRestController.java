@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.naming.AuthenticationException;
 import java.util.*;
 
 @RestController
@@ -47,7 +48,7 @@ public class JobRestController {
         return new JobWrapper(job, task, task.getLocation(), task.getNodes(), job.getJobLogs(), task.getEdges(), taskNodeCrossRefs);
     }
 
-    private Job insertJobWrapper(JobWrapper jobWrapper, List<Long> edgeIdsToDelete, List<Long> nodeIdsToDelete, long userId) {
+    private void insertJobWrapper(JobWrapper jobWrapper, List<Long> edgeIdsToDelete, List<Long> nodeIdsToDelete, long userId) throws AuthenticationException {
         // Step 1: Get the Job and get the current job representation to check for conflicting ids
         Job jobFromApp = jobWrapper.getJob();
         Job jobOld = jobRepository.findById(jobFromApp.getId()).get(); // Id can't be changed by app and jobs can't be created there
@@ -56,7 +57,7 @@ public class JobRestController {
 
         if (jobOld.getAssigned().getId() != userId && jobOld.getCompleted() == null) {
             logger.warn("User is not allowed to edit this job from the App");
-            return null;
+            throw new AuthenticationException("User is not allowed to edit this job from the App");
         }
 
         // Continue with saving the Job
@@ -119,23 +120,26 @@ public class JobRestController {
         edgeRepository.saveAll(jobWrapper.getEdges());
         jobRepository.save(jobWrapper.getJob());
         jobLogRepository.saveAll(jobWrapper.getJobLogs());
-
-        // 3 Now we prepare the Response
-
-        // 3.1 For that we just refind the job and create a JobWrapper
-
-        Job jobNew = jobRepository.findById(jobWrapper.getJob().getId()).get();
-
-        return jobNew;
     }
 
+    private List<JobWrapper> getJobWrapperList(Long userId) {
+        List<JobWrapper> jobWrappers = new ArrayList<>();
+        for (Job job : jobRepository.findByAssignedId(userId)) {
+            if (job.getCompleted() != null) {
+                jobWrappers.add(jobToWrapper(job));
+            }
+        }
+        return jobWrappers;
+    }
 
     // Get all JobWrappers from a User
     @GetMapping("jobs/user/{userId}")
     public ResponseEntity<List<JobWrapper>> getJobsByUser(@PathVariable long userId) {
         List<JobWrapper> jobWrappers = new ArrayList<>();
         for (Job job : jobRepository.findByAssignedId(userId)) {
-            jobWrappers.add(jobToWrapper(job));
+            if (job.getCompleted() != null) {
+                jobWrappers.add(jobToWrapper(job));
+            }
         }
         return new ResponseEntity<>(jobWrappers, new HttpHeaders(), HttpStatus.OK);
     }
@@ -158,9 +162,9 @@ public class JobRestController {
         List<Long> nodeIdsToDelete = new ArrayList<>();
         List<Long> edgeIdsToDelete = new ArrayList<>();
 
-        Job jobNew = insertJobWrapper(jobWrapper, edgeIdsToDelete, nodeIdsToDelete, userId);
-
-        if (jobNew == null) { // Saving not allowed
+        try {
+            insertJobWrapper(jobWrapper, edgeIdsToDelete, nodeIdsToDelete, userId);
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
@@ -169,32 +173,25 @@ public class JobRestController {
         headers.add("edgesToDelete", String.join(",", edgeIdsToDelete.stream().map(Object::toString).toArray(String[]::new)));
         headers.add("nodesToDelete", String.join(",", nodeIdsToDelete.stream().map(Object::toString).toArray(String[]::new)));
 
-        return new ResponseEntity<>(jobToWrapper(jobNew), headers, HttpStatus.OK);
+        return new ResponseEntity<>(jobToWrapper(jobRepository.findById(jobWrapper.getJob().getId()).get()), headers, HttpStatus.OK);
     }
 
     @PutMapping("/jobs")
     public ResponseEntity<List<JobWrapper>> updateJobs(@RequestBody List<JobWrapper> jobWrappers, HttpServletRequest request) {
         long userId = AuthService.getAccountId(AuthService.extractToken(request));
-        // Create Lists
-        List<Long> nodeIdsToDelete = new ArrayList<>();
-        List<Long> edgeIdsToDelete = new ArrayList<>();
-        List<JobWrapper> jobWrappersNew = new ArrayList<>();
 
+
+        // We don't need Lists here as everything in the room database gets deleted
         for (JobWrapper jobWrapper : jobWrappers) {
-            Job jobNew = insertJobWrapper(jobWrapper, edgeIdsToDelete, nodeIdsToDelete, userId);
 
-            if (jobNew == null) { // Saving not allowed
+            try {
+                insertJobWrapper(jobWrapper,new ArrayList<>(), new ArrayList<>(), userId);
+            } catch (Exception e) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
             }
-            jobWrappersNew.add(jobToWrapper(jobNew));
         }
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.add("edgesToDelete", String.join(",", edgeIdsToDelete.stream().map(Object::toString).toArray(String[]::new)));
-        headers.add("nodesToDelete", String.join(",", nodeIdsToDelete.stream().map(Object::toString).toArray(String[]::new)));
-
-        return new ResponseEntity<>(jobWrappersNew, headers, HttpStatus.OK);
-
+        return new ResponseEntity<>(getJobWrapperList(userId), new HttpHeaders(), HttpStatus.OK);
 
 
     }

@@ -46,8 +46,7 @@ public class Node {
 
     // Waypoints and MaintenanceObjects both can have multiple tasks
     @JsonIgnore
-
-    @ManyToMany(mappedBy = "nodes", cascade = CascadeType.PERSIST)
+    @ManyToMany(mappedBy = "nodes")
     private List<Task> tasks = new ArrayList<>();
 
 
@@ -65,6 +64,7 @@ public class Node {
     @OneToMany(mappedBy = "maintenanceObject", cascade = CascadeType.ALL)
     @JsonIgnore // Joblogs über Tasks erhalten
     private List<JobLog> jobLogs = new ArrayList<>();
+
 
 
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
