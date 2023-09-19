@@ -15,7 +15,7 @@
         android:layout_gravity="center_horizontal"
         android:text="LOGIN"
         android:textColor="#FFFFFF"
-        android:textSize="25sp"
+        android:textSize="35sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
