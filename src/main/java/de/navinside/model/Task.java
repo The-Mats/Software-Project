@@ -27,8 +27,6 @@ public class Task {
     @NotEmpty(message="Der Name darf nicht leer sein")
     private String name;
 
-    private String description;
-
     @NotNull(message = "Der Auftrag muss einen Standort haben")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "locationId")
