@@ -47,7 +47,6 @@ public class Node {
 
     // Waypoints and MaintenanceObjects both can have multiple tasks
     @JsonIgnore
-
     @ManyToMany(mappedBy = "nodes")
     private List<Task> tasks = new ArrayList<>();
 
