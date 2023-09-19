@@ -102,7 +102,7 @@ public class SyncJob {
                 taskId = response.body().getTask().getId();
                 Long[] edgesToDelete = stringToLong(response.headers().get("edgesToDelete"));
                 Long[] nodesToDelete = stringToLong(response.headers().get("nodesToDelete"));
-
+                Log.d("SyncSuccess", response.body().getTask().getName());
                 jobInserter.insertWrapper(response.body());
 
             }
@@ -110,10 +110,11 @@ public class SyncJob {
             @Override
             public void onFailure(Call<JobWrapper> call, Throwable t) {
                 //sended.setValue(false);
-                edgesToDelete = stringToLong("20");
-                nodesToDelete = stringToLong("47");
-                jobInserter.insertWrapper(testWrapper);
-                Log.d("Sync", "Kommich hier an?");
+                //edgesToDelete = stringToLong("20");
+                //nodesToDelete = stringToLong("47");
+                //jobInserter.insertWrapper(testWrapper);
+                //Log.d("Sync", "Kommich hier an?");
+                Log.d("SyncFailure", t.getMessage());
 
 
             }

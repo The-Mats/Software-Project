@@ -104,31 +104,7 @@ public class MainActivity extends AppCompatActivity {
         executor.shutdown();
 
 
- 
 
-
-
-
-        Node node = Node.createNewWaypoint("TestWay3",null, 2l);
-        Node node2 = Node.createWaypoint(5L,"TestWay4",null, 2l);
-        Location loc = new Location(2L, "hallo", "world");
-        Location loc2 = new Location(2L, "hello", "world");
-        ExecutorService executor1 = Executors.newSingleThreadExecutor();
-        executor1.execute(()->{
-            Runnable trans1 = new Runnable() {
-                @Override
-                public void run() {
-                    Log.d("Test","before "+node.getId());
-                    Completable c1 = database.getLocationDao().insertLocation(loc);
-                    Completable c3 = Completable.complete();
-                    Completable.mergeArray(c1,c3).subscribe(()-> Log.d("Test","succ"),throwable -> Log.e("Test","failure",throwable));
-                    int test = database.getLocationDao().updateLocationReturnInt(loc2);
-                    Log.d("Test","after "+ test);
-                }
-            };
-            database.runInTransaction(trans1);
-        });
-        executor1.shutdown();
 
        /*
         // Test code
