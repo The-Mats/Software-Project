@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "cdef74b0ffe1f2510a56cc19805b54c9",
+    "identityHash": "5edca02d93e7d26cfb4a490f1c523c89",
     "entities": [
       {
         "tableName": "edge",
@@ -233,7 +233,7 @@
       },
       {
         "tableName": "task",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `lastComplete` INTEGER, `name` TEXT, `locationId` INTEGER, `firstNodeId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`firstNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `lastComplete` INTEGER, `name` TEXT, `locationId` INTEGER, `description` TEXT, `firstNodeId` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`locationId`) REFERENCES `location`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`firstNodeId`) REFERENCES `node`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -257,6 +257,12 @@
             "fieldPath": "locationId",
             "columnName": "locationId",
             "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
             "notNull": false
           },
           {
@@ -432,7 +438,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'cdef74b0ffe1f2510a56cc19805b54c9')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5edca02d93e7d26cfb4a490f1c523c89')"
     ]
   }
 }

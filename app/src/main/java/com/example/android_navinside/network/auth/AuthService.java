@@ -9,6 +9,7 @@ import retrofit2.http.Query;
 
 
 public interface AuthService {
+
     @POST("/api-login")
     Call<LoggedInUser> login(@Header("username") String username, @Header("password") String password);
 

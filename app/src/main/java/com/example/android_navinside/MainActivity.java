@@ -4,6 +4,8 @@ import android.os.Bundle;
 import android.util.Log;
 
 
+import com.example.android_navinside.model.EncPrefManager;
+
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.interaction.JobInserter;
@@ -56,6 +58,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Inject
     MobileDatabase database;
+    @Inject
+    EncPrefManager encPrefManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -63,6 +68,15 @@ public class MainActivity extends AppCompatActivity {
         //getSupportActionBar().hide();
 
         String jobName = "Hello";
+
+        // Hier soll im Managersingleton encrypted shared pref intialisiert werden
+        try {
+            encPrefManager.setContextFromMainActivity(this);
+        } catch (GeneralSecurityException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -83,10 +97,7 @@ public class MainActivity extends AppCompatActivity {
         //           database.clearAllTables();
         //       });
         //executor.shutdown();
-
-
-
-/*        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
+        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
         JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
         JobInserter inserter = new JobInserter(database);
         String json;
@@ -107,7 +118,8 @@ public class MainActivity extends AppCompatActivity {
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
                    database.getJobDao().updateNeedsSyncUpdate(1L,true).subscribe(()-> Log.d("Sync","sync updated"),throwable -> Log.e("Sync","failure",throwable));
                });
-        executor.shutdown();*/
+        executor.shutdown();
+
 
 
 
