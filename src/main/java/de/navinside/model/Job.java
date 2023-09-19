@@ -50,6 +50,10 @@ public class Job {
     public Job(Task task, Account assigned) {
         this.task = task;
         this.assigned = assigned;
+    }
+
+    public void setTask(Task task) {
+        this.task = task;
         // Create Joblogs for each maintenance Object
         for (Node mainObj : task.getMaintenanceObjects()) {
             jobLogs.add(new JobLog(this, mainObj));
