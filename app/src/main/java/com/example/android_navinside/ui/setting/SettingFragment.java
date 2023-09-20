@@ -86,11 +86,7 @@ public class SettingFragment extends Fragment {
         if (userData.getName() == null) {
             userData.setName("Currently not logged in.");
         }
-        /*
-        Habe ich vorerst auskommentiert, da ich die XML so verändert habe, dass der Name bei den Settings nicht angezeigt wird
-
-         */
-        //binding.setUserData(userData);
+        binding.setUserData(userData);
 
         NavHostFragment navHostFragment =
                 (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_activity_main);

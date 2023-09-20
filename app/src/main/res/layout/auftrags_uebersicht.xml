@@ -11,7 +11,6 @@
         android:background="@drawable/background"
         tools:context=".ui.home.AuftragsuebersichtFragment">
 
-
         <Button
             android:id="@+id/redirect_to_add_waypoint"
             android:layout_width="164dp"
@@ -21,7 +20,6 @@
             android:layout_marginEnd="45dp"
             android:backgroundTint="@color/white"
             android:clickable="true"
-            android:clickable="true"
             android:text="Füge Wegpunkt hinzu"
             android:textColor="@color/black"
             android:textSize="10sp"
@@ -29,10 +27,10 @@
             app:cornerRadius="23dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.838"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.792" />
+            app:layout_constraintVertical_bias="0.913" />
 
         <Button
             android:id="@+id/redirect_to_add_start_navigation"
@@ -44,22 +42,22 @@
             android:text="Navigation starten"
             android:textColor="@color/black"
             android:textSize="10sp"
-            android:textSize="10sp"
             android:textStyle="bold"
             app:cornerRadius="23dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.228"
+            app:layout_constraintHorizontal_bias="0.113"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.794" />
+            app:layout_constraintVertical_bias="0.912" />
+
 
         <TextView
             android:id="@+id/welcome_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="Hallo User!"
+            android:text="Hallo Henning!"
             android:textColor="#FFFFFF"
             android:textSize="28sp"
             android:textStyle="bold"
@@ -85,36 +83,29 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/welcome_text" />
 
-        <ImageButton
-            android:id="@+id/synchronisation_button_Auftragsuebersicht"
-            android:layout_width="65dp"
-            android:layout_height="65dp"
-            android:background="@drawable/rounde_button_bg"
-            android:scaleType="fitCenter"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.872"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:elevation="10dp"
-            app:layout_constraintVertical_bias="0.884"
-            app:srcCompat="@android:drawable/stat_notify_sync"
-            app:tint="#4CAF50" />
-
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/auftragsuebersicht_recycler_view"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardView5"
             android:layout_width="400dp"
             android:layout_height="450dp"
-            android:background="@null"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_gravity="center"
+            android:layout_marginBottom="48dp"
+            android:orientation="vertical"
+            app:cardElevation="15dp"
+            app:layout_constraintBottom_toTopOf="@+id/redirect_to_add_waypoint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.355"
-            tools:listitem="@layout/job_item_with_description" />
+            app:layout_constraintVertical_bias="0.658">
+            <!--app:cardCornerRadius="50dp" -->
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/auftragsuebersicht_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/background"
+                tools:listitem="@layout/job_item_with_description" />
+        </androidx.cardview.widget.CardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

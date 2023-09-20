@@ -20,10 +20,8 @@ import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.ActivityMainBinding;
 import com.example.android_navinside.databinding.FragmentHomeBinding;
 import com.example.android_navinside.model.JobDao;
-import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
 import com.example.android_navinside.network.interaction.JobWrapper;
-import com.example.android_navinside.ui.setting.UserData;
 
 import java.util.ArrayList;
 
@@ -41,8 +39,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
     private Button NavigationStartenButton;
 
     NavController navController;
-    private UserData userData;
-    private Location location;
 
     private HomeViewModel homeViewModel;
 
@@ -61,19 +57,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
         captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
         NavigationStartenButton = root.findViewById(R.id.redirect_to_add_start_navigation);
-
-        /*TODO: Fill the Database with value to Set the Username to welcome_text
-          TODO: and the LocationJob to location_text
-        */
-        TextView userName = root.findViewById(R.id.welcome_text);
-        //userName.setText("Hallo " + userData.getName());
-        TextView LocationJob = root.findViewById(R.id.locations_text);
-        //LocationJob.setText("Heute bist du in " + location.getName() + "und sollst folgende Objekte warten:");
-        //LocationJob.setText("Heute bist du in " + homeViewModel.getCurrentJobData().getValue().getJobWrapper().getLocation().getName() + "und sollst folgende Objekte warten:" );
-        RecyclerView recyclerView = binding.auftragsuebersichtRecyclerView;
-
-
-
 
         AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), this::onListItemClick);
 
