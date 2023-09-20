@@ -135,13 +135,7 @@ public class JobRestController {
     // Get all JobWrappers from a User
     @GetMapping("jobs/user/{userId}")
     public ResponseEntity<List<JobWrapper>> getJobsByUser(@PathVariable long userId) {
-        List<JobWrapper> jobWrappers = new ArrayList<>();
-        for (Job job : jobRepository.findByAssignedId(userId)) {
-            if (job.getCompleted() == null) {
-                jobWrappers.add(jobToWrapper(job));
-            }
-        }
-        return new ResponseEntity<>(jobWrappers, new HttpHeaders(), HttpStatus.OK);
+        return new ResponseEntity<>(getJobWrapperList(userId), new HttpHeaders(), HttpStatus.OK);
     }
 
     // Get a specific JobWrapper

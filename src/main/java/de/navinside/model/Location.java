@@ -42,6 +42,7 @@ public class Location {
         this.maintenanceObjects = new ArrayList<>();
     }
 
+    @JsonIgnore
     public boolean isDeletable() {
         return this.tasks.stream().allMatch(Task::isEditable);
     }
