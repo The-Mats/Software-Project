@@ -65,6 +65,12 @@
             android:id="@+id/action_navigation_capture_to_qrCodeFragment"
             app:destination="@id/qrCodeFragment"
             app:popUpTo="@+id/navigation_capture"/>
+        <action
+            android:id="@+id/action_navigation_capture_to_auftragsuebersicht"
+            app:destination="@id/auftragsuebersicht" />
+        <action
+            android:id="@+id/action_navigation_capture_to_currentStepFragment"
+            app:destination="@id/currentStepFragment" />
 
         <!--app:restoreState="true"
             app:popUpToSaveState="true"

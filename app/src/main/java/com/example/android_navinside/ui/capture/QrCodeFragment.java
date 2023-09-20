@@ -188,9 +188,8 @@ public class QrCodeFragment extends Fragment {
 
     private void handleQRCodeData(String qrCodeData) {
 
-        TextView qrCodeTextView = requireView().findViewById(R.id.qrCodeTextView);
+
         Log.d("QRCodeFragment", "Code detected" + qrCodeData);
-        qrCodeTextView.setText("QR Code: " + qrCodeData);
          Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
     }
     

@@ -207,22 +207,22 @@ public class CaptureFragment extends Fragment {
 
 
 
-        //if(captureViewModel.getSpinnerPositionNeedsChange()) {
-        //    if (qrCodeViewModel.getObjPosition() != -1) {
-        //        int selectedPosition = spinnerSelectWaypoint.getSelectedItemPosition();
-        //        if (qrCodeViewModel.getObjPosition() != selectedPosition) {
-        //            spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
-        //            captureViewModel.setSpinnerPositionNeedsChange(false);
-        //            Log.d("SpinnerPosition", String.valueOf(captureViewModel.getSpinnerPositionNeedsChange()));
-        //        }
-        //    }
-        //}
-
         spinnerPointType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
                 fillLowerSpinner();
+
+                if(captureViewModel.getSpinnerPositionNeedsChange()) {
+                    if (qrCodeViewModel.getObjPosition() != -1) {
+                        int selectedPosition = spinnerSelectWaypoint.getSelectedItemPosition();
+                        if (qrCodeViewModel.getObjPosition() != selectedPosition) {
+                            spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
+                            captureViewModel.setSpinnerPositionNeedsChange(false);
+                            Log.d("SpinnerPosition", String.valueOf(captureViewModel.getSpinnerPositionNeedsChange()));
+                        }
+                    }
+                }
 
 
                 if ("Wartungsobjekt".equals(selectedItem)) {
@@ -230,6 +230,7 @@ public class CaptureFragment extends Fragment {
                     cardViewQrCode.setVisibility(View.VISIBLE);
                     textInputObjName.setEnabled(false);
                     addPointButton.setEnabled(true);
+                    buttonDeleteObj.setVisibility(View.GONE);
 
                     selectWaypointAdapter.clear();
                     selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
@@ -253,6 +254,7 @@ public class CaptureFragment extends Fragment {
                     cardViewQrCode.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
                     addPointButton.setEnabled(true);
+                    buttonDeleteObj.setVisibility(View.GONE);
 
                     selectWaypointAdapter.clear();
                     selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
@@ -271,7 +273,7 @@ public class CaptureFragment extends Fragment {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
                 if ("<Neues Wartungsobjekt hinzufügen>".equals(selectedItem)) {
                     Log.d("Wartungsobjekt hinzufügen", "WOB hinzugefügt");
-                    // textInputObjName.setEnabled(true);
+                     textInputObjName.setEnabled(true);
                     }else if("<Neuen Wegpunkt hinzufügen>".equals(selectedItem)){
                         Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
                     }else{
@@ -348,12 +350,13 @@ public class CaptureFragment extends Fragment {
                 Log.e("spinnerPointTypeSelectedItem","No Object is selected");
                 break;
             case 0:
+                itemObjNames.add("<Neuen Wegpunkt hinzufügen>");
                 if(captureViewModel.waypointItems.getValue()!=null){
                     Log.d("spinnerPointTypeSelectedItem","Waypoint is selected");
                     for(Node node : captureViewModel.waypointItems.getValue()){
                         itemObjNames.add(node.getName() + " " + node.getId());
                     }
-                    itemObjNames.add("<Neuen Wegpunkt hinzufügen>");
+
                 }
 
                 break;
