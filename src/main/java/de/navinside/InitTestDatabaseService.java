@@ -173,6 +173,12 @@ public class InitTestDatabaseService {
 
         taskRepository.save(task1);
         taskRepository.save(task2);
+        taskRepository.save(task3);
+        taskRepository.save(task4);
+        taskRepository.save(task5);
+        taskRepository.save(task6);
+        taskRepository.save(task7);
+        taskRepository.save(task8);
 
         //edgeRepository.saveAll(edges1);
         //edgeRepository.saveAll(edges2);
@@ -182,6 +188,12 @@ public class InitTestDatabaseService {
 
         jobRepository.save(job1);
         jobRepository.save(job2);
+        jobRepository.save(job3);
+        jobRepository.save(job4);
+        jobRepository.save(job5);
+        jobRepository.save(job6);
+        jobRepository.save(job7);
+        jobRepository.save(job8);
 
         //jobLogRepository.saveAll(jobLogs);
     }
