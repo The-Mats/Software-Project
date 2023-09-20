@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.android_navinside.R;
 import com.example.android_navinside.model.Job;
+import com.example.android_navinside.model.Location;
 import com.example.android_navinside.network.interaction.JobWrapper;
 
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ public class AuftragsuebersichtAdapter extends RecyclerView.Adapter<Auftragsuebe
     private ListItemClickListener onClickListener;
 
     private List<ObjectData> objectData = new ArrayList<>();
+    private Location location;
 
     Context context;
 
@@ -57,6 +59,8 @@ public class AuftragsuebersichtAdapter extends RecyclerView.Adapter<Auftragsuebe
         } */
         holder.textViewDetailedJobName.setText(objectData.get(position).getName());
         holder.textViewJobDescription.setText(objectData.get(position).getDescription());
+        //Insert for Location Name
+        //holder.textViewLocation.setText(location.getName());
     }
 
 
@@ -83,6 +87,7 @@ public class AuftragsuebersichtAdapter extends RecyclerView.Adapter<Auftragsuebe
     class DetailedJobHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final TextView textViewDetailedJobName;
         private final TextView textViewJobDescription;
+        private final TextView textViewLocation;
 
 
         // grabbing the views from the job_item layout (the row design)
@@ -90,10 +95,11 @@ public class AuftragsuebersichtAdapter extends RecyclerView.Adapter<Auftragsuebe
             super(itemView);
             this.textViewDetailedJobName = itemView.findViewById(R.id.Name_of_DetailedJob);
             this.textViewJobDescription = itemView.findViewById(R.id.Job_Description);
+            this.textViewLocation = itemView.findViewById(R.id.locations_text);
             itemView.setOnClickListener(this);
         }
 
-        
+
         @Override
         public void onClick(View view) {
             int position = getAdapterPosition();
