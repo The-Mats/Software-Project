@@ -15,12 +15,13 @@ public class CameraViewModel extends ViewModel {
             return objPosition;
         }
 
-        public void setObjPosition(int objPosition) {
-            Log.d("QrCodeViewModelTag","objPosition has been set " + objPosition);
-            this.objPosition = objPosition;
-        }
+    public void setObjPosition(int objPosition) {
+        Log.d("QrCodeViewModelTag","objPosition has been set " + objPosition);
+        this.objPosition = objPosition;
+    }
 
-        private int objPosition;
+
+    private int objPosition;
 
     @Inject
     public CameraViewModel() { }
