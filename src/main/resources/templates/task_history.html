@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>Jobs Management</title>
+</head>
+
+<body th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/auftrag_zuweisung.css}">
+    <div class="main_container">
+        <th:block>
+            <div class="col-lg-10 mt-5 mb-5">
+                <br />
+                <br />
+                <h1 th:text="${task.name}">
+                </h1>
+               
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <th>Objekt</th>
+                        <th>Wartungsobjekt</th>
+                        <th>Standort</th>
+                        <th>Mitarbeiter</th>
+                        <th>Zuletzt</th>
+                    </thead>
+                    <tbody>
+                        <tr th:each="currentNode : ${task.nodes}">
+                            <td th:text="${currentNode.name}"></td>
+                            <td th:text="${currentNode.isMaintenanceObject}"></td>
+                            <td th:text="${task.location.name}"></td>
+                            <td th:text="${task.jobs[0].assigned.name}"></td>
+                            <td th:if="${currentNode.lastCompleted != null}" th:text="${#dates.format(currentNode.lastCompleted, 'dd.MM.yyyy')}"></td>
+                            <td th:if="${currentNode.lastCompleted == null}" > Nie</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </th:block>
+    </div>
+</body>
+
+</html>

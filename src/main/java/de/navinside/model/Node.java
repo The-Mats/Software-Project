@@ -52,7 +52,8 @@ public class Node {
 
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     // Only MaintenanceObject attributes
-    @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "location_id")
+    @ManyToOne(fetch = FetchType.LAZY) 
+    @JoinColumn(name = "location_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "locationId")
     private Location location;

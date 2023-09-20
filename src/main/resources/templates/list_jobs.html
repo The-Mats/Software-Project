@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+
 <head>
     <meta charset="UTF-8">
     <title>Jobs Management</title>
@@ -11,11 +12,11 @@
         <th:block>
             <div class="col-lg-10 mt-5 mb-5">
                 <a class="btn btn-primary new_btn" th:href="@{/jobs/new}">
-                    New Aufgaben
+                    Auftrag Zuweisen
                 </a>
                 <br />
                 <br />
-                <h1>Aufgaben</h1>
+                <h1>zugewiesene Aufträge</h1>
                 <table class="table table-bordered table-striped">
                     <thead>
                         <th>Auftrag</th>
@@ -24,8 +25,14 @@
                         <th>Abgeschlossen</th>
                     </thead>
                     <tbody>
+
                         <tr th:each="currentJob : ${jobs}">
-                            <td th:text="${currentJob.task.name}"></td>
+                            <td>
+                                <a th:href="@{'/tasks/history/' + ${currentJob.task.id}}">
+                                    <button  class="btn btn-light" th:text="${currentJob.task.name}"></button>
+                                </a>
+                                
+                            </td>
                             <td th:text="${currentJob.task.location.name}"></td>
                             <td th:text="${currentJob.assigned.name}"></td>
                             <td th:text="${#dates.format(currentJob.completed, 'dd.MM.yyyy')}"></td>
@@ -35,7 +42,7 @@
                         </tr>
                     </tbody>
                 </table>
-                
+
             </div>
         </th:block>
     </div>
