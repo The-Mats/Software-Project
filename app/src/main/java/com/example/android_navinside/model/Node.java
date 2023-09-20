@@ -48,7 +48,8 @@ public class Node implements Serializable {
 
     // Constructor for a Waypoint that already exists in the database
     @Ignore
-    private Node(Long id, String name, Long imageId, Long locationId){
+    private Node(Long id, String name, Long imageId, Long locationId, String description){
+        this.description = description;
         this.id = id;
         this.name = name;
         this.imageId = imageId;
@@ -59,7 +60,8 @@ public class Node implements Serializable {
 
     // Constructor for a Waypoint that doesn't already exists in the database
     @Ignore
-    private Node(String name, Long imageId, Long locationId){
+    private Node(String name, Long imageId, Long locationId, String description){
+        this.description = description;
         this.name = name;
         this.imageId = imageId;
         this.locationId = locationId;
@@ -114,12 +116,12 @@ public class Node implements Serializable {
         return this.id == mO.getId() && this.name.equals(mO.getName()) && this.locationId == mO.getLocationId() && this.qrURL.equals(mO.getQrURL()) && this.lastCompleted.equals(mO.getLastCompleted()) && this.locationId == mO.getLocationId();
     }
 
-    public static Node createWaypoint(Long id, String name, Long imageId, Long locationId){
-        return new Node(id,name,imageId, locationId);
+    public static Node createWaypoint(Long id, String name, Long imageId, Long locationId, String description){
+        return new Node(id,name,imageId, locationId,description);
     }
 
-    public static Node createNewWaypoint(String name, Long imageId, Long locationId){
-        return  new Node(name, imageId, locationId);
+    public static Node createNewWaypoint(String name, Long imageId, Long locationId,String description){
+        return  new Node(name, imageId, locationId, description);
     }
 
     public static Node createMaintenanceObject(Long id, String name, Long imageId, String qrURL, Date lastCompleted, Long locationId){

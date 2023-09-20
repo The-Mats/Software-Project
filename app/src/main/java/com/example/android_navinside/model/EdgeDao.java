@@ -42,6 +42,9 @@ public interface EdgeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertEdges(List<Edge> edges);
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insertEdgeReturnLong(Edge edge);
+
     @Update
     Completable updateEdge(Edge edge);
 

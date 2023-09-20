@@ -72,6 +72,12 @@ public class NodeRepository {
     }
 
 
+    // needSyncUpdate must be set manually
+    public long insertNodeReturnLong(Node node){
+        return this.mobileDatabase.getNodeDao().insertNodeReturnLong(node);
+    }
+
+
     // Database operations for MaintenanceObjects
 
     public Single<Node> findOneMaintenanceObjectFromDatabase(Long id){

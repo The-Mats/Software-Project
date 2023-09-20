@@ -306,7 +306,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="77dp"
+                        android:layout_height="match_parent"
                         android:orientation="vertical">
 
                         <Spinner
@@ -319,7 +319,7 @@
                             app:selection="@{viewModel.spinnerSelectWaypointSelectionLiveData}" />
 
                         <Button
-                            android:id="@+id/button3"
+                            android:id="@+id/button_deleteObj"
                             android:layout_width="match_parent"
                             android:layout_height="75dp"
                             android:layout_marginLeft="45dp"
@@ -328,7 +328,6 @@
                             android:backgroundTint="#FF3131"
                             android:text="Objekt Löschen"
                             android:textColor="@color/black"
-                            android:visibility="gone"
                             app:cornerRadius="23dp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>

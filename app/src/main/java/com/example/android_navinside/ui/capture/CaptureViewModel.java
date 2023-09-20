@@ -1,7 +1,6 @@
 package com.example.android_navinside.ui.capture;
 
 import android.annotation.SuppressLint;
-import android.content.SharedPreferences;
 import android.util.Log;
 
 import androidx.lifecycle.LiveData;
@@ -10,24 +9,21 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.android_navinside.model.Edge;
 import com.example.android_navinside.model.Image;
-import com.example.android_navinside.model.Job;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.Task;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeRepository;
-import com.example.android_navinside.model.Location;
-import java.util.ArrayList;
-import java.util.Date;
+
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
-import io.reactivex.rxjava3.core.Scheduler;
+import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @HiltViewModel
 public class CaptureViewModel extends ViewModel {
@@ -45,8 +41,13 @@ public class CaptureViewModel extends ViewModel {
     private MutableLiveData<Node> currentNode = new MutableLiveData<Node>();
     private MutableLiveData<Edge> currentEdge= new MutableLiveData<Edge>();
     private MutableLiveData<String> description = new MutableLiveData<>();
+
+    private MutableLiveData<Node> newNode;
+
     //@todo Use bundle to get taskId without hardcoding
     private Long taskId = 1L;
+
+    private Long jobId = 1L;
 
     public byte[] getImage(){
         return image;
@@ -60,7 +61,9 @@ public class CaptureViewModel extends ViewModel {
 
     public MutableLiveData<Task> currentTask = new MutableLiveData<Task>();
 
-    private Long jobId;
+
+
+
 
     private MutableLiveData<Integer> spinnerSelectWaypointSelection = new MutableLiveData<>();
 
@@ -84,7 +87,10 @@ public class CaptureViewModel extends ViewModel {
         return spinnerSelectWaypointSelection;
     }
 
+    // Steht auf true, falls beim nächsten onCreateView ein Spinner State geladen werden soll
     private boolean spinnerPositionNeedsChange = false;
+    // "Wayp", "Maint" oder "Edge", wird über Spinner gesettet
+    private String currentType = "Wayp";
 
 
     // Setter methods to update LiveData
@@ -105,6 +111,12 @@ public class CaptureViewModel extends ViewModel {
     public void setSpinnerPositionNeedsChange(boolean spinnerPositionNeedsChange) {
             this.spinnerPositionNeedsChange = spinnerPositionNeedsChange;
     }
+    public void setCurrentType(String newType) {
+        this.currentType = newType;
+    }
+    public String getCurrentType() {
+        return this.currentType;
+    }
     
     @Inject
     public CaptureViewModel(NodeRepository nodeRepository, JobRepository jobRepository){
@@ -113,14 +125,144 @@ public class CaptureViewModel extends ViewModel {
 
     }
 
+    // TODO !!!!!!!!!!!!!! Mats hinweise im Discord beachten (Unterscheidung Wayp Maint) !!!!!!!!
+
     @SuppressLint("CheckResult")
-    public void getTask(){
-        jobRepository.findOneTaskByIdFromDatabase(taskId)
-                .observeOn(AndroidSchedulers.mainThread())
-                .doAfterSuccess(currentTask::postValue)
-                .subscribeOn(Schedulers.io())
-                .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Task request successful"),
-                        throwable -> Log.e(CaptureViewModelTAG, "Task request not successful",throwable));
+    public void deleteCurrentNode() {
+        if (currentNode.getValue() == null) {
+            Log.e("CapViewMod delNode", "Kann nicht gelöscht werden");
+
+        } else  {
+            // Aus/eingehende Kanten suchen und speichern
+            Edge ausgehend = null;
+            Edge eingehend = null;
+
+            for (Edge edge : edgeItems.getValue()) {
+                if (edge.getFromNodeId().equals(currentNode.getValue().getId())) {
+                    ausgehend = edge;
+                } else if (edge.getToNodeId().equals(currentNode.getValue().getId())){
+                    eingehend = edge;
+                }
+            }
+
+            //Start Node
+            if (currentNode.getValue().getId().equals(currentTask.getValue().getFirstNodeId())) {
+
+                if (ausgehend != null) {
+                    currentTask.getValue().setFirstNodeId(ausgehend.getFromNodeId());
+
+                    Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
+
+                    Completable c2 = jobRepository.updateTaskInDatabase(currentTask.getValue());
+
+                    Completable.mergeArray(c1,c2).
+                            observeOn(AndroidSchedulers.mainThread()).
+                            doAfterTerminate(() -> loadJobFromDb()).
+                            subscribeOn(Schedulers.io()).
+                            subscribe(() -> Log.d("CapViewMod", "Maint erfolgreich gelöscht"),
+                                    throwable -> Log.e("CapViewMod", "Maint nicht erfolgreich gelöscht", throwable));
+
+                } else {
+                    Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
+
+                    Completable c2 = jobRepository.updateTaskInDatabase(currentTask.getValue());
+
+                    Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
+
+                    Completable.mergeArray(c1, c2, c3).
+                            observeOn(AndroidSchedulers.mainThread()).
+                            doAfterTerminate(() -> loadJobFromDb()).
+                            subscribeOn(Schedulers.io()).
+                            subscribe(() -> Log.d("CapViewMod", "Maint erfolgreich gelöscht"),
+                                    throwable -> Log.e("CapViewMod", "Maint nicht erfolgreich gelöscht", throwable));
+
+                }
+
+            //End Node
+            } else {
+                if (ausgehend == null) {
+
+                    Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
+
+                    Completable c2 = jobRepository.deleteEdgeInDatabase(eingehend);
+
+                    Completable.mergeArray(c1, c2).
+                            observeOn(AndroidSchedulers.mainThread()).
+                            doAfterTerminate(() -> loadJobFromDb()).
+                            subscribeOn(Schedulers.io()).
+                            subscribe(() -> Log.d("CapViewMod", "Edge erfolgreich gelöscht"),
+                                    throwable -> Log.e("CapViewMod", "Edge nicht erfolgreich gelöscht", throwable));
+
+                //Mitte Node
+                } else {
+                    Edge binder = new Edge(null, null, taskId, eingehend.getFromNodeId(), ausgehend.getToNodeId());
+
+                    Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
+
+                    Completable c2 = jobRepository.deleteEdgeInDatabase(eingehend);
+
+                    Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
+
+                    Completable.mergeArray(c1,c2,c3).
+                            observeOn(AndroidSchedulers.mainThread()).
+                            doAfterTerminate(() -> loadJobFromDb()).
+                            subscribeOn(Schedulers.io()).
+                            subscribe(() -> Log.d("CapViewMod", "Maint erfolgreich gelöscht"),
+                                throwable -> Log.e("CapViewMod", "Maint nicht erfolgreich gelöscht", throwable));
+
+                    // TODO Wie den Rückgabewert behandeln?
+                    //jobRepository.insertEdgeIntoDatabase(binder).
+                }
+            }
+        }
+    }
+
+    public void createNewWaypoint(String name, String description, Long imageId) {  // Date lastCompleted, Long locationId
+
+        // Node createNewWaypoint(String name, Long imageId, Long locationId,String description)
+        Node newWp = Node.createNewWaypoint(name, imageId, currentTask.getValue().getLocationId(), description);
+        Edge newEdge = new Edge();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+            executor.execute(()->{
+
+            });
+        executor.shutdown();
+
+        Completable c1 =  nodeRepository.insertNodeIntoDatabase(newWp, taskId);
+
+    }
+
+    public void addMaintenanceObjectToRoute() {
+
+    }
+
+
+    @SuppressLint("CheckResult")
+    public void loadJobFromDb(){
+
+        jobRepository.findJobByIdFromDatabase(jobId).
+                observeOn(AndroidSchedulers.mainThread()).
+                doAfterSuccess(job -> {
+                    requestAllWaypoints();
+                    requestAllMaintenanceObj();
+                    requestAllEdges();
+                    job.setNeedsSyncUpdate(true);
+                    jobRepository.updateJobInDatabase(job).subscribeOn(Schedulers.io()).subscribe();
+                }).
+                subscribeOn(Schedulers.io()).subscribe();
+
+        jobRepository.findOneTaskByJobIdFromDatabase(jobId).
+                observeOn(AndroidSchedulers.mainThread()).
+                doAfterSuccess(currentTask::postValue).
+                subscribeOn(Schedulers.io()).subscribe();
+
+
+        //jobRepository.findOneTaskByIdFromDatabase(taskId)
+        //        .observeOn(AndroidSchedulers.mainThread())
+        //        .doAfterSuccess(currentTask::postValue)
+        //        .subscribeOn(Schedulers.io())
+        //        .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Task request successful"),
+        //                throwable -> Log.e(CaptureViewModelTAG, "Task request not successful",throwable));
     }
 
     public void setSpinnerSelectWaypointSelection(int selection) {
@@ -275,7 +417,7 @@ public class CaptureViewModel extends ViewModel {
     }*/
     @SuppressLint("CheckResult")
     public void requestAllWaypoints(){
-        nodeRepository.findAllNodesByTaskIdFromDatabase(taskId)
+        nodeRepository.findAllWaypointsByTaskIdFromDatabase(taskId)
                 .observeOn(AndroidSchedulers.mainThread())
                 .doAfterSuccess(waypointItems::postValue)
                 .subscribeOn(Schedulers.io())
@@ -284,7 +426,7 @@ public class CaptureViewModel extends ViewModel {
     }
     @SuppressLint("CheckResult")
     public void requestAllMaintenanceObj(){
-        nodeRepository.findAllNodesByTaskIdFromDatabase(taskId)
+        nodeRepository.findAllMaintenanceObjectsByTaskIdFromDatabase(taskId)
                 .observeOn(AndroidSchedulers.mainThread())
                 .doAfterSuccess(maintenanceObjItems::postValue)
                 .subscribeOn(Schedulers.io())
@@ -330,6 +472,10 @@ public class CaptureViewModel extends ViewModel {
 
     public void setTaskId(Long taskId) {
         this.taskId = taskId;
+    }
+
+    public void setJobId(long jobId) {
+        this.jobId = jobId;
     }
 
     // TODO: Implement the ViewModel

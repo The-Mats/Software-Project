@@ -96,6 +96,12 @@ public class JobRepository {
     }
 
     // For edges
+
+    // needSyncUpdate must be set manually
+    public long insertEdgeReturnLong(Edge edge){
+        return this.mobileDatabase.getEdgeDao().insertEdgeReturnLong(edge);
+    }
+
     public Single<Edge> findEdgeByFromNodeIdFromDatabase(Long fromNodeId, Long taskId){
         return this.mobileDatabase.getEdgeDao().findEdgeByFromNodeId(fromNodeId, taskId);
     }
@@ -131,8 +137,14 @@ public class JobRepository {
         return (long)0;
     }
 
+    public Completable deleteNodeForTaskFromDatabase(Long taskId, Long nodeId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().deleteNodeForTask(taskId,nodeId);
+    }
+
    public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
         return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
    }
+
+
 
 }
