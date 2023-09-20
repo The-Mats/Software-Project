@@ -198,7 +198,7 @@ public class InitTestDatabaseService {
         task2.addNode(maintenanceObject16);
         task2.addNode(maintenanceObject17);
 
-        Job job2 = new Job(task2, account2);
+        Job job2 = new Job(task2, account1);
         job2.setTask(task2);
         task2.getJobs().add(job2);
 
@@ -224,7 +224,7 @@ public class InitTestDatabaseService {
 
         accountRepository.save(account1);
         account1.getJobs().add(job);
-        account2.getJobs().add(job2);
+        account1.getJobs().add(job2);
         accountRepository.save(account2);
         accountRepository.save(admin);
         accountRepository.save(service);
