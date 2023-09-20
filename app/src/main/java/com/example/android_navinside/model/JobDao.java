@@ -26,6 +26,9 @@ public interface JobDao {
     @Query("SELECT id FROM job WHERE needsSyncUpdate")
     Single<List<Long>> findAllJobsThatNeedsSync();
 
+    @Query("SELECT EXISTS(SELECT * FROM job WHERE id=:id LIMIT 1)")
+    boolean existsJobById(Long id);
+
     @Query("SELECT COUNT(*) FROM job")
     int getJobCount();
 

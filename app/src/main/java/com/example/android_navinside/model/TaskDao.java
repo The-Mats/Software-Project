@@ -23,6 +23,9 @@ public interface TaskDao {
     @Query("SELECT task.* FROM job JOIN task ON job.taskId = task.id WHERE job.id=:id ")
     Single<Task> findOneTaskByJobId(long id);
 
+    @Query("SELECT EXISTS(SELECT * FROM task WHERE id=:id LIMIT 1)")
+    boolean existsTaskById(Long id);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertTask(Task task);
 
