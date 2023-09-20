@@ -1,6 +1,7 @@
 package com.example.android_navinside.ui.capture;
 
 
+import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -10,8 +11,10 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 
+import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 
 import android.util.Log;
@@ -23,50 +26,39 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import androidx.databinding.DataBindingUtil;
-import androidx.databinding.ViewDataBinding;
+import androidx.navigation.fragment.NavHostFragment;
 
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.Spinner;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.widget.TextView;
 
 import com.example.android_navinside.model.Edge;
-import com.example.android_navinside.model.Job;
-import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.R;
 import com.example.android_navinside.databinding.FragmentCaptureBinding;
 import com.example.android_navinside.model.Task;
-import com.example.android_navinside.network.node.NodeRepository;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
-import javax.inject.Inject;
-
 import dagger.hilt.android.AndroidEntryPoint;
-import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
-import io.reactivex.rxjava3.core.CompletableObserver;
-import io.reactivex.rxjava3.disposables.Disposable;
-import io.reactivex.rxjava3.schedulers.Schedulers;
 
 @AndroidEntryPoint
 public class CaptureFragment extends Fragment {
     //@todo change title from address to address of the job
-    private Spinner spinnerPointType ;
-    private Spinner spinnerDirectionIcon;
-    private Spinner spinnerSelectWaypoint;
+    public Spinner spinnerPointType ;
+    public Spinner spinnerSelectWaypoint;
     private ImageButton imageAddQrButton;
     private ImageButton imageAddPicture;
     private  Button addPointButton;
+    private Button buttonDeleteObj;
     private CaptureViewModel captureViewModel;
- //   private View cameraView;
+    QrCodeViewModel qrCodeViewModel;
+    //   private View cameraView;
     private TextInputEditText textInputObjName;
     private TextInputLayout nameInputLayout;
     private TextView textBuilding;
@@ -75,18 +67,74 @@ public class CaptureFragment extends Fragment {
     private int positionMaintenanceObj;
     private int positionWaypoint;
     private int positionEdge;
-    // private Location location;
+
+    private List<String> itemObjNamesLowerSpinner;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
         Log.d("onCreateView", "onCreateView aufgerufen" );
         captureViewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
+        qrCodeViewModel = new ViewModelProvider(this).get(QrCodeViewModel.class);
+
+        Log.d("onCreateView", "" + captureViewModel);
+
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_capture, container, false);
-    //    binding.setViewModel(captureViewModel);
-     //   binding.setLifecycleOwner(this);
+        if(captureViewModel.getImage()!= null){
+        Log.d("CaptureViewModel", Arrays.toString(captureViewModel.getImage()));
+
+            Log.d("CaptureViewModel",Byte.toString(captureViewModel.getImage()[3]) );
+        }
+
+        // TODO muss eig getArguments
+        Bundle bundle = new Bundle();
+
+        NavController navController = NavHostFragment.findNavController(this);
+
+        //---------------SPListener-auf-QR-und-Pic--------------------------------------------------
+
+        MutableLiveData<String> liveDataQr = navController.getCurrentBackStackEntry()
+                .getSavedStateHandle()
+                .getLiveData("qrcode");
+        liveDataQr.observe(getViewLifecycleOwner(), new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                Log.d("CaptureFragmentQRgetet", s);
+                navController.getCurrentBackStackEntry()
+                        .getSavedStateHandle();
+                captureViewModel.updateNodeQrCode(s);
+                Log.d("CaptureFragmentTest1", "the currentNodeQr is: " + captureViewModel.currentNode().getValue().getQrURL());
+                //if( qrCodeViewModel.getObjPosition() != -1) {
+                //    spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
+                //    Log.d("CaptureFragmentTest1", "the currentSpinnerSelectedItemId is: " + qrCodeViewModel.getObjPosition());
+                //}
+                captureViewModel.setSpinnerPositionNeedsChange(true);
+            }
+        });
+
+        MutableLiveData<byte[]> liveDataPic = navController.getCurrentBackStackEntry()
+                .getSavedStateHandle()
+                .getLiveData("image");
+        liveDataPic.observe(getViewLifecycleOwner(), new Observer<byte[]>() {
+            @Override
+            public void onChanged(byte[] image) {
+                Log.d("CaptureFragmentImage getet", "Received image data: " + Arrays.toString(image));
+                Log.d("CaptureFragmentImage getet", "Type of image: " + image.getClass().getName());
+                navController.getCurrentBackStackEntry()
+                        .getSavedStateHandle();
+                captureViewModel.updateNodeImage(image);
+
+
+                Log.d("CaptureFragmentImage getet","array ist " + captureViewModel.getImage());
+                captureViewModel.setSpinnerPositionNeedsChange(true);
+            }
+        });
+
+
+        //---------------Binding--------------------------------------------------------------------
+
+
         // Spinner
         spinnerPointType = binding.spinnerPointType;
-        spinnerDirectionIcon = binding.spinnerDirectionIcon;
         spinnerSelectWaypoint = binding.spinnerSelectWaypoint;
 
         positionWaypoint = 0;
@@ -97,45 +145,50 @@ public class CaptureFragment extends Fragment {
         addPointButton = binding.addPointButton;
         imageAddQrButton = binding.imageAddQr;
         imageAddPicture = binding.imageAddPicture;
+        buttonDeleteObj = binding.buttonDeleteObj;
 
         // CardView
         CardView cardViewQrCode = binding.cardViewQrCode;
 
         // Text
-        EditText editTextNumber = binding.editTextNumber;
         EditText textInputDescription = binding.textInputDescription;
         textInputObjName = binding.textInputObjName;
         nameInputLayout = binding.nameInputLayout;
         TextView textAddPicture = binding.textAddPicture;
         TextView textAddQr = binding.textAddQr;
         textBuilding = binding.textBuilding;
-        /*
-        might not need that anymore.
-        // Camera
-        cameraView = binding.cameraView;
-        ImageView photoImageView = binding.photoImageView;
-        */
+        TextView textQrScanned = binding.textQrScanned;
 
-       //textBuilding.setText(captureViewModel.getLocationName(location));
-        // OnClickListener to open the camera for Qr-Code
-        imageAddQrButton.setOnClickListener(new View.OnClickListener(){
-            public void onClick(View v){
-                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
-                Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
-                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
+        //-------InitView----------------------------------
+
+        //TODO inhalt des bundles definieren, muss geändert werden auf jobid
+
+        bundle.putLong("JobID", 1L);
+
+        if (captureViewModel.currentTask.getValue() != null) {
+            if (bundle.getLong("JobID") != captureViewModel.currentTask.getValue().getId()) {
+                captureViewModel.loadJobFromDb();
+            }
+        } else {
+            captureViewModel.setJobId(bundle.getLong("JobID"));
+            captureViewModel.loadJobFromDb();
+        }
+
+        captureViewModel.currentTask.observe(getViewLifecycleOwner(), new Observer<Task>() {
+            @Override
+            public void onChanged(Task task) {
+                binding.textBuilding.setText(task.getName());
             }
         });
-        // OnClickListener to open the camera for Photos
-        imageAddPicture.setOnClickListener(new View.OnClickListener(){
-            public void onClick(View v) {
-                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
-                Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
-                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
+
+        // Listener auf neue QR Codes
+        qrCodeViewModel.getQrcodestring().observe(getViewLifecycleOwner(), new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                captureViewModel.currentNode().getValue().setQrURL(s);
+
             }
         });
-
-        // make the button addPointButton always visible if not changed
-        addPointButton.setVisibility(View.VISIBLE);
 
         // ArrayAdapter for spinnerPointType
         ArrayAdapter<CharSequence> pointTypeAdapter = ArrayAdapter.createFromResource(
@@ -146,177 +199,138 @@ public class CaptureFragment extends Fragment {
         pointTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerPointType.setAdapter(pointTypeAdapter);
 
-        // ArrayAdapter for spinnerDirectionIcon
-        ArrayAdapter<CharSequence> directionIconAdapter = ArrayAdapter.createFromResource(
-                requireContext(),
-                R.array.direction_icons,
-                android.R.layout.simple_spinner_item
-        );
-        directionIconAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerDirectionIcon.setAdapter(directionIconAdapter);
-
         // ArrayAdapter for spinnerSelectWaypoint
         ArrayAdapter<String> selectWaypointAdapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, new ArrayList<>());
+
         selectWaypointAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerSelectWaypoint.setAdapter(selectWaypointAdapter);
 
 
 
+        //if(captureViewModel.getSpinnerPositionNeedsChange()) {
+        //    if (qrCodeViewModel.getObjPosition() != -1) {
+        //        int selectedPosition = spinnerSelectWaypoint.getSelectedItemPosition();
+        //        if (qrCodeViewModel.getObjPosition() != selectedPosition) {
+        //            spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
+        //            captureViewModel.setSpinnerPositionNeedsChange(false);
+        //            Log.d("SpinnerPosition", String.valueOf(captureViewModel.getSpinnerPositionNeedsChange()));
+        //        }
+        //    }
+        //}
+
         spinnerPointType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
                 String selectedItem = parentView.getItemAtPosition(position).toString();
+                fillLowerSpinner();
+
 
                 if ("Wartungsobjekt".equals(selectedItem)) {
-                    //binding.textInputDescription.setText(null);
-                   // binding.textInputObjName.setText(null);
 
-                    //needs to be changed once I figure out how to deal with images
-                    // binding.textAddPicture.setText("Photo has been set" + node.getImage());
-                   // binding.textAddQr.setText("Qr-Code hinzufügen:");
                     cardViewQrCode.setVisibility(View.VISIBLE);
-                    editTextNumber.setVisibility(View.GONE);
                     textInputObjName.setEnabled(false);
-                    captureViewModel.requestAllMaintenanceObj();
-                    captureViewModel.maintenanceObjItems.observe(getViewLifecycleOwner(), new Observer<List<Node>>() {
-                        @Override
-                        public void onChanged(List<Node> items) {
-                            // Update the Spinner adapter with the new data
-                            List<String> itemMaintenanceObjNames = new ArrayList<>();
-                            for(Node node : items){
-                                if(node.getMaintenanceObject()) {
-                                    itemMaintenanceObjNames.add(node.getName() + " " + node.getId());
-                                }}
-                            selectWaypointAdapter.clear();
-                            selectWaypointAdapter.addAll(itemMaintenanceObjNames);
-                            selectWaypointAdapter.notifyDataSetChanged();
-                        }
-                    });
-                    spinnerSelectWaypoint.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
-                        public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
-                            String selectedItem = parentView.getItemAtPosition(position).toString();
+                    addPointButton.setEnabled(true);
 
-                            captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
-                        }
-                        public void onNothingSelected(AdapterView<?> adapterView){
-
-                        }
-                    });
-                    captureViewModel.currentNode().observe(getViewLifecycleOwner(), new Observer<Node>() {
-                        @Override
-                        public void onChanged(Node node) {
-                            if(node.getMaintenanceObject()){
-                                spinnerPointType.setSelection(positionMaintenanceObj);
-                                binding.textInputDescription.setText(node.getDescription());
-                                binding.textInputObjName.setText(node.getName());
-
-                                //needs to be changed once I figure out how to deal with images
-                                // binding.textAddPicture.setText("Photo has been set" + node.getImage());
-                                binding.textAddQr.setText(node.getQrURL());
-                            }else{
-                                spinnerPointType.setSelection(positionWaypoint);
-                                binding.textInputDescription.setText(node.getDescription());
-                                binding.textInputObjName.setText(node.getName());
-                                //needs to be changed once I figure out how to deal with images
-                                // binding.textAddPicture.setText("Photo has been set" + node.getImage());
-                            }
-                        }
-                    });
+                    selectWaypointAdapter.clear();
+                    selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
+                    selectWaypointAdapter.notifyDataSetChanged();
 
                 } else if ("Weg".equals(selectedItem)) {
-                    //binding.textInputDescription.setText(null);
-                    //binding.textInputObjName.setText(null);
+                    binding.textInputDescription.setText(null);
+                    binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
-                    captureViewModel.requestAllWaypoints();
-                    captureViewModel.edgeItems.observe(getViewLifecycleOwner(), new Observer<List<Edge>>() {
-                        @Override
-                        public void onChanged(List<Edge> items) {
-                            // Update the Spinner adapter with the new data
-                            List<String> itemObjNames = new ArrayList<>();
-                            for(Edge edge : items) {
-                                itemObjNames.add(edge.getId().toString());
-                            }
-                            selectWaypointAdapter.clear();
-                            selectWaypointAdapter.addAll(itemObjNames);
-                            selectWaypointAdapter.notifyDataSetChanged();
-                        }
-                    });
+                    addPointButton.setEnabled(false);
+                    buttonDeleteObj.setVisibility(View.GONE);
 
-                } else if("Wegpunkt".equals(selectedItem)){
-                   // binding.textInputDescription.setText(null);
-                  //  binding.textInputObjName.setText(null);
+                    selectWaypointAdapter.clear();
+                    selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
+                    selectWaypointAdapter.notifyDataSetChanged();
+
+                } else if("Wegpunkt".equals(selectedItem)) {
+                    binding.textInputDescription.setText(null);
+                    binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
-                    editTextNumber.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
-                    captureViewModel.requestAllWaypoints();
-                    captureViewModel.waypointItems.observe(getViewLifecycleOwner(), new Observer<List<Node>>() {
-                        @Override
-                        public void onChanged(List<Node> items) {
-                            // Update the Spinner adapter with the new data
-                            List<String> itemObjNames = new ArrayList<>();
-                            for(Node node : items){
-                                if(node.getMaintenanceObject() == false) {
-                                    itemObjNames.add(node.getName() + " " + node.getId());
-                                }}
-                            selectWaypointAdapter.clear();
-                            selectWaypointAdapter.addAll(itemObjNames);
-                            selectWaypointAdapter.notifyDataSetChanged();
-                        }
-                    });
+                    addPointButton.setEnabled(true);
+
+                    selectWaypointAdapter.clear();
+                    selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
+                    selectWaypointAdapter.notifyDataSetChanged();
+                }
+            }
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        spinnerSelectWaypoint.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
+            public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
+
+                String selectedItem = parentView.getItemAtPosition(position).toString();
+                if ("<Neues Wartungsobjekt hinzufügen>".equals(selectedItem)) {
+                    Log.d("Wartungsobjekt hinzufügen", "WOB hinzugefügt");
+                    // textInputObjName.setEnabled(true);
+                    }else if("<Neuen Wegpunkt hinzufügen>".equals(selectedItem)){
+                        Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
+                    }else{
+                        captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
+                        
                 }
             }
 
+            public void onNothingSelected(AdapterView<?> adapterView){
+
+            }
+        });
+                // OnClickListener to open the camera for Photos
+        imageAddPicture.setOnClickListener(new View.OnClickListener(){
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
+            public void onClick(View v) {
+               captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
+               Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
+               Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
+            }
+        });
+
+        addPointButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
 
             }
         });
 
-        spinnerDirectionIcon.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        buttonDeleteObj.setOnClickListener(new View.OnClickListener(){
             @Override
-            public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
-                String selectedItem = parentView.getItemAtPosition(position).toString();
-                captureViewModel.onSpinnerItemSelected(R.id.spinner_direction_icon,selectedItem);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
-        });
-        spinnerSelectWaypoint.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
-                String selectedItem = parentView.getItemAtPosition(position).toString();
-                captureViewModel.onSpinnerItemSelected(R.id.spinner_select_waypoint, selectedItem);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
+            public void onClick(View view){
+                 captureViewModel.deleteCurrentNode();
             }
         });
 
-        // TextWatcher to overwrite the text hint for the Object Name
-        textInputObjName.addTextChangedListener(new TextWatcher() {
+        captureViewModel.currentNode().observe(getViewLifecycleOwner(), new Observer<Node>() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            public void onChanged(Node node) {
+                if (node != null) {
+                    if (node.getMaintenanceObject()) {
+                        //spinnerPointType.setSelection(positionMaintenanceObj);
+                        binding.textInputDescription.setText(node.getDescription());
+                        binding.textInputObjName.setText(node.getName());           // binding.textAddPicture.setText("Photo has been set" + node.getImage());
+                        if (captureViewModel.currentNode().getValue() != null) {
 
-            }
 
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // Check if text is entered
-                if (s.length() > 0) {
-                    nameInputLayout.setHint(null); // Hide the hint
-                } else {
-                    nameInputLayout.setHint("Objektbezeichnung"); // Show the hint
+                        }
+                    }
                 }
             }
+        });
 
-            @Override
-            public void afterTextChanged(Editable s) {
+        // OnClickListener to open the camera for Qr-Code
+        imageAddQrButton.setOnClickListener(new View.OnClickListener(){
+            public void onClick(View v){
+                qrCodeViewModel.setObjPosition(spinnerSelectWaypoint.getSelectedItemPosition());
+                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
+                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
 
             }
         });
@@ -324,13 +338,46 @@ public class CaptureFragment extends Fragment {
         return binding.getRoot();
     }
 
-    // Custom method to set QR code data
-    public void setQrCodeData(String qrCodeData) {
+    private void fillLowerSpinner() {
+        List<String> itemObjNames = new ArrayList<>();
+        itemObjNamesLowerSpinner = itemObjNames;
 
-        // For example, you can update a TextView with the QR code data
-        TextView qrCodeTextView = binding.textAddQr;
-        qrCodeTextView.setText(qrCodeData);
+        switch(spinnerPointType.getSelectedItemPosition()) {
+            case -1:
+                // no spinner item is selected
+                Log.e("spinnerPointTypeSelectedItem","No Object is selected");
+                break;
+            case 0:
+                if(captureViewModel.waypointItems.getValue()!=null){
+                    Log.d("spinnerPointTypeSelectedItem","Waypoint is selected");
+                    for(Node node : captureViewModel.waypointItems.getValue()){
+                        itemObjNames.add(node.getName() + " " + node.getId());
+                    }
+                    itemObjNames.add("<Neuen Wegpunkt hinzufügen>");
+                }
 
+                break;
+            case 1:
+                if(captureViewModel.waypointItems.getValue()!=null){
+                Log.d("spinnerPointTypeSelectedItem","MaintenanceObj is selected");
+                    for(Node node : captureViewModel.maintenanceObjItems.getValue()){
+                        itemObjNames.add(node.getName() + " " + node.getId());
+                    }
+                    itemObjNames.add("<Neues Wartungsobjekt hinzufügen>");
+                }
+                break;
+
+            case 2:
+                if(captureViewModel.waypointItems.getValue()!=null) {
+                    Log.d("spinnerPointTypeSelectedItem", "Edge is selected");
+                    for (Edge edge : captureViewModel.edgeItems.getValue()) {
+                        itemObjNames.add("" + edge.getId());
+                    }
+                }
+                break;
+            default:
+                Log.e("CapFrag", "Unterer Spinner konnte keine Liste laden");
+                break;
+        }
     }
-
 }

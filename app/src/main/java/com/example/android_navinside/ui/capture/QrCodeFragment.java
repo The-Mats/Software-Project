@@ -26,7 +26,12 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.android_navinside.R;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -45,6 +50,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
+import javax.inject.Inject;
+
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
@@ -55,11 +62,16 @@ public class QrCodeFragment extends Fragment {
     private Executor cameraExecutor = Executors.newSingleThreadExecutor();
     private MultiFormatReader multiFormatReader;
     private final Decoder decoder = new Decoder();
+    public Bundle modifiedQrBundle = new Bundle();
+
+    private QrCodeViewModel qrCodeViewModel;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.qrcodepreview, container, false);
+
+        qrCodeViewModel = new ViewModelProvider(this).get(QrCodeViewModel.class);
 
         qrcodepreviewView = root.findViewById(R.id.qrcodepreviewView);
 
@@ -72,10 +84,25 @@ public class QrCodeFragment extends Fragment {
         }
         return root;
     }
-    public void  onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState){
+
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         startCamera();
+
+        NavController navController = NavHostFragment.findNavController(this);
+        qrCodeViewModel.getQrcodestring().observe(getViewLifecycleOwner(), new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+
+                navController.getPreviousBackStackEntry().getSavedStateHandle().set("qrcode", s);
+                Navigation.findNavController(requireView()).navigateUp();
+                //String news = new String();
+                //news = s;
+                //qrCodeViewModel.getQrcodestring().setValue(news);
+            }
+        });
     }
+
     private void startCamera() {
         ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
                 ProcessCameraProvider.getInstance(requireContext());
@@ -117,19 +144,31 @@ public class QrCodeFragment extends Fragment {
                     );
                     BinaryBitmap binaryBitmap = new BinaryBitmap(new HybridBinarizer(source));
                     QRCodeReader qrCodeReader = new QRCodeReader();
+                    String qrCodeData = "";
                     try {
                         Result result = qrCodeReader.decode(binaryBitmap); // Use the QRCodeReader for decoding
                         // Handle the QR code result from ZXing
-                        String qrCodeData = result.getText();
+                        qrCodeData = result.getText();
                         handleQRCodeData(qrCodeData);
                         Log.d("QRCodeFragment", "QR Code detected: " + qrCodeData);
 
                     } catch (Exception e) {
                         // No QR code detected by ZXing
-                        Log.d("QRCodeFragment", "No QR Code detected");
                     } finally {
-                        // Close the imageProxy to release resources
+                                if(qrCodeData != null && qrCodeData != ""){
+                                    final String finalQrCodeData = qrCodeData;
+                                    requireActivity().runOnUiThread(() -> {
+
+                                        qrCodeViewModel.setQrcodestring(finalQrCodeData);
+                                        Log.d("QRCodeFragment", "QrCode set to:" + qrCodeViewModel.getObjPosition());
+
+                                        if (getView() != null) {
+                                            //Navigation.findNavController(requireView()).navigateUp();
+                                        }
+                                     });
+                                }
                         imageProxy.close();
+
                     }
                 });
 
@@ -137,29 +176,22 @@ public class QrCodeFragment extends Fragment {
                 cameraProvider.bindToLifecycle(
                         this, cameraSelector, preview, imageCapture, imageAnalysis);
 
+
             } catch (ExecutionException | InterruptedException e) {
                 // Handle exceptions that occurred during camera provider initialization
                 e.printStackTrace(); // You can log the exception or take other appropriate actions
-                Toast.makeText(requireContext(),"Camera initialization failed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Camera initialization failed", Toast.LENGTH_SHORT).show();
             }
 
         }, ContextCompat.getMainExecutor(requireContext()));
     }
+
     private void handleQRCodeData(String qrCodeData) {
-        CaptureFragment captureFragment = (CaptureFragment) getParentFragmentManager().findFragmentById(R.id.fragment_capture_view);
-        if (captureFragment != null) {
-            captureFragment.setQrCodeData(qrCodeData);
-        }
 
         TextView qrCodeTextView = requireView().findViewById(R.id.qrCodeTextView);
         Log.d("QRCodeFragment", "Code detected" + qrCodeData);
         qrCodeTextView.setText("QR Code: " + qrCodeData);
-        // Navigate back to the previous fragment (CaptureFragment)
-        int previousDestinationId = R.id.fragment_capture_view;
-        Navigation.findNavController(requireView()).popBackStack(previousDestinationId, false);
-        Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
-
-
+         Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
     }
-
+    
 }
