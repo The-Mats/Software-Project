@@ -67,14 +67,12 @@ public class LoginViewModel extends ViewModel {
             public void onResponse(Call<LoggedInUser> call, Response<LoggedInUser> response) {
                 if (response.isSuccessful()) {
 
-                    //loggedInUserManager.getLoggedInUserManager().saveName(response.body().getDisplayName());
-                    //loggedInUserManager.getLoggedInUserManager().saveToken(response.body().getToken());
-                    //loggedInUserManager.getLoggedInUserManager().saveUserId(response.body().getUserId());
+                    
                     encPrefManager.saveName(response.body().getDisplayName());
                     encPrefManager.saveToken(response.body().getToken());
                     encPrefManager.saveUserId(response.body().getUserId());
-
-                    //downloadJobs();
+                    
+                    
                     loginResult.setValue(0);
 
                 }else {

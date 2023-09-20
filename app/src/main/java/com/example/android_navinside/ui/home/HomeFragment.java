@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -90,10 +91,6 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
                } else {
 
                }
-
-
-
-
            }
        });
 
@@ -107,6 +104,23 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
            @Override
            public void onChanged(List<JobWrapper> jobWrappers) {
                homeViewModel.setJobWrapperList(jobWrappers);
+           }
+       });
+       
+       homeViewModel.getSyncJobs().getSent().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+           @Override
+           public void onChanged(Boolean aBoolean) {
+               if(aBoolean) {
+                   Toast.makeText(
+                           getContext().getApplicationContext(),
+                           "successfully synced",
+                           Toast.LENGTH_LONG).show();
+               }else{
+                   Toast.makeText(
+                           getContext().getApplicationContext(),
+                           "failed to sync",
+                           Toast.LENGTH_LONG).show();
+               }
            }
        });
 

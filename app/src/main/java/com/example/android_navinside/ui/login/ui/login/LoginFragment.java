@@ -91,7 +91,8 @@ public class LoginFragment extends Fragment {
 
                 switch (loginResult) {
                     case 0:
-                        //navHostFragment.getNavController().navigate(R.id.action_navigation_login_to_navigation_home);
+
+                        getActivity().findViewById(R.id.navigation_login).setVisibility(View.GONE);
                         onLoginClicked();
                         break;
                     case 1:
@@ -174,7 +175,7 @@ public class LoginFragment extends Fragment {
     //
     //}
     private void onLoginClicked() {
-        this.navController.navigate(R.id.action_navigation_login_to_navigation_setting);
+        this.navController.navigate(R.id.action_navigation_login_to_navigation_home);
     }
 
 

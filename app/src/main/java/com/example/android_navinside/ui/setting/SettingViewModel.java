@@ -22,6 +22,7 @@ import javax.inject.Singleton;
 import dagger.Module;
 import dagger.hilt.android.lifecycle.HiltViewModel;
 import com.example.android_navinside.ui.sync.SyncJob;
+import com.example.android_navinside.ui.sync.SyncJobs;
 
 import dagger.hilt.components.SingletonComponent;
 import retrofit2.Call;
@@ -41,7 +42,7 @@ public class SettingViewModel extends ViewModel {
 
     private AuthModule authModule;
 
-    private SyncJob syncJob;
+    private SyncJobs syncJobs;
 
     private EncPrefManager encPrefManager;
 
@@ -57,37 +58,21 @@ public class SettingViewModel extends ViewModel {
 
 
     @Inject
-    public SettingViewModel(AuthRepository logoutRepository, SyncJob syncJob, JobModule jobModule, NodeModule nodeModule, AuthModule authModule,EncPrefManager encPrefManager) {
+    public SettingViewModel(AuthRepository logoutRepository, SyncJobs syncJobs, JobModule jobModule, NodeModule nodeModule, AuthModule authModule, EncPrefManager encPrefManager) {
         this.jobModule = jobModule;
         this.nodeModule = nodeModule;
         this.authModule = authModule;
         this.logoutRepository = logoutRepository;
         //loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
-        this.syncJob = syncJob;
+        this.syncJobs = syncJobs;
         this.encPrefManager = encPrefManager;
 
     }
-    public SyncJob getSyncJob() {return this.syncJob;}
 
-
-    //public LoggedInUserManager getLoggedInUserManager() { return loggedInUserManager; }
-
-    public LiveData<Integer> getLogoutResult() { return logoutResult; }
-    
-    public LiveData<Boolean> getLOADResult() { return LOADResult; }
-        
-    //public String getName() { return loggedInUserManager.getName(); }
-    public String getName() { return encPrefManager.getName(); }
-    
-    public void setLOADResult(Boolean res) { LOADResult.setValue(res); }
-
-    public EncPrefManager getEncPrefManager() {
-        return encPrefManager;
-    }
 
 
     public void logout() {
-        //TODO: Hier muss zunächst versucht werden, die DB zu Synchen (LogoutResultObserver muss später in Synchobserver teilweise übertragen werden)
+
 
         Call<String> result = logoutRepository.logout();
         result.enqueue(new Callback<String>() {
@@ -114,6 +99,20 @@ public class SettingViewModel extends ViewModel {
 
     public void erasePreferences() {
         loggedInUserManager.deleteAll();
+    }
+
+    public SyncJobs getSyncJobs() {return this.syncJobs;}
+
+    public LiveData<Integer> getLogoutResult() { return logoutResult; }
+
+    public LiveData<Boolean> getLOADResult() { return LOADResult; }
+
+    public String getName() { return encPrefManager.getName(); }
+
+    public void setLOADResult(Boolean res) { LOADResult.setValue(res); }
+
+    public EncPrefManager getEncPrefManager() {
+        return encPrefManager;
     }
 
 }
