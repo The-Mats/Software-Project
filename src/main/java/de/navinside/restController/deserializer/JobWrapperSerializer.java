@@ -17,8 +17,6 @@ public class JobWrapperSerializer extends JsonSerializer<JobWrapper> {
     @Override
     public void serialize(JobWrapper jobWrapper, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
 
-        System.out.println("TeeeeeeTaaaa");
-
         jsonGenerator.writeStartObject();
         // Serialize the 'job' field
         jsonGenerator.writeObjectField("job", jobWrapper.getJob());

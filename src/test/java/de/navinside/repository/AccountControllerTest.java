@@ -44,7 +44,6 @@ public class AccountControllerTest {
     @Test
     @WithMockUser(username = "admin", authorities = "manager")
     public void createAccount() throws Exception {
-        System.out.println("Tee");
         mvc.perform(get("/accounts/new"))
                 .andExpect(view().name("new_account"));
 
