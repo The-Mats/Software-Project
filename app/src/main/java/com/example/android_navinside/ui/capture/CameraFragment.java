@@ -168,25 +168,15 @@ public class CameraFragment extends Fragment {
                                 previewView.setVisibility(View.INVISIBLE);
 
                                 photoImageView.setVisibility(View.VISIBLE);
-                               // byteArray = convertImageToByteArray(photoFile);
-                               // Log.d("ByteArrayCheck",Byte.toString(byteArray[100]) );
+                                // convert to byteArray
+                                byteArray = convertImageToByteArray(photoFile);
+
+                                // decode and rotate
                                 Bitmap bitmap = BitmapFactory.decodeFile(photoFile.getAbsolutePath());
-                                Log.d("ByteArrayCheck","The bitmap"+bitmap );
-                               // Rotate the bitmap by 90 degrees
                                 Matrix matrix = new Matrix();
                                 matrix.postRotate(90);
                                 Bitmap rotatedBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
-
                                 photoImageView.setImageBitmap(rotatedBitmap);
-                                Log.d("rotatedBitmap", rotatedBitmap.toString());
-                                // Convert the Bitmap to a byte array
-                                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                                rotatedBitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
-                                Log.d("rotatedBitmap", rotatedBitmap.toString()+"Bitmap");
-                                byteArray = byteArrayOutputStream.toByteArray();
-
-
-
                                 Log.d("ByteArrayCheck","Test"+ byteArray);
                                 // Show the addToObjButton
                                 Button addToObjButton = requireView().findViewById(R.id.addToObjButton);

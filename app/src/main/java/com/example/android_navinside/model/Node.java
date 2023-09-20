@@ -18,8 +18,8 @@ import java.util.Date;
                 onDelete = ForeignKey.CASCADE),
                 @ForeignKey(entity = Image.class,
                       parentColumns = "id",
-                      childColumns = "imageId",
-                     onDelete = ForeignKey.CASCADE)
+                      childColumns = "imageId"
+                    )
                  })
 public class Node implements Serializable {
 

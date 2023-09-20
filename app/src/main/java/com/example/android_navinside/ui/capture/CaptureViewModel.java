@@ -168,14 +168,33 @@ public class CaptureViewModel extends ViewModel {
 
     @SuppressLint("CheckResult")
     public void updateNodeImage(byte[] byteArray) {
+        Image image = new Image(byteArray);
+
+        image.setId(currentNode.getValue().getImageId());
         Log.d("CaptureViewModelTAG","imageUpade has been reached" + byteArray);
-        nodeRepository.insertImageInDatabase(new Image(byteArray))
+        currentNode.getValue().setImageId(null);
+        nodeRepository.insertImageInDatabase(image)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                         id -> {
+                            Log.d(CaptureViewModelTAG, "The id is: " +id);
                             // Update successful
-                            Log.d(CaptureViewModelTAG, "Node image update successful " + id);
+                            currentNode.getValue().setImageId(id);
+                            nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+                                    .subscribeOn(Schedulers.io())
+                                    .observeOn(AndroidSchedulers.mainThread())
+                                    .subscribe(
+                                            () -> {
+                                                // Update successful
+                                                Log.d(CaptureViewModelTAG, "Node image update successful");
+                                            },
+                                            throwable -> {
+                                                // Handle the error
+                                                Log.e(CaptureViewModelTAG, "Node image update failed", throwable);
+                                            }
+                                    );
+                            Log.d(CaptureViewModelTAG, "Node image update successful " + id + currentNode.getValue().getImageId());
                         },
                         throwable -> {
                             // Handle the error
