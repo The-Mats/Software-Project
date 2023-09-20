@@ -101,6 +101,12 @@ public class JobRepository {
     }
 
     // For edges
+
+    // needSyncUpdate must be set manually
+    public long insertEdgeReturnLong(Edge edge){
+        return this.mobileDatabase.getEdgeDao().insertEdgeReturnLong(edge);
+    }
+
     public Single<Edge> findEdgeByFromNodeIdFromDatabase(Long fromNodeId, Long taskId){
         return this.mobileDatabase.getEdgeDao().findEdgeByFromNodeId(fromNodeId, taskId);
     }
@@ -141,10 +147,19 @@ public class JobRepository {
         return this.mobileDatabase.getJobDao().findAllJobsThatNeedsSync();
     }
 
-   public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
-        return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+    public Completable deleteNodeForTaskFromDatabase(Long taskId, Long nodeId){
+        return this.mobileDatabase.getTaskNodeCrossRefDao().deleteNodeForTask(taskId,nodeId);
+    }
+    
+    public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
+        //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
+        return (long) 0;
+    }
 
-   }
+   public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
+            return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+        }
+
 
    public void deleteWholeDatabase(){
        this.mobileDatabase.clearAllTables();

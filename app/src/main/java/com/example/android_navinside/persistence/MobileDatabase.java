@@ -5,6 +5,8 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
 import com.example.android_navinside.model.EdgeDao;
+import com.example.android_navinside.model.Image;
+import com.example.android_navinside.model.ImageDao;
 import com.example.android_navinside.model.JobLogDao;
 import com.example.android_navinside.model.LocationDao;
 import com.example.android_navinside.model.Node;
@@ -20,7 +22,7 @@ import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.model.Task;
 
-@Database(version = 1, entities = {Edge.class, Job.class, JobLog.class, Location.class, Task.class, Node.class, TaskNodeCrossRef.class})
+@Database(version = 1, entities = {Edge.class, Job.class, JobLog.class, Location.class, Task.class, Node.class, TaskNodeCrossRef.class, Image.class})
 @TypeConverters({Converter.class})
 public abstract class MobileDatabase extends RoomDatabase{
     public abstract EdgeDao getEdgeDao();
@@ -30,4 +32,5 @@ public abstract class MobileDatabase extends RoomDatabase{
     public abstract TaskDao getTaskDao();
     public abstract NodeDao getNodeDao();
     public abstract TaskNodeCrossRefDao getTaskNodeCrossRefDao();
+    public abstract ImageDao getImageDao();
 }

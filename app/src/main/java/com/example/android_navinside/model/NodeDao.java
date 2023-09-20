@@ -30,6 +30,9 @@ public interface NodeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertNodes(List<Node> nodes);
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insertNodeReturnLong(Node node);
+
     @Delete
     Completable deleteOneNode(Node node);
 

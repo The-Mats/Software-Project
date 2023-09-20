@@ -2,6 +2,7 @@ package com.example.android_navinside.network.node;
 
 import android.util.Log;
 
+import com.example.android_navinside.model.Image;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.TaskNodeCrossRef;
 import com.example.android_navinside.persistence.MobileDatabase;
@@ -71,6 +72,12 @@ public class NodeRepository {
     }
 
 
+    // needSyncUpdate must be set manually
+    public long insertNodeReturnLong(Node node){
+        return this.mobileDatabase.getNodeDao().insertNodeReturnLong(node);
+    }
+
+
     // Database operations for MaintenanceObjects
 
     public Single<Node> findOneMaintenanceObjectFromDatabase(Long id){
@@ -94,4 +101,12 @@ public class NodeRepository {
         return this.mobileDatabase.getTaskNodeCrossRefDao().findAllNodesByTaskId(taskId);
     }
 
+    //Database operations for Images
+
+    public Single<Image> findOneImageByIdFromDatabase(Long imageId){
+        return this.mobileDatabase.getImageDao().findOneImageById(imageId);
+    }
+    public Single<Long> insertImageInDatabase(Image image){
+        return mobileDatabase.getImageDao().insertImage(image);
+    }
 }

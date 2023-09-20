@@ -1,5 +1,6 @@
 package com.example.android_navinside.ui.capture;
 
+import java.io.ByteArrayOutputStream;
 import java.text.SimpleDateFormat;
 
 import android.content.pm.PackageManager;
@@ -8,6 +9,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,7 +31,11 @@ import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 
 import android.Manifest;
@@ -51,11 +57,17 @@ public class CameraFragment extends Fragment {
     private ImageCapture imageCapture;
     private ImageView photoImageView;
     private File outputDirectory;
+    private CaptureViewModel captureViewModel;
+    private byte[] byteArray;
+
 
     private static final int CAMERA_PERMISSION_CODE = 100;
     private Executor cameraExecutor = Executors.newSingleThreadExecutor();
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.preview, container, false);
+        Bundle bundle = getArguments();
+        captureViewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
+        Log.d("onCreateView Camera", "" + captureViewModel);
 
         previewView = root.findViewById(R.id.previewView);
         outputDirectory = getOutputDirectory();
@@ -73,14 +85,17 @@ public class CameraFragment extends Fragment {
             public void onClick(View v) {
                 takePhoto();
             }
+
         });
+
+        NavController navController = NavHostFragment.findNavController(this);
 
         // Button OnClickListener to add picture to object
        root.findViewById(R.id.addToObjButton).setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v){
-
                 Toast.makeText(requireContext(), "Das Bild wurde hinzugefügt", Toast.LENGTH_SHORT).show();
+                navController.getPreviousBackStackEntry().getSavedStateHandle().set("image", byteArray);
                 Navigation.findNavController(v).navigateUp();
             }
         });
@@ -106,7 +121,6 @@ public class CameraFragment extends Fragment {
                         .build();
 
                 CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
-
 
                     cameraProvider.unbindAll();
                     cameraProvider.bindToLifecycle(
@@ -154,18 +168,23 @@ public class CameraFragment extends Fragment {
                                 previewView.setVisibility(View.INVISIBLE);
 
                                 photoImageView.setVisibility(View.VISIBLE);
-                                Bitmap bitmap = BitmapFactory.decodeFile(photoFile.getAbsolutePath());
+                                // convert to byteArray
+                                byteArray = convertImageToByteArray(photoFile);
 
-                                // Rotate the bitmap by 90 degrees
+                                // decode and rotate
+                                Bitmap bitmap = BitmapFactory.decodeFile(photoFile.getAbsolutePath());
                                 Matrix matrix = new Matrix();
                                 matrix.postRotate(90);
                                 Bitmap rotatedBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
-
                                 photoImageView.setImageBitmap(rotatedBitmap);
-
+                                Log.d("ByteArrayCheck","Test"+ byteArray);
                                 // Show the addToObjButton
                                 Button addToObjButton = requireView().findViewById(R.id.addToObjButton);
                                 addToObjButton.setVisibility(View.VISIBLE);
+
+                                captureViewModel.setImage(byteArray);
+                                // captureViewModel.setImage(byteArray);
+                                Log.d("CameraFragment","byteArry has been set" + byteArray);
                             }
                         });
                     }
@@ -202,6 +221,22 @@ public class CameraFragment extends Fragment {
                 // Camera permission denied, handle this situation (e.g., show a message to the user)
                 Toast.makeText(requireContext(), "Camera permission denied", Toast.LENGTH_SHORT).show();
             }
+        }
+    }
+    private byte[] convertImageToByteArray(File imageFile) {
+        try {
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            java.io.FileInputStream fis = new java.io.FileInputStream(imageFile);
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+            while ((bytesRead = fis.read(buffer)) != -1) {
+                outputStream.write(buffer, 0, bytesRead);
+            }
+            fis.close();
+            return outputStream.toByteArray();
+        } catch (Exception e) {
+            Log.e("CameraX", "Error converting image to byte array: " + e.getMessage(), e);
+            return null;
         }
     }
 }
