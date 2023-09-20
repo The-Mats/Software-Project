@@ -153,13 +153,13 @@ public class JobRepository {
     
     public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
         //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
-        return (long)0;
-
+        return (long) 0;
+    }
 
    public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
-        return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+            return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+        }
 
-   }
 
    public void deleteWholeDatabase(){
        this.mobileDatabase.clearAllTables();
