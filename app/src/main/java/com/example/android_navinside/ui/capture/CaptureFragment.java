@@ -178,6 +178,7 @@ public class CaptureFragment extends Fragment {
             @Override
             public void onChanged(Task task) {
                 binding.textBuilding.setText(task.getName());
+                captureViewModel.setTaskId(task.getId());
             }
         });
 
@@ -278,7 +279,7 @@ public class CaptureFragment extends Fragment {
                         Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
                     }else{
                         captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
-                        
+
                 }
             }
 
@@ -310,6 +311,16 @@ public class CaptureFragment extends Fragment {
             }
         });
 
+        // OnClickListener to open the camera for Qr-Code
+        imageAddQrButton.setOnClickListener(new View.OnClickListener(){
+            public void onClick(View v){
+                qrCodeViewModel.setObjPosition(spinnerSelectWaypoint.getSelectedItemPosition());
+                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
+                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
+
+            }
+        });
+
         captureViewModel.currentNode().observe(getViewLifecycleOwner(), new Observer<Node>() {
             @Override
             public void onChanged(Node node) {
@@ -327,15 +338,13 @@ public class CaptureFragment extends Fragment {
             }
         });
 
-        // OnClickListener to open the camera for Qr-Code
-        imageAddQrButton.setOnClickListener(new View.OnClickListener(){
-            public void onClick(View v){
-                qrCodeViewModel.setObjPosition(spinnerSelectWaypoint.getSelectedItemPosition());
-                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
-                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_qrCodeFragment);
-
+        captureViewModel.getNewNodeId().observe(getViewLifecycleOwner(), new Observer<Long>() {
+            @Override
+            public void onChanged(Long aLong) {
+                captureViewModel.createNewEdge();
             }
         });
+
 
         return binding.getRoot();
     }
