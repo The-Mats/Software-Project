@@ -28,7 +28,7 @@
                             <td th:text="${task.location.name}"></td>
                             <td th:text="${task.jobs[0].assigned.name}"></td>
                             <td th:if="${currentNode.lastCompleted != null}" th:text="${#dates.format(currentNode.lastCompleted, 'dd.MM.yyyy')}"></td>
-                            <td th:if="${currentNode.lastCompleted == null}" > Nie</td>
+                            <td th:if="${currentNode.lastCompleted == null}"> Nie</td>
                         </tr>
                     </tbody>
                 </table>

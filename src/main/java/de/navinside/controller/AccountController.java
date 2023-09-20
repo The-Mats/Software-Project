@@ -49,6 +49,12 @@ public class AccountController {
             return "new_account";
         }
 
+        if (!(account.getRole().equals("manager") || account.getRole().equals("service"))) {
+            model.addAttribute("actualAccount", account);
+            model.addAttribute("accounts", accountRepository.findAll());
+            return "new_account";
+        }
+
         String pw = passwordEncoder.encode(account.getPassword());
         account.setPassword(pw);
         accountRepository.save(account);
@@ -74,6 +80,9 @@ public class AccountController {
     public String editAccount(@PathVariable("accountId") String accountId, @Valid Account account,
             final BindingResult bindingResult, Model model) {
         System.out.println("AccountEdit: " + account.getPassword());
+        if (!(account.getRole().equals("manager") || account.getRole().equals("service"))) {
+            return getAccounts(accountId, account, model);
+        }
         Account actualAccount = accountRepository.findById(Long.parseLong(accountId)).get();
         if (bindingResult.hasErrors()) {
             return getAccounts(accountId, account, model);
