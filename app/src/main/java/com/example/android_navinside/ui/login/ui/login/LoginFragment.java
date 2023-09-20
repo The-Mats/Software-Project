@@ -56,6 +56,8 @@ public class LoginFragment extends Fragment {
         final Button loginButton = binding.login;
         final ProgressBar loadingProgressBar = binding.loading;
 
+
+
         loginViewModel.getLoginFormState().observe(getViewLifecycleOwner(), new Observer<Integer>() {
             @Override
             public void onChanged(@Nullable Integer loginFormState) {
@@ -91,8 +93,6 @@ public class LoginFragment extends Fragment {
 
                 switch (loginResult) {
                     case 0:
-
-                        getActivity().findViewById(R.id.navigation_login).setVisibility(View.GONE);
                         onLoginClicked();
                         break;
                     case 1:
@@ -184,4 +184,6 @@ public class LoginFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
+
+
 }

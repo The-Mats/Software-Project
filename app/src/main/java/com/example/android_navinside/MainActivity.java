@@ -15,6 +15,7 @@ import com.example.android_navinside.ui.home.JobData;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
+import com.example.android_navinside.ui.login.ui.login.LoginViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -54,7 +55,6 @@ public class MainActivity extends AppCompatActivity {
 
     private NavController navController;
 
-    
 
     @Inject
     MobileDatabase database;

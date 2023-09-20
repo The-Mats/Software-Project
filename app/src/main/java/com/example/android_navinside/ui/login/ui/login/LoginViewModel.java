@@ -37,6 +37,8 @@ public class LoginViewModel extends ViewModel {
         2 -> input valid
      */
     private MutableLiveData<Integer> loginFormState = new MutableLiveData<>();
+    
+    private MutableLiveData<Boolean> logged = new MutableLiveData<>();
     private AuthRepository loginRepository;
 
     private EncPrefManager encPrefManager;
@@ -114,4 +116,9 @@ public class LoginViewModel extends ViewModel {
     public void resetLoginResult() {
         loginResult.setValue(null);
     }
+
+    public MutableLiveData<Boolean> getLogged() {
+        return logged;
+    }
+    
 }

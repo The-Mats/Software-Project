@@ -22,6 +22,7 @@ import javax.inject.Inject;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import kotlin.Result;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -126,6 +127,8 @@ public class SyncJobs {
                 @Override
                 public void onFailure(Call<List<JobWrapper>> call, Throwable t) {
                     sent.setValue(false);
+                    Log.d("Failure", "Failure");
+                    Log.d("Failure", t.getMessage());
                 }
             });
         }
