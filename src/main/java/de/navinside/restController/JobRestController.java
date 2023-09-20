@@ -77,8 +77,8 @@ public class JobRestController {
                 if (nodeRepository.existsById(node.getId())) {
                     nodeIdsToDelete.add(node.getId());
                     node.setId(0); // Reset id
-                    node.setNewNode(false);
                 }
+                node.setNewNode(false);
             }
         }
 
