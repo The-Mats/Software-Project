@@ -184,7 +184,6 @@ public class JobRestController {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
             }
         }
-
         return new ResponseEntity<>(getJobWrapperList(userId), new HttpHeaders(), HttpStatus.OK);
 
 

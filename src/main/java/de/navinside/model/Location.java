@@ -3,6 +3,7 @@ package de.navinside.model;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import de.navinside.restController.pojo.JobWrapper;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -45,4 +46,5 @@ public class Location {
     public boolean isDeletable() {
         return this.tasks.stream().allMatch(Task::isEditable);
     }
+
 }

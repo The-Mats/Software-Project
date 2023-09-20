@@ -35,7 +35,7 @@ public class AuthRestController {
 
     @PostMapping("/api-login")
     public ResponseEntity<LoggedInUser> checkLogin(@RequestHeader String username, @RequestHeader String password) {
-        Account account = accountRepository.findByUsername(username);
+        Account account = accountRepository.findByUsernameIgnoreCase(username);
         if (passwordEncoder.matches(password, account.getPassword())) {
             logger.info("Passed new Token");
             return new ResponseEntity<>(new LoggedInUser(account.getId(), account.getName(), AuthService.generateToken(username, account.getId())), new HttpHeaders(), HttpStatus.OK);
@@ -49,7 +49,6 @@ public class AuthRestController {
     public ResponseEntity<Void> logOut(HttpServletRequest request) {
         // Do Nothing for now
         return ResponseEntity.status(HttpStatus.OK).build();
-
 
     }
 
