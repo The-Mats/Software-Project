@@ -191,7 +191,6 @@ public class DatenbankInsertTests {
                     Assert.fail("Error while trying to insert a Location and MaintenanceObject and Task and Job: " + throwable.getMessage());
                 }
         );
-
     }
 
     @Test

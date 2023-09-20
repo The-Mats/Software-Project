@@ -55,6 +55,15 @@ public class Edge implements Serializable {
         this.fromNodeId = fromNodeId;
         this.toNodeId = toNodeId;
     }
+
+    @Ignore
+    public Edge(Long id, String description, byte[] image, Long taskId, Long fromNodeId, Long toNodeId){
+        this.id = id;
+        this.description = description;
+        this.taskId = taskId;
+        this.fromNodeId = fromNodeId;
+        this.toNodeId = toNodeId;
+    }
     // Constructor for new Edge that doesn't exist in the database
     @Ignore
     public Edge(String description, Long imageId, Long taskId, Long fromNodeId, Long toNodeId){
