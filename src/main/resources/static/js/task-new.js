@@ -89,9 +89,9 @@ function load_objects() {
                     let object = maintenanceObjects[i]
 
                     let html_object = get_object_row(object, group_name)
-
+                    let select = html_object.querySelector('input[type=checkbox]')
                     html_object.addEventListener('click', () => {
-                        let select = html_object.querySelector('input[type=checkbox]')
+
                         select.checked = !select.checked
                     })
 

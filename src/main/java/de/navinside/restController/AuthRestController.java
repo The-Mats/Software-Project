@@ -7,6 +7,7 @@ import de.navinside.repository.AccountRepository;
 import de.navinside.restController.pojo.LoggedInUser;
 import de.navinside.security.AuthService;
 import de.navinside.security.CustomUserDetailsService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,4 +44,13 @@ public class AuthRestController {
         logger.warn("Error logging in the user");
         return new ResponseEntity<>(null, new HttpHeaders(), HttpStatus.UNAUTHORIZED);
     }
+
+    @PostMapping("/api/logout")
+    public ResponseEntity<Void> logOut(HttpServletRequest request) {
+        // Do Nothing for now
+        return ResponseEntity.status(HttpStatus.OK).build();
+
+
+    }
+
 }

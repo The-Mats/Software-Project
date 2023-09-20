@@ -132,6 +132,13 @@ public class InitTestDatabaseService {
 
         Task task1 = genTask(loc1, maintenanceObjects);
         Task task2 = genTask(loc2, maintenanceObjects);
+        Task task3 = genTask(loc1, maintenanceObjects);
+        Task task4 = genTask(loc2, maintenanceObjects);
+        Task task5 = genTask(loc1, maintenanceObjects);
+        Task task6 = genTask(loc2, maintenanceObjects);
+        Task task7 = genTask(loc1, maintenanceObjects);
+        Task task8 = genTask(loc2, maintenanceObjects);
+
 
         task1.setLastComplete(Date.from(Instant.now()));
 
@@ -145,6 +152,12 @@ public class InitTestDatabaseService {
 
         Job job1 = new Job(task1, account);
         Job job2 = new Job(task2, account);
+        Job job3 = new Job(task3, account);
+        Job job4 = new Job(task4, account);
+        Job job5 = new Job(task5, account);
+        Job job6 = new Job(task6, account);
+        Job job7 = new Job(task7, account);
+        Job job8 = new Job(task8, account);
 
         //List<JobLog> jobLogs = genJobLogs(job1);
 
@@ -160,6 +173,12 @@ public class InitTestDatabaseService {
 
         taskRepository.save(task1);
         taskRepository.save(task2);
+        taskRepository.save(task3);
+        taskRepository.save(task4);
+        taskRepository.save(task5);
+        taskRepository.save(task6);
+        taskRepository.save(task7);
+        taskRepository.save(task8);
 
         //edgeRepository.saveAll(edges1);
         //edgeRepository.saveAll(edges2);
@@ -169,6 +188,12 @@ public class InitTestDatabaseService {
 
         jobRepository.save(job1);
         jobRepository.save(job2);
+        jobRepository.save(job3);
+        jobRepository.save(job4);
+        jobRepository.save(job5);
+        jobRepository.save(job6);
+        jobRepository.save(job7);
+        jobRepository.save(job8);
 
         //jobLogRepository.saveAll(jobLogs);
     }

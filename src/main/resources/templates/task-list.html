@@ -82,9 +82,10 @@
                 <input class="btn btn-primary" value="Erstellen"/>
             </a>
         </div>
-        <th:block th:replace="~{edit-popup :: popup}"></th:block>
+        <th:block th:replace="~{popup :: popup}"></th:block>
         <script th:src="@{/js/task-list.js}"></script>
-        <script th:src="@{/js/edit-delete.js}"></script>
+        <script th:src="@{/js/delete-button.js}"></script>
+        <script th:src="@{/js/edit-task.js}"></script>
     </th:block>
 </body>
 
