@@ -75,37 +75,26 @@ public class SettingFragment extends Fragment {
         assert navHostFragment != null;
         NavController navController = navHostFragment.getNavController();
 
-        settingViewModel.getLogoutResult().observe(getViewLifecycleOwner(), new Observer<Integer>() {
+        settingViewModel.getLogoutResult().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
             @Override
-            public void onChanged(@Nullable Integer logoutResult) {
+            public void onChanged(@Nullable Boolean logoutResult) {
                 if (logoutResult == null) {
                     return;
                 }
 
-                if (logoutResult == 0) {
-                    // TODO: Drop DB
-                    settingViewModel.getEncPrefManager().deleteAll();
+                if (logoutResult) {
 
-                    Log.d("logout", "Howwww");
                     Toast.makeText(
                             getContext().getApplicationContext(),
-                            "logout successful",
+                            "logout erfolgreich",
                             Toast.LENGTH_LONG).show();
 
-                    navController.navigate(R.id.action_navigation_setting_to_navigation_home);
-                }
-                if (logoutResult == 1) {
-                    // TODO vertauscht
-                    LogoutAlertDialogFragment logoutfragment = new LogoutAlertDialogFragment();
-                    logoutfragment.show(getChildFragmentManager(), LogoutAlertDialogFragment.TAG);
-
-                }
-                if (logoutResult == 2) {
+                    navController.navigate(R.id.action_navigation_setting_to_navigation_login);
+                } else {
                     Toast.makeText(
                             getContext().getApplicationContext(),
-                            "Whoops, no connection to server",
+                            "logout fehlgeschlagen. Bitte überprüfen Sie die Verbindung!",
                             Toast.LENGTH_LONG).show();
-
                 }
             }
         });
@@ -118,19 +107,9 @@ public class SettingFragment extends Fragment {
                 }
 
                 if (LOADResult) {
-                    // TODO: Drop DB
-                    //LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
-                    settingViewModel.getEncPrefManager().deleteAll();
-                    Toast.makeText(
-                            getContext().getApplicationContext(),
-                            "logout successful",
-                            Toast.LENGTH_LONG).show();
-                    navController.navigate(R.id.action_navigation_setting_to_navigation_home);
+                    settingViewModel.logout();
                 } else {
-                    Toast.makeText(
-                            getContext().getApplicationContext(),
-                            "canceled",
-                            Toast.LENGTH_LONG).show();
+                    navController.navigate(R.id.action_navigation_setting_to_navigation_home);
                 }
 
             }
@@ -164,12 +143,23 @@ public class SettingFragment extends Fragment {
                 homeViewModel.setJobWrapperList(jobWrappers);
             }
         });
+        settingViewModel.getNeedSync().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                if(aBoolean) {
+                    settingViewModel.logout();
+                } else {
+                    LogoutAlertDialogFragment logoutfragment = new LogoutAlertDialogFragment();
+                    logoutfragment.show(getChildFragmentManager(), LogoutAlertDialogFragment.TAG);
+                }
+            }
+        });
 
 
          binding.buttonLogout.setOnClickListener(new View.OnClickListener() {
              @Override
              public void onClick(View view) {
-                 settingViewModel.logout();
+                 settingViewModel.askForLogout();
              }
          });
         binding.buttonSync.setOnClickListener(new View.OnClickListener() {

@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.auth;
 
+import androidx.datastore.preferences.protobuf.Empty;
+
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 
 import javax.inject.Inject;
@@ -22,7 +24,7 @@ public class AuthRepository {
 
     }
 
-    public Call<String> logout() { return authService.logout(); }
+    public Call<Void> logout() { return authService.logout(); }
 
     public Call<LoggedInUser> login(String username, String password) { return authService.login(username, password); }
 }

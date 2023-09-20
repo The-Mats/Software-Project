@@ -1,5 +1,7 @@
 package com.example.android_navinside.network.auth;
 
+import androidx.datastore.preferences.protobuf.Empty;
+
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 
 import retrofit2.Call;
@@ -16,7 +18,7 @@ public interface AuthService {
     
     // TODO: bei Logout alle Daten löschen
     @POST("/api/logout")
-    Call<String> logout();
+    Call<Void> logout();
 }
 
 
