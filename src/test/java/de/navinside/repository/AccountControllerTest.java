@@ -59,11 +59,11 @@ public class AccountControllerTest {
                 .param("name", "M")
                 .param("username", "M")
                 .param("password", "123")
-                .param("role", "keineRolle"));
-                //.andExpect(view().name("new_account"))
-                //.andExpect(model().attributeExists("accounts"));
+                .param("role", "keineRolle"))
+                .andExpect(view().name("new_account"))
+                .andExpect(model().attributeExists("accounts"));
 
-        //verify(accountRepository, times(0)).save(any());
+        verify(accountRepository, times(0)).save(any());
     }
 
 

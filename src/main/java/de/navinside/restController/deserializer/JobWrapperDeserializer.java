@@ -44,7 +44,7 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
         // Task Stuff
         JsonNode taskNode = rootNode.get("task");
         ObjectNode objectTaskNode = (ObjectNode) taskNode;
-        if (! (objectTaskNode.get("locationId").asLong()==(location.getId()))) throw new IllegalArgumentException("Non Matching Ids");
+        //if (! (objectTaskNode.get("locationId").asLong()==(location.getId()))) throw new IllegalArgumentException("Non Matching Ids");
         objectTaskNode.remove("locationId");
 
         long startNodeId = objectTaskNode.get("firstNodeId").asLong();
