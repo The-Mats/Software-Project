@@ -42,7 +42,7 @@ public class CaptureViewModel extends ViewModel {
     private MutableLiveData<Edge> currentEdge= new MutableLiveData<Edge>();
     private MutableLiveData<String> description = new MutableLiveData<>();
 
-    private MutableLiveData<Node> newNode;
+    private MutableLiveData<Long> newNodeId = new MutableLiveData<Long>();
 
     //@todo Use bundle to get taskId without hardcoding
     private Long taskId = 1L;
@@ -116,6 +116,13 @@ public class CaptureViewModel extends ViewModel {
     }
     public String getCurrentType() {
         return this.currentType;
+    }
+
+    public MutableLiveData<Long> getNewNodeId() {
+        return newNodeId;
+    }
+    public void setNewNodeId(Long newNodeId) {
+        this.newNodeId.setValue(newNodeId);
     }
     
     @Inject
@@ -217,19 +224,68 @@ public class CaptureViewModel extends ViewModel {
         }
     }
 
-    public void createNewWaypoint(String name, String description, Long imageId) {  // Date lastCompleted, Long locationId
+    public void createNewWaypoint(String name, String description, Long imageId) {
 
-        // Node createNewWaypoint(String name, Long imageId, Long locationId,String description)
         Node newWp = Node.createNewWaypoint(name, imageId, currentTask.getValue().getLocationId(), description);
-        Edge newEdge = new Edge();
         ExecutorService executor = Executors.newSingleThreadExecutor();
             executor.execute(()->{
-
+                newNodeId.setValue(nodeRepository.insertNodeReturnLong(newWp));
             });
         executor.shutdown();
+    }
 
-        Completable c1 =  nodeRepository.insertNodeIntoDatabase(newWp, taskId);
+    public void createNewEdge() {
+        Long first = getLastNodeInList();
+        if (first != null) {
+            Edge newEdge = new Edge();
+            newEdge.setFromNodeId(first);
+            newEdge.setToNodeId(newNodeId.getValue());
+            newEdge.setTaskId(taskId);
+            jobRepository.insertEdgeIntoDatabase(newEdge).
+                    observeOn(AndroidSchedulers.mainThread()).
+                    doAfterTerminate(() ->loadJobFromDb()).
+                    subscribeOn(Schedulers.io()).subscribe();
 
+        } else {
+            currentTask.getValue().setFirstNodeId(newNodeId.getValue());
+            jobRepository.updateTaskInDatabase(currentTask.getValue()).
+                    observeOn(AndroidSchedulers.mainThread()).
+                    doAfterTerminate(() ->loadJobFromDb()).
+                    subscribeOn(Schedulers.io()).subscribe();
+        }
+    }
+
+    public Long getLastNodeInList() {
+        if (!edgeItems.getValue().isEmpty()) {
+            Node startNode = null;
+            Edge startEdge = null;
+
+            for (Edge e : edgeItems.getValue()) {
+                if (e.getFromNodeId() == currentTask.getValue().getFirstNodeId()) {
+                    startEdge = e;
+                }
+            }
+            Edge tempedge;
+            boolean check = false;
+
+            for (Edge e : edgeItems.getValue()) {
+                check = false;
+                Long temp = e.getToNodeId();
+                for (Edge e2 : edgeItems.getValue()) {
+                    if (e2.getFromNodeId() == temp) {
+                        check = true;
+                        temp = e2.getToNodeId();
+                    }
+                }
+                if (!check) {
+                    return e.getToNodeId();
+                }
+            }
+
+        } else {
+            return null;
+        }
+        return null;
     }
 
     public void addMaintenanceObjectToRoute() {
