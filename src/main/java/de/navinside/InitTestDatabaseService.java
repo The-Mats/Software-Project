@@ -160,8 +160,10 @@ public class InitTestDatabaseService {
         task.setLastComplete(Date.from(Instant.now()));
 
         // Account hast to be saved on its own
+        Account admin = new Account("admin", "admin", passwordEncoder.encode("password"), "manager");
         Account account1 = new Account("Mats", "Mats", passwordEncoder.encode("123"), "manager");
         Account account2 = new Account("Fynn", "fynn", passwordEncoder.encode("lol"), "manager");
+        Account service = new Account("Service", "service", passwordEncoder.encode("123"), "service");
 
         Job job = new Job(task, account1);
         job.setTask(task);
@@ -224,6 +226,8 @@ public class InitTestDatabaseService {
         account1.getJobs().add(job);
         account2.getJobs().add(job2);
         accountRepository.save(account2);
+        accountRepository.save(admin);
+        accountRepository.save(service);
         locationRepository.save(location);
 
         /*
