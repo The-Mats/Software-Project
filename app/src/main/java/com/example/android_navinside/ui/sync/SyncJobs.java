@@ -63,7 +63,6 @@ public class SyncJobs {
                 doAfterSuccess(jobIdList -> {
                     sizeChecker = jobIdList.size();
                     for (Long id : jobIdList) {
-
                             jobInserter.getJobWrapperForJobIdAsSingle(id).observeOn(AndroidSchedulers.mainThread()).
                                     doAfterSuccess(jobWrapper -> {
                                         wrappers.add(jobWrapper);
@@ -73,7 +72,7 @@ public class SyncJobs {
                                     }).
                                     subscribeOn(Schedulers.io()).
                                     subscribe((jobWrapper) -> Log.d("SyncJobs", "Job aus DB geladen"),
-                                            throwable -> Log.e("SyncJobs","Jobliste nicht aus DB geladen"));
+                                            throwable -> Log.e("SyncJobs","Job nicht aus DB geladen"));
                     }
                     if(jobIdList.size() == 0){
                         Log.d("SyncJobs", "JobIdList was empty");
@@ -98,7 +97,7 @@ public class SyncJobs {
                 public void onResponse(Call<List<JobWrapper>> call, Response<List<JobWrapper>> response) {
                     //Log.d("SyncSuccess", response.body().size() + "");
                     if(response.body() == null) {
-                        //TODO
+                        //Do nothing
                     } else {
                         ExecutorService executor = Executors.newSingleThreadExecutor();
                         executor.execute(()-> {
@@ -108,8 +107,6 @@ public class SyncJobs {
                                 jobInserter.insertWrapper(jobWrapper);
 
                             }
-
-
                         });
                         executor.shutdown();
                         wrapperListLive.setValue(new ArrayList<>());
