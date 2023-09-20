@@ -13,7 +13,8 @@
         <link rel="stylesheet" th:href="@{/css/popup.css}">
         <div class="container">
             <h2>Aufträge</h2>
-            <table class="table table-hover">
+            <p th:if="${groupedTasks.isEmpty()}"></p>
+            <table class="table table-hover" th:unless="${groupedTasks.isEmpty()}">
                 <thead>
                 <th class="arrow-column"></th>
                 <th class="task-column">Auftrag</th>
