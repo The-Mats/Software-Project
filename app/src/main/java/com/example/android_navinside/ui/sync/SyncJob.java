@@ -56,8 +56,6 @@ public class SyncJob {
     private long taskId;
 
 
-
-
     private Long jobId;
 
     private MutableLiveData<Boolean> wrapped = new MutableLiveData<Boolean>();

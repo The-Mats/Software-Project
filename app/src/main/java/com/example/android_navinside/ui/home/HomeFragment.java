@@ -37,66 +37,23 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickListener{
-    //https://developer.android.com/topic/libraries/view-binding
-
-
-    ArrayList<JobWrapper> jobList = new ArrayList<>();
 
 
     private FragmentHomeBinding binding;
-
-    private ImageButton captureButton;
-
-    private JobRepository jobRepository;
-
     private HomeAdapter homeAdapter;
-
     private HomeViewModel homeViewModel;
     private NavController navController;
-    private JobWrapper jobWrapper;
 
-    boolean dataisloaded = false;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
 
-
-
-            Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
-            JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
-            AssetManager assetManager = getContext().getAssets();
-            String json;
-            try {
-                InputStream inputStream = assetManager.open("bspJson.json");
-                int size = inputStream.available();
-                byte[] buffer = new byte[size];
-                inputStream.read(buffer);
-                json = new String(buffer, "UTF-8");
-                this.jobWrapper = jobWrapperAdapter.fromJson(json);
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        if(!dataisloaded) {
-            jobList.add(this.jobWrapper);
-            dataisloaded = true;
-        }
-
-
-
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        //assert getArguments() != null;
+
         homeViewModel = new ViewModelProvider(getActivity()).get(HomeViewModel.class);
-
-
-
-
-        Log.d("HomeFrag", jobList.get(0).getTask().getName());
-        //homeViewModel.setJobWrapperList((List<JobWrapper>) getArguments().get("jobs"));
-
         homeAdapter = new HomeAdapter(this);
 
         RecyclerView recyclerView = binding.homeRecyclerView;
@@ -115,9 +72,7 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
        syncbutton.setOnClickListener(new View.OnClickListener() {
            @Override
            public void onClick(View v) {
-               // Handle the click event here
-               // You can access the position of the clicked item via the 'position' variable
-               homeViewModel.setJobWrapperList(jobList);
+               homeViewModel.getSyncJobs().syncOnClick();
 
            }
        });
@@ -126,20 +81,35 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
 
            @Override
            public void onChanged(List<JobWrapper> jobWrappers) {
-               //captureButton = view.findViewById(R.id.submit_job_redirect_next_view);
+               if(jobWrappers.size() != 0) {
+                   homeViewModel.createJobData();
+                   //Log.d("HomeFragOnViewCreated", jobDataList.get(0).getName().toString());
+
+                   homeViewModel.getJobDataList().observe(getViewLifecycleOwner(), jobData -> homeAdapter.setJobList(jobData));
+
+               } else {
+
+               }
 
 
-               homeViewModel.createJobData();
-               //Log.d("HomeFragOnViewCreated", jobDataList.get(0).getName().toString());
-
-               homeViewModel.getJobDataList().observe(getViewLifecycleOwner(), jobData -> homeAdapter.setJobList(jobData));
-               //homeAdapter.setJobList(jobDataList);
 
 
            }
        });
 
-       //Testing
+       homeViewModel.getSyncJobs().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+           @Override
+           public void onChanged(Boolean aBoolean) {
+               homeViewModel.getSyncJobs().sendJobs();
+           }
+       });
+       homeViewModel.getSyncJobs().getWrapperListLive().observe(getViewLifecycleOwner(), new Observer<List<JobWrapper>>() {
+           @Override
+           public void onChanged(List<JobWrapper> jobWrappers) {
+               homeViewModel.setJobWrapperList(jobWrappers);
+           }
+       });
+
 
    }
    @Override

@@ -143,6 +143,11 @@ public class JobRepository {
 
    public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
         return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+
    }
 
+   public void deleteWholeDatabase(){
+       this.mobileDatabase.clearAllTables();
+
+   }
 }
