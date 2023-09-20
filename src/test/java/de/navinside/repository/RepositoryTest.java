@@ -19,7 +19,7 @@ import java.util.ArrayList;
 @Transactional
 @SpringBootTest
 @ActiveProfiles({"test","default"})
-public class TaskRepositoryTest {
+public class RepositoryTest {
 
     @Autowired
     TaskRepository taskRepository;

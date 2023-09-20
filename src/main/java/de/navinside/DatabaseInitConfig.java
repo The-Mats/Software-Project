@@ -14,7 +14,6 @@ public class DatabaseInitConfig {
 
     @Bean
     public void initTestDatabase() {
-        System.out.println("DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
         initTestDatabaseService.init();
     }
 }
