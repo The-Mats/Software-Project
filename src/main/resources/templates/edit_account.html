@@ -9,7 +9,7 @@
 <body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/acounts_management.css}">
     <div class="main_container">
-        <h1>Kontodaten ändern</h1>
+        <h1>Account bearbeiten</h1>
 
         <form class="form_container" action="#" th:action="@{'/accounts/edit/' + ${actualAccount.id}}" th:object="${account}"
             method="post">
@@ -55,8 +55,8 @@
 
 
             <p>
-                <input type="submit" value="Submit" class="btn btn-success submit" /> 
-                <a th:href="@{/accounts}" class="btn btn-danger reset">Cancel</a>
+                <input type="submit" value="Bestätigen" class="btn btn-success submit" />
+                <a th:href="@{/accounts}" class="btn btn-danger reset">Abbrechen</a>
             </p>
         </form>
 
