@@ -100,5 +100,7 @@ public class NodeRepository {
     public Single<Image> findOneImageByIdFromDatabase(Long imageId){
         return this.mobileDatabase.getImageDao().findOneImageById(imageId);
     }
-
+    public Single<Long> insertImageInDatabase(Image image){
+        return mobileDatabase.getImageDao().insertImage(image);
+    }
 }

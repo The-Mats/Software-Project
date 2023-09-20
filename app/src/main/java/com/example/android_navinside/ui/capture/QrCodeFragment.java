@@ -193,34 +193,5 @@ public class QrCodeFragment extends Fragment {
         qrCodeTextView.setText("QR Code: " + qrCodeData);
          Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
     }
-
-
-
-
-/*
-    private void handleBundleContent(Bundle qrBundle, String qrCodeData) {
-        qrBundle = getArguments();
-        if (qrBundle != null) {
-            Long nodeId = qrBundle.getLong("nodeId");
-            String QrURL = qrBundle.getString("QrURL");
-            Integer SpinnerPos = qrBundle.getInt("SpinnerPos");
-            if(qrCodeData!=null&&qrCodeData != "") {
-                modifiedQrBundle.putString("QrURL", qrCodeData); // Use qrCodeData here
-                modifiedQrBundle.putLong("nodeId", nodeId);
-                modifiedQrBundle.putInt("SpinnerPos", SpinnerPos);
-                // Update the QrURL in the bundle
-                Log.d("nodeId","the data is" );
-                Log.d("ModifiedBundleContent", "the bundle content is" + modifiedQrBundle.getString("QrURL") + modifiedQrBundle.getLong("nodeId")+ modifiedQrBundle.getInt("SpinnerPos"));
-                Log.d("BundleContentInQrCode", "the bundle content is" + qrBundle.getString("QrURL") + qrBundle.getLong("nodeId") +qrBundle.getInt("SpinnerPos"));
-                Log.d("QRCodeFragmentInBundle", "Code detected" + qrCodeData);
-                requireActivity().runOnUiThread(() -> {
-                    if (getView() != null) {
-                        //Navigation.findNavController(requireView()).navigate(R.id.action_qrCodeFragment_to_navigation_capture, modifiedQrBundle);
-
-                    }
-                });
-
-            }
-        }
-    } */
+    
 }

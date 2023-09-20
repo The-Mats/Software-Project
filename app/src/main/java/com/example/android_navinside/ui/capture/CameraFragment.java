@@ -31,6 +31,8 @@ import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
 
@@ -53,12 +55,16 @@ public class CameraFragment extends Fragment {
     private ImageCapture imageCapture;
     private ImageView photoImageView;
     private File outputDirectory;
+    private CaptureViewModel captureViewModel;
+    private byte[] byteArray;
+
 
     private static final int CAMERA_PERMISSION_CODE = 100;
     private Executor cameraExecutor = Executors.newSingleThreadExecutor();
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.preview, container, false);
         Bundle bundle = getArguments();
+        captureViewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
         previewView = root.findViewById(R.id.previewView);
         outputDirectory = getOutputDirectory();
         photoImageView = root.findViewById(R.id.photoImageView);
@@ -81,7 +87,9 @@ public class CameraFragment extends Fragment {
        root.findViewById(R.id.addToObjButton).setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v){
-
+                captureViewModel.getImage().postValue(byteArray);
+               // captureViewModel.setImage(byteArray);
+                Log.d("CameraFragment","byteArry has been set" + byteArray);
                 Toast.makeText(requireContext(), "Das Bild wurde hinzugefügt", Toast.LENGTH_SHORT).show();
                 Navigation.findNavController(v).navigateUp();
             }
@@ -156,19 +164,24 @@ public class CameraFragment extends Fragment {
                                 previewView.setVisibility(View.INVISIBLE);
 
                                 photoImageView.setVisibility(View.VISIBLE);
+                               // byteArray = convertImageToByteArray(photoFile);
+                               // Log.d("ByteArrayCheck",Byte.toString(byteArray[3]) );
                                 Bitmap bitmap = BitmapFactory.decodeFile(photoFile.getAbsolutePath());
 
-                                // Rotate the bitmap by 90 degrees
+                               // Rotate the bitmap by 90 degrees
                                 Matrix matrix = new Matrix();
                                 matrix.postRotate(90);
                                 Bitmap rotatedBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
 
                                 photoImageView.setImageBitmap(rotatedBitmap);
-
+                                Log.d("rotatedBitmap", rotatedBitmap.toString());
                                 // Convert the Bitmap to a byte array
                                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                                 rotatedBitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
-                                byte[] byteArray = byteArrayOutputStream.toByteArray();
+                                Log.d("rotatedBitmap", rotatedBitmap.toString()+"Bitmap");
+                                byteArray = byteArrayOutputStream.toByteArray();
+
+
 
                                 Log.d("ByteArrayCheck",byteArray.toString());
                                 // Show the addToObjButton
@@ -210,6 +223,22 @@ public class CameraFragment extends Fragment {
                 // Camera permission denied, handle this situation (e.g., show a message to the user)
                 Toast.makeText(requireContext(), "Camera permission denied", Toast.LENGTH_SHORT).show();
             }
+        }
+    }
+    private byte[] convertImageToByteArray(File imageFile) {
+        try {
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            java.io.FileInputStream fis = new java.io.FileInputStream(imageFile);
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+            while ((bytesRead = fis.read(buffer)) != -1) {
+                outputStream.write(buffer, 0, bytesRead);
+            }
+            fis.close();
+            return outputStream.toByteArray();
+        } catch (Exception e) {
+            Log.e("CameraX", "Error converting image to byte array: " + e.getMessage(), e);
+            return null;
         }
     }
 }

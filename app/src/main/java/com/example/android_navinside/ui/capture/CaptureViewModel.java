@@ -34,20 +34,30 @@ public class CaptureViewModel extends ViewModel {
     public final String CaptureViewModelTAG = "CaptureViewModelTAG";
     public final NodeRepository nodeRepository;
     public final JobRepository jobRepository;
+
+
+    private MutableLiveData<byte[]> image = new MutableLiveData<>();
     private MutableLiveData<String> objName = new MutableLiveData<>();
     private MutableLiveData<Integer> qrUrl = new MutableLiveData<>();
     public MutableLiveData<List<Node>> waypointItems = new MutableLiveData<List<Node>>();
     public MutableLiveData<List<Node>> maintenanceObjItems = new MutableLiveData<List<Node>>();
     public MutableLiveData<List<Edge>> edgeItems = new MutableLiveData<List<Edge>>();
-    private Byte[] picture;
     private MutableLiveData<Node> currentNode = new MutableLiveData<Node>();
     private MutableLiveData<Edge> currentEdge= new MutableLiveData<Edge>();
     private MutableLiveData<String> description = new MutableLiveData<>();
     //@todo Use bundle to get taskId without hardcoding
     private Long taskId = 1L;
 
+    public MutableLiveData<byte[]> getImage(){
+        return image;
+    }
+    public void setImage(byte[] image) {
+        this.image.setValue(image);
+        Log.d("CaptureViewModelTAG","image has been set");
+    }
+
     public MutableLiveData<Task> currentTask = new MutableLiveData<Task>();
-    public MutableLiveData<Image> currentImage = new MutableLiveData<Image>();
+
     private Long jobId;
 
     private MutableLiveData<Integer> spinnerSelectWaypointSelection = new MutableLiveData<>();
@@ -89,6 +99,7 @@ public class CaptureViewModel extends ViewModel {
         this.jobRepository = jobRepository;
 
     }
+
     @SuppressLint("CheckResult")
     public void getTask(){
         jobRepository.findOneTaskByIdFromDatabase(taskId)
@@ -141,25 +152,24 @@ public class CaptureViewModel extends ViewModel {
                         }
                 );
     }
-/*
+
     @SuppressLint("CheckResult")
-    public void updateNodeImage(Long imageId) {
-        currentNode.getValue().setImageId(imageId);
-        nodeRepository.findImageByIdFromDatabase(imageId);
-        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+    public void updateNodeImage(byte[] byteArray) {
+        Log.d("CaptureViewModelTAG","imageUpade has been reached");
+        nodeRepository.insertImageInDatabase(new Image(byteArray))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
-                        () -> {
+                        id -> {
                             // Update successful
-                            Log.d(CaptureViewModelTAG, "Node image update successful");
+                            Log.d(CaptureViewModelTAG, "Node image update successful " + id);
                         },
                         throwable -> {
                             // Handle the error
                             Log.e(CaptureViewModelTAG, "Node image update failed", throwable);
                         }
                 );
-    }*/
+    }
     @SuppressLint("CheckResult")
     public void updateNodeQrCode(String qrURL) {
         currentNode.getValue().setQrURL(qrURL);
