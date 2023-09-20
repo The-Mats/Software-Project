@@ -1,5 +1,6 @@
 package de.navinside.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -47,6 +48,7 @@ public class Account {
         this.role = role;
     }
 
+    @JsonIgnore
     public boolean isEquals(Account account) {
         return this.username.equals(account.username) && this.password.equals(account.password) && this.name.equals(account.name) && this.role.equals(account.role) ;
     }

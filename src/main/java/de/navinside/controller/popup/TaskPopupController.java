@@ -32,9 +32,14 @@ public class TaskPopupController {
     public String showEditTaskPopup(@PathVariable long id, Model model, HttpServletResponse response) {
         Optional<Task> optionalTask = taskRepository.findById(id);
 
-        if (optionalTask.isEmpty() /*|| !optionalTask.get().isEditable()*/) {
-            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-            return "error";
+        if (optionalTask.isEmpty() ) {
+            response.setStatus(404);
+            return "empty";
+        }
+
+        if (!optionalTask.get().isEditable()) {
+            response.setStatus(403);
+            return "empty";
         }
 
         Task task = optionalTask.get();
@@ -45,13 +50,13 @@ public class TaskPopupController {
         return "popup-task-edit";
     }
 
-    //@Transactional
+    @Transactional
     @PutMapping("/edit/{id}")
     public String putEditTaskPopup(@PathVariable long id, Model model, HttpServletResponse response, @RequestBody Map<String, Object> body) {
         Optional<Task> optionalTask = taskRepository.findById(id);
         if (optionalTask.isEmpty()) {
-            response.setStatus(204);
-            return "error";
+            response.setStatus(404);
+            return "empty";
         }
         Task task = optionalTask.get();
 
@@ -64,6 +69,11 @@ public class TaskPopupController {
         // check if name is empty
         if (name.isEmpty()) {
             errors.add("Der Name darf nicht leer sein");
+        }
+
+        // check if name is taken
+        if (taskRepository.findByNameIgnoreCase(name) != null) {
+            errors.add("Ein Auftrag mit diesem Namen existiert bereits.");
         }
 
         // check if objects are empty
@@ -103,7 +113,7 @@ public class TaskPopupController {
             model.addAttribute("errors", errors);
             model.addAttribute("task", task);
             model.addAttribute("maintenanceObjects", nodeHelper.getMaintenceObjectsByLocationIdGroupedLocal(task.getLocation().getId()));
-            response.setStatus(204);
+            response.setStatus(206);
             return "popup-task-edit";
         }
 

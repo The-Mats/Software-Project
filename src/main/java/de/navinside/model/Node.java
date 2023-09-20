@@ -86,10 +86,12 @@ public class Node {
 
     protected Node() {}
 
+    @JsonIgnore
     public static Node createWaypoint(String name, Task task){
         return new Node(name, task);
     }
 
+    @JsonIgnore
     public static Node createMaintenanceObject(String name, Location location){
         return new Node(name,location);
     }

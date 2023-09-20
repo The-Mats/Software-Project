@@ -26,6 +26,12 @@ td.edit-column button {
     background-image: url("/webjars/bootstrap-icons/1.10.5/icons/pencil-square.svg");
 }
 
+td.edit-column p {
+    color: var(--bs-red);
+    font-size: 13px;
+    display: none;
+}
+
 td.delete-column button.btn-delete, td.delete-column button.btn-cancel {
     background-image: url("/webjars/bootstrap-icons/1.10.5/icons/x-square.svg");
 }

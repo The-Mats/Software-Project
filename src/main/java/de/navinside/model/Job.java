@@ -49,6 +49,7 @@ public class Job {
         this.assigned = assigned;
     }
 
+    @JsonIgnore
     public void setTask(Task task) {
         this.task = task;
         // Create Joblogs for each maintenance Object

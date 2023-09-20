@@ -68,6 +68,7 @@ public class Task {
         this.nodes = maintenanceObjects;
     }
 
+    @JsonIgnore
     public void addNode(Node node) {
         nodes.add(node);
     }
@@ -94,7 +95,7 @@ public class Task {
         return maintenanceObjects;
     }
 
-
+    @JsonIgnore
     public void setStart(Node node) {
         if (node.isMaintenanceObject() && nodes.contains(node)) {
             start = node;

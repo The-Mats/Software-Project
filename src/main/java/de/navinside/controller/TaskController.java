@@ -111,7 +111,6 @@ public class TaskController {
             errors.add(e.getMessage());
         }
 
-
         // Check if maintenance Objects are empty
         if (maintenanceObjects.isEmpty()) {
             errors.add("Es muss mindestens ein Wartungsobjekt gewählt werden.");

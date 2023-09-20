@@ -64,9 +64,11 @@ function send_task_edit_request(path, popup_form) {
         if (response.status !== 202) {
             return response.text()
         } else {
+            close_popup()
             location.reload()
         }
     }).then(data => {
+        console.log(data)
         fill_popup_edit_task(data)
     })
 }
@@ -81,7 +83,7 @@ function fill_popup_edit_task(data) {
 
     let popup_form = popup.querySelector('.popup-form');
     let form_path = popup_form.getAttribute('action')
-    popup.querySelector('.btn-submit').addEventListener('click', () => {
+    popup_form.querySelector('.btn-submit').addEventListener('click', () => {
         send_task_edit_request(form_path, popup_form)
     })
 
@@ -98,12 +100,19 @@ for (let edit_column of document.querySelectorAll('td.edit-column')) {
         e.stopPropagation()
 
         fetch('/popup' + edit_button.getAttribute('href')).then(response => {
-            if (!response.ok) {
-                throw new Error("Request failed")
+            if (response.status === 403) {
+                edit_column.querySelector('p:first-of-type').style.display = 'unset'
+                edit_button.style.display = 'none'
+            } else {
+                if (!response.ok) {
+                    edit_column.querySelector('p:last-of-type').style.display = 'unset'
+                    edit_button.style.display = 'none'
+                    throw new Error("Anfrage fehlgeschlagen.");
+                }
+                return response.text()
             }
-            return response.text()
         }).then(data => {
-            fill_popup_edit_task(data)
+            if (data != null) fill_popup_edit_task(data)
         })
 
     })
