@@ -40,22 +40,22 @@ public class JobControllerTest {
         verify(jobRepository, times(1)).findAll();
     }
 
-    /*@Test
+    @Test
     @WithMockUser(username = "admin", authorities = "manager")
     public void createJob() throws Exception {
         mvc.perform(get("/jobs/new"))
                 .andExpect(view().name("new_job"));
 
-        mvc.perform(post("/job/new")
+        mvc.perform(post("/jobs/new")
                         .with(csrf())
                         .param("task", "M")
-                        .param("assigned", "M")
-                .andExpect(view().name("new_account"))
-                .andExpect(model().attributeExists("accounts"))
+                        .param("assigned", "M"))
+                .andExpect(view().name("new_job"))
+                .andExpect(model().attributeExists("jobs"))
                 ;
 
-        verify(accountRepository, times(0)).save(any());
-    }*/
+        verify(jobRepository, times(0)).save(any());
+    }
 
 
 

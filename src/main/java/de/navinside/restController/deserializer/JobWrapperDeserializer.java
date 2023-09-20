@@ -44,10 +44,16 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
         // Task Stuff
         JsonNode taskNode = rootNode.get("task");
         ObjectNode objectTaskNode = (ObjectNode) taskNode;
-        if (! (objectTaskNode.get("locationId").asLong()==(location.getId()))) throw new IllegalArgumentException("Non Matching Ids");
+        //if (! (objectTaskNode.get("locationId").asLong()==(location.getId()))) throw new IllegalArgumentException("Non Matching Ids");
         objectTaskNode.remove("locationId");
 
-        long startNodeId = objectTaskNode.get("firstNodeId").asLong();
+        long startNodeId = 0;
+        boolean change = false;
+        if (objectTaskNode.get("firstNodeId")!=null) {
+            change = true;
+             startNodeId = objectTaskNode.get("firstNodeId").asLong();
+        }
+
         objectTaskNode.remove("firstNodeId");
         Task task = objectMapper.treeToValue(taskNode, Task.class);
         task.setLocation(location);
@@ -56,7 +62,7 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
         // Job Stuff
         JsonNode jobNode = rootNode.get("job");
         ObjectNode objectJobNode = (ObjectNode) jobNode;
-        if (! (objectJobNode.get("taskId").asLong()==(task.getId()))) throw new IllegalArgumentException("Non Matching Ids");
+        //if (! (objectJobNode.get("taskId").asLong()==(task.getId()))) throw new IllegalArgumentException("Non Matching Ids");
         objectJobNode.remove("taskId");
         Job job = objectMapper.treeToValue(jobNode, Job.class);
         job.setTask(task);
@@ -70,7 +76,7 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
             for (JsonNode nodeJson : nodesJson) {
                 if (nodeJson.isObject()) {
                     ObjectNode objectNodeJson = (ObjectNode) nodeJson;
-                    if (! (objectNodeJson.get("locationId").asLong()==(location.getId()))) throw new IllegalArgumentException("Non Matching Ids");
+                    //if (! (objectNodeJson.get("locationId").asLong()==(location.getId()))) throw new IllegalArgumentException("Non Matching Ids");
                     objectNodeJson.remove("locationId");
                     Node node = objectMapper.treeToValue(nodeJson, Node.class);
                     node.setLocation(location);
@@ -81,9 +87,12 @@ public class JobWrapperDeserializer extends StdDeserializer<JobWrapper> {
         }
         jobWrapper.setNodes(new ArrayList<>(idToNode.values()));
 
-        task.getNodes().add(idToNode.get(startNodeId));
-        // Set Task startNode
-        task.setStart(idToNode.get(startNodeId));
+        if (change) {
+            task.getNodes().add(idToNode.get(startNodeId));
+            // Set Task startNode
+            task.setStart(idToNode.get(startNodeId));
+        }
+
 
         // JobLogs Stuff: Here we use the idToNode Map from before to set the corresponding MaintenanceObjects to the jobLogs
         List<JobLog> jobLogs = new ArrayList<>();
