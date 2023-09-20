@@ -101,6 +101,7 @@ public class SyncJobs {
                     //Log.d("SyncSuccess", response.body().size() + "");
                     if(response.body() == null) {
                         //Do nothing
+                        Log.d("SyncJobs","response body is empty");
                     } else {
                         ExecutorService executor = Executors.newSingleThreadExecutor();
                         executor.execute(()-> {
@@ -126,6 +127,7 @@ public class SyncJobs {
 
                 @Override
                 public void onFailure(Call<List<JobWrapper>> call, Throwable t) {
+                    Log.d("SyncJobs","OnFailure : "+ t.getMessage());
                     sent.setValue(false);
                     Log.d("Failure", "Failure");
                     Log.d("Failure", t.getMessage());
