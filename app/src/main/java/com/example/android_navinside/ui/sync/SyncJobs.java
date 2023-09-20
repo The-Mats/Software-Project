@@ -41,7 +41,7 @@ public class SyncJobs {
     // each use it will be inverted
     private MutableLiveData<Boolean> wrapped = new MutableLiveData<Boolean>(true);
 
-    private MutableLiveData<Boolean> sended = new MutableLiveData<Boolean>();
+    private MutableLiveData<Boolean> sent = new MutableLiveData<Boolean>();
 
     private MutableLiveData<Boolean> deletedDatabase = new MutableLiveData<Boolean>();
 
@@ -88,7 +88,9 @@ public class SyncJobs {
     public void sendJobs() {
         if (sizeChecker < 0 ){
             // Do nothing
+            Log.d("SyncJobs", "Blocked update");
         } else {
+            Log.d("SyncJobs", "update" + sizeChecker);
             sizeChecker = -1;
             Call<List<JobWrapper>> result = jobRepository.updateJobs(wrappers);
 
@@ -118,13 +120,12 @@ public class SyncJobs {
                             wrapperListLive.setValue(temp);
                         }
                     }
-
-
+                    sent.setValue(true);
                 }
 
                 @Override
                 public void onFailure(Call<List<JobWrapper>> call, Throwable t) {
-
+                    sent.setValue(false);
                 }
             });
         }
@@ -135,6 +136,9 @@ public class SyncJobs {
             return wrapped;
     }
 
+    public MutableLiveData<Boolean> getSent() {
+        return sent;
+    }
 
     public LiveData<List<JobWrapper>> getWrapperListLive() {
         return this.wrapperListLive;
