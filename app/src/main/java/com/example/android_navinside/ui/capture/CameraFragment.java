@@ -33,7 +33,9 @@ import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 
 import android.Manifest;
@@ -65,6 +67,8 @@ public class CameraFragment extends Fragment {
         View root = inflater.inflate(R.layout.preview, container, false);
         Bundle bundle = getArguments();
         captureViewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
+        Log.d("onCreateView Camera", "" + captureViewModel);
+
         previewView = root.findViewById(R.id.previewView);
         outputDirectory = getOutputDirectory();
         photoImageView = root.findViewById(R.id.photoImageView);
@@ -81,16 +85,17 @@ public class CameraFragment extends Fragment {
             public void onClick(View v) {
                 takePhoto();
             }
+
         });
+
+        NavController navController = NavHostFragment.findNavController(this);
 
         // Button OnClickListener to add picture to object
        root.findViewById(R.id.addToObjButton).setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v){
-                captureViewModel.getImage().postValue(byteArray);
-               // captureViewModel.setImage(byteArray);
-                Log.d("CameraFragment","byteArry has been set" + byteArray);
                 Toast.makeText(requireContext(), "Das Bild wurde hinzugefügt", Toast.LENGTH_SHORT).show();
+                navController.getPreviousBackStackEntry().getSavedStateHandle().set("image", byteArray);
                 Navigation.findNavController(v).navigateUp();
             }
         });
@@ -116,7 +121,6 @@ public class CameraFragment extends Fragment {
                         .build();
 
                 CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
-
 
                     cameraProvider.unbindAll();
                     cameraProvider.bindToLifecycle(
@@ -165,9 +169,9 @@ public class CameraFragment extends Fragment {
 
                                 photoImageView.setVisibility(View.VISIBLE);
                                // byteArray = convertImageToByteArray(photoFile);
-                               // Log.d("ByteArrayCheck",Byte.toString(byteArray[3]) );
+                               // Log.d("ByteArrayCheck",Byte.toString(byteArray[100]) );
                                 Bitmap bitmap = BitmapFactory.decodeFile(photoFile.getAbsolutePath());
-
+                                Log.d("ByteArrayCheck","The bitmap"+bitmap );
                                // Rotate the bitmap by 90 degrees
                                 Matrix matrix = new Matrix();
                                 matrix.postRotate(90);
@@ -183,10 +187,14 @@ public class CameraFragment extends Fragment {
 
 
 
-                                Log.d("ByteArrayCheck",byteArray.toString());
+                                Log.d("ByteArrayCheck","Test"+ byteArray);
                                 // Show the addToObjButton
                                 Button addToObjButton = requireView().findViewById(R.id.addToObjButton);
                                 addToObjButton.setVisibility(View.VISIBLE);
+
+                                captureViewModel.setImage(byteArray);
+                                // captureViewModel.setImage(byteArray);
+                                Log.d("CameraFragment","byteArry has been set" + byteArray);
                             }
                         });
                     }

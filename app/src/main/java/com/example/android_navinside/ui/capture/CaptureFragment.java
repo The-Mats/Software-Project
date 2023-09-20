@@ -89,17 +89,24 @@ public class CaptureFragment extends Fragment {
         captureViewModel = new ViewModelProvider(this).get(CaptureViewModel.class);
         qrCodeViewModel = new ViewModelProvider(this).get(QrCodeViewModel.class);
 
+        Log.d("onCreateView", "" + captureViewModel);
+
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_capture, container, false);
-        captureViewModel.updateNodeImage(captureViewModel.getImage().getValue());
-        Log.d("CaptureViewModel", Arrays.toString(captureViewModel.getImage().getValue()));
+        if(captureViewModel.getImage()!= null){
+        Log.d("CaptureViewModel", Arrays.toString(captureViewModel.getImage()));
+
+            Log.d("CaptureViewModel",Byte.toString(captureViewModel.getImage()[3]) );
+        }
+
         // TODO muss eig getArguments
         Bundle bundle = new Bundle();
 
         NavController navController = NavHostFragment.findNavController(this);
-        MutableLiveData<String> liveData = navController.getCurrentBackStackEntry()
+
+        MutableLiveData<String> liveDataQr = navController.getCurrentBackStackEntry()
                 .getSavedStateHandle()
                 .getLiveData("qrcode");
-        liveData.observe(getViewLifecycleOwner(), new Observer<String>() {
+        liveDataQr.observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(String s) {
                 Log.d("CaptureFragmentQRgetet", s);
@@ -107,20 +114,35 @@ public class CaptureFragment extends Fragment {
                         .getSavedStateHandle();
                 captureViewModel.updateNodeQrCode(s);
                 Log.d("CaptureFragmentTest1", "the currentNodeQr is: " + captureViewModel.currentNode().getValue().getQrURL());
-                if( qrCodeViewModel.getObjPosition() != -1) {
-                    spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
-                    Log.d("CaptureFragmentTest1", "the currentSpinnerSelectedItemId is: " + qrCodeViewModel.getObjPosition());
-                }
+                //if( qrCodeViewModel.getObjPosition() != -1) {
+                //    spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
+                //    Log.d("CaptureFragmentTest1", "the currentSpinnerSelectedItemId is: " + qrCodeViewModel.getObjPosition());
+                //}
+                captureViewModel.setSpinnerPositionNeedsChange(true);
             }
         });
-        captureViewModel.getImage().observe(getViewLifecycleOwner(), new Observer<byte[]>() {
+
+        MutableLiveData<byte[]> liveDataPic = navController.getCurrentBackStackEntry()
+                .getSavedStateHandle()
+                .getLiveData("image");
+        liveDataPic.observe(getViewLifecycleOwner(), new Observer<byte[]>() {
             @Override
             public void onChanged(byte[] image) {
-                // Update the ViewModel with the received Byte[] data
-                Log.d("CaptureViewModel","image has been send to captureFragment");
+                Log.d("CaptureFragmentImage getet", "Received image data: " + Arrays.toString(image));
+                Log.d("CaptureFragmentImage getet", "Type of image: " + image.getClass().getName());
+                navController.getCurrentBackStackEntry()
+                        .getSavedStateHandle();
                 captureViewModel.updateNodeImage(image);
+
+                //if( qrCodeViewModel.getObjPosition() != -1) {
+                //    spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
+                //    Log.d("CaptureFragmentTest1", "the currentSpinnerSelectedItemId is: " + qrCodeViewModel.getObjPosition());
+                //}
+                Log.d("CaptureFragmentImage getet","array ist " + captureViewModel.getImage());
+                captureViewModel.setSpinnerPositionNeedsChange(true);
             }
         });
+
 
         // Spinner
         spinnerPointType = binding.spinnerPointType;
@@ -228,12 +250,17 @@ public class CaptureFragment extends Fragment {
                             selectWaypointAdapter.addAll(itemMaintenanceObjNames);
                             selectWaypointAdapter.notifyDataSetChanged();
 
-                            if (qrCodeViewModel.getObjPosition() != -1) {
-                                int selectedPosition = spinnerSelectWaypoint.getSelectedItemPosition();
-                                if (qrCodeViewModel.getObjPosition() != selectedPosition) {
-                                    spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
+                            if(captureViewModel.getSpinnerPositionNeedsChange()){
+                                if (qrCodeViewModel.getObjPosition() != -1) {
+                                    int selectedPosition = spinnerSelectWaypoint.getSelectedItemPosition();
+                                    if (qrCodeViewModel.getObjPosition() != selectedPosition) {
+                                        spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
+                                        captureViewModel.setSpinnerPositionNeedsChange(false);
+                                        Log.d("SpinnerPosition",String.valueOf(captureViewModel.getSpinnerPositionNeedsChange()));
+                                    }
                                 }
                             }
+
                         }
                     });
 

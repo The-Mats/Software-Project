@@ -36,7 +36,7 @@ public class CaptureViewModel extends ViewModel {
     public final JobRepository jobRepository;
 
 
-    private MutableLiveData<byte[]> image = new MutableLiveData<>();
+    private byte[] image;
     private MutableLiveData<String> objName = new MutableLiveData<>();
     private MutableLiveData<Integer> qrUrl = new MutableLiveData<>();
     public MutableLiveData<List<Node>> waypointItems = new MutableLiveData<List<Node>>();
@@ -48,12 +48,14 @@ public class CaptureViewModel extends ViewModel {
     //@todo Use bundle to get taskId without hardcoding
     private Long taskId = 1L;
 
-    public MutableLiveData<byte[]> getImage(){
+    public byte[] getImage(){
         return image;
     }
     public void setImage(byte[] image) {
-        this.image.setValue(image);
-        Log.d("CaptureViewModelTAG","image has been set");
+        this.image = image;
+        Log.d("CaptureViewModelTAG","image has been set" + image);
+                Log.d("CaptureViewModelTAG",Byte.toString(image[3]) );
+                Log.d("CaptureViewModelTAG", image.toString() );
     }
 
     public MutableLiveData<Task> currentTask = new MutableLiveData<Task>();
@@ -82,6 +84,9 @@ public class CaptureViewModel extends ViewModel {
         return spinnerSelectWaypointSelection;
     }
 
+    private boolean spinnerPositionNeedsChange = false;
+
+
     // Setter methods to update LiveData
     public void setDescription(String description) {
         this.description.setValue(description);
@@ -91,6 +96,14 @@ public class CaptureViewModel extends ViewModel {
     }
     public void setQrUrl(Integer qrUrl) {
         this.qrUrl.setValue(qrUrl);
+    }
+
+    public boolean getSpinnerPositionNeedsChange() {
+        return spinnerPositionNeedsChange;
+    }
+
+    public void setSpinnerPositionNeedsChange(boolean spinnerPositionNeedsChange) {
+            this.spinnerPositionNeedsChange = spinnerPositionNeedsChange;
     }
     
     @Inject
@@ -155,7 +168,7 @@ public class CaptureViewModel extends ViewModel {
 
     @SuppressLint("CheckResult")
     public void updateNodeImage(byte[] byteArray) {
-        Log.d("CaptureViewModelTAG","imageUpade has been reached");
+        Log.d("CaptureViewModelTAG","imageUpade has been reached" + byteArray);
         nodeRepository.insertImageInDatabase(new Image(byteArray))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
