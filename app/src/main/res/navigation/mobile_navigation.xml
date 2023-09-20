@@ -64,6 +64,9 @@
         <action
             android:id="@+id/action_navigation_capture_to_qrCodeFragment"
             app:destination="@id/qrCodeFragment" />
+        <action
+            android:id="@+id/action_navigation_capture_to_auftragsuebersicht"
+            app:destination="@id/auftragsuebersicht" />
     </fragment>
     <fragment
         android:id="@+id/navigationFragment"

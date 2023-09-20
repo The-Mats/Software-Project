@@ -68,10 +68,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
         AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), this::onListItemClick);
 
-        TextView userName = root.findViewById(R.id.welcome_text);
-        //userName.setText("Hallo " + userData.getName());
-        TextView LocationJob = root.findViewById(R.id.locations_text);
-        //LocationJob.setText("Heute bist du in " + homeViewModel.getCurrentJobData().getValue().getJobWrapper().getLocation().getName() + "und sollst folgende Objekte warten:" );
 
         RecyclerView recyclerView = binding.auftragsuebersichtRecyclerView;
         recyclerView.setAdapter(adapter);
