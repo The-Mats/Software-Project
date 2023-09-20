@@ -72,6 +72,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.884"
+            android:elevation="10dp"
             app:srcCompat="@android:drawable/stat_notify_sync"
             app:tint="#4CAF50" />
 
