@@ -1,14 +1,18 @@
 package com.example.android_navinside.ui.home;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
-import android.widget.TextView;
 import android.widget.Button;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -38,7 +42,10 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
     private Button NavigationStartenButton;
 
+    private ImageButton syncButton;
+
     NavController navController;
+
 
     private HomeViewModel homeViewModel;
 
@@ -57,6 +64,7 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
         captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
         NavigationStartenButton = root.findViewById(R.id.redirect_to_add_start_navigation);
+        syncButton = root.findViewById(R.id.synchronisation_button_Auftragsuebersicht);
 
         AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), this::onListItemClick);
 
@@ -92,6 +100,42 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
             }
         });
+        syncButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                                homeViewModel.getSyncJob().syncOnClick(homeViewModel.getCurrentJobData().getValue().getJobWrapper().getJob().getId());
+            }
+        });
+        homeViewModel.getSyncJob().getWrapperLive().observe(getViewLifecycleOwner(), new Observer<JobWrapper>() {
+            @Override
+            public void onChanged(@Nullable JobWrapper jobWrapper) {
+
+                Toast.makeText(
+                        getContext().getApplicationContext(),
+                        "retrieved Job From Database",
+                        Toast.LENGTH_LONG).show();
+                Log.d("SettingFrag", homeViewModel.getSyncJob().getWrapper().getJob().getId().toString());
+            }
+        });
+
+        homeViewModel.getSyncJob().getJobInserter().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                homeViewModel.getSyncJob().deleteEdgesAndNodes();
+            }
+        });
+        homeViewModel.getSyncJob().getDeletedNodesAndEdges().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                Toast.makeText(
+                        getContext().getApplicationContext(),
+                        "deleted",
+                        Toast.LENGTH_LONG).show();
+                Log.d("SettingFrag", homeViewModel.getSyncJob().getWrapper().getJob().getId().toString());
+            }
+        });
+
+
         return root;
     }
 
@@ -102,7 +146,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
     }
     @Override
     public void onListItemClick(int position) {
-
     }
 
     public void startNavigationClicked() {
@@ -115,5 +158,4 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
         payload.putSerializable("jobData", homeViewModel.getCurrentJobData().getValue());
         this.navController.navigate(R.id.action_auftragsuebersicht_to_navigation_capture, payload);
     }
-
 }

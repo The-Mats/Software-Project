@@ -49,6 +49,9 @@
             app:launchSingleTop="true"
             app:popUpTo="@+id/mobile_navigation"
             app:popUpToInclusive="true"/>
+        <action
+            android:id="@+id/action_navigation_setting_to_navigation_login"
+            app:destination="@id/navigation_login" />
     </fragment>
     <fragment
         android:id="@+id/navigation_capture"

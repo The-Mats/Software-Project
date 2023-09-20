@@ -22,8 +22,8 @@ public class LogoutAlertDialogFragment extends DialogFragment {
 
         // Use the Builder class for convenient dialog construction
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        builder.setMessage("Server lehnt logout ab. Bitte pruefe Sync")
-               .setTitle("Aaaaah Ogott Ogott")
+        builder.setMessage("Sie müssen die Datenbank synchronisieren oder Sie löschen ihr Änderungen")
+               .setTitle("Synchronisierung benötigt")
                .setPositiveButton("Ja, DB loeschen", new DialogInterface.OnClickListener() {
                    public void onClick(DialogInterface dialog, int id) {
                         settingViewModel.setLOADResult(true);

@@ -1,6 +1,7 @@
 package com.example.android_navinside.ui.setting;
 
 import android.app.Application;
+import android.util.Log;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -11,7 +12,9 @@ import com.example.android_navinside.network.auth.AuthModule;
 import com.example.android_navinside.network.auth.AuthRepository;
 import com.example.android_navinside.network.auth.AuthService;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
+import com.example.android_navinside.network.interaction.JobWrapper;
 import com.example.android_navinside.network.job.JobModule;
+import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.network.node.NodeModule;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
@@ -24,7 +27,12 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import com.example.android_navinside.ui.sync.SyncJob;
 import com.example.android_navinside.ui.sync.SyncJobs;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 import dagger.hilt.components.SingletonComponent;
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -44,21 +52,21 @@ public class SettingViewModel extends ViewModel {
 
     private SyncJobs syncJobs;
 
+    private JobRepository jobRepository;
+
     private EncPrefManager encPrefManager;
 
 
-    /*  Used for reacting to login attempts in the view
-    0 -> succesful logout
-    1 -> server denied logout TODO: mehr Zustände an dieser Stelle? Wir erwarten sinnvolle Errors
-    2 -> connection failed
- */
-    private MutableLiveData<Integer> logoutResult = new MutableLiveData<>();
+
+    private MutableLiveData<Boolean> logoutResult = new MutableLiveData<>();
 
     private MutableLiveData<Boolean> LOADResult = new MutableLiveData<>();
 
+    private MutableLiveData<Boolean> needSync = new MutableLiveData<>();
+
 
     @Inject
-    public SettingViewModel(AuthRepository logoutRepository, SyncJobs syncJobs, JobModule jobModule, NodeModule nodeModule, AuthModule authModule, EncPrefManager encPrefManager) {
+    public SettingViewModel(AuthRepository logoutRepository, JobRepository jobRepository, SyncJobs syncJobs, JobModule jobModule, NodeModule nodeModule, AuthModule authModule, EncPrefManager encPrefManager) {
         this.jobModule = jobModule;
         this.nodeModule = nodeModule;
         this.authModule = authModule;
@@ -66,29 +74,41 @@ public class SettingViewModel extends ViewModel {
         //loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
         this.syncJobs = syncJobs;
         this.encPrefManager = encPrefManager;
+        this.jobRepository = jobRepository;
 
     }
 
+    public void askForLogout() {
+        jobRepository.findAllJobsThatNeedsSyncFromDatabase().
+                observeOn(AndroidSchedulers.mainThread()).
+                doAfterSuccess(joblist -> needSync.setValue(joblist.size() > 0)).
+                subscribeOn(Schedulers.io()).
+                subscribe(joblist -> Log.d("Setting", joblist.size() + "jobs"),
+                        throwable -> Log.e("Setting", "no joblist retrieved", throwable));
 
+    }
 
-    public void logout() {
+    public void logout()  {
 
-
-        Call<String> result = logoutRepository.logout();
-        result.enqueue(new Callback<String>() {
+        Call<Void> result = logoutRepository.logout();
+        result.enqueue(new Callback<Void>() {
             @Override
-            public void onResponse(Call<String> call, Response<String> response) {
+            public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
-                    logoutResult.setValue(0);
+                    ExecutorService executor = Executors.newSingleThreadExecutor();
+                    executor.execute(()-> {
+                        jobRepository.deleteWholeDatabase();
 
+                    });
+                    encPrefManager.deleteAll();
+                    logoutResult.setValue(true);
                 } else {
-                    logoutResult.setValue(1);
-                    //TODO: Sinnvolle Fehlermeldung "Server sagt nein"
+                    logoutResult.setValue(false);
                 }
             }
             @Override
-            public void onFailure(Call<String> call, Throwable t) {
-                logoutResult.setValue(2);
+            public void onFailure(Call<Void> call, Throwable t) {
+                logoutResult.setValue(false);
             }
         });
     }
@@ -103,7 +123,7 @@ public class SettingViewModel extends ViewModel {
 
     public SyncJobs getSyncJobs() {return this.syncJobs;}
 
-    public LiveData<Integer> getLogoutResult() { return logoutResult; }
+    public LiveData<Boolean> getLogoutResult() { return logoutResult; }
 
     public LiveData<Boolean> getLOADResult() { return LOADResult; }
 
@@ -115,4 +135,5 @@ public class SettingViewModel extends ViewModel {
         return encPrefManager;
     }
 
+    public MutableLiveData<Boolean> getNeedSync() { return needSync; }
 }

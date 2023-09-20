@@ -222,30 +222,33 @@ public class NavigationViewModel extends ViewModel {
     }
 
     public void setMaintenanceObjectDate() {
-        Date date    = Calendar.getInstance().getTime();
-        this.nodeAsCurrent.setLastCompleted(date);
-        nodeRepository.UpdateNodeInDatabase(nodeAsCurrent, currentTaskObj.getId()).
-                subscribeOn(Schedulers.io()).
-                subscribe();
+        if(nodeAsCurrent != null) {
+            Date date    = Calendar.getInstance().getTime();
+            this.nodeAsCurrent.setLastCompleted(date);
+            nodeRepository.UpdateNodeInDatabase(nodeAsCurrent, currentTaskObj.getId()).
+                    subscribeOn(Schedulers.io()).
+                    subscribe();
 
-        jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), jobId).
-                observeOn(AndroidSchedulers.mainThread()).
-                doAfterSuccess(jobLog -> {
-                    this.currentJobLog = jobLog;
-                    this.currentJobLog.setCompleted(date);
-                    jobRepository.updateJobLogInDatabase(currentJobLog).
-                            subscribeOn(Schedulers.io()).
-                            subscribe();
-                }).
-                subscribeOn(Schedulers.io()).
-                subscribe((task) -> Log.d("NavViewModel", "Retrieved task from database."),
-                        throwable -> Log.e("NavViewModel", "Could not retrieve task from database.", throwable));
-        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
-        //Log.d("Datum", dateFormat.format(date));
+            jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), jobId).
+                    observeOn(AndroidSchedulers.mainThread()).
+                    doAfterSuccess(jobLog -> {
+                        this.currentJobLog = jobLog;
+                        this.currentJobLog.setCompleted(date);
+                        jobRepository.updateJobLogInDatabase(currentJobLog).
+                                subscribeOn(Schedulers.io()).
+                                subscribe();
+                    }).
+                    subscribeOn(Schedulers.io()).
+                    subscribe((task) -> Log.d("NavViewModel", "Retrieved task from database."),
+                            throwable -> Log.e("NavViewModel", "Could not retrieve task from database.", throwable));
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+            //Log.d("Datum", dateFormat.format(date));
 
-        if(nextEdge.getValue() == null) {
-            setJobCompleted();
+            if(nextEdge.getValue() == null) {
+                setJobCompleted();
+            }
         }
+
 
     }
 
