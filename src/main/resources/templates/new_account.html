@@ -9,7 +9,7 @@
 <body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/acounts_management.css}">
     <div class="main_container">
-        <h1>Neues Konto erstellen</h1>
+        <h2>Account erstellen</h2>
 
         <form class="form_container" action="#" th:action="@{/accounts/new}" th:object="${account}"
             method="post">
@@ -54,15 +54,15 @@
             </p>
 
 
-            <p><input type="submit" value="Submit" class="btn btn-success submit" /> 
-                <a th:href="@{/accounts}" class="btn btn-danger reset" type="reset">Cancel</a>
+            <p><input type="submit" value="Erstellen" class="btn btn-success submit" />
+                <a th:href="@{/accounts}" class="btn btn-danger reset" type="reset">Abbrechen</a>
                 
             </p>
         </form>
 
-        <th:block>
+        <th:block th:unless="${accounts.isEmpty()}">
             <div class="col-lg-10 mt-5 mb-5">
-                <h1>Konto</h1>
+                <h3>Konto</h3>
                 <table class="table table-bordered table-striped">
                     <thead>
                         <th>Name</th>

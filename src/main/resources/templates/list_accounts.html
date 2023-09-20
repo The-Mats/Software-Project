@@ -8,40 +8,48 @@
 
 <body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/acounts_management.css}">
+    <link rel="stylesheet" th:href="@{/css/edit-delete.css}">
+    <link rel="stylesheet" th:href="@{/css/create-button.css}">
     <div class="main_container">
 
         <th:block>
             <div class="col-lg-10 mt-5 mb-5">
-                <a class="btn btn-primary new_btn" th:href="@{/accounts/new}">
-                    New Konto
-                </a>
+
                 
                 <br/>
                 <br/>
-                <h1>Konto</h1>
+                <h2 style="text-align: center;">Accounts</h2>
                 <table class="table table-bordered table-striped">
                     <thead>
                         <th>Name</th>
                         <th>Benutzername</th>
                         <th>Rolle</th>
-                        <th>Password</th>
+                        <th class="edit-column">Bearbeiten</th>
+                        <th class="delete-column">Löschen</th>
                     </thead>
                     <tbody>
                         <tr th:each="currentAccount : ${accounts}">
                             <td th:text="${currentAccount.name}"></td>
                             <td th:text="${currentAccount.username}"></td>
                             <td th:text="${currentAccount.role}"></td>
-                            <td  th:text=".........."></td>
-                            <td>
-                                <a th:href="@{'/accounts/edit/' + ${currentAccount.id}}" class="btn btn-primary">Edit</a>
-                                <a th:href="@{/accounts/delete(accountId=${currentAccount.id})}" class="btn btn-danger">Delete</a>
+                            <td class="edit-column">
+                                <a th:href="@{'/accounts/edit/' + ${currentAccount.id}}"><button class="btn btn-light"></button></a>
+                            </td>
+                            <td class="delete-column">
+                                <button class="btn btn-light btn-delete"></button>
+                                <a th:href="@{/accounts/delete(accountId=${currentAccount.id})}"><button class="btn btn-light btn-confirm"></button></a>
+                                <button class="btn btn-light btn-cancel"></button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+                <a id="create-href" th:href="@{/accounts/new}" style="display: flex; margin: 0 auto">
+                    <input class="btn btn-primary" value="Erstellen"/>
+                </a>
             </div>
         </th:block>
     </div>
+<script th:src="@{/js/delete-button.js}"></script>
 </body>
 
 </html>

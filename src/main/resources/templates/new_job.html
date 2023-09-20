@@ -8,7 +8,7 @@
 <body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/auftrag_zuweisung.css}">
     <div class="main_container">
-        <h1>Auträge Zuweisen</h1>
+        <h2>Job zuweisen</h2>
         <p class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></p>
         <p class="alert alert-info" th:if="${tasks.size() == 0}">Im Moment gibt es keinen offenen Auftrag.</p>
         <form th:if="${tasks.size() != 0}" class="form_container" action="#" th:action="@{/jobs/new}" th:object="${job}" method="post">
@@ -41,9 +41,9 @@
             </p>
         </form>
 
-        <th:block>
+        <th:block th:unless="${jobs.isEmpty()}">
             <div class="col-lg-10 mt-5 mb-5">
-                <h1>Aufgaben</h1>
+                <h3>Aufgaben</h3>
                 <table class="table table-bordered table-striped">
                     <thead>
                         <th>Auftrag</th>

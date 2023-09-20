@@ -8,21 +8,21 @@
 
 <body th:fragment="content">
     <link rel="stylesheet" th:href="@{/css/auftrag_zuweisung.css}">
+    <link rel="stylesheet" th:href="@{/css/edit-delete.css}">
+    <link rel="stylesheet" th:href="@{/css/create-button.css}">
     <div class="main_container">
         <th:block>
             <div class="col-lg-10 mt-5 mb-5">
-                <a class="btn btn-primary new_btn" th:href="@{/jobs/new}">
-                    Auftrag Zuweisen
-                </a>
                 <br />
                 <br />
-                <h1>zugewiesene Aufträge</h1>
-                <table class="table table-bordered table-striped">
+                <h2 style="text-align: center">Jobs</h2>
+                <table th:unless="${jobs.isEmpty()}" class="table table-bordered table-striped">
                     <thead>
                         <th>Auftrag</th>
                         <th>Standort</th>
                         <th>Mitarbeiter</th>
                         <th>Abgeschlossen</th>
+                        <th style="text-align: center">Löschen</th>
                     </thead>
                     <tbody>
 
@@ -31,19 +31,24 @@
                                 <a th:href="@{'/tasks/history/' + ${currentJob.task.id}}">
                                     <button  class="btn btn-light" th:text="${currentJob.task.name}"></button>
                                 </a>
-                                
                             </td>
                             <td th:text="${currentJob.task.location.name}"></td>
                             <td th:text="${currentJob.assigned.name}"></td>
                             <td th:text="${#dates.format(currentJob.completed, 'dd.MM.yyyy')}"></td>
-                            <td>
-                                <a th:href="@{/jobs/delete(jobId=${currentJob.id})}" class="btn btn-danger">Delete</a>
+                            <td class="delete-column">
+                                <button class="btn btn-light btn-delete"></button>
+                                <a th:href="@{/jobs/delete(jobId=${currentJob.id})}"><button class="btn btn-light btn-confirm"></button></a>
+                                <button class="btn btn-light btn-cancel"></button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+                <a id="create-href" th:href="@{/jobs/new}" style="display: flex; margin: 0 auto">
+                    <input class="btn btn-primary" value="Zuweisen"/>
+                </a>
 
             </div>
+            <script th:src="@{/js/delete-button.js}"></script>
         </th:block>
     </div>
 </body>

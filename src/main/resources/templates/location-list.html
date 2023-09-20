@@ -13,7 +13,8 @@
 
         <div class="container">
     <h2>Standorte</h2>
-    <table class="table table-hover">
+    <p th:if="${groupedLocations.isEmpty()}"></p>
+    <table class="table table-hover" th:unless="${groupedLocations.isEmpty()}">
         <thead>
             <th class="arrow-column"></th>
             <th class="location-column">Standort</th>
