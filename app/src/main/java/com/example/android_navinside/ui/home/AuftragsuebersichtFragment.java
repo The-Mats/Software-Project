@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -64,7 +65,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
         captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
         NavigationStartenButton = root.findViewById(R.id.redirect_to_add_start_navigation);
-        syncButton = root.findViewById(R.id.synchronisation_button_Auftragsuebersicht);
 
         AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), this::onListItemClick);
 
@@ -76,6 +76,15 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
         homeViewModel = new ViewModelProvider(getActivity()).get(HomeViewModel.class);
 
         adapter.setObjectData(homeViewModel.createObjectData(homeViewModel.getCurrentJobData().getValue()));
+
+        if (homeViewModel.getName() != null) {
+            TextView tview = root.findViewById(R.id.welcome_text);
+            tview.setText("Hallo " +  homeViewModel.getName());
+        }
+        if (homeViewModel.getName() != null) {
+            TextView tview2 = root.findViewById(R.id.locations_text);
+            tview2.setText("Heute bist du in " + homeViewModel.getCurrentJobData().getValue().getJobWrapper().getLocation().getName() + " und sollst folgende Objekte warten:");
+        }
 
         captureButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -94,40 +103,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
                 // You can access the position of the clicked item via the 'position' variable
                 //Navigation.findNavController(v).navigate((R.id.action_auftragsuebersicht_to_currentStepFragment));
 
-            }
-        });
-        syncButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                                homeViewModel.getSyncJob().syncOnClick(homeViewModel.getCurrentJobData().getValue().getJobWrapper().getJob().getId());
-            }
-        });
-        homeViewModel.getSyncJob().getWrapperLive().observe(getViewLifecycleOwner(), new Observer<JobWrapper>() {
-            @Override
-            public void onChanged(@Nullable JobWrapper jobWrapper) {
-
-                Toast.makeText(
-                        getContext().getApplicationContext(),
-                        "retrieved Job From Database",
-                        Toast.LENGTH_LONG).show();
-                Log.d("SettingFrag", homeViewModel.getSyncJob().getWrapper().getJob().getId().toString());
-            }
-        });
-
-        homeViewModel.getSyncJob().getJobInserter().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
-            @Override
-            public void onChanged(Boolean aBoolean) {
-                homeViewModel.getSyncJob().deleteEdgesAndNodes();
-            }
-        });
-        homeViewModel.getSyncJob().getDeletedNodesAndEdges().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
-            @Override
-            public void onChanged(Boolean aBoolean) {
-                Toast.makeText(
-                        getContext().getApplicationContext(),
-                        "deleted",
-                        Toast.LENGTH_LONG).show();
-                Log.d("SettingFrag", homeViewModel.getSyncJob().getWrapper().getJob().getId().toString());
             }
         });
 

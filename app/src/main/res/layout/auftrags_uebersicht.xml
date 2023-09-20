@@ -60,7 +60,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="Hallo User!"
+            android:text="Currently not logged in"
             android:textColor="#FFFFFF"
             android:textSize="28sp"
             android:textStyle="bold"
@@ -101,7 +101,7 @@
             app:layout_constraintVertical_bias="0.306"
             tools:listitem="@layout/job_item_with_description" />
 
-        <ImageButton
+<!--        <ImageButton
             android:id="@+id/synchronisation_button_Auftragsuebersicht"
             android:layout_width="67dp"
             android:layout_height="67dp"
@@ -114,7 +114,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.892"
             app:srcCompat="@android:drawable/stat_notify_sync"
-            app:tint="#00BF63" />
+            app:tint="#00BF63" />-->
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
