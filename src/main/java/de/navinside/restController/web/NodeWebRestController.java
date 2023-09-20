@@ -4,6 +4,7 @@ import de.navinside.model.Node;
 import de.navinside.repository.LocationRepository;
 import de.navinside.repository.NodeRepository;
 import de.navinside.repository.TaskRepository;
+import de.navinside.restController.util.NodeHelper;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,6 +27,9 @@ public class NodeWebRestController {
     @Autowired
     LocationRepository locationRepository;
 
+    @Autowired
+    NodeHelper nodeHelper;
+
     Logger logger = LoggerFactory.getLogger(NodeWebRestController.class);
 
     private Map<String, Object> response(int status, String message) {
@@ -33,17 +37,7 @@ public class NodeWebRestController {
     }
     @GetMapping("/by-location-id/{id}/grouped")
     public Map<String, List<Node>> getMaintenceObjectsByLocationIdGrouped(@PathVariable long id) {
-        logger.info("Maintenance Objects from Location (" + id + ") requested.");
-        List<Node> maintenanceObjects = nodeRepository.findByLocationIdAndIsMaintenanceObjectTrue(id);
-        Map<String, List<Node>> groupedMaintenanceObjects = new LinkedHashMap<>();
-        for (Node maintenanceObject : maintenanceObjects) {
-            String name = maintenanceObject.getName().split(" ")[0];
-            if (!groupedMaintenanceObjects.containsKey(name)) {
-                groupedMaintenanceObjects.put(name, new ArrayList<>());
-            }
-            groupedMaintenanceObjects.get(name).add(maintenanceObject);
-        }
-        return groupedMaintenanceObjects;
+        return nodeHelper.getMaintenceObjectsByLocationIdGroupedLocal(id);
     }
 
     @Transactional

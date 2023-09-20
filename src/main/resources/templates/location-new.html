@@ -30,7 +30,7 @@
                         <input type="text" th:name="${'object' + iterStat.index}" class="form-text form-control" placeholder="Bezeichnung" th:value="${object.name}" required>
                         <button type="button" class="btn btn-close"></button>
                     </div>
-                    </th:block>
+                </th:block>
             </div>
             <p></p>
             <button type="button" class="btn btn-primary new-maintenance">+</button>
@@ -44,8 +44,6 @@
         /*<![CDATA[*/
         let maintenanceObjects = /*[[${maintenanceObjects}]]*/ []
         count = maintenanceObjects.length
-
-        console.log(maintenanceObjects)
 
         for (let i = 0; i < count; i++) {
             let div = document.querySelector('#g' + i)

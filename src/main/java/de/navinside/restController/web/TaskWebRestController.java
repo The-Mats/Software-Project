@@ -80,6 +80,11 @@ public class TaskWebRestController {
             return response(403, "Task not deletable");
         }
 
+        task.getNodes().stream().filter(node -> !node.isMaintenanceObject()
+        ).forEach(waypoint -> {
+            nodeRepository.delete(waypoint);
+        });
+
         taskRepository.delete(task);
         return response(200, "Task deleted");
     }

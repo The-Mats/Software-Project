@@ -10,10 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Enumeration;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Controller
 @RequestMapping("/maintenance-objects")
@@ -50,17 +47,33 @@ public class MaintenanceObjectController {
     @PostMapping("/new")
     public String saveMaintenanceObjects(Model model, Location location, HttpServletRequest request) {
         Enumeration<String> parameterNames = request.getParameterNames();
+        Set<String> errors = new HashSet<String>();
+
+        // check if location is set
+        if (location.getName() == null) {
+            errors.add("Es muss ein Standort gewählt werden.");
+        }
 
         List<Node> newMaintenanceObjects = new ArrayList<>();
-
         while (parameterNames.hasMoreElements()) {
             String parameterName = parameterNames.nextElement();
             if (!parameterName.startsWith("object")) {
                 continue;
             }
-            String maintenanceObjectName = request.getParameter(parameterName);
+            String objectName = request.getParameter(parameterName);
+            if (objectName.isEmpty()) {
+                errors.add("Mindestens ein Wartungsobjekt hatte eine leere Bezeichnung.");
+            }
+            newMaintenanceObjects.add(Node.createMaintenanceObject(objectName, location));
+        }
 
-            newMaintenanceObjects.add(Node.createMaintenanceObject(maintenanceObjectName, location));
+        if (!errors.isEmpty()) {
+            model.addAttribute("errors", errors);
+            model.addAttribute("maintenanceObjects", newMaintenanceObjects);
+            if (location.getName() != null)
+                model.addAttribute("selected_location", location);
+            model.addAttribute("locations", locationRepository.findAll());
+            return "maintenance-objects-new";
         }
 
         nodeRepository.saveAll(newMaintenanceObjects);

@@ -56,7 +56,7 @@ for (let delete_column of document.querySelectorAll('td.delete-column')) {
     })
 }
 
-/*for (let edit_column of document.querySelectorAll('td.edit-column')) {
+for (let edit_column of document.querySelectorAll('td.edit-column')) {
     if (edit_column.innerHTML === '') continue
     let edit_button = edit_column.querySelector('button')
 
@@ -64,15 +64,19 @@ for (let delete_column of document.querySelectorAll('td.delete-column')) {
     edit_button.addEventListener('click', (e) => {
         e.stopPropagation()
 
-        fetch('/tasks').then(response => {
+        fetch('/popup' + edit_button.getAttribute('href')).then(response => {
             if (!response.ok) {
                 throw new Error("Request failed")
             }
             return response.text()
         }).then(data => {
-            document.querySelector('.popup-window').innerHTML = data
+            let popup = document.querySelector('.popup-window');
+            popup.innerHTML = data
+            popup.querySelector('.btn-secondary').addEventListener('click', () => {
+                close_popup()
+            })
+            open_popup()
         })
 
-        open_popup()
     })
-}*/
+}

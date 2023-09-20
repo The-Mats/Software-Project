@@ -97,25 +97,4 @@ public class AccountController {
         return "redirect:/accounts";
     }
 
-    @GetMapping("/accounts/new")
-    public String showCreateAccsount(Model model, Account account) {
-        return "account-new";
-    }
-
-    @PostMapping("/accounts/new")
-    public String saveAccount(Account account, BindingResult bindingResult, Model model) {
-        if (accountRepository.findByUsernameIgnoreCase(account.getUsername()) != null) {
-            //System.out.println("Username is taken." + account.getRole());
-            model.addAttribute("account", account);
-            model.addAttribute("username_taken", true);
-            return "account-new";
-        }
-        String pw = passwordEncoder.encode(account.getPassword());
-        System.out.println(pw);
-        account.setPassword(pw);
-
-        accountRepository.save(account);
-        return "redirect:/accounts/new";
-    }
-
 }

@@ -87,7 +87,7 @@ public class LocationController {
             if (!parameterName.startsWith("object")) continue;
             String objectName = request.getParameter(parameterName);
             if (objectName.isEmpty()) {
-                errors.add("Ein Wartungsobjekt hatte einen leeren Namen.");
+                errors.add("Mindestens ein Wartungsobjekt hatte eine leere Bezeichnung.");
             }
             maintenanceObjects.add(Node.createMaintenanceObject(request.getParameter(parameterName), location));
         }
