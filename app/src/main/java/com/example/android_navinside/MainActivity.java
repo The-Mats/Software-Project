@@ -112,13 +112,13 @@ public class MainActivity extends AppCompatActivity {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        ExecutorService executor = Executors.newSingleThreadExecutor();
+/*        ExecutorService executor = Executors.newSingleThreadExecutor();
         executor.execute(()-> {
                    JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
                    Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
                    database.getJobDao().updateNeedsSyncUpdate(1L,true).subscribe(()-> Log.d("Sync","sync updated"),throwable -> Log.e("Sync","failure",throwable));
                });
-        executor.shutdown();
+        executor.shutdown();*/
 
 
 
