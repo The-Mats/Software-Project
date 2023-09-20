@@ -1,7 +1,8 @@
 package com.example.android_navinside.network.node;
 
-import com.example.android_navinside.network.HttpClientSingleton;
+import com.example.android_navinside.network.HttpClient;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import dagger.Module;
@@ -18,12 +19,14 @@ public class NodeModule {
 
     private final String BASE_URL_LOCALHOST = "http://localhost:8080";
     private final String BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080";
+    private final String BASE_URL_SERVER = "http://134.245.1.240:1500";
     // Necessary for the mocking:
     /**
      * Set the currently used URL.
      */
-    private String USED_URL = BASE_URL_LOOPBACK_FOR_EMULATOR;
+    private String USED_URL = BASE_URL_LOCALHOST;
 
+    @Inject
     public NodeModule() {
     }
 
@@ -34,10 +37,10 @@ public class NodeModule {
 
     @Singleton
     @Provides
-    public NodeService provideWaypointService() {
+    public NodeService provideWaypointService(HttpClient httpClient) {
 
         return new Retrofit.Builder().baseUrl(USED_URL)
-                .client(HttpClientSingleton.getOkHttpClient())
+                .client(httpClient.getOkHttpClient())
                 .addCallAdapterFactory(RxJava3CallAdapterFactory.create())
                 .addConverterFactory(MoshiConverterFactory.create()).build()
                 .create(NodeService.class);

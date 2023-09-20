@@ -21,6 +21,9 @@ public interface EdgeDao {
     @Query("SELECT * FROM edge")
     Single<List<Edge>> findAllEdges();
 
+    @Query("SELECT EXISTS(SELECT * FROM edge WHERE id=:id LIMIT 1)")
+    boolean existsEdgeById(Long id);
+
 /*        @Query("SELECT * FROM edge WHERE fromNodeId=:fromNodeId")
         Single<List<Edge>> findAllEdgesFromNodeId(Long fromNodeId);*/
 
@@ -35,6 +38,9 @@ public interface EdgeDao {
 
     @Query("SELECT * FROM edge WHERE taskId=:taskId")
     Single<List<Edge>> findAllEdgesFromTaskId(Long taskId);
+
+    @Query("DELETE FROM edge WHERE id =:edgeId")
+    Completable deleteEdgeById(Long edgeId);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertEdge(Edge edge);

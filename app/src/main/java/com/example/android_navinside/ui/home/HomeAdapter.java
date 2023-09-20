@@ -60,6 +60,7 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
         //Job currentJob = jobs.get(position);
         Log.d("Wrapper", joblist.get(position).getName());
         holder.textViewJobName.setText(joblist.get(position).getName());
+        holder.textViewAmountObjects.setText(joblist.get(position).getObjectamount() + " Objekte");
         // TODO: connect Objectamount
         //holder.textViewJobName.setText(joblist.get(position).getName());
         
@@ -83,13 +84,15 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.JobHolder> {
     // @todo Add remaining xml files to JobHolder
     class JobHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final TextView textViewJobName;
+
+        private final TextView textViewAmountObjects;
         //private final ImageButton submitJobRedirectNextView;
 
         // grabbing the views from the job_item layout (the row design)
         public JobHolder(@NonNull View itemView) {
             super(itemView);
             this.textViewJobName = itemView.findViewById(R.id.nameOfTask);
-            //this.submitJobRedirectNextView = itemView.findViewById(R.id.submit_job_redirect_next_view);
+            this.textViewAmountObjects = itemView.findViewById(R.id.total_amount_maintenanceobjects);
             itemView.setOnClickListener(this);
         }
 

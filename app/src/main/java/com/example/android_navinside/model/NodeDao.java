@@ -21,6 +21,9 @@ public interface NodeDao {
 
     @Query("SELECT node.* FROM job JOIN task ON job.taskId = task.id JOIN node ON task.firstNodeId = node.id WHERE job.id =:id")
     Single<Node> findStartNodeByJobId(long id);
+
+    @Query("SELECT EXISTS(SELECT * FROM node WHERE id=:id LIMIT 1)")
+    boolean existsNodeById(Long id);
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     Completable insertNode(Node node);
 

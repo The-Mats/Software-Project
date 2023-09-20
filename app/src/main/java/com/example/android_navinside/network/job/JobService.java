@@ -23,13 +23,16 @@ import java.util.Date;
 public interface JobService {
 
     @Streaming
-    @GET("/api/jobs")
-    Call<List<Job>> getJobsByUser(@Query("assignedToUserId") long assignedToUserId);
+    @GET("/api/jobs/user/{id}")
+    Call<List<JobWrapper>> getJobsByUser(@Path("assignedToUserId") long assignedToUserId);
     @Streaming
-    @GET("/api/jobs/{id}")
+    @GET("/api/job/{id}")
     Call<JobWrapper> getJobById(@Path("id") long id);
 
     //@Multipart
-    @PUT("/api/jobs/{id}")
-    Call<JobWrapper> updateJob(@Path("id") long id, @Body JobWrapper jobWrapper);
+    @PUT("/api/job")
+    Call<JobWrapper> updateJob(@Body JobWrapper jobWrapper);
+
+    @PUT("/api/jobs")
+    Call<List<JobWrapper>> updateJobs(@Body List<JobWrapper> jobs);
 }

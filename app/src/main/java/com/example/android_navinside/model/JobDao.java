@@ -23,11 +23,17 @@ public interface JobDao {
     @Query("SELECT * FROM job")
     Single<List<Job>> findAllJobs();
 
+    @Query("SELECT id FROM job WHERE needsSyncUpdate")
+    Single<List<Long>> findAllJobsThatNeedsSync();
+
+    @Query("SELECT EXISTS(SELECT * FROM job WHERE id=:id LIMIT 1)")
+    boolean existsJobById(Long id);
+
     @Query("SELECT COUNT(*) FROM job")
     int getJobCount();
 
     @Query("UPDATE job SET needsSyncUpdate=:val WHERE id=:id ")
-    int updateNeedsSyncUpdate(Long id, boolean val);
+    Completable updateNeedsSyncUpdate(Long id, boolean val);
 
     @Query("UPDATE job SET needsSyncUpdate=:val WHERE id= (SELECT A.id FROM job A, joblog B WHERE A.id = B.jobId AND B.id =:id) ")
     Completable updateNeedsSyncUpdateByJobLogId(Long id, boolean val);

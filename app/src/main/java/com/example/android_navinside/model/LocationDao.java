@@ -25,6 +25,9 @@ public interface LocationDao {
     @Query("SELECT * FROM location WHERE location.id =:locationId")
     Single<Location> getLocationById(Long locationId);
 
+    @Query("SELECT EXISTS(SELECT * FROM location WHERE id=:id LIMIT 1)")
+    boolean existsLocationById(Long id);
+
 
     @Update
     int updateLocationReturnInt(Location location);
