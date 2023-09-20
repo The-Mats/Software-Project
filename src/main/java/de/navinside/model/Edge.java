@@ -24,19 +24,16 @@ public class Edge {
 
     private byte[] image;
 
-    @NotNull
     @ManyToOne @JoinColumn(name = "start_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "fromNodeId")
     private Node start;
 
-    @NotNull
     @ManyToOne @JoinColumn(name = "end_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "toNodeId")
     private Node end;
 
-    @NotNull
     @ManyToOne @JoinColumn(name = "task_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "taskId")

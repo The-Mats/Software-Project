@@ -43,7 +43,7 @@ public class Task {
 
     // Maintenance Objects und Wegpunkte sind relevant
     @JsonIgnore
-    @ManyToMany(cascade = CascadeType.PERSIST) @JoinTable(
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE}) @JoinTable(
             name = "node_task",
             joinColumns = @JoinColumn(name = "task_id"),
             inverseJoinColumns = @JoinColumn(name = "node_id")
@@ -52,7 +52,7 @@ public class Task {
 
     // This is the starting waypoint! The edges can then be user for further navigation
     // Realtion is UNI-Directional
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
     @JoinColumn(name = "start_id")
     @JsonIdentityReference(alwaysAsId = true)
     @JsonProperty(value = "firstNodeId")
@@ -75,6 +75,17 @@ public class Task {
         List<Node> maintenanceObjects = new ArrayList<>();
         for (Node node : nodes) {
             if (node.isMaintenanceObject()) {
+                maintenanceObjects.add(node);
+            }
+        }
+        return maintenanceObjects;
+    }
+
+    @JsonIgnore
+    public List<Node> getWaypoints() {
+        List<Node> maintenanceObjects = new ArrayList<>();
+        for (Node node : nodes) {
+            if (!node.isMaintenanceObject()) {
                 maintenanceObjects.add(node);
             }
         }

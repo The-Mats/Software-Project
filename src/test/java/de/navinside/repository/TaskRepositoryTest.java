@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
@@ -47,11 +49,6 @@ public class TaskRepositoryTest {
     // This is a big Test, but we need to see if Cascading works correctly
     @BeforeEach
     public void addTaskAndLocationAndNodes() {
-        for (Node n : nodeRepository.findAll()) {
-            System.out.println(n.getName());
-        }
-
-
         location = new Location("CAU", "Olshausenstraße");
 
         Task task = new Task("OHP reinigen", location, new ArrayList<>());
@@ -75,7 +72,9 @@ public class TaskRepositoryTest {
         account = new Account("Mats", "Mats", "12345678", "manager");
 
         Job job = new Job(task, account);
-        account.getJobs().add(job); // Need to add to account so that it can be persisted with it
+        job.setTask(task);
+        task.getJobs().add(job); // Need to add so that it can be persisted with it
+
         // Adding to task not necessary
 
         // JobLogs are created automatically
@@ -83,8 +82,10 @@ public class TaskRepositoryTest {
         Edge edge = new Edge(task, maintenanceObject2, waypoint, "Go up the stairs");
         task.getEdges().add(edge);
 
-        location = locationRepository.save(location);
-        account = accountRepository.save(account);
+        accountRepository.save(account);
+        account.getJobs().add(job);
+        locationRepository.save(location);
+
     }
 
     @Test
@@ -109,5 +110,38 @@ public class TaskRepositoryTest {
             assertTrue(edgeRepository.existsById(edge.getId()), "Edge"+edge.getId()+" was persisted");
         }
     }
+
+    @Test
+    public void testDelete() throws Exception {
+        nodeRepository.deleteById(location.getTasks().get(0).getWaypoints().get(0).getId()); // Waypoints have to be deleted beforehand due to ManyToMany
+        locationRepository.deleteById(location.getId());
+        accountRepository.deleteById(account.getId()); // Account has to also be deleted on its own
+
+        assertFalse(locationRepository.existsById(location.getId()), "Location was deleted"); // Check if location was deleted
+        Task task = location.getTasks().get(0); // Check if task was deleted
+        assertFalse(taskRepository.existsById(task.getId()), "Task was deleted");
+        for (Node node : task.getNodes()) { // Check if all nodes were deleted
+            System.out.println(node.getName());
+            assertFalse(nodeRepository.existsById(node.getId()), "Node"+node.getId()+" was deleted");
+        }
+        for (Node node : location.getMaintenanceObjects()) {    // Check if all maintenance objects were deleted (Might not be in a task)
+            assertFalse(nodeRepository.existsById(node.getId()), "Maintenance Object"+node.getId()+" was deleted");
+        }
+        assertFalse(accountRepository.existsById(account.getId()), "Account was deleted"); // Check if account was deleted
+        Job job = account.getJobs().get(0); // Check if Job was deleted
+        assertFalse(jobRepository.existsById(job.getId()), "Job was deleted"); // Check if Job Logs were deleted
+        for (JobLog jobLog : job.getJobLogs()) {
+            assertFalse(jobLogRepository.existsById(jobLog.getId()), "Job Log"+jobLog.getId()+" was deleted");
+        }
+        for (Edge edge : task.getEdges()) {
+            assertFalse(edgeRepository.existsById(edge.getId()), "Edge"+edge.getId()+" was deleted");
+        }
+    }
+
+
+
+
+
+
 
 }

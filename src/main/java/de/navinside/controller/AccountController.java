@@ -36,7 +36,7 @@ public class AccountController {
 
     @RequestMapping(value = "/new", method = RequestMethod.POST)
     public String createAccount(@Valid Account account, final BindingResult bindingResult, Model model) {
-        
+        System.out.println("Teeeeeeeeeeeeeeeee");
         if (bindingResult.hasErrors()) {
             model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
             model.addAttribute("accounts", accountRepository.findAll());
@@ -48,6 +48,7 @@ public class AccountController {
             model.addAttribute("accounts", accountRepository.findAll());
             return "new_account";
         }
+
 
         String pw = passwordEncoder.encode(account.getPassword());
         account.setPassword(pw);
