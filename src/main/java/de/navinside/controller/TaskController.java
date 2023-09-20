@@ -1,8 +1,10 @@
 package de.navinside.controller;
 
+import de.navinside.controller.util.TaskHelper;
 import de.navinside.model.Node;
 import de.navinside.model.Task;
 import de.navinside.repository.*;
+import de.navinside.restController.util.NodeHelper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -35,6 +37,9 @@ public class TaskController {
 
     @Autowired
     NodeRepository nodeRepository;
+
+    @Autowired
+    TaskHelper taskHelper;
 
     Logger logger = LoggerFactory.getLogger(TaskController.class);
 
@@ -72,36 +77,12 @@ public class TaskController {
         return "task-new";
     }
 
-    private List<Node> getMaintenanceObjectsFromRequest(HttpServletRequest request) throws NumberFormatException, NullPointerException {
-        // Get all Parameternames, loop through them and identify the objects
-        Enumeration<String> parameterNames = request.getParameterNames();
-        List<Node> maintenanceObjects = new ArrayList<>();
-        while (parameterNames.hasMoreElements()) {
-            while (parameterNames.hasMoreElements()) {
-                String parameterName = parameterNames.nextElement();
-                if (!parameterName.startsWith("object")) {
-                    continue;
-                }
 
-                // try to get the node from the repository
-                long id = Long.parseLong(request.getParameter(parameterName));
-                Optional<Node> optionalNode = nodeRepository.findById(id);
-
-                // If Object wasn't found throw Exception
-                if (optionalNode.isEmpty()) throw new NullPointerException("Ein Wartungsobjekt wurde nicht in der Datenbank gefunden.");
-
-                maintenanceObjects.add(optionalNode.get());
-            }
-        }
-        return maintenanceObjects;
-
-    }
 
     @PostMapping("/new")
     public String saveTask(Task task, Model model, HttpServletRequest request) {
         Task existingTask = taskRepository.findByNameIgnoreCase(task.getName());
         List<String> errors = new ArrayList<>();
-
 
         // Check if name is taken
         if (existingTask != null) {
@@ -122,7 +103,7 @@ public class TaskController {
         // the correct location of the task
         List<Node> maintenanceObjects = new ArrayList<>();
         try {
-            maintenanceObjects = getMaintenanceObjectsFromRequest(request);
+            maintenanceObjects = taskHelper.getMaintenanceObjectsFromRequest(request);
             for (Node maintenanceObject : maintenanceObjects) {
                 if (!maintenanceObject.getLocation().equals(task.getLocation())) {
                     throw new IllegalArgumentException("Ein Wartungsobjekt war nicht am richtigen Standort.");

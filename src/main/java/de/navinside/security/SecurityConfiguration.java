@@ -25,7 +25,7 @@ public class SecurityConfiguration {
 
         http
                 .csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/console/**"), AntPathRequestMatcher.antMatcher("/api/**"),
-                        AntPathRequestMatcher.antMatcher("/api-login"), AntPathRequestMatcher.antMatcher("/webapi/**")))
+                        AntPathRequestMatcher.antMatcher("/api-login"), AntPathRequestMatcher.antMatcher("/webapi/**"), AntPathRequestMatcher.antMatcher("/popup/**")))
                 .formLogin(form -> form.loginPage("/login").permitAll())
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/api-login")).permitAll()
