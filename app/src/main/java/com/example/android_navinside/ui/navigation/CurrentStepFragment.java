@@ -131,12 +131,7 @@ public class CurrentStepFragment extends Fragment{
             }
         });
 
-        binding.waypointView.buttonEditWaypoint.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //TODO Button Bearbeiten ?
-            }
-        });
+
 
         //-----------------MaintenanceObjectButtons-------------------------------------------------
 
@@ -168,12 +163,7 @@ public class CurrentStepFragment extends Fragment{
             }
         });
 
-        binding.maintenanceObjectView.buttonEditMaintenanceobject.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //TODO Button Bearbeiten ?
-            }
-        });
+
 
         //-----------------EdgeButtons--------------------------------------------------------------
 
@@ -191,12 +181,7 @@ public class CurrentStepFragment extends Fragment{
             }
         });
 
-        binding.edgeView.buttonEditEdge.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //TODO Button Bearbeiten ?
-            }
-        });
+
 
     }
 
