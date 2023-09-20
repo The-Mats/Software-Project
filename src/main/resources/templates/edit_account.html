@@ -63,9 +63,9 @@
         <br />
         <br />
 
-        <th:block>
+        <th:block th:unless="${accounts.isEmpty()}">
             <div class="col-lg-10 mt-5 mb-5">
-                <h1>Konto</h1>
+                <h3>Konto</h3>
                 <table class="table table-bordered table-striped">
                     <thead>
                         <th>Name</th>
