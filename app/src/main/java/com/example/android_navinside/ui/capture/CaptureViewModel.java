@@ -1,6 +1,7 @@
 package com.example.android_navinside.ui.capture;
 
 import android.annotation.SuppressLint;
+import android.content.SharedPreferences;
 import android.util.Log;
 
 import androidx.lifecycle.LiveData;
@@ -81,6 +82,7 @@ public class CaptureViewModel extends ViewModel {
     public void setQrUrl(Integer qrUrl) {
         this.qrUrl.setValue(qrUrl);
     }
+    
     @Inject
     public CaptureViewModel(NodeRepository nodeRepository, JobRepository jobRepository){
         this.nodeRepository = nodeRepository;
@@ -301,6 +303,10 @@ public class CaptureViewModel extends ViewModel {
 
         }
 
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
     }
 
     // TODO: Implement the ViewModel

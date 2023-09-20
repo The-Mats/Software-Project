@@ -27,7 +27,11 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.android_navinside.R;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -46,6 +50,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
+import javax.inject.Inject;
+
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
@@ -56,13 +62,16 @@ public class QrCodeFragment extends Fragment {
     private Executor cameraExecutor = Executors.newSingleThreadExecutor();
     private MultiFormatReader multiFormatReader;
     private final Decoder decoder = new Decoder();
-
     public Bundle modifiedQrBundle = new Bundle();
+
+    private QrCodeViewModel qrCodeViewModel;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.qrcodepreview, container, false);
+
+        qrCodeViewModel = new ViewModelProvider(this).get(QrCodeViewModel.class);
 
         qrcodepreviewView = root.findViewById(R.id.qrcodepreviewView);
 
@@ -79,6 +88,19 @@ public class QrCodeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         startCamera();
+
+        NavController navController = NavHostFragment.findNavController(this);
+        qrCodeViewModel.getQrcodestring().observe(getViewLifecycleOwner(), new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+
+                navController.getPreviousBackStackEntry().getSavedStateHandle().set("qrcode", s);
+                Navigation.findNavController(requireView()).navigateUp();
+                //String news = new String();
+                //news = s;
+                //qrCodeViewModel.getQrcodestring().setValue(news);
+            }
+        });
     }
 
     private void startCamera() {
@@ -132,17 +154,28 @@ public class QrCodeFragment extends Fragment {
 
                     } catch (Exception e) {
                         // No QR code detected by ZXing
-                        // Log.d("QRCodeFragment", "No QR Code detected");
                     } finally {
-                        // Close the imageProxy to release resources
-                        handleBundleContent(modifiedQrBundle, qrCodeData);
+                                if(qrCodeData != null && qrCodeData != ""){
+                                    final String finalQrCodeData = qrCodeData;
+                                    requireActivity().runOnUiThread(() -> {
+
+                                        qrCodeViewModel.setQrcodestring(finalQrCodeData);
+                                        Log.d("QRCodeFragment", "QrCode set to:" + qrCodeViewModel.getObjPosition());
+
+                                        if (getView() != null) {
+                                            //Navigation.findNavController(requireView()).navigateUp();
+                                        }
+                                     });
+                                }
                         imageProxy.close();
+
                     }
                 });
 
                 cameraProvider.unbindAll();
                 cameraProvider.bindToLifecycle(
                         this, cameraSelector, preview, imageCapture, imageAnalysis);
+
 
             } catch (ExecutionException | InterruptedException e) {
                 // Handle exceptions that occurred during camera provider initialization
@@ -158,31 +191,36 @@ public class QrCodeFragment extends Fragment {
         TextView qrCodeTextView = requireView().findViewById(R.id.qrCodeTextView);
         Log.d("QRCodeFragment", "Code detected" + qrCodeData);
         qrCodeTextView.setText("QR Code: " + qrCodeData);
-
-        Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
-
+         Toast.makeText(requireContext(), "QR Code: " + qrCodeData, Toast.LENGTH_SHORT).show();
     }
 
+
+
+
+/*
     private void handleBundleContent(Bundle qrBundle, String qrCodeData) {
         qrBundle = getArguments();
         if (qrBundle != null) {
             Long nodeId = qrBundle.getLong("nodeId");
             String QrURL = qrBundle.getString("QrURL");
+            Integer SpinnerPos = qrBundle.getInt("SpinnerPos");
             if(qrCodeData!=null&&qrCodeData != "") {
                 modifiedQrBundle.putString("QrURL", qrCodeData); // Use qrCodeData here
                 modifiedQrBundle.putLong("nodeId", nodeId);
+                modifiedQrBundle.putInt("SpinnerPos", SpinnerPos);
                 // Update the QrURL in the bundle
                 Log.d("nodeId","the data is" );
-                Log.d("ModifiedBundleContent", "the bundle content is" + modifiedQrBundle.getString("QrURL") + modifiedQrBundle.getLong("nodeId"));
-                Log.d("BundleContentInQrCode", "the bundle content is" + qrBundle.getString("QrURL") + qrBundle.getLong("nodeId"));
+                Log.d("ModifiedBundleContent", "the bundle content is" + modifiedQrBundle.getString("QrURL") + modifiedQrBundle.getLong("nodeId")+ modifiedQrBundle.getInt("SpinnerPos"));
+                Log.d("BundleContentInQrCode", "the bundle content is" + qrBundle.getString("QrURL") + qrBundle.getLong("nodeId") +qrBundle.getInt("SpinnerPos"));
                 Log.d("QRCodeFragmentInBundle", "Code detected" + qrCodeData);
                 requireActivity().runOnUiThread(() -> {
                     if (getView() != null) {
-                       Navigation.findNavController(requireView()).navigate(R.id.action_qrCodeFragment_to_navigation_capture, modifiedQrBundle);
+                        //Navigation.findNavController(requireView()).navigate(R.id.action_qrCodeFragment_to_navigation_capture, modifiedQrBundle);
+
                     }
                 });
 
-                }
+            }
         }
-    }
+    } */
 }
