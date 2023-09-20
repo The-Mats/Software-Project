@@ -19,6 +19,7 @@
             android:layout_height="50dp"
             android:layout_gravity="start"
             android:layout_marginStart="45dp"
+            android:layout_marginTop="68dp"
             android:layout_marginEnd="45dp"
             android:backgroundTint="@color/white"
             android:clickable="true"
@@ -29,16 +30,17 @@
             app:cornerRadius="23dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.91"
+            app:layout_constraintHorizontal_bias="0.907"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.751" />
+            app:layout_constraintTop_toBottomOf="@+id/auftragsuebersicht_recycler_view"
+            app:layout_constraintVertical_bias="0.0" />
 
         <Button
             android:id="@+id/redirect_to_add_start_navigation"
             android:layout_width="164dp"
             android:layout_height="50dp"
             android:layout_gravity="start"
+            android:layout_marginTop="69dp"
             android:backgroundTint="@color/white"
             android:clickable="true"
             android:text="Navigation starten"
@@ -50,15 +52,15 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.171"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.752" />
+            app:layout_constraintTop_toBottomOf="@+id/auftragsuebersicht_recycler_view"
+            app:layout_constraintVertical_bias="0.0" />
 
         <TextView
             android:id="@+id/welcome_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="Hallo Henning!"
+            android:text="Hallo User!"
             android:textColor="#FFFFFF"
             android:textSize="28sp"
             android:textStyle="bold"
@@ -96,7 +98,7 @@
             app:layout_constraintHorizontal_bias="0.496"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.396"
+            app:layout_constraintVertical_bias="0.306"
             tools:listitem="@layout/job_item_with_description" />
 
         <ImageButton
@@ -104,13 +106,13 @@
             android:layout_width="67dp"
             android:layout_height="67dp"
             android:background="@drawable/rounded_corner"
+            android:elevation="10dp"
             android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.859"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.897"
+            app:layout_constraintVertical_bias="0.892"
             app:srcCompat="@android:drawable/stat_notify_sync"
             app:tint="#00BF63" />
 

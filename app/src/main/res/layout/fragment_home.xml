@@ -22,7 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="Hallo Henning!"
+            android:text="Hallo User!"
             android:textColor="#FFFFFF"
             android:textSize="28sp"
             android:textStyle="bold"
@@ -50,7 +50,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/home_recycler_view"
             android:layout_width="wrap_content"
-            android:layout_height="400dp"
+            android:layout_height="500dp"
             android:background="@null"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -65,13 +65,13 @@
             android:layout_width="67dp"
             android:layout_height="67dp"
             android:background="@drawable/rounded_corner"
+            android:elevation="10dp"
             android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.859"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.897"
+            app:layout_constraintVertical_bias="0.891"
             app:srcCompat="@android:drawable/stat_notify_sync"
             app:tint="#00BF63" />
 
