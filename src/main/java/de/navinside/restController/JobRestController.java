@@ -137,7 +137,7 @@ public class JobRestController {
     public ResponseEntity<List<JobWrapper>> getJobsByUser(@PathVariable long userId) {
         List<JobWrapper> jobWrappers = new ArrayList<>();
         for (Job job : jobRepository.findByAssignedId(userId)) {
-            if (job.getCompleted() != null) {
+            if (job.getCompleted() == null) {
                 jobWrappers.add(jobToWrapper(job));
             }
         }

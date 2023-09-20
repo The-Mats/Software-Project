@@ -36,7 +36,6 @@ public class AccountController {
 
     @RequestMapping(value = "/new", method = RequestMethod.POST)
     public String createAccount(@Valid Account account, final BindingResult bindingResult, Model model) {
-        System.out.println("Teeeeeeeeeeeeeeeee");
         if (bindingResult.hasErrors()) {
             model.addAttribute("actualAccount", new Account("Name", "Benutzername", "Passwort", "Rolle"));
             model.addAttribute("accounts", accountRepository.findAll());
@@ -48,7 +47,6 @@ public class AccountController {
             model.addAttribute("accounts", accountRepository.findAll());
             return "new_account";
         }
-
 
         String pw = passwordEncoder.encode(account.getPassword());
         account.setPassword(pw);
@@ -96,5 +94,22 @@ public class AccountController {
         accountRepository.delete(actualAccount);
         return "redirect:/accounts";
     }
+
+    @PostMapping("/accounts/new")
+    public String saveAccount(Account account, BindingResult bindingResult, Model model) {
+        if (accountRepository.findByUsernameIgnoreCase(account.getUsername()) != null) {
+            //System.out.println("Username is taken." + account.getRole());
+            model.addAttribute("account", account);
+            model.addAttribute("username_taken", true);
+            return "account-new";
+        }
+        String pw = passwordEncoder.encode(account.getPassword());
+        System.out.println(pw);
+        account.setPassword(pw);
+
+        accountRepository.save(account);
+        return "redirect:/accounts/new";
+    }
+
 
 }
