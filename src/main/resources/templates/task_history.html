@@ -18,15 +18,13 @@
                 <table class="table table-bordered table-striped">
                     <thead>
                         <th>Objekt</th>
-                        <th>Wartungsobjekt</th>
                         <th>Standort</th>
                         <th>Mitarbeiter</th>
                         <th>Zuletzt</th>
                     </thead>
                     <tbody>
-                        <tr th:each="currentNode : ${task.nodes}">
+                        <tr th:each="currentNode : ${task.nodes}" th:if="${currentNode.isMaintenanceObject()}">
                             <td th:text="${currentNode.name}"></td>
-                            <td th:text="${currentNode.isMaintenanceObject}"></td>
                             <td th:text="${task.location.name}"></td>
                             <td th:text="${task.jobs[0].assigned.name}"></td>
                             <td th:if="${currentNode.lastCompleted != null}" th:text="${#dates.format(currentNode.lastCompleted, 'dd.MM.yyyy')}"></td>

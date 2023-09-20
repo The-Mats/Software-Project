@@ -32,7 +32,7 @@
                         <td th:if="${task.getLastComplete != null}" class="last-column" th:text="${#dates.format(task.getLastComplete, 'dd.MM.yyyy')}"></td>
                         <td th:if="${task.getLastComplete == null}" class="last-column">Nie</td>
                         <td class="history-column">
-                            <a th:href="@{'/tasks/history/' + ${task.id}}"><button class="btn btn-light"></button></a>
+                            <a th:if="${task.jobs.size() != 0}" th:href="@{'/tasks/history/' + ${task.id}}"><button class="btn btn-light"></button></a>
                         </td>
                         <td class="edit-column">
                             <button th:href="${'/tasks/edit/' + task.id}" class="btn btn-light"></button>
@@ -64,9 +64,7 @@
                             <td class="location-column" th:text="${task.location.name}"></td>
                             <td th:if="${object.lastCompleted != null}" class="last-column" th:text="${#dates.format(object.lastCompleted, 'dd.MM.yyyy')}"></td>
                             <td th:if="${object.lastCompleted == null}" class="last-column">Nie</td>
-                            <td class="history-column">
-                                <a th:href="@{'/tasks/history/' + ${task.id}}"><button class="btn btn-light"></button></a>
-                            </td>
+                            <td class="history-column"></td>
                             <td class="edit-column"></td>
                             <td class="delete-column">
                                 <button class="btn btn-light btn-delete"></button>
