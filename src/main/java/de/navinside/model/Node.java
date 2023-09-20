@@ -44,9 +44,9 @@ public class Node {
     private List<Edge> endEdges = new ArrayList<>();
 
 
-    // Waypoints and MaintenanceObjects both can have multiple tasks
+    // MaintenanceObjects both can have multiple tasks (Waypoints not at this point)
     @JsonIgnore
-    @ManyToMany(mappedBy = "nodes")
+    @ManyToMany(mappedBy = "nodes", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Task> tasks = new ArrayList<>();
 
 
@@ -73,6 +73,7 @@ public class Node {
         this.name = name;
         this.isMaintenanceObject = false;
         tasks.add(task);
+        task.getNodes().add(this);
     }
 
     private Node(String name, Location location){

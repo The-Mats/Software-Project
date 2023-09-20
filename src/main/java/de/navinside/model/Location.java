@@ -26,7 +26,7 @@ public class Location {
     @NotNull
     private String name;
 
-    @OneToMany(mappedBy = "location", cascade = CascadeType.ALL) // fetch = FetchType.LAZY
+    @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Node> maintenanceObjects = new ArrayList<>();
 

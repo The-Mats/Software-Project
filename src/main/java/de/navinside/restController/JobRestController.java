@@ -125,7 +125,7 @@ public class JobRestController {
     private List<JobWrapper> getJobWrapperList(Long userId) {
         List<JobWrapper> jobWrappers = new ArrayList<>();
         for (Job job : jobRepository.findByAssignedId(userId)) {
-            if (job.getCompleted() != null) {
+            if (job.getCompleted() == null) {
                 jobWrappers.add(jobToWrapper(job));
             }
         }
@@ -179,7 +179,7 @@ public class JobRestController {
     @PutMapping("/jobs")
     public ResponseEntity<List<JobWrapper>> updateJobs(@RequestBody List<JobWrapper> jobWrappers, HttpServletRequest request) {
         long userId = AuthService.getAccountId(AuthService.extractToken(request));
-
+        System.out.println(userId);
 
         // We don't need Lists here as everything in the room database gets deleted
         for (JobWrapper jobWrapper : jobWrappers) {
