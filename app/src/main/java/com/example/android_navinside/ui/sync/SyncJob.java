@@ -108,14 +108,7 @@ public class SyncJob {
 
             @Override
             public void onFailure(Call<JobWrapper> call, Throwable t) {
-                //sended.setValue(false);
-                //edgesToDelete = stringToLong("20");
-                //nodesToDelete = stringToLong("47");
-                //jobInserter.insertWrapper(testWrapper);
-                //Log.d("Sync", "Kommich hier an?");
                 Log.d("SyncFailure", t.getMessage());
-
-
             }
         });
     }

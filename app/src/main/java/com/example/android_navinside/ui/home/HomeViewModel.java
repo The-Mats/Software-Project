@@ -38,13 +38,16 @@ public class HomeViewModel extends ViewModel {
     private MutableLiveData<List<JobWrapper>> jobWrapperList = new MutableLiveData<List<JobWrapper>>();
 
     private MutableLiveData<JobData> currentJobData = new MutableLiveData<JobData>();
-    
+
+    private SyncJob syncJob;
+
     private MutableLiveData<ArrayList<JobData>> jobDataList = new MutableLiveData<ArrayList<JobData>>();
 
     @Inject
-    public HomeViewModel(JobRepository jobRepository, SyncJobs syncJobs, EncPrefManager encPrefManager) {
+    public HomeViewModel(JobRepository jobRepository, SyncJobs syncJobs, EncPrefManager encPrefManager, SyncJob syncJob) {
         this.jobRepository = jobRepository;
         this.syncJobs = syncJobs;
+        this.syncJob = syncJob;
         this.encPrefManager = encPrefManager;
     }
     
@@ -113,7 +116,7 @@ public class HomeViewModel extends ViewModel {
     public MutableLiveData<ArrayList<JobData>> getJobDataList() {
         return jobDataList;
     }
-
+    public SyncJob getSyncJob() {return this.syncJob;}
     public String getName() { return encPrefManager.getName(); }
 }
 
