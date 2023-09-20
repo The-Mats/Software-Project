@@ -1,5 +1,6 @@
 <h2 th:text="${task.name + ' bearbeiten'}"></h2>
-<form th:action="${'/popup/tasks/edit/' + task.id}" th:object="${task}" class="popup-form">
+<p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
+<form th:action="${'/tasks/edit/' + task.id}" th:object="${task}" class="popup-form">
     <div class="form-group">
         <label>
             <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>
@@ -17,19 +18,27 @@
         <th class="select-column">Ausgewählt</th>
         </thead>
         <tbody id="maintenanceObjects">
-            <th:block th:each="objectName : ${maintenanceObjects.keySet()}">
-                <tr>
+            <th:block th:each="objectName, iterStat : ${maintenanceObjects.keySet()}">
+                <tr class="group-row" th:id="${'g' + iterStat.index}">
                     <td class="arrow-column"><img th:src="@{/webjars/bootstrap-icons/1.10.5/icons/chevron-right.svg}" alt="arrow_right"/></td>
-                    <td class="object-column" th:text="${objectName}"></td>
+                    <td class="object-column" th:text="${objectName + ' - ' + maintenanceObjects.get(objectName).size()}"></td>
                     <td class="select-column"><input type="checkbox" value=""></td>
                 </tr>
+                <th:block th:each="object : ${maintenanceObjects.get(objectName)}">
+                    <tr class="object-row" th:id="${'g' + iterStat.index}" hidden>
+                        <td class="arrow-column"></td>
+                        <td class="object-column" th:text="${object.name}"></td>
+                        <td th:if="${task.maintenanceObjects.contains(object)}" class="select-column"><input type="checkbox" th:value="${object.id}" checked></td>
+                        <td th:unless="${task.maintenanceObjects.contains(object)}" class="select-column"><input type="checkbox" th:value="${object.id}"></td>
+                    </tr>
+                </th:block>
             </th:block>
         </tbody>
     </table>
 
     <div class="form-group">
-        <button class="btn btn-success" type="button">Bestätigen</button>
-        <button class="btn btn-secondary" type="button">Abbrechen</button>
+        <button class="btn btn-success btn-submit" type="button">Bestätigen</button>
+        <button class="btn btn-secondary btn-cancel" type="button">Abbrechen</button>
     </div>
 
 
@@ -78,6 +87,10 @@
         width: 20px;
         height: 20px;
         border-radius: 5px;
+    }
+
+    div.popup-background {
+        height: 100%;
     }
 
 </style>

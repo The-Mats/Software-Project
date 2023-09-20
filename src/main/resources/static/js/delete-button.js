@@ -55,28 +55,3 @@ for (let delete_column of document.querySelectorAll('td.delete-column')) {
         cancel_button.style.display = 'none'
     })
 }
-
-for (let edit_column of document.querySelectorAll('td.edit-column')) {
-    if (edit_column.innerHTML === '') continue
-    let edit_button = edit_column.querySelector('button')
-
-
-    edit_button.addEventListener('click', (e) => {
-        e.stopPropagation()
-
-        fetch('/popup' + edit_button.getAttribute('href')).then(response => {
-            if (!response.ok) {
-                throw new Error("Request failed")
-            }
-            return response.text()
-        }).then(data => {
-            let popup = document.querySelector('.popup-window');
-            popup.innerHTML = data
-            popup.querySelector('.btn-secondary').addEventListener('click', () => {
-                close_popup()
-            })
-            open_popup()
-        })
-
-    })
-}

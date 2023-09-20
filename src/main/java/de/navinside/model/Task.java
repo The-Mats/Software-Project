@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -93,6 +94,12 @@ public class Task {
     @JsonIgnore
     public boolean isEditable() {
         return this.jobs.stream().noneMatch(job -> job.getCompleted() == null);
+    }
+
+    @JsonIgnore
+    public void setMaintenanceObjects(List<Node> maintenanceObjects) {
+        nodes.removeIf(Node::isMaintenanceObject);
+        nodes.addAll(maintenanceObjects);
     }
 
 }

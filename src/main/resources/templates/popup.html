@@ -7,12 +7,13 @@
 <body>
 <th:block th:fragment="popup">
 <link rel="stylesheet" th:href="@{/css/popup.css}">
-<div class="popup-background popup"></div>
-<div class="popup-window popup">
-    <h3 id="popup-heading"></h3>
-    <form id="popup-form" action="/">
-        <button type="button" class="btn btn-success" value="Bestätigen"></button>
-    </form>
+<div class="popup-background popup">
+    <div class="popup-window popup">
+        <h3 id="popup-heading"></h3>
+        <form id="popup-form" action="/">
+            <button type="button" class="btn btn-success" value="Bestätigen"></button>
+        </form>
+    </div>
 </div>
     <script th:src="@{/js/popup.js}"></script>
 </th:block>
