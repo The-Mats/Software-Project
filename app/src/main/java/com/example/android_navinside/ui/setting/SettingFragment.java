@@ -18,6 +18,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
 import com.example.android_navinside.network.interaction.SpringDateAdapter;
+import com.example.android_navinside.ui.home.HomeViewModel;
 import com.example.android_navinside.ui.sync.SyncJob;
 import com.example.android_navinside.network.interaction.JobWrapper;
 
@@ -28,6 +29,7 @@ import com.squareup.moshi.Moshi;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -38,7 +40,7 @@ public class SettingFragment extends Fragment {
 
     private SettingViewModel settingViewModel;
 
-    private SyncJob syncJob;
+    private HomeViewModel homeViewModel;
 
     public SettingViewModel getSettingViewModel() {
         return settingViewModel;
@@ -59,27 +61,7 @@ public class SettingFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         settingViewModel = new ViewModelProvider(this).get(SettingViewModel.class);
-        syncJob = settingViewModel.getSyncJob();
-
-        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
-        JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
-        AssetManager assetManager = getContext().getAssets();
-        String json;
-        try {
-            InputStream inputStream = assetManager.open("bspJson2.json");
-            int size = inputStream.available();
-            byte[] buffer = new byte[size];
-            inputStream.read(buffer);
-            json = new String(buffer, "UTF-8");
-            this.syncJob.setJobWrapper(jobWrapperAdapter.fromJson(json));
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-
-
-
+        homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
 
         //Willkommenstext zu Usernamen ändern
         UserData userData = new UserData(settingViewModel.getName());
@@ -102,10 +84,8 @@ public class SettingFragment extends Fragment {
 
                 if (logoutResult == 0) {
                     // TODO: Drop DB
-                    //LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().deleteAll();
                     settingViewModel.getEncPrefManager().deleteAll();
-                    //Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
-                    Log.d("logout", settingViewModel.getEncPrefManager().getName());
+
                     Log.d("logout", "Howwww");
                     Toast.makeText(
                             getContext().getApplicationContext(),
@@ -114,13 +94,13 @@ public class SettingFragment extends Fragment {
 
                     navController.navigate(R.id.action_navigation_setting_to_navigation_home);
                 }
-                if (logoutResult == 2) {
+                if (logoutResult == 1) {
                     // TODO vertauscht
                     LogoutAlertDialogFragment logoutfragment = new LogoutAlertDialogFragment();
                     logoutfragment.show(getChildFragmentManager(), LogoutAlertDialogFragment.TAG);
 
                 }
-                if (logoutResult == 1) {
+                if (logoutResult == 2) {
                     Toast.makeText(
                             getContext().getApplicationContext(),
                             "Whoops, no connection to server",
@@ -136,7 +116,6 @@ public class SettingFragment extends Fragment {
                 if (LOADResult == null) {
                     return;
                 }
-                Log.d("SettingFragment", "Button wurde gedrückt");
 
                 if (LOADResult) {
                     // TODO: Drop DB
@@ -146,8 +125,6 @@ public class SettingFragment extends Fragment {
                             getContext().getApplicationContext(),
                             "logout successful",
                             Toast.LENGTH_LONG).show();
-                    //Log.d("logout", LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager().getName());
-                    Log.d("logout", settingViewModel.getEncPrefManager().getName());
                     navController.navigate(R.id.action_navigation_setting_to_navigation_home);
                 } else {
                     Toast.makeText(
@@ -158,35 +135,36 @@ public class SettingFragment extends Fragment {
 
             }
         });
-        
-        settingViewModel.getSyncJob().getWrapperLive().observe(getViewLifecycleOwner(), new Observer<JobWrapper>() {
-                    @Override
-                    public void onChanged(@Nullable JobWrapper jobWrapper) {
+        settingViewModel.getSyncJobs().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                settingViewModel.getSyncJobs().sendJobs();
+            }
+        });
 
-                        Toast.makeText(
+        settingViewModel.getSyncJobs().getSent().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                if(aBoolean) {
+                    Toast.makeText(
                             getContext().getApplicationContext(),
-                            "retrieved Job From Database",
+                            "successfully synced",
                             Toast.LENGTH_LONG).show();
-                                    Log.d("SettingFrag", syncJob.getWrapper().getJob().getId().toString());
-                    }
+                }else{
+                    Toast.makeText(
+                            getContext().getApplicationContext(),
+                            "failed to sync",
+                            Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+        homeViewModel.getSyncJobs().getWrapperListLive().observe(getViewLifecycleOwner(), new Observer<List<JobWrapper>>() {
+            @Override
+            public void onChanged(List<JobWrapper> jobWrappers) {
+                homeViewModel.setJobWrapperList(jobWrappers);
+            }
         });
 
-        syncJob.getJobInserter().getWrapped().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
-            @Override
-            public void onChanged(Boolean aBoolean) {
-                syncJob.deleteEdgesAndNodes();
-            }
-        });
-        syncJob.getDeletedNodesAndEdges().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
-            @Override
-            public void onChanged(Boolean aBoolean) {
-                Toast.makeText(
-                        getContext().getApplicationContext(),
-                        "deleted",
-                        Toast.LENGTH_LONG).show();
-                Log.d("SettingFrag", syncJob.getWrapper().getJob().getId().toString());
-            }
-        });
 
          binding.buttonLogout.setOnClickListener(new View.OnClickListener() {
              @Override
@@ -197,8 +175,7 @@ public class SettingFragment extends Fragment {
         binding.buttonSync.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                settingViewModel.getSyncJob().syncOnClick(1L);
+                settingViewModel.getSyncJobs().syncOnClick();
             }
         });
 
@@ -218,7 +195,5 @@ public class SettingFragment extends Fragment {
                 }
             }
         });
-
     }
-
 }

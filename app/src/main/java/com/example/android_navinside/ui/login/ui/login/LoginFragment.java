@@ -56,6 +56,8 @@ public class LoginFragment extends Fragment {
         final Button loginButton = binding.login;
         final ProgressBar loadingProgressBar = binding.loading;
 
+
+
         loginViewModel.getLoginFormState().observe(getViewLifecycleOwner(), new Observer<Integer>() {
             @Override
             public void onChanged(@Nullable Integer loginFormState) {
@@ -91,7 +93,6 @@ public class LoginFragment extends Fragment {
 
                 switch (loginResult) {
                     case 0:
-                        //navHostFragment.getNavController().navigate(R.id.action_navigation_login_to_navigation_home);
                         onLoginClicked();
                         break;
                     case 1:
@@ -174,7 +175,7 @@ public class LoginFragment extends Fragment {
     //
     //}
     private void onLoginClicked() {
-        this.navController.navigate(R.id.action_navigation_login_to_navigation_setting);
+        this.navController.navigate(R.id.action_navigation_login_to_navigation_home);
     }
 
 
@@ -183,4 +184,6 @@ public class LoginFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
+
+
 }

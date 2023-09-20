@@ -29,12 +29,11 @@ import retrofit2.Response;
 
 @HiltViewModel
 public class HomeViewModel extends ViewModel {
-    private MutableLiveData<List<Job>> jobs = new MutableLiveData();
+
     private JobRepository jobRepository;
 
     private SyncJobs syncJobs;
-
-    private final String TAG = "NavIns";
+    private EncPrefManager encPrefManager;
 
     private MutableLiveData<List<JobWrapper>> jobWrapperList = new MutableLiveData<List<JobWrapper>>();
 
@@ -43,13 +42,10 @@ public class HomeViewModel extends ViewModel {
     private MutableLiveData<ArrayList<JobData>> jobDataList = new MutableLiveData<ArrayList<JobData>>();
 
     @Inject
-    public HomeViewModel(JobRepository jobRepository, SyncJobs syncJobs) {
+    public HomeViewModel(JobRepository jobRepository, SyncJobs syncJobs, EncPrefManager encPrefManager) {
         this.jobRepository = jobRepository;
         this.syncJobs = syncJobs;
-    }
-
-    public MutableLiveData<ArrayList<JobData>> getJobDataList() {
-        return jobDataList;
+        this.encPrefManager = encPrefManager;
     }
     
     public void setJobWrapperList(List<JobWrapper> jobWrapperList) {
@@ -91,20 +87,11 @@ public class HomeViewModel extends ViewModel {
         } return objectList;
     }
 
-
-
-    public MutableLiveData<List<JobWrapper>> getJobWrapperList() {
-         return this.jobWrapperList;
-    }
-    public MutableLiveData<JobData> getCurrentJobData() {
-        return currentJobData;
-    }
     public void setCurrentJobData(JobData jobData) {
         Log.d("JobDataTest", jobData.getName());
         currentJobData.setValue(jobData);
     }
-
-
+    
     public void sync() {
         List<JobWrapper> syncList = new ArrayList<JobWrapper>();
         if(jobWrapperList.getValue() == null) {
@@ -113,10 +100,20 @@ public class HomeViewModel extends ViewModel {
         }
         syncJobs.syncOnClick();
     }
-
-
+    
     public SyncJobs getSyncJobs() {
         return syncJobs;
     }
+    public MutableLiveData<List<JobWrapper>> getJobWrapperList() {
+        return this.jobWrapperList;
+    }
+    public MutableLiveData<JobData> getCurrentJobData() {
+        return currentJobData;
+    }
+    public MutableLiveData<ArrayList<JobData>> getJobDataList() {
+        return jobDataList;
+    }
+
+    public String getName() { return encPrefManager.getName(); }
 }
 

@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,6 +28,7 @@ import com.example.android_navinside.network.interaction.SpringDateAdapter;
 import com.example.android_navinside.network.job.JobRepository;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
+import com.example.android_navinside.ui.setting.UserData;
 import com.example.android_navinside.ui.setting.UserData;
 import com.squareup.moshi.JsonAdapter;
 import com.squareup.moshi.Moshi;
@@ -74,7 +76,11 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
     }
    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
        super.onViewCreated(view, savedInstanceState);
-
+       //Willkommenstext zu Usernamen ändern
+       if (homeViewModel.getName() != null) {
+           TextView tview = view.findViewById(R.id.welcome_text);
+           tview.setText(homeViewModel.getName());
+       }
        ImageButton syncbutton = view.findViewById(R.id.synchronisation_button);
 
        TextView userName = view.findViewById(R.id.welcome_text);
@@ -101,10 +107,6 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
                } else {
 
                }
-
-
-
-
            }
        });
 
@@ -118,6 +120,23 @@ public class HomeFragment extends Fragment implements HomeAdapter.ListItemClickL
            @Override
            public void onChanged(List<JobWrapper> jobWrappers) {
                homeViewModel.setJobWrapperList(jobWrappers);
+           }
+       });
+       
+       homeViewModel.getSyncJobs().getSent().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+           @Override
+           public void onChanged(Boolean aBoolean) {
+               if(aBoolean) {
+                   Toast.makeText(
+                           getContext().getApplicationContext(),
+                           "successfully synced",
+                           Toast.LENGTH_LONG).show();
+               }else{
+                   Toast.makeText(
+                           getContext().getApplicationContext(),
+                           "failed to sync",
+                           Toast.LENGTH_LONG).show();
+               }
            }
        });
 

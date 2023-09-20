@@ -7,11 +7,11 @@
         <deviceKey>
           <Key>
             <type value="VIRTUAL_DEVICE_PATH" />
-            <value value="C:\Users\Keanu Greie\.android\avd\Pixel_3a_API_34.avd" />
+            <value value="C:\Users\Keanu Greie\.android\avd\Pixel_6a_API_34.avd" />
           </Key>
         </deviceKey>
       </Target>
     </targetSelectedWithDropDown>
-    <timeTargetWasSelectedWithDropDown value="2023-09-13T08:30:19.617141700Z" />
+    <timeTargetWasSelectedWithDropDown value="2023-09-20T14:07:02.987959300Z" />
   </component>
 </project>

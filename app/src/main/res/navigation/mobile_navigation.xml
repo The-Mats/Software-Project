@@ -28,12 +28,7 @@
         android:name="com.example.android_navinside.ui.login.ui.login.LoginFragment"
         android:label="Login"
         tools:layout="@layout/fragment_login">
-        <action
-            android:id="@+id/action_navigation_login_to_navigation_setting"
-            app:destination="@id/navigation_setting"
-            app:launchSingleTop="true"
-            app:popUpTo="@+id/mobile_navigation"
-            app:popUpToInclusive="true" />
+
         <action
             android:id="@+id/action_navigation_login_to_navigation_home"
             app:destination="@id/navigation_home"

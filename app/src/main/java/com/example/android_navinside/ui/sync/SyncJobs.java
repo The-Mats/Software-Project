@@ -22,6 +22,7 @@ import javax.inject.Inject;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import kotlin.Result;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -41,7 +42,7 @@ public class SyncJobs {
     // each use it will be inverted
     private MutableLiveData<Boolean> wrapped = new MutableLiveData<Boolean>(true);
 
-    private MutableLiveData<Boolean> sended = new MutableLiveData<Boolean>();
+    private MutableLiveData<Boolean> sent = new MutableLiveData<Boolean>();
 
     private MutableLiveData<Boolean> deletedDatabase = new MutableLiveData<Boolean>();
 
@@ -88,7 +89,9 @@ public class SyncJobs {
     public void sendJobs() {
         if (sizeChecker < 0 ){
             // Do nothing
+            Log.d("SyncJobs", "Blocked update");
         } else {
+            Log.d("SyncJobs", "update" + sizeChecker);
             sizeChecker = -1;
             Call<List<JobWrapper>> result = jobRepository.updateJobs(wrappers);
 
@@ -98,6 +101,7 @@ public class SyncJobs {
                     //Log.d("SyncSuccess", response.body().size() + "");
                     if(response.body() == null) {
                         //Do nothing
+                        Log.d("SyncJobs","response body is empty");
                     } else {
                         ExecutorService executor = Executors.newSingleThreadExecutor();
                         executor.execute(()-> {
@@ -118,13 +122,15 @@ public class SyncJobs {
                             wrapperListLive.setValue(temp);
                         }
                     }
-
-
+                    sent.setValue(true);
                 }
 
                 @Override
                 public void onFailure(Call<List<JobWrapper>> call, Throwable t) {
-
+                    Log.d("SyncJobs","OnFailure : "+ t.getMessage());
+                    sent.setValue(false);
+                    Log.d("Failure", "Failure");
+                    Log.d("Failure", t.getMessage());
                 }
             });
         }
@@ -135,6 +141,9 @@ public class SyncJobs {
             return wrapped;
     }
 
+    public MutableLiveData<Boolean> getSent() {
+        return sent;
+    }
 
     public LiveData<List<JobWrapper>> getWrapperListLive() {
         return this.wrapperListLive;

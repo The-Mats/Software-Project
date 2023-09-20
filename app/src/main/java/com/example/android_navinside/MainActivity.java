@@ -15,6 +15,7 @@ import com.example.android_navinside.ui.home.JobData;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 import com.example.android_navinside.model.Location;
 import com.example.android_navinside.persistence.MobileDatabase;
+import com.example.android_navinside.ui.login.ui.login.LoginViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -54,7 +55,6 @@ public class MainActivity extends AppCompatActivity {
 
     private NavController navController;
 
-    
 
     @Inject
     MobileDatabase database;
@@ -85,136 +85,13 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.navigation_home, R.id.navigation_capture, R.id.navigation_login)
+                R.id.navigation_home, R.id.navigation_capture, R.id.navigation_setting, R.id.navigation_login)
                 .build();
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.navView, navController);
 
-        // Test code
-        //ExecutorService executor = Executors.newSingleThreadExecutor();
-        //executor.execute(()-> {
-        //           database.clearAllTables();
-        //       });
-        //executor.shutdown();
-        Moshi moshi = new Moshi.Builder().add(new SpringDateAdapter()).build();
-        JsonAdapter<JobWrapper> jobWrapperAdapter = moshi.adapter(JobWrapper.class);
-        JobInserter inserter = new JobInserter(database);
-        String json;
-        try {
-            InputStream inputStream = this.getAssets().open("bspJson.json");
-            int size = inputStream.available();
-            byte[] buffer = new byte[size];
-            inputStream.read(buffer);
-            json = new String(buffer, "UTF-8");
-            JobWrapper jobWrapper = jobWrapperAdapter.fromJson(json);
-            inserter.insertWrapper(jobWrapper);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-/*        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(()-> {
-                   JobWrapper wrapper2 = inserter.getJobWrapperForJobId(1L);
-                   Log.d("TestWrap", "Location: " + wrapper2.getLocation().getName());
-                   database.getJobDao().updateNeedsSyncUpdate(1L,true).subscribe(()-> Log.d("Sync","sync updated"),throwable -> Log.e("Sync","failure",throwable));
-               });
-        executor.shutdown();*/
 
-
-
-
-
-
-       /*
-        // Test code
-        try {
-            ExecutorService executor = Executors.newSingleThreadExecutor();
-            executor.execute(() -> {
-                byte[] img = new byte[10];
-                Date date = new Date();
-                Node node2 =  Node.createWaypoint(2L,"test1",img);
-                Node node1 = Node.createWaypoint(3L,"test2",img);
-                Node node3 = Node.createMaintenanceObject(4L,"test2",img,"img",date,2L);
-                Edge edge = new Edge(4L,"hallo",img,2L, 3423L, 4L);
-                Edge edge2 = new Edge(1L,"hallo2",img,2L, node1.getId(), node3.getId());
-                Job job = new Job(2L,date,2L);
-                JobLog joblog = new JobLog(2L,date,4L,2L);
-                Location loc = new Location(2L, "hallo", "world");
-                // MaintenanceObject maintenanceobject = new MaintenanceObject("hallo",date,2L,4L,"hallo",img,2L);
-                Task task = new Task(2L,date,"hello",2L, null);
-                // TaskNodeCrossRef taskmaintenanceobjectcrossref = new TaskNodeCrossRef(2L,2L);
-                Runnable transaction = new Runnable() {
-                    @Override
-                    public void run() {
-                        try {
-                            // database.getJobDao().updateNeedsSyncUpdateByJobLogId(2L, true);
-                            Completable c1 = database.getJobLogDao().insertJobLog(joblog);
-                            c1.subscribe(()->{}, throwable -> {Log.d("Test3", throwable.getMessage());});
-                            database.getJobDao().updateNeedsSyncUpdateByJobLogId(2L, true).subscribe(()->{}, throwable -> {Log.d("Test3", throwable.getMessage());});
-                            Log.d("Test3", "Suc");
-                        }catch (Exception e ){
-                            Log.e("Test3",e.getMessage());
-                        }
-                    }
-                };
-
-                database.runInTransaction(transaction);
-                Completable c00 = database.getLocationDao().insertLocation(loc);
-
-                c00.subscribe(
-                        () -> {
-                            Log.d("Test2", "Suc");
-                        },
-                        throwable -> {
-                            Log.d("Test2", throwable.getMessage());
-                        }
-                );
-                Completable c0 = database.getTaskDao().insertTask(task);
-                c0.subscribe(
-                        () -> {
-                            Log.d("Test2", "Suc");
-                        },
-                        throwable -> {
-                            Log.d("Test2", throwable.getMessage());
-                        }
-                );
-                Completable c = database.getJobDao().insertJob(job);
-                c.subscribe(
-                        () -> {
-                            Log.d("Test2", "Suc");
-                        },
-                        throwable -> {
-                            Log.d("Test2", throwable.getMessage());
-                        }
-                );
-                Completable c2 = database.getMaintenanceObjectDao().insertMaintenanceObject(node3);
-                c2.subscribe(
-                        () -> {
-                            Log.d("Test2", "Suc");
-                        },
-                        throwable -> {
-                            Log.d("Test2", throwable.getMessage());
-                        }
-                );
-                Completable c3 = database.getMaintenanceObjectDao().insertMaintenanceObject(node3);
-                c3.subscribe(
-                        () -> {
-                            Log.d("Test2", "Suc");
-                        },
-                        throwable -> {
-                            Log.d("Test2", throwable.getMessage());
-                        }
-                );
-
-
-                Log.d("Test2", "TRY");
-            });
-                executor.shutdown();
-        } catch (Exception e) {
-            e.printStackTrace();
-            Log.d("Test2", e.toString());
-            // Handle the exception appropriately, e.g., log the error or display a message.
-        }*/
         try {
             LoggedInUserManagerSingleton.getInstance().setLoggedInUserManager(new LoggedInUserManager(this));
         } catch (GeneralSecurityException e) {
