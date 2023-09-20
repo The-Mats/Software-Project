@@ -30,7 +30,7 @@
             app:layout_constraintHorizontal_bias="0.838"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.854" />
+            app:layout_constraintVertical_bias="0.792" />
 
         <Button
             android:id="@+id/redirect_to_add_start_navigation"
@@ -49,7 +49,7 @@
             app:layout_constraintHorizontal_bias="0.228"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.853" />
+            app:layout_constraintVertical_bias="0.794" />
 
         <TextView
             android:id="@+id/welcome_text"
@@ -82,29 +82,35 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/welcome_text" />
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView5"
-            android:layout_width="400dp"
-            android:layout_height="450dp"
-            android:layout_gravity="center"
-            android:layout_marginBottom="48dp"
-            android:orientation="vertical"
-            app:cardElevation="15dp"
-            app:layout_constraintBottom_toTopOf="@+id/redirect_to_add_waypoint"
+        <ImageButton
+            android:id="@+id/synchronisation_button_Auftragsuebersicht"
+            android:layout_width="65dp"
+            android:layout_height="65dp"
+            android:background="@drawable/rounde_button_bg"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.537"
+            app:layout_constraintHorizontal_bias="0.872"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.767">
-            <!--app:cardCornerRadius="50dp" -->
+            app:layout_constraintVertical_bias="0.884"
+            app:srcCompat="@android:drawable/stat_notify_sync"
+            app:tint="#4CAF50" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/auftragsuebersicht_recycler_view"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/background"
-                tools:listitem="@layout/job_item_with_description" />
-        </androidx.cardview.widget.CardView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/auftragsuebersicht_recycler_view"
+            android:layout_width="400dp"
+            android:layout_height="450dp"
+            android:background="@null"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.497"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.355"
+            tools:listitem="@layout/job_item_with_description" />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
