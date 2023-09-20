@@ -1,6 +1,6 @@
 <h2 th:text="${location.name + ' bearbeiten'}"></h2>
 <p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
-<form th:action="${'/locations/edit/' + location.id}" th:object="${location}" class="popup-form">
+<form th:action="${'/locations/edit/' + location.id}" th:object="${location}" class="popup-form" onsubmit="">
     <div class="form-group">
         <label>
             <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>

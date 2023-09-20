@@ -71,8 +71,9 @@ public class TaskPopupController {
             errors.add("Der Name darf nicht leer sein");
         }
 
+        Task existingTask = taskRepository.findByNameIgnoreCase(name);
         // check if name is taken
-        if (taskRepository.findByNameIgnoreCase(name) != null) {
+        if (existingTask != null && existingTask.getId() != task.getId()) {
             errors.add("Ein Auftrag mit diesem Namen existiert bereits.");
         }
 
