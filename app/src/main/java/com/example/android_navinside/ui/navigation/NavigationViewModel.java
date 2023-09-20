@@ -8,6 +8,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.android_navinside.model.Edge;
+import com.example.android_navinside.model.JobLog;
 import com.example.android_navinside.model.Node;
 import com.example.android_navinside.model.Task;
 import com.example.android_navinside.network.job.JobRepository;
@@ -16,6 +17,9 @@ import com.example.android_navinside.model.Job;
 
 import android.graphics.BitmapFactory;
 import android.util.Log;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 
 import javax.inject.Inject;
@@ -37,6 +41,8 @@ public class NavigationViewModel extends ViewModel {
     private Job currentJobObj;
     private Edge edgeAsCurrent;
     private Node nodeAsCurrent;
+    
+    private Long jobId;
     private MutableLiveData<Edge> prevEdge = new MutableLiveData<Edge>();
     private MutableLiveData<Edge> nextEdge = new MutableLiveData<Edge>();
 
@@ -49,6 +55,7 @@ public class NavigationViewModel extends ViewModel {
     private boolean nodeFlag;
     private long startFlag;
     private long endFlag;
+    private JobLog currentJobLog;
 
 
     @Inject
@@ -58,6 +65,15 @@ public class NavigationViewModel extends ViewModel {
         this.nodeRepository = nodeRepository;
 
     }
+    public LiveData<Edge> getPrevEdge() {
+        return prevEdge;
+    }
+
+    public LiveData<Edge> getNextEdge() {
+        return nextEdge;
+    }
+    
+    public void setJobId(Long jobId) { this.jobId = jobId; }
 
     public void setCurrentStep(Long currentLocationId) { this.currentStep.setValue(currentLocationId); }
 
@@ -82,6 +98,15 @@ public class NavigationViewModel extends ViewModel {
 
     @SuppressLint("CheckResult")
     public void initCurrentStepWithJobId(Long jobId) {
+        prevEdge.setValue(null);
+        nextEdge.setValue(null);
+        jobRepository.findJobByIdFromDatabase(jobId).
+                observeOn(AndroidSchedulers.mainThread()).
+                doAfterSuccess(job -> this.currentJobObj = job).
+                subscribeOn(Schedulers.io()).
+                subscribe((task) -> Log.d("NavViewModel", "Retrieved task from database."),
+                        throwable -> Log.e("NavViewModel", "Could not retrieve task from database.", throwable));
+
         prevEdge.setValue(null);
         nodeRepository.findStartNodeByJobIdFromDatabase(jobId).
                 observeOn(AndroidSchedulers.mainThread()).
@@ -197,43 +222,51 @@ public class NavigationViewModel extends ViewModel {
         return currentTaskObj.getName();
     }
 
-/*     public void setMaintenanceObjectDate() {
-            Date date    = new Date();
-            this.nodeAsCurrent.setLastCompleted(date);
-            nodeRepository.UpdateNodeInDatabase(nodeAsCurrent, currentTaskObj.getId()).
+    public void setMaintenanceObjectDate() {
+        Date date    = Calendar.getInstance().getTime();
+        this.nodeAsCurrent.setLastCompleted(date);
+        nodeRepository.UpdateNodeInDatabase(nodeAsCurrent, currentTaskObj.getId()).
                 subscribeOn(Schedulers.io()).
                 subscribe();
 
-            JobLog jobLog = jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), currentJobObj.getId()).blockingGet();
-            jobLog.setCompleted(date);
-            jobRepository.updateJobLogInDatabase(jobLog).
-                    subscribeOn(Schedulers.io()).
-                    subscribe();
+        jobRepository.findOneJobLogByMaintenanceObjectIdAndJobIdFromDatabase(nodeAsCurrent.getId(), jobId).
+                observeOn(AndroidSchedulers.mainThread()).
+                doAfterSuccess(jobLog -> {
+                    this.currentJobLog = jobLog;
+                    this.currentJobLog.setCompleted(date);
+                    jobRepository.updateJobLogInDatabase(currentJobLog).
+                            subscribeOn(Schedulers.io()).
+                            subscribe();
+                }).
+                subscribeOn(Schedulers.io()).
+                subscribe((task) -> Log.d("NavViewModel", "Retrieved task from database."),
+                        throwable -> Log.e("NavViewModel", "Could not retrieve task from database.", throwable));
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+        //Log.d("Datum", dateFormat.format(date));
 
-    } */
+        if(nextEdge.getValue() == null) {
+            setJobCompleted();
+        }
 
-    public LiveData<Edge> getPrevEdge() {
-        return prevEdge;
     }
 
-    public LiveData<Edge> getNextEdge() {
-        return nextEdge;
-    }
 
     @SuppressLint("CheckResult")
     public void setJobCompleted() {
-        Date date    = new Date();
-        Job job      = new Job();
-        currentJobObj = job;
-        jobRepository.updateJobInDatabase(currentJobObj).
-               observeOn(AndroidSchedulers.mainThread()).
-               subscribeOn(Schedulers.io()).
-               subscribe(() -> Log.d("NavViewModel", "Updated job in database."),
-                                       throwable -> Log.e("NavViewModel", "Could not update job in database.", throwable));
-        currentTaskObj.setLastComplete(date);
-        jobRepository.updateTaskInDatabase(this.currentTaskObj).
+        Date date    = Calendar.getInstance().getTime();
+        currentJobObj.setCompleted(date);
+        jobRepository.updateJobInDatabase(this.currentJobObj).
+                observeOn(AndroidSchedulers.mainThread()).
                 subscribeOn(Schedulers.io()).
                 subscribe();
+
+        currentTaskObj.setLastComplete(date);
+        jobRepository.updateTaskInDatabase(this.currentTaskObj).
+                observeOn(AndroidSchedulers.mainThread()).
+                subscribeOn(Schedulers.io()).
+                subscribe();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+        Log.d("Datum", dateFormat.format(currentTaskObj.getLastComplete()));
     }
 
     // TODO insert für current (dadurch wird job modified)

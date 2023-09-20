@@ -32,9 +32,6 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.ListItemClickListener{
     //https://developer.android.com/topic/libraries/view-binding
 
-    ArrayList<Jobtestmodel> Jobtestmodels = new ArrayList<>();
-
-
     private AuftragsUebersichtBinding binding;
 
     private Button captureButton;
@@ -43,7 +40,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
     NavController navController;
 
-    private HomeAdapter homeAdapter;
     private HomeViewModel homeViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -52,20 +48,19 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
 
         binding = AuftragsUebersichtBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
+
         NavHostFragment navHostFragment =
                 (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_activity_main);
         assert navHostFragment != null;
         this.navController = navHostFragment.getNavController();
+
+
         captureButton = root.findViewById(R.id.redirect_to_add_waypoint);
         NavigationStartenButton = root.findViewById(R.id.redirect_to_add_start_navigation);
 
-        RecyclerView recyclerView = binding.auftragsuebersichtRecyclerView;
-
-
-
-
         AuftragsuebersichtAdapter adapter = new AuftragsuebersichtAdapter(root.getContext(), this::onListItemClick);
 
+        RecyclerView recyclerView = binding.auftragsuebersichtRecyclerView;
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(root.getContext()));
 
@@ -95,19 +90,6 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
         return root;
     }
 
-
-
-    //Testing
-    private void setUpJobModel () {
-        String [] jobs = getResources().getStringArray(R.array.testjobtxt);
-        String [] beschreibungen = getResources().getStringArray(R.array.testbeschreibungtxt);
-
-        for (int i = 0; i<jobs.length; i++) {
-            Jobtestmodels.add(new Jobtestmodel(jobs[i],beschreibungen[i]));
-
-        }
-    }
-
     @Override
     public void onDestroyView() {
         super.onDestroyView();
@@ -124,7 +106,9 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
         this.navController.navigate(R.id.action_auftragsuebersicht_to_currentStepFragment, payload);
     }
     private void startCaptureClicked() {
-        this.navController.navigate(R.id.action_auftragsuebersicht_to_navigation_capture);
+        Bundle payload = new Bundle();
+        payload.putSerializable("jobData", homeViewModel.getCurrentJobData().getValue());
+        this.navController.navigate(R.id.action_auftragsuebersicht_to_navigation_capture, payload);
     }
 
 }

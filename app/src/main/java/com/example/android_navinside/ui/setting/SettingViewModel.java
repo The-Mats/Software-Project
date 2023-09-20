@@ -1,17 +1,30 @@
 package com.example.android_navinside.ui.setting;
 
+import android.app.Application;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.android_navinside.model.EncPrefManager;
+import com.example.android_navinside.network.auth.AuthModule;
 import com.example.android_navinside.network.auth.AuthRepository;
+import com.example.android_navinside.network.auth.AuthService;
 import com.example.android_navinside.network.auth.LoggedInUserManagerSingleton;
+import com.example.android_navinside.network.job.JobModule;
+import com.example.android_navinside.network.node.NodeModule;
 import com.example.android_navinside.ui.login.data.model.LoggedInUser;
 import com.example.android_navinside.ui.login.data.model.LoggedInUserManager;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
+import dagger.Module;
 import dagger.hilt.android.lifecycle.HiltViewModel;
+import com.example.android_navinside.ui.sync.SyncJob;
+import com.example.android_navinside.ui.sync.SyncJobs;
+
+import dagger.hilt.components.SingletonComponent;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -22,6 +35,16 @@ public class SettingViewModel extends ViewModel {
     private LoggedInUserManager loggedInUserManager;
 
     private AuthRepository logoutRepository;
+
+    private JobModule jobModule;
+
+    private NodeModule nodeModule;
+
+    private AuthModule authModule;
+
+    private SyncJobs syncJobs;
+
+    private EncPrefManager encPrefManager;
 
 
     /*  Used for reacting to login attempts in the view
@@ -35,25 +58,21 @@ public class SettingViewModel extends ViewModel {
 
 
     @Inject
-    public SettingViewModel(AuthRepository logoutRepository) {
+    public SettingViewModel(AuthRepository logoutRepository, SyncJobs syncJobs, JobModule jobModule, NodeModule nodeModule, AuthModule authModule, EncPrefManager encPrefManager) {
+        this.jobModule = jobModule;
+        this.nodeModule = nodeModule;
+        this.authModule = authModule;
         this.logoutRepository = logoutRepository;
-        loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
+        //loggedInUserManager = LoggedInUserManagerSingleton.getInstance().getLoggedInUserManager();
+        this.syncJobs = syncJobs;
+        this.encPrefManager = encPrefManager;
+
     }
 
 
-    public LoggedInUserManager getLoggedInUserManager() { return loggedInUserManager; }
-
-    public LiveData<Integer> getLogoutResult() { return logoutResult; }
-    
-    public LiveData<Boolean> getLOADResult() { return LOADResult; }
-        
-    public String getName() { return loggedInUserManager.getName(); }
-    
-    public void setLOADResult(Boolean res) { LOADResult.setValue(res); }
-
 
     public void logout() {
-        //TODO: Hier muss zunächst versucht werden, die DB zu Synchen (LogoutResultObserver muss später in Synchobserver teilweise übertragen werden)
+
 
         Call<String> result = logoutRepository.logout();
         result.enqueue(new Callback<String>() {
@@ -74,7 +93,26 @@ public class SettingViewModel extends ViewModel {
         });
     }
 
+    public boolean switchUrl() {
+        return encPrefManager.switchUrl();
+    }
+
     public void erasePreferences() {
         loggedInUserManager.deleteAll();
     }
+
+    public SyncJobs getSyncJobs() {return this.syncJobs;}
+
+    public LiveData<Integer> getLogoutResult() { return logoutResult; }
+
+    public LiveData<Boolean> getLOADResult() { return LOADResult; }
+
+    public String getName() { return encPrefManager.getName(); }
+
+    public void setLOADResult(Boolean res) { LOADResult.setValue(res); }
+
+    public EncPrefManager getEncPrefManager() {
+        return encPrefManager;
+    }
+
 }

@@ -33,9 +33,10 @@ public class JobRepository {
         this.mobileDatabase = mobileDatabase;
     }
     //network
-    public Call<List<Job>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
+    public Call<List<JobWrapper>> getJobsByUser(long assignedToUserId) { return jobService.getJobsByUser(assignedToUserId); }
     public Call<JobWrapper> getJobById(long id) { return jobService.getJobById(id); }
-    public Call<JobWrapper> updateJob(long id, JobWrapper jobwrapper) { return jobService.updateJob(id, jobwrapper);}
+    public Call<JobWrapper> updateJob(JobWrapper jobwrapper) { return jobService.updateJob(jobwrapper); }
+    public Call<List<JobWrapper>> updateJobs(List<JobWrapper> jobs) { return jobService.updateJobs(jobs); }
 
     //Database operations
     // For locations
@@ -69,6 +70,10 @@ public class JobRepository {
 
     public Single<Task> findOneTaskByJobIdFromDatabase(long id){
         return this.mobileDatabase.getTaskDao().findOneTaskByJobId(id);
+    }
+
+    public Completable updateNeedsSyncUpdateByTaskIdInDatabase(Long id, boolean val){
+        return this.mobileDatabase.getJobDao().updateNeedsSyncUpdateByTaskId(id,val);
     }
 
     // For Joblog
@@ -132,19 +137,32 @@ public class JobRepository {
         return Completable.mergeArray(c1,c2);
     }
 
-    public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
-        //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
-        return (long)0;
+    public Completable deleteEdgeByIdInDatabase(Long edgeId, Long jobId){
+            Completable c1 = this.mobileDatabase.getJobDao().updateNeedsSyncUpdate(jobId, true);
+            Completable c2 = this.mobileDatabase.getEdgeDao().deleteEdgeById(edgeId);
+            return Completable.mergeArray(c1,c2);
+    }
+
+    public Single<List<Long>> findAllJobsThatNeedsSyncFromDatabase(){
+        return this.mobileDatabase.getJobDao().findAllJobsThatNeedsSync();
     }
 
     public Completable deleteNodeForTaskFromDatabase(Long taskId, Long nodeId){
         return this.mobileDatabase.getTaskNodeCrossRefDao().deleteNodeForTask(taskId,nodeId);
     }
+    
+    public Long findFirstNodeIdByJobIdFromDatabase(Long value) {
+        //TODO Wir haben nur die JobId und benötigen von einem Job den Startknoten
+        return (long)0;
+
 
    public Single<List<Edge>> findAllEdgesByTaskIdFromDatabase(Long taskId){
         return this.mobileDatabase.getEdgeDao().findAllEdgesByTaskId(taskId);
+
    }
 
+   public void deleteWholeDatabase(){
+       this.mobileDatabase.clearAllTables();
 
-
+   }
 }

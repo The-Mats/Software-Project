@@ -23,6 +23,9 @@ public interface JobLogDao{
 
     @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId")
     Single<List<JobLog>> findAllJobLogsByMaintenanceObjectId(Long maintenanceObjectId);
+
+    @Query("SELECT EXISTS(SELECT * FROM joblog WHERE id=:id LIMIT 1)")
+    boolean existsJobLogById(Long id);
     @Query("SELECT * FROM joblog WHERE maintenanceObjectId =:maintenanceObjectId AND jobId =:jobId")
     Single<JobLog> findOneJobLogByMaintenanceObjectIdAndJobId(Long maintenanceObjectId, Long jobId);
 
