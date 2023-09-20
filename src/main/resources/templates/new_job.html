@@ -16,7 +16,7 @@
             <p class="form_item">
                 <span class="label">Auftrag: </span>
                 <span>
-                <select class="option" th:field="*{task}">
+                <select class="option" required th:field="*{task}">
                     <option th:if="${tasks.size() != 0}" value="" th:text="${'Auftrag auswählen'}" selected hidden/>
                     <option th:each="task : ${tasks}" th:value="${task.id}" th:text="${task.name}" />
                 </select>
@@ -28,7 +28,7 @@
 
                 <span class="label">Mitarbeiter:</span>
                 <span>
-                <select class="option" th:field="*{assigned}">
+                <select class="option" required th:field="*{assigned}">
                     <option class="placeholder" value=""  th:text="${'Mitarbeiter auswhälen'}" selected hidden/>
                     <option th:each="account : ${accounts}" th:value="${account.id}" th:text="${account.name}" />
                 </select>

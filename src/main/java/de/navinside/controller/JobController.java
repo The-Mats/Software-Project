@@ -3,7 +3,6 @@ package de.navinside.controller;
 import de.navinside.model.Job;
 import de.navinside.model.Task;
 import de.navinside.repository.*;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -48,7 +47,7 @@ public class JobController {@Autowired
     }
 
     @RequestMapping(value = "/new", method = RequestMethod.POST)
-    public String createJob(@Valid Job job, final BindingResult bindingResult, final ModelMap model) {
+    public String createJob(Job job, final BindingResult bindingResult, final ModelMap model) {
 
         if (bindingResult.hasErrors() || !job.getTask().isEditable()) {
             List<Task> openTasks = taskRepository.findAll().stream().filter(Task::isEditable).toList();
