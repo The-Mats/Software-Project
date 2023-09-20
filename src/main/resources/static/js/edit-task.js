@@ -8,6 +8,7 @@ function add_click_listeners(popup) {
 
         group_row.addEventListener('click', () => {
             let unfold = group_row.classList.contains('unfolded')
+            group_row.querySelector('img').src = unfold ? arr_right : arr_down
             unfold ? group_row.classList.remove('unfolded') : group_row.classList.add('unfolded')
             for (let object of objects) {
                 object.hidden = unfold

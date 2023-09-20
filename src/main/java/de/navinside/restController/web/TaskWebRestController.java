@@ -85,6 +85,8 @@ public class TaskWebRestController {
             nodeRepository.delete(waypoint);
         });
 
+        nodeRepository.deleteAll(task.getNodes().stream().filter(node -> !node.isMaintenanceObject()).toList());
+
         taskRepository.delete(task);
         return response(200, "Task deleted");
     }

@@ -1,6 +1,6 @@
 <h2 th:text="${maintenanceObject.name + ' bearbeiten'}"></h2>
 <p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
-<form th:action="${'/maintenance-objects/edit/' + maintenanceObject.id}" th:object="${maintenanceObject}" class="popup-form">
+<form th:action="${'/maintenance-objects/edit/' + maintenanceObject.id}" th:object="${maintenanceObject}" onsubmit="" class="popup-form">
   <div class="form-group">
     <label>
       <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>

@@ -57,8 +57,10 @@ public class LocationPopupController {
             errors.add("Der Name darf nicht leer sein.");
         }
 
+        Location existingLocation = locationRepository.findByNameIgnoreCase(name);
+
         // check if name is taken
-        if (locationRepository.findByNameIgnoreCase(name) != null) {
+        if (existingLocation != null && existingLocation.getId() != location.getId()) {
             errors.add("Ein Standort mit diesem Namen existiert bereits.");
         }
 
