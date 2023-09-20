@@ -11,9 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
 
@@ -152,6 +150,18 @@ public class TaskController {
 
         taskRepository.save(task);
         return "redirect:/tasks";
+    }
+
+    @GetMapping("/history/{taskId}")
+    public String showTask(@PathVariable("taskId") String taskId, Model model) {
+        long id = Long.parseLong(taskId);
+        Optional<Task> optionalTask = taskRepository.findById(id);
+        if (optionalTask.isEmpty()) {
+            return "redirect:/tasks";
+        }
+        Task task = optionalTask.get();
+        model.addAttribute("task", task);
+        return "task_history";
     }
 
 }

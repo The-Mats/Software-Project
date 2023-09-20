@@ -33,6 +33,7 @@ public class Task {
     @ManyToOne @JoinColumn(name = "location_id")
     private Location location;
 
+    
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Edge> edges = new ArrayList<>();
