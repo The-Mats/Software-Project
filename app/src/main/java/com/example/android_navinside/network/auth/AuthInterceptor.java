@@ -43,6 +43,5 @@ public class AuthInterceptor implements Interceptor{
         } else {
             return chain.proceed(request);
         }
-
     }
 }
