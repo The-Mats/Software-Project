@@ -86,7 +86,7 @@ public class CaptureFragment extends Fragment {
         }
 
         // TODO muss eig getArguments
-        Bundle bundle = new Bundle();
+        Bundle bundle = getArguments();
 
         NavController navController = NavHostFragment.findNavController(this);
 
