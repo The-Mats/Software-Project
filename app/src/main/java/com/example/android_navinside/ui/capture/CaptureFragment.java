@@ -86,7 +86,7 @@ public class CaptureFragment extends Fragment {
         }
 
         // TODO muss eig getArguments
-        Bundle bundle = new Bundle();
+        Bundle bundle = getArguments();
 
         NavController navController = NavHostFragment.findNavController(this);
 
@@ -108,6 +108,8 @@ public class CaptureFragment extends Fragment {
                 //    Log.d("CaptureFragmentTest1", "the currentSpinnerSelectedItemId is: " + qrCodeViewModel.getObjPosition());
                 //}
                 captureViewModel.setSpinnerPositionNeedsChange(true);
+                Log.d("awdda","" + qrCodeViewModel.getObjPosition());
+                //spinnerSelectWaypoint.setSelection(qrCodeViewModel.getObjPosition());
             }
         });
 
@@ -291,6 +293,7 @@ public class CaptureFragment extends Fragment {
         imageAddPicture.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v) {
+                qrCodeViewModel.setObjPosition(spinnerSelectWaypoint.getSelectedItemPosition());
                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
                Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
