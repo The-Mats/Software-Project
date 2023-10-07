@@ -174,7 +174,9 @@ public class CaptureFragment extends Fragment {
             }
         } else {
             captureViewModel.setJobId(bundle.getLong("jobId"));
+            captureViewModel.setTaskId(bundle.getLong("taskId"));
             captureViewModel.loadJobFromDb();
+
         }
 
         captureViewModel.currentTask.observe(getViewLifecycleOwner(), new Observer<Task>() {
@@ -380,6 +382,7 @@ public class CaptureFragment extends Fragment {
                         itemObjNames.add(node.getName() + " " + node.getId());
                     }
                     itemObjNames.add("<Neues Wartungsobjekt hinzufügen>");
+                    Log.d("spinnerPointTypeSelectedItem", captureViewModel.maintenanceObjItems.getValue().toString());
                 }
                 break;
 
