@@ -45,9 +45,9 @@ public class CaptureViewModel extends ViewModel {
     private MutableLiveData<Long> newNodeId = new MutableLiveData<Long>();
 
     //@todo Use bundle to get taskId without hardcoding
-    private Long taskId = 1L;
+    private Long taskId;
 
-    private Long jobId = 1L;
+    private Long jobId;
 
     public byte[] getImage(){
         return image;
@@ -305,12 +305,14 @@ public class CaptureViewModel extends ViewModel {
                     job.setNeedsSyncUpdate(true);
                     jobRepository.updateJobInDatabase(job).subscribeOn(Schedulers.io()).subscribe();
                 }).
-                subscribeOn(Schedulers.io()).subscribe();
+                subscribeOn(Schedulers.io()).subscribe((job) -> Log.d("Capture", "Retrieved job from database."),
+                        throwable -> Log.e("Capture", "Could not retrieve job with JobId = " + jobId + " from database.", throwable));
 
         jobRepository.findOneTaskByJobIdFromDatabase(jobId).
                 observeOn(AndroidSchedulers.mainThread()).
                 doAfterSuccess(currentTask::postValue).
-                subscribeOn(Schedulers.io()).subscribe();
+                subscribeOn(Schedulers.io()).subscribe((task) -> Log.d("Capture", "Retrieved task from database."),
+                        throwable -> Log.e("Capture", "Could not retrieve task from database.", throwable));
 
 
         //jobRepository.findOneTaskByIdFromDatabase(taskId)
@@ -332,7 +334,7 @@ public class CaptureViewModel extends ViewModel {
     public void updateNodeDescription(String description) {
         currentNode.getValue().setDescription(description);
 
-        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(
@@ -349,7 +351,7 @@ public class CaptureViewModel extends ViewModel {
     @SuppressLint("CheckResult")
         public void updateNodeName(String name) {
         currentNode.getValue().setName(name);
-        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -379,7 +381,7 @@ public class CaptureViewModel extends ViewModel {
                             Log.d(CaptureViewModelTAG, "The id is: " +id);
                             // Update successful
                             currentNode.getValue().setImageId(id);
-                            nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+                            nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                                     .subscribeOn(Schedulers.io())
                                     .observeOn(AndroidSchedulers.mainThread())
                                     .subscribe(
@@ -403,7 +405,7 @@ public class CaptureViewModel extends ViewModel {
     @SuppressLint("CheckResult")
     public void updateNodeQrCode(String qrURL) {
         currentNode.getValue().setQrURL(qrURL);
-        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(

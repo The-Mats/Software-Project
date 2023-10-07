@@ -87,6 +87,7 @@ public class CaptureFragment extends Fragment {
 
         // TODO muss eig getArguments
         Bundle bundle = getArguments();
+        Log.d("Capture", "This is the JobId that was given: " + bundle.getLong("jobId"));
 
         NavController navController = NavHostFragment.findNavController(this);
 
@@ -165,14 +166,14 @@ public class CaptureFragment extends Fragment {
 
         //TODO inhalt des bundles definieren, muss geändert werden auf jobid
 
-        bundle.putLong("JobID", 1L);
+        //bundle.putLong("JobID", 1L);
 
         if (captureViewModel.currentTask.getValue() != null) {
-            if (bundle.getLong("JobID") != captureViewModel.currentTask.getValue().getId()) {
+            if (bundle.getLong("jobId") != captureViewModel.currentTask.getValue().getId()) {
                 captureViewModel.loadJobFromDb();
             }
         } else {
-            captureViewModel.setJobId(bundle.getLong("JobID"));
+            captureViewModel.setJobId(bundle.getLong("jobId"));
             captureViewModel.loadJobFromDb();
         }
 
