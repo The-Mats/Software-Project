@@ -284,7 +284,9 @@ public class CaptureFragment extends Fragment {
                         Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
                     }else{
                         captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
-
+                    if(spinnerPointType.equals("Wegpunkt")){captureViewModel.setCurrentNode(captureViewModel.waypointItems.getValue().get(position));}
+                    else if(spinnerPointType.equals("Wartungsobjekt")){captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));}
+                    else if(spinnerPointType.equals("Weg")){captureViewModel.setCurrentEdge(captureViewModel.edgeItems.getValue().get(position));}
                 }
             }
 
@@ -306,7 +308,7 @@ public class CaptureFragment extends Fragment {
         addPointButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
             }
         });
 
@@ -314,7 +316,9 @@ public class CaptureFragment extends Fragment {
             @Override
             public void onClick(View view){
                  captureViewModel.deleteCurrentNode();
+                 fillLowerSpinner();
             }
+
         });
 
         // OnClickListener to open the camera for Qr-Code
@@ -376,6 +380,7 @@ public class CaptureFragment extends Fragment {
 
                 break;
             case 1:
+
                 if(captureViewModel.waypointItems.getValue()!=null){
                 Log.d("spinnerPointTypeSelectedItem","MaintenanceObj is selected");
                     for(Node node : captureViewModel.maintenanceObjItems.getValue()){
