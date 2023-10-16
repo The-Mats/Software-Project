@@ -229,13 +229,16 @@ public class CaptureViewModel extends ViewModel {
         Node newWp = Node.createNewWaypoint(name, imageId, currentTask.getValue().getLocationId(), description);
         ExecutorService executor = Executors.newSingleThreadExecutor();
             executor.execute(()->{
-                newNodeId.setValue(nodeRepository.insertNodeReturnLong(newWp));
+                newNodeId.postValue(nodeRepository.insertNodeReturnLong(newWp));
+                //nodeRepository.insertNodeIntoDatabase(newWp, taskId).subscribe();
             });
         executor.shutdown();
     }
 
     public void createNewEdge() {
         Long first = getLastNodeInList();
+        nodeRepository.setNodeCrossref(taskId, newNodeId.getValue()).subscribeOn(Schedulers.io()).subscribe();
+        Log.d("CapViewMod", "ich habe versucht die crossref beim erstellen einer neuen edge zu speichern");
         if (first != null) {
             Edge newEdge = new Edge();
             newEdge.setFromNodeId(first);

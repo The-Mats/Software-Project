@@ -308,7 +308,28 @@ public class CaptureFragment extends Fragment {
         addPointButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
+                //captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
+                Log.d("CaptureFragment", "Add button gedrückt");
+                switch(spinnerPointType.getSelectedItemPosition()) {
+                    case -1:
+                        // no spinner item is selected
+                        Log.e("spinnerPointTypeSelectedItem","No Object is selected");
+                        break;
+                    case 0:
+                        captureViewModel.createNewWaypoint(String.valueOf(textInputObjName.getText()),String.valueOf(textInputDescription.getText()), null);
+                        break;
+                    case 1:
+                        Log.d("CapFrag", "Wartungsobjekt hinzugefügt (sollte ein wartungsobjekt zur route hinzufügen");
+                        break;
+                    case 2:
+                        Log.d("CapFrag", "Edge hinzugefügt (sollte nur die beschreibung und das bild einer bestehenden edge änden)");
+                        break;
+
+                    default:
+                        Log.e("CapFrag", "Addbutton konnte keine obere Spinnerposition finden");
+                        break;
+
+                }
             }
         });
 
