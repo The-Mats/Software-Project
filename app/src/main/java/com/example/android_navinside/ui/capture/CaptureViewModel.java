@@ -240,6 +240,7 @@ public class CaptureViewModel extends ViewModel {
         nodeRepository.setNodeCrossref(taskId, newNodeId.getValue()).subscribeOn(Schedulers.io()).subscribe();
         Log.d("CapViewMod", "ich habe versucht die crossref beim erstellen einer neuen edge zu speichern");
         if (first != null) {
+            Log.d("CapViewMod", "Die LastNode ist" + first.toString());
             Edge newEdge = new Edge();
             newEdge.setFromNodeId(first);
             newEdge.setToNodeId(newNodeId.getValue());
@@ -259,7 +260,8 @@ public class CaptureViewModel extends ViewModel {
     }
 
     public Long getLastNodeInList() {
-        if (!edgeItems.getValue().isEmpty()) {
+        //Hier wird jetzt davon ausgegangen, dass die erste Node ein Waypoint sein muss
+        if (!waypointItems.getValue().isEmpty()) {
             Node startNode = null;
             Edge startEdge = null;
 
@@ -284,11 +286,10 @@ public class CaptureViewModel extends ViewModel {
                     return e.getToNodeId();
                 }
             }
-
         } else {
             return null;
         }
-        return null;
+        return waypointItems.getValue().get(0).getId();
     }
 
     public void addMaintenanceObjectToRoute() {
