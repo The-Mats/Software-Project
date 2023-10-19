@@ -77,6 +77,10 @@ public class NodeRepository {
         return this.mobileDatabase.getNodeDao().insertNodeReturnLong(node);
     }
 
+    public Completable setNodeCrossref(Long taskId, Long nodeId) {
+        return this.mobileDatabase.getTaskNodeCrossRefDao().insertTaskNodeCrossRef(new TaskNodeCrossRef(taskId, nodeId));
+    }
+
 
     // Database operations for MaintenanceObjects
 
