@@ -264,6 +264,11 @@ public class CaptureFragment extends Fragment {
 
                     selectWaypointAdapter.clear();
                     selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
+                    for(int i=0 ; i<selectWaypointAdapter.getCount() ; i++){
+                        Object obj = selectWaypointAdapter.getItem(i);
+                        Log.d("selectWaypointAdapter", (String) obj);
+                    }
+
                     selectWaypointAdapter.notifyDataSetChanged();
                 }
             }
@@ -276,18 +281,28 @@ public class CaptureFragment extends Fragment {
         spinnerSelectWaypoint.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> parentView, View selectItemView, int position, long id) {
 
-                String selectedItem = parentView.getItemAtPosition(position).toString();
-                if ("<Neues Wartungsobjekt hinzufügen>".equals(selectedItem)) {
+                String selectedItemWaypoint = parentView.getItemAtPosition(position).toString();
+                if ("<Neues Wartungsobjekt hinzufügen>".equals(selectedItemWaypoint)) {
                     Log.d("Wartungsobjekt hinzufügen", "WOB hinzugefügt");
                      textInputObjName.setEnabled(true);
-                    }else if("<Neuen Wegpunkt hinzufügen>".equals(selectedItem)){
-                        Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
-                    }else{
-                        captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
-                    if(spinnerPointType.equals("Wegpunkt")){captureViewModel.setCurrentNode(captureViewModel.waypointItems.getValue().get(position));}
-                    else if(spinnerPointType.equals("Wartungsobjekt")){captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));}
-                    else if(spinnerPointType.equals("Weg")){captureViewModel.setCurrentEdge(captureViewModel.edgeItems.getValue().get(position));}
+                     textInputObjName.setText("");
+                     textInputDescription.setText("");
+                }else if("<Neuen Wegpunkt hinzufügen>".equals(selectedItemWaypoint)){
+                    Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
                 }
+                    //    captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
+                if(spinnerPointType.getSelectedItem().equals("Wegpunkt") && !(selectedItemWaypoint.equals("<Neuen Wegpunkt hinzufügen>"))){
+                    captureViewModel.setCurrentNode(captureViewModel.waypointItems.getValue().get(position));
+                    Log.d("Wartungsobjekt hinzufügen",selectedItemWaypoint + spinnerPointType.getSelectedItem() + spinnerSelectWaypoint.getSelectedItemPosition());
+                }
+                else if(spinnerPointType.getSelectedItem().equals("Wartungsobjekt") && !(selectedItemWaypoint.equals("<Neues Wartungsobjekt hinzufügen>"))){
+                    captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
+                    Log.d("Wartungsobjekt hinzufügen", String.valueOf(captureViewModel.maintenanceObjItems.getValue().get(position)));
+                    Log.d("Wartungsobjekt hinzufügen",selectedItemWaypoint + spinnerPointType.getSelectedItem() + spinnerSelectWaypoint.getSelectedItemPosition());
+                }
+                else if(spinnerPointType.equals("Weg")){captureViewModel.setCurrentEdge(captureViewModel.edgeItems.getValue().get(position));
+                    Log.d("Wartungsobjekt hinzufügen", String.valueOf(captureViewModel.edgeItems.getValue().get(position)));}
+
             }
 
             public void onNothingSelected(AdapterView<?> adapterView){
@@ -369,13 +384,14 @@ public class CaptureFragment extends Fragment {
                 Log.e("spinnerPointTypeSelectedItem","No Object is selected");
                 break;
             case 0:
-                itemObjNames.add("<Neuen Wegpunkt hinzufügen>");
+
                 if(captureViewModel.waypointItems.getValue()!=null){
                     Log.d("spinnerPointTypeSelectedItem","Waypoint is selected");
                     for(Node node : captureViewModel.waypointItems.getValue()){
                         itemObjNames.add(node.getName() + " " + node.getId());
                     }
-
+                    itemObjNames.add("<Neuen Wegpunkt hinzufügen>");
+                    Log.d("spinnerPointTypeSelectedItem", itemObjNames.toString());
                 }
 
                 break;
@@ -388,6 +404,7 @@ public class CaptureFragment extends Fragment {
                     }
                     itemObjNames.add("<Neues Wartungsobjekt hinzufügen>");
                     Log.d("spinnerPointTypeSelectedItem", captureViewModel.maintenanceObjItems.getValue().toString());
+                    Log.d("spinnerPointTypeSelectedItem", itemObjNames.toString());
                 }
                 break;
 
