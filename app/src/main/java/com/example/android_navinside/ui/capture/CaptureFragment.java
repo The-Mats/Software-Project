@@ -336,6 +336,7 @@ public class CaptureFragment extends Fragment {
                         captureViewModel.createNewWaypoint(String.valueOf(textInputObjName.getText()),String.valueOf(textInputDescription.getText()), null);
                         break;
                     case 1:
+                        captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
                         Log.d("CapFrag", "Wartungsobjekt hinzugefügt (sollte ein wartungsobjekt zur route hinzufügen");
                         break;
                     case 2:
