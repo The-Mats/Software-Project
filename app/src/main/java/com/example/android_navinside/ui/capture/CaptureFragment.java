@@ -296,6 +296,7 @@ public class CaptureFragment extends Fragment {
                     Log.d("Wartungsobjekt hinzufügen",selectedItemWaypoint + spinnerPointType.getSelectedItem() + spinnerSelectWaypoint.getSelectedItemPosition());
                 }
                 else if(spinnerPointType.getSelectedItem().equals("Wartungsobjekt") && !(selectedItemWaypoint.equals("<Neues Wartungsobjekt hinzufügen>"))){
+                    textInputObjName.setEnabled(false);
                     captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
                     Log.d("Wartungsobjekt hinzufügen", String.valueOf(captureViewModel.maintenanceObjItems.getValue().get(position)));
                     Log.d("Wartungsobjekt hinzufügen",selectedItemWaypoint + spinnerPointType.getSelectedItem() + spinnerSelectWaypoint.getSelectedItemPosition());
