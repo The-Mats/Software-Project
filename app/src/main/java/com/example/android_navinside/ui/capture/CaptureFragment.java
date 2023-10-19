@@ -260,7 +260,8 @@ public class CaptureFragment extends Fragment {
                     cardViewQrCode.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
                     addPointButton.setEnabled(true);
-                    buttonDeleteObj.setVisibility(View.GONE);
+                    buttonDeleteObj.setVisibility(View.VISIBLE);
+                    buttonDeleteObj.setEnabled(true);
 
                     selectWaypointAdapter.clear();
                     selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
