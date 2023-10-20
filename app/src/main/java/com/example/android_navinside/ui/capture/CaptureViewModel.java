@@ -539,6 +539,7 @@ public class CaptureViewModel extends ViewModel {
     @SuppressLint("CheckResult")
     public void setCurrentEdge(Edge edge){
         currentEdge.setValue(edge);
+        Log.d("CapViewModel", "Die Current Edge ist" + currentEdge.getValue().getId().toString());
     }
 
     public void onSpinnerItemSelected(int spinnerId, String selectedItem) {

@@ -247,7 +247,7 @@ public class CaptureFragment extends Fragment {
                     binding.textInputObjName.setText(null);
                     cardViewQrCode.setVisibility(View.GONE);
                     textInputObjName.setEnabled(true);
-                    addPointButton.setEnabled(false);
+                    addPointButton.setEnabled(true);
                     buttonDeleteObj.setVisibility(View.GONE);
 
                     selectWaypointAdapter.clear();
@@ -288,9 +288,14 @@ public class CaptureFragment extends Fragment {
                      textInputObjName.setEnabled(true);
                      textInputObjName.setText("");
                      textInputDescription.setText("");
+                     addPointButton.setText("OBJEKT HINZUFÜGEN");
                 }else if("<Neuen Wegpunkt hinzufügen>".equals(selectedItemWaypoint)){
                     Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
+                    addPointButton.setText("OBJEKT HINZUFÜGEN");
+                } else {
+                    addPointButton.setText("OBJEKT BEARBEITEN");
                 }
+
                     //    captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
                 if(spinnerPointType.getSelectedItem().equals("Wegpunkt") && !(selectedItemWaypoint.equals("<Neuen Wegpunkt hinzufügen>"))){
                     captureViewModel.setCurrentNode(captureViewModel.waypointItems.getValue().get(position));
@@ -302,8 +307,10 @@ public class CaptureFragment extends Fragment {
                     Log.d("Wartungsobjekt hinzufügen", String.valueOf(captureViewModel.maintenanceObjItems.getValue().get(position)));
                     Log.d("Wartungsobjekt hinzufügen",selectedItemWaypoint + spinnerPointType.getSelectedItem() + spinnerSelectWaypoint.getSelectedItemPosition());
                 }
-                else if(spinnerPointType.equals("Weg")){captureViewModel.setCurrentEdge(captureViewModel.edgeItems.getValue().get(position));
-                    Log.d("Wartungsobjekt hinzufügen", String.valueOf(captureViewModel.edgeItems.getValue().get(position)));}
+                else if(spinnerPointType.getSelectedItem().equals("Weg")){
+                    captureViewModel.setCurrentEdge(captureViewModel.edgeItems.getValue().get(position));
+                    Log.d("Wartungsobjekt hinzufügen", String.valueOf(captureViewModel.edgeItems.getValue().get(position)));
+                }
 
             }
 
@@ -327,20 +334,31 @@ public class CaptureFragment extends Fragment {
             public void onClick(View view) {
                 //captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
                 Log.d("CaptureFragment", "Add button gedrückt");
+                String selectedItemLowerSpinner = spinnerSelectWaypoint.getSelectedItem().toString();
                 switch(spinnerPointType.getSelectedItemPosition()) {
+
                     case -1:
                         // no spinner item is selected
                         Log.e("spinnerPointTypeSelectedItem","No Object is selected");
                         break;
+
                     case 0:
-                        captureViewModel.createNewWaypoint(String.valueOf(textInputObjName.getText()),String.valueOf(textInputDescription.getText()), null);
+                        if("<Neuen Wegpunkt hinzufügen>".equals(selectedItemLowerSpinner)) {
+                            captureViewModel.createNewWaypoint(String.valueOf(textInputObjName.getText()), String.valueOf(textInputDescription.getText()), null);
+                        } else {
+                            captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
+                            captureViewModel.updateNodeName(String.valueOf(textInputObjName.getText()));
+                        }
                         break;
+
                     case 1:
                         captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
                         Log.d("CapFrag", "Wartungsobjekt hinzugefügt (sollte ein wartungsobjekt zur route hinzufügen");
                         break;
+
                     case 2:
-                        Log.d("CapFrag", "Edge hinzugefügt (sollte nur die beschreibung und das bild einer bestehenden edge änden)");
+                        captureViewModel.updateEdgeDescription(String.valueOf(textInputDescription.getText()));
+                        Log.d("CapFrag", "Edge geändert (sollte nur die beschreibung und das bild einer bestehenden edge änden)");
                         break;
 
                     default:
