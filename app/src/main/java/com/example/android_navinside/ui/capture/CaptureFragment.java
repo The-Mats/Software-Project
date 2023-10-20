@@ -265,11 +265,6 @@ public class CaptureFragment extends Fragment {
 
                     selectWaypointAdapter.clear();
                     selectWaypointAdapter.addAll(itemObjNamesLowerSpinner);
-                    for(int i=0 ; i<selectWaypointAdapter.getCount() ; i++){
-                        Object obj = selectWaypointAdapter.getItem(i);
-                        Log.d("selectWaypointAdapter", (String) obj);
-                    }
-
                     selectWaypointAdapter.notifyDataSetChanged();
                 }
             }
@@ -291,6 +286,9 @@ public class CaptureFragment extends Fragment {
                      addPointButton.setText("OBJEKT HINZUFÜGEN");
                 }else if("<Neuen Wegpunkt hinzufügen>".equals(selectedItemWaypoint)){
                     Log.d("Wegpunkt hinzufügen","WGP hinzugefügt");
+                    buttonDeleteObj.setVisibility(View.GONE);
+                    textInputObjName.setText("");
+                    textInputDescription.setText("");
                     addPointButton.setText("OBJEKT HINZUFÜGEN");
                 } else {
                     addPointButton.setText("OBJEKT BEARBEITEN");
@@ -299,6 +297,7 @@ public class CaptureFragment extends Fragment {
                     //    captureViewModel.setCurrentNode(captureViewModel.maintenanceObjItems.getValue().get(position));
                 if(spinnerPointType.getSelectedItem().equals("Wegpunkt") && !(selectedItemWaypoint.equals("<Neuen Wegpunkt hinzufügen>"))){
                     captureViewModel.setCurrentNode(captureViewModel.waypointItems.getValue().get(position));
+                    buttonDeleteObj.setVisibility(View.VISIBLE);
                     Log.d("Wartungsobjekt hinzufügen",selectedItemWaypoint + spinnerPointType.getSelectedItem() + spinnerSelectWaypoint.getSelectedItemPosition());
                 }
                 else if(spinnerPointType.getSelectedItem().equals("Wartungsobjekt") && !(selectedItemWaypoint.equals("<Neues Wartungsobjekt hinzufügen>"))){
@@ -322,7 +321,7 @@ public class CaptureFragment extends Fragment {
         imageAddPicture.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v) {
-                qrCodeViewModel.setObjPosition(spinnerSelectWaypoint.getSelectedItemPosition());
+               qrCodeViewModel.setObjPosition(spinnerSelectWaypoint.getSelectedItemPosition());
                captureViewModel.updateNodeDescription(String.valueOf(textInputDescription.getText()));
                Log.d("textInputDesc", "Text Changed" + String.valueOf(textInputDescription.getText()));
                Navigation.findNavController(v).navigate(R.id.action_navigation_capture_to_navigation_camera);
@@ -402,6 +401,7 @@ public class CaptureFragment extends Fragment {
                         }
                     }
                 }
+
             }
         });
 

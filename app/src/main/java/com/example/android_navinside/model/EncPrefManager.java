@@ -21,7 +21,7 @@ public class EncPrefManager {
     private static final String TOKEN_KEY = "jwt-token";
     private static final String USERID_KEY = "user-id";
     private static final String NAME_KEY = "name";
-    private boolean connecToInternet = false;
+    private boolean connecToInternet = true;
 
     @Inject
     public EncPrefManager() {
