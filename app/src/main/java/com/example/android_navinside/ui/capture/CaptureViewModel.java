@@ -151,18 +151,22 @@ public class CaptureViewModel extends ViewModel {
                     eingehend = edge;
                 }
             }
+            Log.d("CapViewMod", currentTask.getValue().getFirstNodeId().toString());
+            Log.d("CapViewMod", currentNode.getValue().getId().toString());
 
             //Start Node
             if (currentNode.getValue().getId().equals(currentTask.getValue().getFirstNodeId())) {
 
                 if (ausgehend != null) {
-                    currentTask.getValue().setFirstNodeId(ausgehend.getFromNodeId());
+                    currentTask.getValue().setFirstNodeId(ausgehend.getToNodeId());
 
                     Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
 
                     Completable c2 = jobRepository.updateTaskInDatabase(currentTask.getValue());
 
-                    Completable.mergeArray(c1,c2).
+                    Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
+
+                    Completable.mergeArray(c1,c2, c3).
                             observeOn(AndroidSchedulers.mainThread()).
                             doAfterTerminate(() -> loadJobFromDb()).
                             subscribeOn(Schedulers.io()).
@@ -170,13 +174,14 @@ public class CaptureViewModel extends ViewModel {
                                     throwable -> Log.e("CapViewMod", "Maint nicht erfolgreich gelöscht", throwable));
 
                 } else {
+                    currentTask.getValue().setFirstNodeId(null);
+
                     Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
 
                     Completable c2 = jobRepository.updateTaskInDatabase(currentTask.getValue());
 
-                    Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
 
-                    Completable.mergeArray(c1, c2, c3).
+                    Completable.mergeArray(c1, c2).
                             observeOn(AndroidSchedulers.mainThread()).
                             doAfterTerminate(() -> loadJobFromDb()).
                             subscribeOn(Schedulers.io()).
@@ -210,7 +215,9 @@ public class CaptureViewModel extends ViewModel {
 
                     Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
 
-                    Completable.mergeArray(c1,c2,c3).
+                    Completable c4 = jobRepository.insertEdgeIntoDatabase(binder);
+
+                    Completable.mergeArray(c1,c2,c3,c4).
                             observeOn(AndroidSchedulers.mainThread()).
                             doAfterTerminate(() -> loadJobFromDb()).
                             subscribeOn(Schedulers.io()).
@@ -520,8 +527,8 @@ public class CaptureViewModel extends ViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .doAfterSuccess(edgeItems::postValue)
                 .subscribeOn(Schedulers.io())
-                .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Node List request successful"),
-                        throwable -> Log.e(CaptureViewModelTAG, "Node List request not successful",throwable));
+                .subscribe((Edge) -> Log.d(CaptureViewModelTAG, "Edge List request successful"),
+                        throwable -> Log.e(CaptureViewModelTAG, "Edge List request not successful",throwable));
     }
     @SuppressLint("CheckResult")
     public void setCurrentNode(Node node){
