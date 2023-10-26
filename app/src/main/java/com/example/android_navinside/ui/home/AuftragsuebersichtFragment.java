@@ -126,7 +126,9 @@ public class AuftragsuebersichtFragment extends Fragment implements HomeAdapter.
     }
     private void startCaptureClicked() {
         Bundle payload = new Bundle();
-        payload.putSerializable("jobData", homeViewModel.getCurrentJobData().getValue());
+        payload.putLong("jobId", homeViewModel.getCurrentJobData().getValue().getJobWrapper().getJob().getId());
+        payload.putLong("taskId", homeViewModel.getCurrentJobData().getValue().getJobWrapper().getTask().getId());
+        Log.d("Capture","This is the JobId that was transmitted: " + homeViewModel.getCurrentJobData().getValue().getJobWrapper().getJob().getId());
         this.navController.navigate(R.id.action_auftragsuebersicht_to_navigation_capture, payload);
     }
 }

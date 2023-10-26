@@ -45,9 +45,9 @@ public class CaptureViewModel extends ViewModel {
     private MutableLiveData<Long> newNodeId = new MutableLiveData<Long>();
 
     //@todo Use bundle to get taskId without hardcoding
-    private Long taskId = 1L;
+    private Long taskId;
 
-    private Long jobId = 1L;
+    private Long jobId;
 
     public byte[] getImage(){
         return image;
@@ -151,18 +151,22 @@ public class CaptureViewModel extends ViewModel {
                     eingehend = edge;
                 }
             }
+            Log.d("CapViewMod", currentTask.getValue().getFirstNodeId().toString());
+            Log.d("CapViewMod", currentNode.getValue().getId().toString());
 
             //Start Node
             if (currentNode.getValue().getId().equals(currentTask.getValue().getFirstNodeId())) {
 
                 if (ausgehend != null) {
-                    currentTask.getValue().setFirstNodeId(ausgehend.getFromNodeId());
+                    currentTask.getValue().setFirstNodeId(ausgehend.getToNodeId());
 
                     Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
 
                     Completable c2 = jobRepository.updateTaskInDatabase(currentTask.getValue());
 
-                    Completable.mergeArray(c1,c2).
+                    Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
+
+                    Completable.mergeArray(c1,c2, c3).
                             observeOn(AndroidSchedulers.mainThread()).
                             doAfterTerminate(() -> loadJobFromDb()).
                             subscribeOn(Schedulers.io()).
@@ -170,13 +174,14 @@ public class CaptureViewModel extends ViewModel {
                                     throwable -> Log.e("CapViewMod", "Maint nicht erfolgreich gelöscht", throwable));
 
                 } else {
+                    currentTask.getValue().setFirstNodeId(null);
+
                     Completable c1 = jobRepository.deleteNodeForTaskFromDatabase(taskId, currentNode.getValue().getId());
 
                     Completable c2 = jobRepository.updateTaskInDatabase(currentTask.getValue());
 
-                    Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
 
-                    Completable.mergeArray(c1, c2, c3).
+                    Completable.mergeArray(c1, c2).
                             observeOn(AndroidSchedulers.mainThread()).
                             doAfterTerminate(() -> loadJobFromDb()).
                             subscribeOn(Schedulers.io()).
@@ -210,7 +215,9 @@ public class CaptureViewModel extends ViewModel {
 
                     Completable c3 = jobRepository.deleteEdgeInDatabase(ausgehend);
 
-                    Completable.mergeArray(c1,c2,c3).
+                    Completable c4 = jobRepository.insertEdgeIntoDatabase(binder);
+
+                    Completable.mergeArray(c1,c2,c3,c4).
                             observeOn(AndroidSchedulers.mainThread()).
                             doAfterTerminate(() -> loadJobFromDb()).
                             subscribeOn(Schedulers.io()).
@@ -229,14 +236,18 @@ public class CaptureViewModel extends ViewModel {
         Node newWp = Node.createNewWaypoint(name, imageId, currentTask.getValue().getLocationId(), description);
         ExecutorService executor = Executors.newSingleThreadExecutor();
             executor.execute(()->{
-                newNodeId.setValue(nodeRepository.insertNodeReturnLong(newWp));
+                newNodeId.postValue(nodeRepository.insertNodeReturnLong(newWp));
+                //nodeRepository.insertNodeIntoDatabase(newWp, taskId).subscribe();
             });
         executor.shutdown();
     }
 
     public void createNewEdge() {
         Long first = getLastNodeInList();
+        nodeRepository.setNodeCrossref(taskId, newNodeId.getValue()).subscribeOn(Schedulers.io()).subscribe();
+        Log.d("CapViewMod", "ich habe versucht die crossref beim erstellen einer neuen edge zu speichern");
         if (first != null) {
+            Log.d("CapViewMod", "Die LastNode ist" + first.toString());
             Edge newEdge = new Edge();
             newEdge.setFromNodeId(first);
             newEdge.setToNodeId(newNodeId.getValue());
@@ -256,7 +267,8 @@ public class CaptureViewModel extends ViewModel {
     }
 
     public Long getLastNodeInList() {
-        if (!edgeItems.getValue().isEmpty()) {
+        //Hier wird jetzt davon ausgegangen, dass die erste Node ein Waypoint sein muss
+        if (!waypointItems.getValue().isEmpty()) {
             Node startNode = null;
             Edge startEdge = null;
 
@@ -281,11 +293,10 @@ public class CaptureViewModel extends ViewModel {
                     return e.getToNodeId();
                 }
             }
-
         } else {
             return null;
         }
-        return null;
+        return waypointItems.getValue().get(0).getId();
     }
 
     public void addMaintenanceObjectToRoute() {
@@ -305,12 +316,14 @@ public class CaptureViewModel extends ViewModel {
                     job.setNeedsSyncUpdate(true);
                     jobRepository.updateJobInDatabase(job).subscribeOn(Schedulers.io()).subscribe();
                 }).
-                subscribeOn(Schedulers.io()).subscribe();
+                subscribeOn(Schedulers.io()).subscribe((job) -> Log.d("Capture", "Retrieved job from database."),
+                        throwable -> Log.e("Capture", "Could not retrieve job with JobId = " + jobId + " from database.", throwable));
 
         jobRepository.findOneTaskByJobIdFromDatabase(jobId).
                 observeOn(AndroidSchedulers.mainThread()).
                 doAfterSuccess(currentTask::postValue).
-                subscribeOn(Schedulers.io()).subscribe();
+                subscribeOn(Schedulers.io()).subscribe((task) -> Log.d("Capture", "Retrieved task from database."),
+                        throwable -> Log.e("Capture", "Could not retrieve task from database.", throwable));
 
 
         //jobRepository.findOneTaskByIdFromDatabase(taskId)
@@ -332,7 +345,7 @@ public class CaptureViewModel extends ViewModel {
     public void updateNodeDescription(String description) {
         currentNode.getValue().setDescription(description);
 
-        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(
@@ -349,7 +362,7 @@ public class CaptureViewModel extends ViewModel {
     @SuppressLint("CheckResult")
         public void updateNodeName(String name) {
         currentNode.getValue().setName(name);
-        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -379,7 +392,7 @@ public class CaptureViewModel extends ViewModel {
                             Log.d(CaptureViewModelTAG, "The id is: " +id);
                             // Update successful
                             currentNode.getValue().setImageId(id);
-                            nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+                            nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                                     .subscribeOn(Schedulers.io())
                                     .observeOn(AndroidSchedulers.mainThread())
                                     .subscribe(
@@ -403,7 +416,7 @@ public class CaptureViewModel extends ViewModel {
     @SuppressLint("CheckResult")
     public void updateNodeQrCode(String qrURL) {
         currentNode.getValue().setQrURL(qrURL);
-        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), 1L)
+        nodeRepository.UpdateNodeInDatabase(currentNode.getValue(), taskId)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -514,8 +527,8 @@ public class CaptureViewModel extends ViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .doAfterSuccess(edgeItems::postValue)
                 .subscribeOn(Schedulers.io())
-                .subscribe((Node) -> Log.d(CaptureViewModelTAG, "Node List request successful"),
-                        throwable -> Log.e(CaptureViewModelTAG, "Node List request not successful",throwable));
+                .subscribe((Edge) -> Log.d(CaptureViewModelTAG, "Edge List request successful"),
+                        throwable -> Log.e(CaptureViewModelTAG, "Edge List request not successful",throwable));
     }
     @SuppressLint("CheckResult")
     public void setCurrentNode(Node node){
@@ -526,6 +539,7 @@ public class CaptureViewModel extends ViewModel {
     @SuppressLint("CheckResult")
     public void setCurrentEdge(Edge edge){
         currentEdge.setValue(edge);
+        Log.d("CapViewModel", "Die Current Edge ist" + currentEdge.getValue().getId().toString());
     }
 
     public void onSpinnerItemSelected(int spinnerId, String selectedItem) {

@@ -25,7 +25,7 @@ public class UrlInterceptor implements Interceptor{
 
 
         Request request = chain.request();
-        String internetUrl = "http://134.245.1.240:1800";
+        String internetUrl = "http://134.245.1.240:1500";
         String localUrl = "http://10.0.2.2:8080";
         String usedUrl;
 
