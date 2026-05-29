@@ -1,0 +1,30 @@
+.popup {
+    display: none;
+}
+
+div.popup-window  {
+
+    top: 10vh;
+    left: 50%;
+
+    transform: translateX(-50%);
+    position: absolute;
+    background-color: white;
+    border: 1px solid black;
+    width: auto;
+    height: auto;
+    border-radius: 5px;
+    z-index: 2;
+    padding: 2%;
+    text-align: center;
+}
+
+div.popup-background {
+    background-color: rgba(179, 179, 179, 0.5);
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}

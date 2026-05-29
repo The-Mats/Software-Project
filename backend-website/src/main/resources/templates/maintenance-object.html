@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>NavInside</title>
+</head>
+<body>
+<th:block th:fragment="content">
+    <div class="container">
+        <h2>Wartungsobjekt</h2>
+        <p><strong>Name</strong></p>
+        <p th:text="${object.name}"></p>
+        <p><strong>Id</strong></p>
+        <p th:text="${object.id}"></p>
+        <p><strong>Standort</strong></p>
+        <p th:text="${object.location.name}"></p>
+        <p><strong>Zuletzt</strong></p>
+        <p th:if="${object.lastCompleted}" th:text="${object.lastCompleted}"></p>
+        <p th:unless="${object.lastCompleted}">Nie</p>
+        <p><strong>QR-URL</strong></p>
+        <p th:text="${object.qrURL}"></p>
+
+    </div>
+</th:block>
+</body>
+</html>

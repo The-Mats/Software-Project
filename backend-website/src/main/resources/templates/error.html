@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>NavInside</title>
+</head>
+<body>
+<th:block th:fragment="content">
+    <div class="container">
+        <h2 th:text="${'Error ' + status}"></h2>
+        <p class="alert alert-danger" th:if="${param.objectNotFound}">Das Wartungsobjekt wurde nicht gefunden.</p>
+        <p class="alert alert-danger" th:if="${status == 404}">Die angefragte Seite wurde nicht gefunden.</p>
+        <a class="btn btn-secondary" href="javascript:history.back()">Zurück zur letzten Seite</a>
+    </div>
+</th:block>
+</body>
+</html>

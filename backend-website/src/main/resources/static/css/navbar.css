@@ -1,0 +1,24 @@
+.navbar {
+    font-size: 2.5vh;
+    display: flex;
+    background: linear-gradient(var(--green), white);
+}
+
+.navbar-brand img {
+    height: 8vh;
+}
+
+.navbar .nav-item {
+    margin: 1.25rem 0.5rem 0 0;
+}
+
+.nav-item img {
+    height: 3vh;
+    margin-right: 0.6rem;
+}
+
+.nav-item:hover {
+    color: var(--aqua);
+}
+
+

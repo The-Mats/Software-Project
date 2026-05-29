@@ -1,0 +1,45 @@
+form input {
+    margin: 5px 0 5px 0;
+}
+
+form select {
+    margin: 5px 0 5px 0;
+}
+
+.container {
+    text-align: center;
+}
+
+button.btn-primary {
+    text-align: center;
+    background-color: var(--green);
+    border-color: var(--green);
+    margin-bottom: 10px;
+}
+
+button.btn-primary:hover {
+    background-color: var(--aqua);
+    border-color: var(--aqua);
+}
+
+.form-control {
+    width: 30vw;
+}
+
+.maintenance-group .form-control {
+    width: 26vw;
+}
+
+.maintenance-group button {
+    margin: auto;
+}
+
+.maintenance-group {
+    width: 30vw;
+    display: flex;
+    margin: 2px auto 0 auto;
+}
+
+.maintenance-group button {
+    display: flex;
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Popup</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+<th:block th:fragment="popup">
+<link rel="stylesheet" th:href="@{/css/popup.css}">
+<div class="popup-background popup">
+    <div class="popup-window popup">
+        <h3 id="popup-heading"></h3>
+        <form id="popup-form" action="/">
+            <button type="button" class="btn btn-success" value="Bestätigen"></button>
+        </form>
+    </div>
+</div>
+    <script th:src="@{/js/popup.js}"></script>
+</th:block>
+</body>
+</html>

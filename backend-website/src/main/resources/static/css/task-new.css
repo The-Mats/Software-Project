@@ -1,0 +1,49 @@
+.container {
+    text-align: center;
+}
+
+th.arrow-column, tr.arrow-column {
+    width: 35px;
+}
+
+table {
+    text-align: left;
+}
+
+th.object-column {
+    width: min(400px, 75vw)
+}
+
+.form-group {
+    margin: 5px 0;
+}
+
+table.table {
+    margin: 0 auto;
+    align-self: center;
+    width: fit-content;
+}
+
+td.select_column input[type=checkbox]{
+    display: block;
+    align-self: center;
+    margin: auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+}
+
+tr {
+    height: 35px
+}
+
+.form-group label input[type=text] {
+    width: 30vw;
+}
+
+.form-group label textarea {
+    resize: none;
+    height: 20vh;
+    width: 30vw;
+}
+

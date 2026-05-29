@@ -1,0 +1,21 @@
+input.btn-primary {
+    background-color: var(--green);
+    border-color: var(--green);
+    width: 100px;
+    margin: 0 auto 0 auto;
+    display: block;
+}
+
+
+input.btn-primary:hover {
+    background-color: var(--aqua);
+    border-color: var(--aqua);
+}
+
+a {
+    text-decoration: none;
+}
+
+#create-href {
+    display: inline-block;
+}

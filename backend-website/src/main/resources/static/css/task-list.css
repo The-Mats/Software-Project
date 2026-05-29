@@ -1,0 +1,68 @@
+.container {
+    align-content: center;
+    text-align: center;
+}
+
+table {
+    text-align: left;
+}
+
+th.arrow-column, td.arrow-column {
+    width: 35px;
+}
+
+table tr:hover {
+    cursor: pointer;
+}
+
+table th:hover {
+    cursor: default;
+}
+
+tr img {
+    margin: auto;
+}
+
+tr.task-column {
+    width: 50%;
+}
+
+th.location-column {
+    width: 150px;
+}
+
+th.last-column {
+    width: 150px;
+}
+
+th.history-column {
+    width: 100px;
+    justify-content: center;
+    text-align: center;
+
+}
+
+td.history-column {
+    width: 100px;
+    justify-content: center;
+    text-align: center;
+    height: 47px;
+}
+
+
+td.history-column button {
+    height: 30px;
+    width: 30px;
+    display: flex;
+    margin: 0 auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+
+td.history-column button {
+    background-image: url("/webjars/bootstrap-icons/1.10.5/icons/clock-history.svg");
+}
+
+

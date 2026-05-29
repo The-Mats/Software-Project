@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>NavInside</title>
+    <link rel="stylesheet" href="../static/css/location-list.css">
+    <link rel="stylesheet" href="../static/css/task-new.css">
+</head>
+<body>
+<th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/create-button.css}">
+    <link rel="stylesheet" th:href="@{/css/task-new.css}">
+    <div class="container">
+        <h2>Auftrag erstellen</h2>
+        <p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
+        <form th:action="@{/tasks/new}" th:object="${task}" method="POST">
+            <div class="form-group">
+                <label>
+                    <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <textarea class="form-control" name="description" th:field="*{description}" placeholder="Beschreibung"></textarea>
+                </label>
+            </div>
+
+            <div class="form-group">
+            <label>
+                <select name="location" th:field="*{location}" class="form-label form-select" required>
+                    <option value="" class="placeholder" hidden>Standort auswählen</option>
+                    <option th:field="*{location}" th:value="${location.id}" th:text="${location.name}" th:each="location : ${locations}"></option>
+                </select>
+            </label>
+            </div>
+
+            <table class="table maintenanceObjects-table" hidden>
+                <thead>
+                    <th class="arrow-column"></th>
+                    <th class="object-column">Wartungsobjekt</th>
+                    <th class="select-column">Ausgewählt</th>
+                </thead>
+                <tbody id="maintenanceObjects">
+                </tbody>
+            </table>
+
+            <div class="form-group">
+                <input type="submit" class="btn btn-primary" value="Erstellen"/>
+            </div>
+        </form>
+    </div>
+    <script th:src="@{/js/task-new.js}"></script>
+    <script th:if="${maintenanceObjects}" th:inline="javascript">
+        /*<![CDATA[*/
+        let maintenanceObjects = /*[[${maintenanceObjects}]]*/ [];
+        load_objects(maintenanceObjects)
+        /*]]>*/
+    </script>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>NavInside</title>
+</head>
+<body>
+<th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/create-button.css}">
+    <link rel="stylesheet" th:href="@{/css/maintenance-objects-new.css}">
+    <div class="container">
+        <h2>Wartungsobjekte erstellen</h2>
+        <p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
+        <form th:action="@{/maintenance-objects/new}"  method="POST">
+            <label>
+            <select th:object="${location}" name="location" class="form-label form-select">
+                <option th:if="${selected_location != null}" th:value="${selected_location.id}" th:text="${selected_location.name}"></option>
+                <option value="" class="placeholder" hidden>Standort auswählen</option>
+                <th:block th:each="location : ${locations}">
+                    <option th:if="${selected_location != location}" th:value="${location.id}" th:text="${location.name}"></option>
+                </th:block>
+            </select>
+            </label>
+            <p>Wartungsobjekte hinzufügen</p>
+            <div class="maintenanceObjects">
+                <th:block th:if="${maintenanceObjects}" th:each="object, iterStat : ${maintenanceObjects}">
+                    <div class="maintenance-group" th:id="${'g' + iterStat.index}">
+                        <input type="text" th:name="${'object' + iterStat.index}" class="form-text form-control" placeholder="Bezeichnung" th:value="${object.name}" required>
+                        <button type="button" class="btn btn-close"></button>
+                    </div>
+                </th:block>
+            </div>
+            <p></p>
+            <button type="button" class="btn btn-primary new-maintenance">+</button>
+            <div class="form-group">
+                <input type="submit" class="btn btn-primary" value="Erstellen"/>
+            </div>
+        </form>
+    </div>
+    <script th:src="@{/js/add-maintenance-objects.js}"></script>
+    <script th:if="${maintenanceObjects}" th:inline="javascript">
+        /*<![CDATA[*/
+        let maintenanceObjects = /*[[${maintenanceObjects}]]*/ []
+        count = maintenanceObjects.length
+
+        for (let i = 0; i < count; i++) {
+            let div = document.querySelector('#g' + i)
+            div.querySelector('button').addEventListener('click', () => {
+                div.remove()
+            })
+        }
+        /*]]>*/
+    </script>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org" th:insert="~{layout :: page}">
+<head>
+    <meta charset="UTF-8">
+    <title>NavInside</title>
+</head>
+<body>
+<th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <div class="container">
+        <h2>Login</h2>
+        <p class="alert alert-success" th:if="${param.logout}">Du hast dich abgemeldet.</p>
+        <p class="alert alert-danger" th:if="${param.error}">Falscher/s Benutzername oder Passwort.</p>
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label>
+                    <input type="text" name="username" class="form-control" placeholder="Benutzername" required/>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="password" name="password" class="form-control" placeholder="Passwort" required/>
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" name="login" class="btn btn-primary" value="Login"/>
+            </div>
+        </form>
+    </div>
+</th:block>
+</body>
+</html>

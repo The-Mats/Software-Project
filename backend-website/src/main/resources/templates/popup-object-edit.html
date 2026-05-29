@@ -1,0 +1,37 @@
+<h2 th:text="${maintenanceObject.name + ' bearbeiten'}"></h2>
+<p th:if="${errors}" class="alert alert-danger" th:text="${error}" th:each="error : ${errors}"></p>
+<form th:action="${'/maintenance-objects/edit/' + maintenanceObject.id}" th:object="${maintenanceObject}" onsubmit="" class="popup-form">
+  <div class="form-group">
+    <label>
+      <input type="text" name="name" class="form-control" th:field="*{name}" placeholder="Name" required/>
+    </label>
+  </div>
+  <div class="form-group">
+    <button class="btn btn-success btn-submit" type="button">Bestätigen</button>
+    <button class="btn btn-secondary btn-cancel" type="button">Abbrechen</button>
+  </div>
+</form>
+<style>
+  .popup-window .popup-form {
+    align-content: center;
+    text-align: center;
+  }
+
+  .popup-window .form-group {
+    margin: 5px auto;
+    width: 30vw;
+  }
+  .popup-window .form-group label textarea, .form-group label input[type=text] {;
+    width: 30vw;
+  }
+
+  .popup-window .form-group label textarea {
+    resize: none;
+    height: 20vh;
+  }
+
+  div.popup-background {
+    height: 100%;
+  }
+
+</style>
