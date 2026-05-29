@@ -1,0 +1,148 @@
+plugins {
+    id 'com.android.application'
+    id 'dagger.hilt.android.plugin'
+}
+
+android {
+    namespace 'com.example.android_navinside'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.android_navinside"
+        minSdk 30
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        viewBinding true
+        dataBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.6.0'
+    implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.datastore:datastore-preferences-core:1.0.0'
+    implementation 'androidx.datastore:datastore-preferences-rxjava3:1.0.0'
+
+    // To avoid the use of duplicate classes:
+    constraints {
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
+            because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
+        }
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0") {
+            because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
+        }
+    }
+    // QR-Code scanner
+    implementation group: 'com.google.zxing', name: 'core', version: '3.5.2'
+
+    implementation "androidx.security:security-crypto:1.1.0-alpha06"
+
+    // For Identity Credential APIs
+    implementation "androidx.security:security-identity-credential:1.0.0-alpha03"
+
+    // For App Authentication APIs
+    implementation "androidx.security:security-app-authenticator:1.0.0-alpha02"
+
+    // For App Authentication API testing
+    androidTestImplementation "androidx.security:security-app-authenticator:1.0.0-alpha01"
+
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+
+    //datastore
+    implementation "androidx.datastore:datastore:1.0.0"
+
+    // optional - RxJava2 support
+    implementation "androidx.datastore:datastore-rxjava2:1.0.0"
+
+    // optional - RxJava3 support
+    implementation "androidx.datastore:datastore-rxjava3:1.0.0"
+
+    implementation 'androidx.core:core-splashscreen:1.0.0-alpha02'
+
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    def lifecycle_version = "2.6.2"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:2.6.2"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2"
+
+    // Notice: Latest version needs SDK 34, however, the gradle-plugin necessary for Java 11 was only tested up to SDK 33.
+    def nav_version = "2.6.0"
+    implementation "androidx.navigation:navigation-fragment:$nav_version"
+    implementation "androidx.navigation:navigation-ui:$nav_version"
+    implementation "androidx.navigation:navigation-compose:$nav_version"
+
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+
+    def camerax_version = "1.2.3"
+    implementation "androidx.camera:camera-lifecycle:$camerax_version"
+    implementation "androidx.camera:camera-core:$camerax_version"
+    implementation "androidx.camera:camera-camera2:$camerax_version"
+    implementation "androidx.camera:camera-view:$camerax_version"
+    implementation "androidx.camera:camera-extensions:$camerax_version"
+
+    // Database
+    def database_version = "2.5.2"
+    implementation "androidx.room:room-runtime:$database_version"
+    annotationProcessor "androidx.room:room-compiler:$database_version"
+    implementation "androidx.room:room-rxjava3:$database_version"
+
+    implementation "androidx.annotation:annotation:1.7.0"
+
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.2'
+
+    // DI
+    def di_version = "2.46.1"
+    implementation "com.google.dagger:hilt-android:$di_version"
+    annotationProcessor "com.google.dagger:hilt-compiler:$di_version"
+
+    def retrofit2_version = "2.9.0"
+    // HTTP Library
+    implementation "com.squareup.retrofit2:retrofit:$retrofit2_version"
+    implementation "com.squareup.retrofit2:adapter-rxjava3:$retrofit2_version"
+
+    // Json
+    implementation "com.squareup.retrofit2:converter-moshi:$retrofit2_version"
+
+    // Test implementations:
+    // https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-engine
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+    // https://mvnrepository.com/artifact/com.squareup.okhttp3/mockwebserver
+    def mockWebServer_version = "4.11.0"
+    testImplementation "com.squareup.okhttp3:mockwebserver:$mockWebServer_version"
+    // Necessary for using the MockWebServer inside an android test.
+    debugImplementation "com.squareup.okhttp3:mockwebserver:$mockWebServer_version"
+
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
+
+// Necessary for JUnit 5
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}

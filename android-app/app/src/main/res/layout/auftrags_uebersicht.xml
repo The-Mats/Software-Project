@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/background"
+        tools:context=".ui.home.AuftragsuebersichtFragment">
+
+
+        <Button
+            android:id="@+id/redirect_to_add_waypoint"
+            android:layout_width="164dp"
+            android:layout_height="50dp"
+            android:layout_gravity="start"
+            android:layout_marginStart="45dp"
+            android:layout_marginTop="68dp"
+            android:layout_marginEnd="45dp"
+            android:backgroundTint="@color/white"
+            android:clickable="true"
+            android:text="Füge Wegpunkt hinzu"
+            android:textColor="@color/black"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:cornerRadius="23dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.907"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/auftragsuebersicht_recycler_view"
+            app:layout_constraintVertical_bias="0.0" />
+
+        <Button
+            android:id="@+id/redirect_to_add_start_navigation"
+            android:layout_width="164dp"
+            android:layout_height="50dp"
+            android:layout_gravity="start"
+            android:layout_marginTop="69dp"
+            android:backgroundTint="@color/white"
+            android:clickable="true"
+            android:text="Navigation starten"
+            android:textColor="@color/black"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:cornerRadius="23dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.171"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/auftragsuebersicht_recycler_view"
+            app:layout_constraintVertical_bias="0.0" />
+
+        <TextView
+            android:id="@+id/welcome_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Currently not logged in"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.497"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.024" />
+
+        <TextView
+            android:id="@+id/locations_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="Heute bist du in LMS8 und sollst folgende Objekte warten:"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.473"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/welcome_text" />
+
+            <!--app:cardCornerRadius="50dp" -->
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/auftragsuebersicht_recycler_view"
+            android:layout_width="450dp"
+            android:layout_height="400dp"
+            android:background="@null"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.496"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.306"
+            tools:listitem="@layout/job_item_with_description" />
+
+<!--        <ImageButton
+            android:id="@+id/synchronisation_button_Auftragsuebersicht"
+            android:layout_width="67dp"
+            android:layout_height="67dp"
+            android:background="@drawable/rounded_corner"
+            android:elevation="10dp"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.892"
+            app:srcCompat="@android:drawable/stat_notify_sync"
+            app:tint="#00BF63" />-->
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

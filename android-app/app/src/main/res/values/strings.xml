@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">Android-NavInside</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+
+    <!-- Strings related to job -->
+    <string name="default_job_name">Job Name</string>
+    <!-- Strings related to camera -->
+    <string name="take_photo">Take Photo</string>
+
+    <!-- Strings related to login -->
+    <string name="prompt_email">Email</string>
+    <string name="prompt_password">Password</string>
+    <string name="action_sign_in">Sign in or register</string>
+    <string name="action_sign_in_short">Sign in</string>
+    <string name="welcome">"Welcome!"</string>
+    <string name="invalid_username">Not a valid username</string>
+    <string name="invalid_password">Password must be >5 characters</string>
+    <string name="login_failed">"Login failed"</string>
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
+
+    <!-- THIS IS ONLY FOR TESTING!! TODO: Remove this when not needed. -->
+    <string-array name="testusertxt">testeruser
+        <item>LMS8</item>
+        <item>CAP2</item>
+        <item>CAP3</item>
+        <item>Mensa</item>
+    </string-array>
+    <string-array name="testjobtxt">testerjob
+        <item>Klimaanlage</item>
+        <item>Aufzug</item>
+        <item>Serverraum</item>
+        <item>Feuerschutzsystem</item>
+    </string-array>
+    <string-array name="testbeschreibungtxt">testerbeschreibung
+        <item>Bitte überprüfen Sie die Klimaanlage regelmäßig auf Filterverschmutzung und reinigen oder ersetzen Sie die Filter, wenn notwendig. Halten Sie die Abluftöffnungen frei von Hindernissen und stellen Sie sicher, dass die Klimaanlage ordnungsgemäß abtropft, um Wasserschäden zu vermeiden.</item>
+        <item>Vor jeder Inspektion oder Wartung des Aufzugs überprüfen Sie, ob alle Sicherheitseinrichtungen wie Notbremsen und Notrufsysteme ordnungsgemäß funktionieren. Protokollieren Sie alle Wartungsarbeiten und Inspektionen gemäß den geltenden Vorschriften.</item>
+        <item>Der Serverraum erfordert eine konstante Temperatur- und Feuchtigkeitsüberwachung. Stellen Sie sicher, dass alle Server und Netzwerkgeräte ordnungsgemäß belüftet und vor Überhitzung geschützt sind. Führen Sie regelmäßige Backups und Sicherheitsüberprüfungen durch.</item>
+        <item>Das Feuerschutzsystem muss regelmäßig auf Funktionsfähigkeit und Aktualität überprüft werden. Testen Sie alle Rauchmelder, Feueralarme und Löscheinrichtungen gemäß dem Wartungsplan. Stellen Sie sicher, dass alle Fluchtwege frei von Hindernissen sind und alle Mitarbeiter mit den Notfallverfahren vertraut sind.</item>
+    </string-array>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>
