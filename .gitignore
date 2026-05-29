@@ -1,2 +1,6 @@
 .DS_Store
 *.DS_Store
+
+# Build artifacts
+backend-website/target/
+android-app/app/build/
